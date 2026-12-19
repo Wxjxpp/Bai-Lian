@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 1,
+  "id": "word-sentence-builder",
+  "title": "选词造句进阶",
+  "subtitle": "每单元先学新单词，再掌握语法并亲手组句",
+  "author": "百练官方",
+  "language": "EN",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "wb1",
+      "badgeTop": "W",
+      "badgeBottom": "1",
+      "accentHex": "#2F6F6D",
+      "title": "认识与问候",
+      "summary": "先记住核心词，再学会用 be 动词介绍自己",
+      "words": [
+        {
+          "id": "w1_1",
+          "word": "hello",
+          "phonetic": "/həˈləʊ/",
+          "pos": "int.",
+          "meaning": "你好",
+          "exampleEn": "Hello, I am Lin.",
+          "exampleZh": "你好，我是林。"
+        },
+        {
+          "id": "w1_2",
+          "word": "name",
+          "phonetic": "/neɪm/",
+          "pos": "n.",
+          "meaning": "名字",
+          "exampleEn": "My name is Sam.",
+          "exampleZh": "我的名字是山姆。"
+        },
+        {
+          "id": "w1_3",
+          "word": "student",
+          "phonetic": "/ˈstjuːdnt/",
+          "pos": "n.",
+          "meaning": "学生",
+          "exampleEn": "She is a student.",
+          "exampleZh": "她是一名学生。"
+        },
+        {
+          "id": "w1_4",
+          "word": "nice",
+          "phonetic": "/naɪs/",
+          "pos": "adj.",
+          "meaning": "愉快的，友好的",
+          "exampleEn": "Nice to meet you.",
+          "exampleZh": "很高兴认识你。"
+        },
+        {
+          "id": "w1_5",
+          "word": "meet",
+          "phonetic": "/miːt/",
+          "pos": "v.",
+          "meaning": "遇见，认识",
+          "exampleEn": "Happy to meet you here.",
+          "exampleZh": "很高兴在这里见到你。"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1_1",
+          "en": "My name is Maya.",
+          "zh": "我的名字是玛雅。",
+          "segments": [
+            {
+              "text": "My "
+            },
+            {
+              "text": "name",
+              "grammarId": "g1_1"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "is",
+              "grammarId": "g1_2"
+            },
+            {
+              "text": " Maya."
+            }
+          ]
+        },
+        {
+          "id": "s1_2",
+          "en": "Nice to meet you.",
+          "zh": "很高兴认识你。",
+          "segments": [
+            {
+              "text": "Nice to "
+            },
+            {
+              "text": "meet you",
+              "grammarId": "g1_3"
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1_1",
+          "title": "形容词性物主代词 my / your",
+          "tag": "物主代词",
+          "explanation": "表达“我的/你的”时，后面必须接名词，例如 my name、your teacher。",
+          "exampleEn": "What is your name?",
+          "exampleZh": "你叫什么名字？"
+        },
+        {
+          "id": "g1_2",
+          "title": "Be 动词 am / is / are",
+          "tag": "核心动词",
+          "explanation": "I 配 am；he / she / it / 单数名词配 is；you / we / they 配 are。",
+          "exampleEn": "I am a student.",
+          "exampleZh": "我是一名学生。"
+        },
+        {
+          "id": "g1_3",
+          "title": "Nice to meet you",
+          "tag": "寒暄句型",
+          "explanation": "初次见面固定表达，回应可用 Nice to meet you, too.",
+          "exampleEn": "Nice to meet you too.",
+          "exampleZh": "我也很高兴认识你。"
+        }
+      ],
+      "phrases": [],
+      "quizzes": [
+        {
+          "id": "q1_1",
+          "type": "order",
+          "prompt": "连词成句：“我的名字是山姆。”",
+          "zh": "我的名字是山姆。",
+          "wordBank": [
+            "name",
+            "My",
+            "Sam",
+            "is",
+            "are"
+          ],
+          "answer": "My name is Sam",
+          "acceptAnswers": [
+            "My name is Sam."
+          ],
+          "explanation": "主语 My name 为单数第三人称，谓语动词用 is。"
+        },
+        {
+          "id": "q1_2",
+          "type": "order",
+          "prompt": "连词成句：“我是一名学生。”",
+          "zh": "我是一名学生。",
+          "wordBank": [
+            "student",
+            "a",
+            "am",
+            "I",
+            "is"
+          ],
+          "answer": "I am a student",
+          "acceptAnswers": [
+            "I'm a student"
+          ],
+          "explanation": "第一人称单数 I 搭配 am，可数名词单数前加 a。"
+        },
+        {
+          "id": "q1_3",
+          "type": "order",
+          "prompt": "连词成句：“很高兴认识你。”",
+          "zh": "很高兴认识你。",
+          "wordBank": [
+            "meet",
+            "to",
+            "you",
+            "Nice",
+            "good"
+          ],
+          "answer": "Nice to meet you",
+          "explanation": "固定寒暄搭配 Nice to meet you。"
+        },
+        {
+          "id": "q1_4",
+          "type": "order",
+          "prompt": "连词成句：“你叫什么名字？”",
+          "zh": "你叫什么名字？",
+          "wordBank": [
+            "your",
+            "What",
+            "name",
+            "is",
+            "am"
+          ],
+          "answer": "What is your name",
+          "explanation": "特殊疑问句语序：疑问词 + be 动词 + 主语。"
+        }
+      ]
+    },
+    {
+      "id": "wb2",
+      "badgeTop": "W",
+      "badgeBottom": "2",
+      "accentHex": "#3B5B8C",
+      "title": "日常与习惯",
+      "summary": "学习高频日常动词，学会组装一般现在时句子",
+      "words": [
+        {
+          "id": "w2_1",
+          "word": "every",
+          "phonetic": "/ˈevri/",
+          "pos": "det.",
+          "meaning": "每一",
+          "exampleEn": "I read every day.",
+          "exampleZh": "我每天读书。"
+        },
+        {
+          "id": "w2_2",
+          "word": "coffee",
+          "phonetic": "/ˈkɒfi/",
+          "pos": "n.",
+          "meaning": "咖啡",
+          "exampleEn": "She likes coffee.",
+          "exampleZh": "她喜欢咖啡。"
+        },
+        {
+          "id": "w2_3",
+          "word": "drink",
+          "phonetic": "/drɪŋk/",
+          "pos": "v.",
+          "meaning": "喝",
+          "exampleEn": "We drink tea.",
+          "exampleZh": "我们喝茶。"
+        },
+        {
+          "id": "w2_4",
+          "word": "morning",
+          "phonetic": "/ˈmɔːnɪŋ/",
+          "pos": "n.",
+          "meaning": "早晨",
+          "exampleEn": "I run in the morning.",
+          "exampleZh": "我早上跑步。"
+        },
+        {
+          "id": "w2_5",
+          "word": "usually",
+          "phonetic": "/ˈjuːʒuəli/",
+          "pos": "adv.",
+          "meaning": "通常",
+          "exampleEn": "He usually walks home.",
+          "exampleZh": "他通常走路回家。"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s2_1",
+          "en": "I drink coffee every morning.",
+          "zh": "我每天早上喝咖啡。",
+          "segments": [
+            {
+              "text": "I "
+            },
+            {
+              "text": "drink",
+              "grammarId": "g2_1"
+            },
+            {
+              "text": " coffee "
+            },
+            {
+              "text": "every morning",
+              "grammarId": "g2_2"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "s2_2",
+          "en": "She usually walks to work.",
+          "zh": "她通常步行去上班。",
+          "segments": [
+            {
+              "text": "She usually "
+            },
+            {
+              "text": "walks",
+              "grammarId": "g2_3"
+            },
+            {
+              "text": " to work."
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2_1",
+          "title": "一般现在时表达习惯",
+          "tag": "时态",
+          "explanation": "描述规律动作时使用一般现在时，主语 I/you/we/they 后接动词原形。",
+          "exampleEn": "We eat lunch at twelve.",
+          "exampleZh": "我们十二点吃午饭。"
+        },
+        {
+          "id": "g2_2",
+          "title": "时间状语放句末",
+          "tag": "语序",
+          "explanation": "英语常把时间短语（every day, in the morning）放在句子末尾。",
+          "exampleEn": "I study English every night.",
+          "exampleZh": "我每晚学英语。"
+        },
+        {
+          "id": "g2_3",
+          "title": "第三人称单数加 -s",
+          "tag": "动词变形",
+          "explanation": "主语是 he / she / it 或单数名词时，实义动词一般加 -s。",
+          "exampleEn": "He drinks milk.",
+          "exampleZh": "他喝牛奶。"
+        }
+      ],
+      "phrases": [],
+      "quizzes": [
+        {
+          "id": "q2_1",
+          "type": "order",
+          "prompt": "连词成句：“我每天早上喝咖啡。”",
+          "zh": "我每天早上喝咖啡。",
+          "wordBank": [
+            "coffee",
+            "morning",
+            "drink",
+            "every",
+            "I",
+            "drinks"
+          ],
+          "answer": "I drink coffee every morning",
+          "explanation": "主语 I 后用动词原形 drink，时间状语 every morning 放句尾。"
+        },
+        {
+          "id": "q2_2",
+          "type": "order",
+          "prompt": "连词成句：“她喜欢热茶。”",
+          "zh": "她喜欢热茶。",
+          "wordBank": [
+            "tea",
+            "She",
+            "likes",
+            "hot",
+            "like"
+          ],
+          "answer": "She likes hot tea",
+          "explanation": "主语 She 为第三人称单数，动词用 likes。"
+        },
+        {
+          "id": "q2_3",
+          "type": "order",
+          "prompt": "连词成句：“我们通常步行回家。”",
+          "zh": "我们通常步行回家。",
+          "wordBank": [
+            "home",
+            "walk",
+            "usually",
+            "We",
+            "walks"
+          ],
+          "answer": "We usually walk home",
+          "explanation": "频度副词 usually 常放在实义动词前，home 前不加 to。"
+        },
+        {
+          "id": "q2_4",
+          "type": "order",
+          "prompt": "连词成句：“他每天看书。”",
+          "zh": "他每天看书。",
+          "wordBank": [
+            "day",
+            "books",
+            "reads",
+            "He",
+            "every",
+            "read"
+          ],
+          "answer": "He reads books every day",
+          "explanation": "He 作主语动词用 reads，every day 放句末。"
+        }
+      ]
+    },
+    {
+      "id": "wb3",
+      "badgeTop": "W",
+      "badgeBottom": "3",
+      "accentHex": "#7A5B3E",
+      "title": "问路与点餐",
+      "summary": "先掌握高频场景词，再练习礼貌请求造句",
+      "words": [
+        {
+          "id": "w3_1",
+          "word": "station",
+          "phonetic": "/ˈsteɪʃn/",
+          "pos": "n.",
+          "meaning": "车站",
+          "exampleEn": "Where is the station?",
+          "exampleZh": "车站在哪里？"
+        },
+        {
+          "id": "w3_2",
+          "word": "menu",
+          "phonetic": "/ˈmenjuː/",
+          "pos": "n.",
+          "meaning": "菜单",
+          "exampleEn": "May I see the menu?",
+          "exampleZh": "我可以看菜单吗？"
+        },
+        {
+          "id": "w3_3",
+          "word": "water",
+          "phonetic": "/ˈwɔːtə/",
+          "pos": "n.",
+          "meaning": "水",
+          "exampleEn": "A cup of water, please.",
+          "exampleZh": "请给我一杯水。"
+        },
+        {
+          "id": "w3_4",
+          "word": "near",
+          "phonetic": "/nɪə/",
+          "pos": "prep.",
+          "meaning": "在……附近",
+          "exampleEn": "It is near the bank.",
+          "exampleZh": "它在银行附近。"
+        },
+        {
+          "id": "w3_5",
+          "word": "check",
+          "phonetic": "/tʃek/",
+          "pos": "n.",
+          "meaning": "账单",
+          "exampleEn": "Can I have the check?",
+          "exampleZh": "我可以买单吗？"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s3_1",
+          "en": "Could I have the menu please?",
+          "zh": "请问可以给我菜单吗？",
+          "segments": [
+            {
+              "text": "Could I have",
+              "grammarId": "g3_1"
+            },
+            {
+              "text": " the menu please?"
+            }
+          ]
+        },
+        {
+          "id": "s3_2",
+          "en": "The station is near the park.",
+          "zh": "车站在公园附近。",
+          "segments": [
+            {
+              "text": "The station is "
+            },
+            {
+              "text": "near",
+              "grammarId": "g3_2"
+            },
+            {
+              "text": " the park."
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3_1",
+          "title": "礼貌请求 Could / Can I ...",
+          "tag": "情态动词",
+          "explanation": "点餐或借物用 Could I have ... 或 Can I see ...，比直接命令更客气自然。",
+          "exampleEn": "Can I have a glass of water?",
+          "exampleZh": "能给我一杯水吗？"
+        },
+        {
+          "id": "g3_2",
+          "title": "方位介词 near / next to",
+          "tag": "介词",
+          "explanation": "描述位置常放在 be 动词之后，构成“主语 + is + 介词 + 地点”。",
+          "exampleEn": "My home is near the school.",
+          "exampleZh": "我家在学校附近。"
+        }
+      ],
+      "phrases": [],
+      "quizzes": [
+        {
+          "id": "q3_1",
+          "type": "order",
+          "prompt": "连词成句：“车站在哪里？”",
+          "zh": "车站在哪里？",
+          "wordBank": [
+            "station",
+            "is",
+            "Where",
+            "the",
+            "are"
+          ],
+          "answer": "Where is the station",
+          "explanation": "询问地点用 Where is + 单数地点。"
+        },
+        {
+          "id": "q3_2",
+          "type": "order",
+          "prompt": "连词成句：“请给我一些水。”",
+          "zh": "请给我一些水。",
+          "wordBank": [
+            "have",
+            "some",
+            "Can",
+            "I",
+            "water",
+            "please"
+          ],
+          "answer": "Can I have some water please",
+          "explanation": "Can I have ... please 是最常用的点单/请求句型。"
+        },
+        {
+          "id": "q3_3",
+          "type": "order",
+          "prompt": "连词成句：“它在银行附近。”",
+          "zh": "它在银行附近。",
+          "wordBank": [
+            "bank",
+            "near",
+            "the",
+            "is",
+            "It"
+          ],
+          "answer": "It is near the bank",
+          "explanation": "主语 It + is + 方位介词 near + 地点 the bank。"
+        },
+        {
+          "id": "q3_4",
+          "type": "order",
+          "prompt": "连词成句：“我可以看下菜单吗？”",
+          "zh": "我可以看下菜单吗？",
+          "wordBank": [
+            "the",
+            "see",
+            "I",
+            "menu",
+            "Could",
+            "saw"
+          ],
+          "answer": "Could I see the menu",
+          "explanation": "情态动词 Could 后必须接动词原形 see。"
+        },
+        {
+          "id": "q3_5",
+          "type": "choice",
+          "prompt": "在餐厅想礼貌地“买单”，最合适的表达是？",
+          "options": [
+            "Can I have the check?",
+            "I want buy it.",
+            "Give me check now.",
+            "Where is your money?"
+          ],
+          "answer": "Can I have the check?",
+          "explanation": "Can I have the check / bill? 是餐厅地道表达。"
+        }
+      ]
+    },
+    {
+      "id": "wb4",
+      "badgeTop": "W",
+      "badgeBottom": "4",
+      "accentHex": "#5C4D7D",
+      "title": "计划与未来",
+      "summary": "先记时间词与动词，后期混合造句与填空训练",
+      "words": [
+        {
+          "id": "w4_1",
+          "word": "tomorrow",
+          "phonetic": "/təˈmɒrəʊ/",
+          "pos": "adv.",
+          "meaning": "明天",
+          "exampleEn": "I will visit him tomorrow.",
+          "exampleZh": "我明天去看望他。"
+        },
+        {
+          "id": "w4_2",
+          "word": "weekend",
+          "phonetic": "/ˌwiːkˈend/",
+          "pos": "n.",
+          "meaning": "周末",
+          "exampleEn": "We travel this weekend.",
+          "exampleZh": "我们这周末去旅行。"
+        },
+        {
+          "id": "w4_3",
+          "word": "visit",
+          "phonetic": "/ˈvɪzɪt/",
+          "pos": "v.",
+          "meaning": "拜访，参观",
+          "exampleEn": "She is going to visit Beijing.",
+          "exampleZh": "她打算去北京。"
+        },
+        {
+          "id": "w4_4",
+          "word": "ready",
+          "phonetic": "/ˈredi/",
+          "pos": "adj.",
+          "meaning": "准备好的",
+          "exampleEn": "Are you ready?",
+          "exampleZh": "你准备好了吗？"
+        },
+        {
+          "id": "w4_5",
+          "word": "together",
+          "phonetic": "/təˈɡeðə/",
+          "pos": "adv.",
+          "meaning": "一起",
+          "exampleEn": "Let's study together.",
+          "exampleZh": "我们一起学习吧。"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s4_1",
+          "en": "We are going to visit Beijing tomorrow.",
+          "zh": "我们明天打算去参观北京。",
+          "segments": [
+            {
+              "text": "We "
+            },
+            {
+              "text": "are going to",
+              "grammarId": "g4_1"
+            },
+            {
+              "text": " visit Beijing tomorrow."
+            }
+          ]
+        },
+        {
+          "id": "s4_2",
+          "en": "Let's have dinner together this weekend.",
+          "zh": "这周末我们一起吃晚饭吧。",
+          "segments": [
+            {
+              "text": "Let's",
+              "grammarId": "g4_2"
+            },
+            {
+              "text": " have dinner together this weekend."
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4_1",
+          "title": "be going to 表示计划打算",
+          "tag": "将来时",
+          "explanation": "表达已经决定好的计划，结构为 be going to + 动词原形。",
+          "exampleEn": "I am going to learn French.",
+          "exampleZh": "我打算学法语。"
+        },
+        {
+          "id": "g4_2",
+          "title": "Let's 提出共同建议",
+          "tag": "祈使句",
+          "explanation": "Let's (= Let us) 后面直接接动词原形，邀请对方一起行动。",
+          "exampleEn": "Let's go home.",
+          "exampleZh": "我们回家吧。"
+        }
+      ],
+      "phrases": [],
+      "quizzes": [
+        {
+          "id": "q4_1",
+          "type": "order",
+          "prompt": "连词成句：“我们明天打算去参观北京。”",
+          "zh": "我们明天打算去参观北京。",
+          "wordBank": [
+            "Beijing",
+            "to",
+            "tomorrow",
+            "are",
+            "We",
+            "going",
+            "visit"
+          ],
+          "answer": "We are going to visit Beijing tomorrow",
+          "explanation": "主语 We + are going to + 动词原形 visit + 地点 + 时间。"
+        },
+        {
+          "id": "q4_2",
+          "type": "order",
+          "prompt": "连词成句：“这周末我们一起吃晚饭吧。”",
+          "zh": "这周末我们一起吃晚饭吧。",
+          "wordBank": [
+            "together",
+            "dinner",
+            "weekend",
+            "Let's",
+            "have",
+            "this"
+          ],
+          "answer": "Let's have dinner together this weekend",
+          "explanation": "Let's 后接动词原形 have dinner，时间短语放句尾。"
+        },
+        {
+          "id": "q4_3",
+          "type": "fill",
+          "prompt": "补全句子：“你准备好了吗？”\nAre you ___?",
+          "zh": "你准备好了吗？",
+          "answer": "ready",
+          "explanation": "ready 表示“准备好的”。"
+        },
+        {
+          "id": "q4_4",
+          "type": "choice",
+          "prompt": "表达“我明天打算早起”，哪句正确？",
+          "options": [
+            "I am going getting up early tomorrow.",
+            "I am go to get up early tomorrow.",
+            "I going to get up early tomorrow.",
+            "I am going to get up early tomorrow."
+          ],
+          "answer": "I am going to get up early tomorrow.",
+          "explanation": "be going to 后必须接动词原形，且不能省略 be 动词 am。"
+        }
+      ]
+    },
+    {
+      "id": "wb5",
+      "badgeTop": "W",
+      "badgeBottom": "5",
+      "accentHex": "#8C4A42",
+      "title": "回忆与过去",
+      "summary": "先记过去式常用词，再综合造句与选择巩固",
+      "words": [
+        {
+          "id": "w5_1",
+          "word": "yesterday",
+          "phonetic": "/ˈjestədeɪ/",
+          "pos": "adv.",
+          "meaning": "昨天",
+          "exampleEn": "I watched a movie yesterday.",
+          "exampleZh": "我昨天看了电影。"
+        },
+        {
+          "id": "w5_2",
+          "word": "movie",
+          "phonetic": "/ˈmuːvi/",
+          "pos": "n.",
+          "meaning": "电影",
+          "exampleEn": "It was a good movie.",
+          "exampleZh": "那是一部好电影。"
+        },
+        {
+          "id": "w5_3",
+          "word": "tired",
+          "phonetic": "/ˈtaɪəd/",
+          "pos": "adj.",
+          "meaning": "疲倦的",
+          "exampleEn": "She felt tired last night.",
+          "exampleZh": "她昨晚觉得累。"
+        },
+        {
+          "id": "w5_4",
+          "word": "finish",
+          "phonetic": "/ˈfɪnɪʃ/",
+          "pos": "v.",
+          "meaning": "完成",
+          "exampleEn": "He finished his homework.",
+          "exampleZh": "他完成了作业。"
+        },
+        {
+          "id": "w5_5",
+          "word": "late",
+          "phonetic": "/leɪt/",
+          "pos": "adj./adv.",
+          "meaning": "迟到，晚的",
+          "exampleEn": "Sorry I am late.",
+          "exampleZh": "抱歉我迟到了。"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s5_1",
+          "en": "I watched a movie yesterday.",
+          "zh": "我昨天看了一部电影。",
+          "segments": [
+            {
+              "text": "I "
+            },
+            {
+              "text": "watched",
+              "grammarId": "g5_1"
+            },
+            {
+              "text": " a movie yesterday."
+            }
+          ]
+        },
+        {
+          "id": "s5_2",
+          "en": "She was tired last night.",
+          "zh": "她昨晚很累。",
+          "segments": [
+            {
+              "text": "She "
+            },
+            {
+              "text": "was",
+              "grammarId": "g5_2"
+            },
+            {
+              "text": " tired last night."
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5_1",
+          "title": "一般过去时动词变形",
+          "tag": "过去时",
+          "explanation": "规则动词过去式通常加 -ed（watch → watched，finish → finished），搭配 yesterday / last night 使用。",
+          "exampleEn": "We finished the project.",
+          "exampleZh": "我们完成了项目。"
+        },
+        {
+          "id": "g5_2",
+          "title": "be 动词过去式 was / were",
+          "tag": "过去状态",
+          "explanation": "I / he / she / it 用 was；you / we / they 用 were。",
+          "exampleEn": "They were very happy.",
+          "exampleZh": "他们当时很开心。"
+        }
+      ],
+      "phrases": [],
+      "quizzes": [
+        {
+          "id": "q5_1",
+          "type": "order",
+          "prompt": "连词成句：“我昨天看了一部电影。”",
+          "zh": "我昨天看了一部电影。",
+          "wordBank": [
+            "movie",
+            "yesterday",
+            "I",
+            "a",
+            "watched",
+            "watch"
+          ],
+          "answer": "I watched a movie yesterday",
+          "explanation": "yesterday 提示一般过去时，动词用 watched。"
+        },
+        {
+          "id": "q5_2",
+          "type": "order",
+          "prompt": "连词成句：“她昨晚很累。”",
+          "zh": "她昨晚很累。",
+          "wordBank": [
+            "last",
+            "was",
+            "night",
+            "tired",
+            "She",
+            "were"
+          ],
+          "answer": "She was tired last night",
+          "explanation": "主语 She 单数搭配过去式 was。"
+        },
+        {
+          "id": "q5_3",
+          "type": "fill",
+          "prompt": "填入过去式动词：“他完成了工作。”\nHe ___ his work.",
+          "zh": "他完成了他的工作。",
+          "answer": "finished",
+          "explanation": "规则动词 finish 的过去式为 finished。"
+        },
+        {
+          "id": "q5_4",
+          "type": "order",
+          "prompt": "连词成句：“抱歉我今天迟到了。”",
+          "zh": "抱歉我今天迟到了。",
+          "wordBank": [
+            "today",
+            "am",
+            "late",
+            "Sorry",
+            "I"
+          ],
+          "answer": "Sorry I am late today",
+          "explanation": "I am late 表示“我迟到了”。"
+        }
+      ]
+    }
+  ]
+}

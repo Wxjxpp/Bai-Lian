@@ -9,6 +9,8 @@ import com.example.ai.AiJudgeResult
 import com.example.ai.AiJudgeSettingsStore
 import com.example.ai.OpenAiJudgeClient
 import com.example.data.AppDatabase
+import com.example.data.CatalogCourseEntry
+import com.example.data.CatalogListResult
 import com.example.data.CourseJson
 import com.example.data.CourseOverview
 import com.example.data.CourseRepository
@@ -46,6 +48,18 @@ enum class ActiveRoute {
     SAVED
 }
 
+enum class ToastTone {
+    INFO,
+    SUCCESS,
+    ERROR
+}
+
+data class ToastMessage(
+    val text: String,
+    val tone: ToastTone = ToastTone.INFO,
+    val id: Long = System.nanoTime()
+)
+
 data class BailianUiState(
     val isLoading: Boolean = true,
     val courses: List<CourseOverview> = emptyList(),
@@ -60,7 +74,13 @@ data class BailianUiState(
     val showSettingsSheet: Boolean = false,
     val showAiSettingsSheet: Boolean = false,
     val showImportSheet: Boolean = false,
-    val isSyncingCatalog: Boolean = false,
+    val showCatalogSheet: Boolean = false,
+    val isLoadingCatalog: Boolean = false,
+    val catalogEntries: List<CatalogCourseEntry> = emptyList(),
+    val catalogError: String? = null,
+    val selectedCatalogPaths: Set<String> = emptySet(),
+    val isDownloadingCatalog: Boolean = false,
+    val downloadProgressText: String? = null,
     val importTabIndex: Int = 0, // 0=导入, 1=模板
     val urlInput: String = "",
     val urlImportState: ImportPreviewState = ImportPreviewState.Idle,
@@ -117,19 +137,15 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
     private val _uiState = MutableStateFlow(BailianUiState(aiConfig = aiStore.load()))
     val uiState: StateFlow<BailianUiState> = _uiState.asStateFlow()
 
-    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
-    val messages: SharedFlow<String> = _messages.asSharedFlow()
+    private val _messages = MutableSharedFlow<ToastMessage>(extraBufferCapacity = 4)
+    val messages: SharedFlow<ToastMessage> = _messages.asSharedFlow()
 
     private var hasInitializedDefaultUnit = false
 
     init {
         viewModelScope.launch {
             repository.ensureSeeded()
-            // 自动同步社区课程目录（jsDelivr CDN 加速）
-            repository.syncFromCatalog(
-                catalogUrl = CourseSubscription.CATALOG_URL,
-                base = CourseSubscription.COURSES_BASE_URL
-            )
+            // Do NOT auto-download online courses on launch to respect user mobile data.
         }
         viewModelScope.launch {
             combine(repository.coursesOverview, repository.allUnits) { courses, units ->
@@ -226,7 +242,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         if (!isUnitUnlocked(unitsInCourse, idx)) {
             val prev = unitsInCourse.getOrNull(idx - 1)
             val prevTitle = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
-            _messages.tryEmit("请先完成 $prevTitle 后再解锁本单元")
+            emitMessage("请先完成 $prevTitle 后再解锁本单元", ToastTone.ERROR)
             return
         }
 
@@ -288,13 +304,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                 aiTestFeedback = null
             )
         }
-        _messages.tryEmit(
-            when {
-                config.isConfigured -> "已保存并启用 AI 语义判题（${config.model}）"
-                config.enabled -> "已保存，但请补全 Base URL / API Key / 模型名"
-                else -> "已关闭 AI 语义判题"
-            }
-        )
+        when {
+            config.isConfigured -> emitMessage("已保存并启用 AI 语义判题（${config.model}）", ToastTone.SUCCESS)
+            config.enabled -> emitMessage("已保存，但请补全 Base URL / API Key / 模型名", ToastTone.ERROR)
+            else -> emitMessage("已关闭 AI 语义判题", ToastTone.INFO)
+        }
     }
 
     fun testAiConnection(config: AiJudgeConfig) {
@@ -325,18 +339,112 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(importTabIndex = index) }
     }
 
-    fun syncOnlineCatalog() {
-        if (_uiState.value.isSyncingCatalog) return
+    fun openCatalogSheet() {
+        _uiState.update { it.copy(showCatalogSheet = true, showSettingsSheet = false) }
+        if (_uiState.value.catalogEntries.isEmpty() && !_uiState.value.isLoadingCatalog) {
+            refreshCatalogEntries()
+        }
+    }
+
+    fun closeCatalogSheet() {
+        if (_uiState.value.isDownloadingCatalog) return
+        _uiState.update { it.copy(showCatalogSheet = false) }
+    }
+
+    fun refreshCatalogEntries() {
+        if (_uiState.value.isLoadingCatalog || _uiState.value.isDownloadingCatalog) return
         viewModelScope.launch {
-            _uiState.update { it.copy(isSyncingCatalog = true) }
-            val count = repository.syncFromCatalog(
-                catalogUrl = CourseSubscription.CATALOG_URL,
+            _uiState.update { it.copy(isLoadingCatalog = true, catalogError = null) }
+            when (val res = repository.fetchCatalogEntries(CourseSubscription.CATALOG_URL)) {
+                is CatalogListResult.Success -> {
+                    val existingIds = _uiState.value.courses.map { it.entity.id }.toSet()
+                    val defaultSelection = res.entries
+                        .filter { it.courseIdGuess !in existingIds }
+                        .map { it.path }
+                        .toSet()
+                    _uiState.update {
+                        it.copy(
+                            isLoadingCatalog = false,
+                            catalogEntries = res.entries,
+                            catalogError = null,
+                            selectedCatalogPaths = defaultSelection
+                        )
+                    }
+                }
+                is CatalogListResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isLoadingCatalog = false,
+                            catalogError = res.message
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun toggleCatalogSelection(path: String) {
+        if (_uiState.value.isDownloadingCatalog) return
+        _uiState.update { state ->
+            val next = if (path in state.selectedCatalogPaths) {
+                state.selectedCatalogPaths - path
+            } else {
+                state.selectedCatalogPaths + path
+            }
+            state.copy(selectedCatalogPaths = next)
+        }
+    }
+
+    fun toggleSelectAllCatalog() {
+        if (_uiState.value.isDownloadingCatalog) return
+        _uiState.update { state ->
+            val allPaths = state.catalogEntries.map { it.path }.toSet()
+            val next = if (state.selectedCatalogPaths.size == allPaths.size) emptySet() else allPaths
+            state.copy(selectedCatalogPaths = next)
+        }
+    }
+
+    fun downloadSelectedCatalogCourses() {
+        val state = _uiState.value
+        if (state.isDownloadingCatalog) return
+        val targets = state.catalogEntries.filter { it.path in state.selectedCatalogPaths }
+        if (targets.isEmpty()) {
+            emitMessage("请至少勾选一门课程后再下载", ToastTone.ERROR)
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isDownloadingCatalog = true,
+                    downloadProgressText = "准备下载 0/${targets.size}"
+                )
+            }
+            val count = repository.downloadSelectedCatalogCourses(
+                entries = targets,
                 base = CourseSubscription.COURSES_BASE_URL
-            )
-            _uiState.update { it.copy(isSyncingCatalog = false) }
-            _messages.tryEmit(
-                if (count > 0) "已同步 $count 套最新社区课程" else "暂未检测到更新或网络不可用"
-            )
+            ) { done, total, title ->
+                _uiState.update {
+                    it.copy(
+                        downloadProgressText = if (done < total) {
+                            "正在下载 (${done + 1}/$total)：$title"
+                        } else {
+                            "下载完成"
+                        }
+                    )
+                }
+            }
+            _uiState.update {
+                it.copy(
+                    isDownloadingCatalog = false,
+                    downloadProgressText = null,
+                    showCatalogSheet = count == 0
+                )
+            }
+            if (count > 0) {
+                emitMessage("已下载并导入 $count 套课程", ToastTone.SUCCESS)
+            } else {
+                emitMessage("下载失败，请检查网络连接后重试", ToastTone.ERROR)
+            }
         }
     }
 
@@ -344,7 +452,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             val next = !unit.isCompleted
             repository.setUnitCompleted(unit.courseId, unit.id, next)
-            _messages.tryEmit(if (next) "已完成「${unit.title}」打卡" else "已取消打卡")
+            emitMessage(if (next) "已完成「${unit.title}」打卡" else "已取消打卡", if (next) ToastTone.SUCCESS else ToastTone.INFO)
         }
     }
 
@@ -352,7 +460,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         if (unit.isCompleted) return
         viewModelScope.launch {
             repository.setUnitCompleted(unit.courseId, unit.id, true)
-            _messages.tryEmit("打卡成功！已解锁下一单元")
+            emitMessage("打卡成功，已解锁下一单元", ToastTone.SUCCESS)
         }
     }
 
@@ -360,7 +468,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             val next = !unit.isBookmarked
             repository.setUnitBookmarked(unit.courseId, unit.id, next)
-            _messages.tryEmit(if (next) "已加入收藏" else "已取消收藏")
+            emitMessage(if (next) "已加入收藏" else "已取消收藏", if (next) ToastTone.SUCCESS else ToastTone.INFO)
         }
     }
 
@@ -401,11 +509,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                     } else {
                         "已导入「${targetCourse.title}」（${targetCourse.units.size} 个单元）"
                     }
-                    _messages.tryEmit(msg)
+                    emitMessage(msg, ToastTone.SUCCESS)
                 }
                 is LocalImportResult.Error -> {
                     _uiState.update { it.copy(localImportError = result.message) }
-                    _messages.tryEmit(result.message)
+                    emitMessage(result.message, ToastTone.ERROR)
                 }
             }
         }
@@ -425,10 +533,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                             route = ActiveRoute.DECK
                         )
                     }
-                    _messages.tryEmit("已导入「${result.course.title}」（${result.course.units.size} 个单元）")
+                    emitMessage("已导入「${result.course.title}」（${result.course.units.size} 个单元）", ToastTone.SUCCESS)
                 }
                 is ParseCourseResult.Error -> {
                     _uiState.update { it.copy(localImportError = result.message) }
+                    emitMessage(result.message, ToastTone.ERROR)
                 }
             }
         }
@@ -437,7 +546,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
     fun deleteCourse(course: CourseOverview) {
         viewModelScope.launch {
             repository.deleteCourse(course.entity.id)
-            _messages.tryEmit("已移除课程「${course.entity.title}」")
+            emitMessage("已移除课程「${course.entity.title}」", ToastTone.INFO)
         }
     }
 
@@ -451,11 +560,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                     showCourseSheet = false
                 )
             }
-            _messages.tryEmit("已恢复内置英文主课")
+            emitMessage("已恢复内置英文主课", ToastTone.SUCCESS)
         }
     }
 
-    fun emitMessage(msg: String) {
-        _messages.tryEmit(msg)
+    fun emitMessage(msg: String, tone: ToastTone = ToastTone.INFO) {
+        _messages.tryEmit(ToastMessage(text = msg, tone = tone))
     }
 }

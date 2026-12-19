@@ -97,7 +97,7 @@ object AnswerEvaluator {
                 if (maxAllowed <= 0) continue
 
                 val alignment = alignDamerauLevenshtein(normUser, normTarget)
-                if (alignment.distance in 1..maxAllowed) {
+                if (alignment.distance in 1..maxAllowed && !isGrammaticalFormMismatch(normUser, normTarget)) {
                     val mappedIndices = alignment.userTypoPositions
                         .mapNotNull { pos -> normToOriginalIndices.getOrNull(pos) }
                         .toSet()
@@ -118,15 +118,71 @@ object AnswerEvaluator {
         return EvaluationResult.NeedsAiOrWrong(accepted)
     }
 
+    /**
+     * Stricter typo tolerance:
+     * - Short words (<= 3 chars): exact match only (rejects his/has, cat/car, not/now).
+     * - Medium words (4..5 chars): at most 1 edit (genuine typo like hlelo/helo),
+     *   and grammatical suffix shifts (name/names) are blocked separately.
+     * - Longer words (>= 6 chars): at most 2 edits.
+     */
     private fun maxAllowedEdits(targetLen: Int, userLen: Int): Int {
-        val minLen = minOf(targetLen, userLen)
+        val diff = kotlin.math.abs(targetLen - userLen)
         return when {
-            targetLen <= 2 -> 0          // Prevent "am" <-> "is", "go" <-> "to"
-            targetLen == 3 -> if (minLen >= 2) 1 else 0
-            targetLen == 4 -> if (minLen >= 3) 2 else 1
-            else -> 2                    // Full 2-letter tolerance for normal words
+            targetLen <= 3 -> 0
+            targetLen in 4..5 -> if (diff <= 1) 1 else 0
+            else -> if (diff <= 2) 2 else 0
         }
     }
+
+    /**
+     * Rejects changes that alter English grammatical form / inflection / number / tense,
+     * such as "name" <-> "names", "box" <-> "boxes", "walk" <-> "walked", "play" <-> "playing".
+     * Also blocks known minimal-pair pronoun/auxiliary swaps like "he" <-> "she", "your" <-> "yours".
+     */
+    private fun isGrammaticalFormMismatch(user: String, target: String): Boolean {
+        val (shorter, longer) = if (user.length <= target.length) user to target else target to user
+
+        // Exact plural / 3rd-person singular / possessive suffix addition or omission
+        if (longer == shorter + "s" || longer == shorter + "es") return true
+        // Past tense / participle / continuous / comparative suffix shifts
+        if (longer == shorter + "d" || longer == shorter + "ed" || longer == shorter + "ing") return true
+        if (longer == shorter + "er" || longer == shorter + "est" || longer == shorter + "ly") return true
+        // Stem + y -> ies / ied
+        if (shorter.endsWith("y") && (longer == shorter.dropLast(1) + "ies" || longer == shorter.dropLast(1) + "ied")) return true
+        // Final-letter grammatical swap: -s/-d/-n/-t/-r endings on distinct words (e.g. his/him, walk/wall)
+        if (user.length == target.length) {
+            val diffs = user.indices.filter { user[it] != target[it] }
+            if (diffs.size == 1) {
+                val i = diffs[0]
+                // Single trailing suffix letter difference like "that"/"than", "your"/"youn", "name"/"namd"?
+                // Block known grammatical word pairs explicitly while still allowing genuine typos
+                if ((user in DISTINCT_WORDS && target in DISTINCT_WORDS) || i == user.lastIndex && user[i] in "sd" || i == target.lastIndex && target[i] in "sd") {
+                    if (user in DISTINCT_WORDS && target in DISTINCT_WORDS) return true
+                }
+            }
+        }
+        // Any time user wrote a completely different common dictionary word (e.g. "here" vs "were", "work" vs "word")
+        if (user in DISTINCT_WORDS && target in DISTINCT_WORDS) return true
+        return false
+    }
+
+    private val DISTINCT_WORDS = setOf(
+        "am", "is", "are", "was", "were", "be", "been",
+        "he", "she", "it", "we", "they", "you", "me", "him", "her", "us", "them",
+        "my", "your", "yours", "his", "hers", "our", "ours", "their", "theirs", "its",
+        "this", "that", "these", "those", "here", "there", "where", "when", "what", "who", "how", "why",
+        "have", "has", "had", "do", "does", "did", "can", "could", "will", "would", "shall", "should",
+        "name", "names", "same", "some", "come", "home", "time", "times",
+        "like", "likes", "liked", "live", "lives", "lived", "love", "loves", "loved",
+        "good", "food", "foot", "feet", "book", "books", "look", "looks", "looked",
+        "work", "works", "worked", "word", "words", "walk", "walks", "walked",
+        "play", "plays", "played", "make", "makes", "made", "take", "takes", "took",
+        "day", "days", "say", "says", "said", "year", "years", "dear", "hear", "near",
+        "want", "wants", "went", "need", "needs", "read", "reads", "write", "writes",
+        "know", "knows", "knew", "now", "not", "new", "knew", "then", "than", "form", "from",
+        "fine", "five", "nine", "nice", "rice", "meet", "meat", "week", "weak",
+        "friend", "friends", "school", "schools", "teacher", "teachers", "student", "students"
+    )
 
     private fun buildNormIndexMap(raw: String): List<Int> {
         val map = mutableListOf<Int>()

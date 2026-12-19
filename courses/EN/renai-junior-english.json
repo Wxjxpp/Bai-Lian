@@ -126,9 +126,9 @@
           "grammarId": "g7a_u1_g1",
           "prompt": "___ am a student in Grade Seven.",
           "options": [
-            "I",
             "Me",
-            "My"
+            "My",
+            "I"
           ],
           "answer": "I",
           "explanation": "主格代词作主语，“我”用 I。"
@@ -152,8 +152,8 @@
           "grammarId": "g7a_u1_g1",
           "prompt": "My sister and I are in the same class. ___ help each other.",
           "options": [
-            "We",
             "Us",
+            "We",
             "Our"
           ],
           "answer": "We",
@@ -175,9 +175,9 @@
           "grammarId": "g7a_u1_g2",
           "prompt": "I ___ from Fujian.",
           "options": [
-            "am",
             "is",
-            "are"
+            "are",
+            "am"
           ],
           "answer": "am",
           "explanation": "I 后面用 am。"
@@ -188,9 +188,9 @@
           "grammarId": "g7a_u1_g2",
           "prompt": "They ___ in Class Two.",
           "options": [
-            "is",
             "are",
-            "am"
+            "am",
+            "is"
           ],
           "answer": "are",
           "explanation": "they 是复数，用 are。"
@@ -201,9 +201,9 @@
           "grammarId": "g7a_u1_g2",
           "prompt": "___ you a new student?",
           "options": [
-            "Is",
+            "Do",
             "Are",
-            "Do"
+            "Is"
           ],
           "answer": "Are",
           "explanation": "you 的 be 动词是 are，疑问句提前。"
@@ -234,8 +234,8 @@
           "grammarId": "g7a_u1_g3",
           "prompt": "— What's your name? — ___",
           "options": [
-            "My name is Anna.",
             "I am fine.",
+            "My name is Anna.",
             "I'm thirteen."
           ],
           "answer": "My name is Anna.",
@@ -247,8 +247,8 @@
           "grammarId": "g7a_u1_g3",
           "prompt": "— How old are you? — ___",
           "options": [
-            "I'm thirteen.",
             "I'm in Class One.",
+            "I'm thirteen.",
             "I'm fine, thanks."
           ],
           "answer": "I'm thirteen.",
@@ -260,9 +260,9 @@
           "grammarId": "g7a_u1_g3",
           "prompt": "— Which class are you in? — ___",
           "options": [
-            "Class Four, Grade Seven.",
+            "I am from China.",
             "Thirteen years old.",
-            "I am from China."
+            "Class Four, Grade Seven."
           ],
           "answer": "Class Four, Grade Seven.",
           "explanation": "问班级，回答几年级几班。"
@@ -282,9 +282,9 @@
           "grammarId": "g7a_u1_g4",
           "prompt": "My friend is ___. She often helps me.",
           "options": [
-            "kind",
+            "kindness",
             "kindly",
-            "kindness"
+            "kind"
           ],
           "answer": "kind",
           "explanation": "be 后用形容词 kind。"
@@ -308,9 +308,9 @@
           "grammarId": "g7a_u1_g4",
           "prompt": "“他乐于助人”正确的说法是？",
           "options": [
-            "He is helpful.",
             "He is help.",
-            "He helpful is."
+            "He helpful is.",
+            "He is helpful."
           ],
           "answer": "He is helpful.",
           "explanation": "be + 形容词 helpful。"
@@ -441,9 +441,9 @@
           "grammarId": "g7a_u2_g1",
           "prompt": "This is ___ sister. Her name is Lily.",
           "options": [
-            "my",
+            "me",
             "I",
-            "me"
+            "my"
           ],
           "answer": "my",
           "explanation": "名词 sister 前用形容词性物主代词 my。"
@@ -454,9 +454,9 @@
           "grammarId": "g7a_u2_g1",
           "prompt": "___ mother is a nurse.（她的）",
           "options": [
-            "Her",
+            "Hers",
             "She",
-            "Hers"
+            "Her"
           ],
           "answer": "Her",
           "explanation": "名词前用 her，表示“她的”。"
@@ -467,8 +467,8 @@
           "grammarId": "g7a_u2_g1",
           "prompt": "They love ___ dog very much.",
           "options": [
-            "their",
             "they",
+            "their",
             "them"
           ],
           "answer": "their",
@@ -490,8 +490,8 @@
           "grammarId": "g7a_u2_g2",
           "prompt": "He ___ football after school every day.",
           "options": [
-            "plays",
             "play",
+            "plays",
             "playing"
           ],
           "answer": "plays",
@@ -503,8 +503,8 @@
           "grammarId": "g7a_u2_g2",
           "prompt": "She ___ TV in the evening.",
           "options": [
-            "watches",
             "watch",
+            "watches",
             "watchs"
           ],
           "answer": "watches",
@@ -516,9 +516,9 @@
           "grammarId": "g7a_u2_g2",
           "prompt": "They ___ in a big city.",
           "options": [
-            "live",
             "lives",
-            "living"
+            "living",
+            "live"
           ],
           "answer": "live",
           "explanation": "主语 they 用动词原形。"
@@ -529,9 +529,9 @@
           "grammarId": "g7a_u2_g2",
           "prompt": "He doesn't ___ meat.",
           "options": [
+            "eating",
             "eat",
-            "eats",
-            "eating"
+            "eats"
           ],
           "answer": "eat",
           "explanation": "doesn't 后跟动词原形。"
@@ -551,9 +551,9 @@
           "grammarId": "g7a_u2_g3",
           "prompt": "— What does your mother do? — ___",
           "options": [
-            "She is a doctor.",
             "She is fine.",
-            "She is at home."
+            "She is at home.",
+            "She is a doctor."
           ],
           "answer": "She is a doctor.",
           "explanation": "问职业，回答 She is a/an + 职业。"
@@ -564,9 +564,9 @@
           "grammarId": "g7a_u2_g3",
           "prompt": "My uncle is ___ engineer.",
           "options": [
+            "the",
             "an",
-            "a",
-            "the"
+            "a"
           ],
           "answer": "an",
           "explanation": "engineer 以元音音素开头，用 an。"
@@ -599,9 +599,9 @@
           "grammarId": "g7a_u2_g4",
           "prompt": "介绍你的哥哥，正确的说法是？",
           "options": [
-            "This is my brother.",
             "These is my brother.",
-            "This are my brother."
+            "This are my brother.",
+            "This is my brother."
           ],
           "answer": "This is my brother.",
           "explanation": "介绍一个人用 This is ...。"
@@ -612,9 +612,9 @@
           "grammarId": "g7a_u2_g4",
           "prompt": "My father's sister is my ___.",
           "options": [
-            "aunt",
+            "cousin",
             "uncle",
-            "cousin"
+            "aunt"
           ],
           "answer": "aunt",
           "explanation": "父亲的姐妹是 aunt（姑姑）。"
@@ -755,8 +755,8 @@
           "prompt": "There are two ___ on the desk.",
           "options": [
             "boxes",
-            "box",
-            "boxs"
+            "boxs",
+            "box"
           ],
           "answer": "boxes",
           "explanation": "box 以 -x 结尾，复数加 -es。"
@@ -768,8 +768,8 @@
           "prompt": "The ___ are playing in the park.（孩子们）",
           "options": [
             "children",
-            "childs",
-            "child"
+            "child",
+            "childs"
           ],
           "answer": "children",
           "explanation": "child 的复数是不规则的 children。"
@@ -802,9 +802,9 @@
           "grammarId": "g7a_u3_g2",
           "prompt": "There ___ a library in our school.",
           "options": [
-            "is",
+            "am",
             "are",
-            "am"
+            "is"
           ],
           "answer": "is",
           "explanation": "a library 是单数，用 is。"
@@ -829,8 +829,8 @@
           "prompt": "— Is there a gym in your school? — ___",
           "options": [
             "Yes, there is.",
-            "Yes, it is.",
-            "Yes, there are."
+            "Yes, there are.",
+            "Yes, it is."
           ],
           "answer": "Yes, there is.",
           "explanation": "There be 疑问句用 there 回答。"
@@ -850,8 +850,8 @@
           "grammarId": "g7a_u3_g3",
           "prompt": "— What's your favorite subject? — ___",
           "options": [
-            "Geography.",
             "On Monday.",
+            "Geography.",
             "In the library."
           ],
           "answer": "Geography.",
@@ -863,8 +863,8 @@
           "grammarId": "g7a_u3_g3",
           "prompt": "We have English ___ Monday morning.",
           "options": [
-            "on",
             "in",
+            "on",
             "at"
           ],
           "answer": "on",
@@ -877,8 +877,8 @@
           "prompt": "“数学”用英语怎么说？",
           "options": [
             "math",
-            "map",
-            "music"
+            "music",
+            "map"
           ],
           "answer": "math",
           "explanation": "math 是数学。"
@@ -898,8 +898,8 @@
           "grammarId": "g7a_u3_g4",
           "prompt": "— Is this your ruler? — ___",
           "options": [
-            "Yes, it is.",
             "Yes, I am.",
+            "Yes, it is.",
             "Yes, there is."
           ],
           "answer": "Yes, it is.",
@@ -911,9 +911,9 @@
           "grammarId": "g7a_u3_g4",
           "prompt": "___ pen is this? I found it in the classroom.",
           "options": [
-            "Whose",
             "Who",
-            "What"
+            "What",
+            "Whose"
           ],
           "answer": "Whose",
           "explanation": "问归属用 Whose。"
@@ -1067,9 +1067,9 @@
           "grammarId": "g7a_u4_g1",
           "prompt": "This is my brother. I often play football with ___.",
           "options": [
+            "his",
             "him",
-            "he",
-            "his"
+            "he"
           ],
           "answer": "him",
           "explanation": "介词 with 后用宾格 him。"
@@ -1080,8 +1080,8 @@
           "grammarId": "g7a_u4_g1",
           "prompt": "Miss Wang is our teacher. We all like ___.",
           "options": [
-            "her",
             "she",
+            "her",
             "hers"
           ],
           "answer": "her",
@@ -1115,8 +1115,8 @@
           "grammarId": "g7a_u4_g2",
           "prompt": "Look! The boys ___ basketball now.",
           "options": [
-            "are playing",
             "play",
+            "are playing",
             "plays"
           ],
           "answer": "are playing",
@@ -1141,9 +1141,9 @@
           "grammarId": "g7a_u4_g2",
           "prompt": "Listen! Someone ___ in the next room.",
           "options": [
-            "is singing",
             "sing",
-            "sings"
+            "sings",
+            "is singing"
           ],
           "answer": "is singing",
           "explanation": "Listen! 提示正在发生，用 is singing。"
@@ -1172,8 +1172,8 @@
           "grammarId": "g7a_u4_g3",
           "prompt": "— What's the weather like today? — ___",
           "options": [
-            "It's sunny.",
             "It's Sunday.",
+            "It's sunny.",
             "It's in spring."
           ],
           "answer": "It's sunny.",
@@ -1185,9 +1185,9 @@
           "grammarId": "g7a_u4_g3",
           "prompt": "It often snows ___ winter here.",
           "options": [
+            "at",
             "in",
-            "on",
-            "at"
+            "on"
           ],
           "answer": "in",
           "explanation": "季节前用 in。"
@@ -1198,8 +1198,8 @@
           "grammarId": "g7a_u4_g3",
           "prompt": "“多云的”用英语怎么说？",
           "options": [
-            "cloudy",
             "rainy",
+            "cloudy",
             "windy"
           ],
           "answer": "cloudy",
@@ -1220,9 +1220,9 @@
           "grammarId": "g7a_u4_g4",
           "prompt": "It's warm and sunny. Let's ___ kites in the park.",
           "options": [
-            "fly",
+            "flying",
             "flies",
-            "flying"
+            "fly"
           ],
           "answer": "fly",
           "explanation": "Let's 后跟动词原形。"
@@ -1233,9 +1233,9 @@
           "grammarId": "g7a_u4_g4",
           "prompt": "We often go ___ in summer.",
           "options": [
-            "swimming",
+            "swims",
             "swim",
-            "swims"
+            "swimming"
           ],
           "answer": "swimming",
           "explanation": "go swimming 是固定搭配。"
@@ -1379,9 +1379,9 @@
           "grammarId": "g7a_u5_g1",
           "prompt": "I see ___ elephant in the zoo.",
           "options": [
+            "the",
             "an",
-            "a",
-            "the"
+            "a"
           ],
           "answer": "an",
           "explanation": "elephant 以元音音素开头，用 an。"
@@ -1392,8 +1392,8 @@
           "grammarId": "g7a_u5_g1",
           "prompt": "There is ___ big tree near our school.",
           "options": [
-            "a",
             "an",
+            "a",
             "/"
           ],
           "answer": "a",
@@ -1405,9 +1405,9 @@
           "grammarId": "g7a_u5_g1",
           "prompt": "___ sun rises in the east.",
           "options": [
-            "The",
             "A",
-            "An"
+            "An",
+            "The"
           ],
           "answer": "The",
           "explanation": "独一无二的事物前用 the。"
@@ -1418,9 +1418,9 @@
           "grammarId": "g7a_u5_g1",
           "prompt": "We play ___ football after school.",
           "options": [
-            "/（不填）",
+            "the",
             "a",
-            "the"
+            "/（不填）"
           ],
           "answer": "/（不填）",
           "explanation": "球类运动前一般不用冠词。"
@@ -1440,8 +1440,8 @@
           "grammarId": "g7a_u5_g2",
           "prompt": "Pandas ___ climb trees.",
           "options": [
-            "can",
             "cans",
+            "can",
             "are"
           ],
           "answer": "can",
@@ -1453,8 +1453,8 @@
           "grammarId": "g7a_u5_g2",
           "prompt": "— Can you swim? — ___",
           "options": [
-            "Yes, I can.",
             "Yes, I am.",
+            "Yes, I can.",
             "Yes, I do."
           ],
           "answer": "Yes, I can.",
@@ -1466,9 +1466,9 @@
           "grammarId": "g7a_u5_g2",
           "prompt": "Fish can swim, but they ___ fly.",
           "options": [
-            "can't",
             "can",
-            "don't"
+            "don't",
+            "can't"
           ],
           "answer": "can't",
           "explanation": "鱼不会飞，用 can't。"
@@ -1488,9 +1488,9 @@
           "grammarId": "g7a_u5_g3",
           "prompt": "Pandas eat ___.",
           "options": [
-            "bamboo",
+            "rivers",
             "grassland",
-            "rivers"
+            "bamboo"
           ],
           "answer": "bamboo",
           "explanation": "熊猫吃竹子 bamboo。"
@@ -1501,9 +1501,9 @@
           "grammarId": "g7a_u5_g3",
           "prompt": "Elephants have long ___.",
           "options": [
+            "tails",
             "trunks",
-            "wings",
-            "tails"
+            "wings"
           ],
           "answer": "trunks",
           "explanation": "大象有长鼻子 trunks。"
@@ -1532,9 +1532,9 @@
           "grammarId": "g7a_u5_g4",
           "prompt": "___ pick the flowers in the park.",
           "options": [
-            "Don't",
             "Doesn't",
-            "Not"
+            "Not",
+            "Don't"
           ],
           "answer": "Don't",
           "explanation": "劝阻用 Don't + 动词原形。"
@@ -1545,9 +1545,9 @@
           "grammarId": "g7a_u5_g4",
           "prompt": "Let's ___ more trees this spring.",
           "options": [
+            "planting",
             "plant",
-            "plants",
-            "planting"
+            "plants"
           ],
           "answer": "plant",
           "explanation": "Let's 后跟动词原形。"
@@ -1558,9 +1558,9 @@
           "grammarId": "g7a_u5_g4",
           "prompt": "“不要扔垃圾”正确的说法是？",
           "options": [
-            "Don't throw litter.",
             "No throw litter.",
-            "Not throw litter."
+            "Not throw litter.",
+            "Don't throw litter."
           ],
           "answer": "Don't throw litter.",
           "explanation": "否定祈使句用 Don't 开头。"
@@ -1691,8 +1691,8 @@
           "grammarId": "g7a_u6_g1",
           "prompt": "January is the ___ month of the year.",
           "options": [
-            "first",
             "one",
+            "first",
             "once"
           ],
           "answer": "first",
@@ -1717,9 +1717,9 @@
           "grammarId": "g7a_u6_g1",
           "prompt": "My birthday is ___ June 8th.",
           "options": [
-            "on",
             "in",
-            "at"
+            "at",
+            "on"
           ],
           "answer": "on",
           "explanation": "具体日期前用 on。"
@@ -1749,8 +1749,8 @@
           "prompt": "He usually ___ up at six in the morning.",
           "options": [
             "gets",
-            "is getting",
-            "get"
+            "get",
+            "is getting"
           ],
           "answer": "gets",
           "explanation": "usually 表示习惯，用一般现在时 gets。"
@@ -1774,8 +1774,8 @@
           "grammarId": "g7a_u6_g2",
           "prompt": "They ___ football every Sunday.",
           "options": [
-            "play",
             "are playing",
+            "play",
             "plays"
           ],
           "answer": "play",
@@ -1796,9 +1796,9 @@
           "grammarId": "g7a_u6_g3",
           "prompt": "We eat ___ at the Mid-Autumn Festival.",
           "options": [
-            "mooncakes",
             "dumplings",
-            "turkeys"
+            "turkeys",
+            "mooncakes"
           ],
           "answer": "mooncakes",
           "explanation": "中秋节吃月饼 mooncakes。"
@@ -1810,8 +1810,8 @@
           "prompt": "Christmas is on ___.",
           "options": [
             "December 25th",
-            "January 1st",
-            "October 1st"
+            "October 1st",
+            "January 1st"
           ],
           "answer": "December 25th",
           "explanation": "圣诞节在十二月二十五日。"
@@ -1823,8 +1823,8 @@
           "prompt": "— Happy New Year! — ___",
           "options": [
             "Happy New Year!",
-            "Merry Christmas!",
-            "Happy birthday!"
+            "Happy birthday!",
+            "Merry Christmas!"
           ],
           "answer": "Happy New Year!",
           "explanation": "新年祝福用 Happy New Year 回应。"
@@ -1844,9 +1844,9 @@
           "grammarId": "g7a_u6_g4",
           "prompt": "— When is Children's Day? — ___",
           "options": [
+            "It's June.",
             "It's on June 1st.",
-            "It's in June 1st.",
-            "It's June."
+            "It's in June 1st."
           ],
           "answer": "It's on June 1st.",
           "explanation": "回答具体日期用 on + 日期。"
@@ -1857,9 +1857,9 @@
           "grammarId": "g7a_u6_g4",
           "prompt": "— What do you do at the Spring Festival? — ___",
           "options": [
+            "Happy New Year!",
             "We get together and have a big dinner.",
-            "It is in January.",
-            "Happy New Year!"
+            "It is in January."
           ],
           "answer": "We get together and have a big dinner.",
           "explanation": "问节日活动，回答做的事情。"
@@ -1870,9 +1870,9 @@
           "grammarId": "g7a_u6_g4",
           "prompt": "National Day in China is on ___.",
           "options": [
-            "October 1st",
             "May 1st",
-            "June 1st"
+            "June 1st",
+            "October 1st"
           ],
           "answer": "October 1st",
           "explanation": "国庆节在十月一日。"
@@ -2011,9 +2011,9 @@
           "grammarId": "g7b_u7_g1",
           "prompt": "I want ___ bottle of water, please.",
           "options": [
-            "a",
             "an",
-            "two"
+            "two",
+            "a"
           ],
           "answer": "a",
           "explanation": "a bottle of water 一瓶水，量词前用 a。"
@@ -2024,9 +2024,9 @@
           "grammarId": "g7b_u7_g1",
           "prompt": "These ___ are too small for me.",
           "options": [
-            "a pair of shoe",
             "pair of shoes",
-            "a pair of shoes"
+            "a pair of shoes",
+            "a pair of shoe"
           ],
           "answer": "a pair of shoes",
           "explanation": "一双鞋用 a pair of shoes，shoes 用复数。"
@@ -2037,8 +2037,8 @@
           "grammarId": "g7b_u7_g1",
           "prompt": "Do you have ___ apples? I need some for the party.",
           "options": [
-            "some",
             "any",
+            "some",
             "much"
           ],
           "answer": "any",
@@ -2074,8 +2074,8 @@
           "prompt": "___ milk do you need?",
           "options": [
             "How many",
-            "How much",
-            "How long"
+            "How long",
+            "How much"
           ],
           "answer": "How much",
           "explanation": "milk 是不可数名词，用 How much。"
@@ -2087,8 +2087,8 @@
           "prompt": "—How much are the socks? —___ ten yuan.",
           "options": [
             "It is",
-            "They are",
-            "There are"
+            "There are",
+            "They are"
           ],
           "answer": "They are",
           "explanation": "socks 是复数，回答价格用 They are。"
@@ -2125,8 +2125,8 @@
           "grammarId": "g7b_u7_g3",
           "prompt": "I'd like ___ the blue dress.",
           "options": [
-            "try on",
             "to try on",
+            "try on",
             "trying on"
           ],
           "answer": "to try on",
@@ -2139,8 +2139,8 @@
           "prompt": "This watch is 500 yuan. It's too ___.",
           "options": [
             "cheap",
-            "expensive",
-            "small"
+            "small",
+            "expensive"
           ],
           "answer": "expensive",
           "explanation": "500 元太贵了，用 expensive。"
@@ -2161,9 +2161,9 @@
           "grammarId": "g7b_u7_g4",
           "prompt": "Before shopping, a smart shopper makes a ___.",
           "options": [
-            "shopping list",
             "birthday card",
-            "school report"
+            "school report",
+            "shopping list"
           ],
           "answer": "shopping list",
           "explanation": "购物前先列购物清单。"
@@ -2174,8 +2174,8 @@
           "grammarId": "g7b_u7_g4",
           "prompt": "I ___ a new ruler for school, but I don't need another toy.",
           "options": [
-            "want",
             "need",
+            "want",
             "like"
           ],
           "answer": "need",
@@ -2187,8 +2187,8 @@
           "grammarId": "g7b_u7_g4",
           "prompt": "Don't buy too ___ snacks. They are not healthy.",
           "options": [
-            "much",
             "many",
+            "much",
             "little"
           ],
           "answer": "many",
@@ -2334,9 +2334,9 @@
           "grammarId": "g7b_u8_g1",
           "prompt": "“Three hundred” means ___.",
           "options": [
-            "30",
             "300",
-            "3,000"
+            "3,000",
+            "30"
           ],
           "answer": "300",
           "explanation": "hundred 是百，three hundred 是三百。"
@@ -2347,9 +2347,9 @@
           "grammarId": "g7b_u8_g1",
           "prompt": "There are about ___ people in this city. (2,000,000)",
           "options": [
-            "two million",
             "two millions",
-            "two hundred"
+            "two hundred",
+            "two million"
           ],
           "answer": "two million",
           "explanation": "具体数字后 million 不加 s，2,000,000 是两百万。"
@@ -2360,9 +2360,9 @@
           "grammarId": "g7b_u8_g1",
           "prompt": "5,000 is read as ___.",
           "options": [
+            "fifty thousand",
             "five hundred",
-            "five thousand",
-            "fifty thousand"
+            "five thousand"
           ],
           "answer": "five thousand",
           "explanation": "5,000 是五千，读 five thousand。"
@@ -2435,9 +2435,9 @@
           "grammarId": "g7b_u8_g3",
           "prompt": "We ___ save water in our daily life.",
           "options": [
-            "should",
+            "are should",
             "shoulds",
-            "are should"
+            "should"
           ],
           "answer": "should",
           "explanation": "should 后接动词原形。"
@@ -2461,8 +2461,8 @@
           "grammarId": "g7b_u8_g3",
           "prompt": "—What should we do to save water? —___",
           "options": [
-            "Take shorter showers.",
             "Waste more water.",
+            "Take shorter showers.",
             "Open all the taps."
           ],
           "answer": "Take shorter showers.",
@@ -2485,8 +2485,8 @@
           "prompt": "Earth is called a blue planet because ___.",
           "options": [
             "most of it is covered by water",
-            "the sky is always blue",
-            "people paint it blue"
+            "people paint it blue",
+            "the sky is always blue"
           ],
           "answer": "most of it is covered by water",
           "explanation": "地球大部分被水覆盖，所以叫蓝色星球。"
@@ -2497,9 +2497,9 @@
           "grammarId": "g7b_u8_g4",
           "prompt": "Water is important ___ people, animals and plants.",
           "options": [
+            "with",
             "for",
-            "to of",
-            "with"
+            "to of"
           ],
           "answer": "for",
           "explanation": "be important for 对……重要。"
@@ -2510,8 +2510,8 @@
           "grammarId": "g7b_u8_g4",
           "prompt": "___ of the students in our class walk to school.",
           "options": [
-            "Most",
             "Much",
+            "Most",
             "Every"
           ],
           "answer": "Most",
@@ -2657,9 +2657,9 @@
           "grammarId": "g7b_u9_g1",
           "prompt": "The post office is ___ the bank. They are side by side.",
           "options": [
+            "between",
             "next to",
-            "behind of",
-            "between"
+            "behind of"
           ],
           "answer": "next to",
           "explanation": "并排相邻用 next to。"
@@ -2670,9 +2670,9 @@
           "grammarId": "g7b_u9_g1",
           "prompt": "Our classroom is ___ the library and the lab.",
           "options": [
-            "between",
+            "across",
             "among of",
-            "across"
+            "between"
           ],
           "answer": "between",
           "explanation": "between…and… 在两者之间。"
@@ -2683,9 +2683,9 @@
           "grammarId": "g7b_u9_g1",
           "prompt": "The teacher stands ___ the blackboard, facing us.",
           "options": [
+            "under",
             "behind",
-            "in front of",
-            "under"
+            "in front of"
           ],
           "answer": "in front of",
           "explanation": "老师站在黑板前面，面对我们。"
@@ -2706,9 +2706,9 @@
           "grammarId": "g7b_u9_g2",
           "prompt": "I ___ very happy yesterday.",
           "options": [
-            "am",
+            "were",
             "was",
-            "were"
+            "am"
           ],
           "answer": "was",
           "explanation": "yesterday 用过去时，I 用 was。"
@@ -2720,8 +2720,8 @@
           "prompt": "They ___ in the park last Sunday.",
           "options": [
             "was",
-            "were",
-            "are"
+            "are",
+            "were"
           ],
           "answer": "were",
           "explanation": "they 的 be 动词过去式是 were。"
@@ -2733,8 +2733,8 @@
           "prompt": "We ___ a film at home last night.",
           "options": [
             "watch",
-            "watched",
-            "watches"
+            "watches",
+            "watched"
           ],
           "answer": "watched",
           "explanation": "last night 用过去时，watch 加 ed。"
@@ -2755,8 +2755,8 @@
           "grammarId": "g7b_u9_g3",
           "prompt": "—Excuse me, where is the hospital? —___",
           "options": [
-            "Go along this road and turn left.",
             "I am fine, thanks.",
+            "Go along this road and turn left.",
             "It's a hospital."
           ],
           "answer": "Go along this road and turn left.",
@@ -2769,8 +2769,8 @@
           "prompt": "How can I ___ to the zoo?",
           "options": [
             "get",
-            "gets",
-            "got"
+            "got",
+            "gets"
           ],
           "answer": "get",
           "explanation": "can 后接动词原形 get，get to 到达。"
@@ -2782,8 +2782,8 @@
           "prompt": "Turn right ___ the second crossing.",
           "options": [
             "at",
-            "in of",
-            "on to"
+            "on to",
+            "in of"
           ],
           "answer": "at",
           "explanation": "at the crossing 在十字路口。"
@@ -2817,9 +2817,9 @@
           "grammarId": "g7b_u9_g4",
           "prompt": "Last summer, we ___ to Qingdao by train.",
           "options": [
+            "goes",
             "go",
-            "went",
-            "goes"
+            "went"
           ],
           "answer": "went",
           "explanation": "last summer 用过去时，go 的过去式是 went。"
@@ -2830,8 +2830,8 @@
           "grammarId": "g7b_u9_g4",
           "prompt": "I took many ___ during the trip.",
           "options": [
-            "photo",
             "photos",
+            "photo",
             "photoes"
           ],
           "answer": "photos",
@@ -2987,9 +2987,9 @@
           "grammarId": "g7b_u10_g1",
           "prompt": "—Whose bag is this? —It's ___.",
           "options": [
-            "her",
             "hers",
-            "she"
+            "she",
+            "her"
           ],
           "answer": "hers",
           "explanation": "回答“她的”用 hers。"
@@ -3001,8 +3001,8 @@
           "prompt": "Our classroom is big. ___ is small.",
           "options": [
             "Their",
-            "Theirs",
-            "Them"
+            "Them",
+            "Theirs"
           ],
           "answer": "Theirs",
           "explanation": "句首作主语，用名词性物主代词 theirs。"
@@ -3023,9 +3023,9 @@
           "grammarId": "g7b_u10_g2",
           "prompt": "We ___ to the park yesterday.",
           "options": [
-            "go",
             "went",
-            "goes"
+            "goes",
+            "go"
           ],
           "answer": "went",
           "explanation": "yesterday 用过去式 went。"
@@ -3036,9 +3036,9 @@
           "grammarId": "g7b_u10_g2",
           "prompt": "She ___ a new dress last week.",
           "options": [
-            "buy",
+            "buys",
             "bought",
-            "buys"
+            "buy"
           ],
           "answer": "bought",
           "explanation": "buy 的过去式是 bought。"
@@ -3049,8 +3049,8 @@
           "grammarId": "g7b_u10_g2",
           "prompt": "I ___ watch TV last night. I did my homework.",
           "options": [
-            "didn't",
             "doesn't",
+            "didn't",
             "wasn't"
           ],
           "answer": "didn't",
@@ -3073,8 +3073,8 @@
           "prompt": "We helped the old lady ___ the road.",
           "options": [
             "cross",
-            "crosses",
-            "crossed"
+            "crossed",
+            "crosses"
           ],
           "answer": "cross",
           "explanation": "help sb. do sth.，用动词原形 cross。"
@@ -3085,9 +3085,9 @@
           "grammarId": "g7b_u10_g3",
           "prompt": "He volunteered ___ in the community hospital.",
           "options": [
-            "work",
+            "worked",
             "to work",
-            "worked"
+            "work"
           ],
           "answer": "to work",
           "explanation": "volunteer to do sth. 主动提出做某事。"
@@ -3099,8 +3099,8 @@
           "prompt": "Can you give me a ___ with these boxes?",
           "options": [
             "hand",
-            "head",
-            "foot"
+            "foot",
+            "head"
           ],
           "answer": "hand",
           "explanation": "give sb. a hand 帮某人一把。"
@@ -3122,8 +3122,8 @@
           "prompt": "There ___ a library in our community.",
           "options": [
             "is",
-            "are",
-            "have"
+            "have",
+            "are"
           ],
           "answer": "is",
           "explanation": "a library 单数，There is…。"
@@ -3148,8 +3148,8 @@
           "prompt": "People in our community often help ___.",
           "options": [
             "each other",
-            "each others",
-            "one another's"
+            "one another's",
+            "each others"
           ],
           "answer": "each other",
           "explanation": "help each other 互相帮助。"
@@ -3291,8 +3291,8 @@
           "grammarId": "g7b_u11_g1",
           "prompt": "I made this card by ___.",
           "options": [
-            "me",
             "myself",
+            "me",
             "my"
           ],
           "answer": "myself",
@@ -3304,9 +3304,9 @@
           "grammarId": "g7b_u11_g1",
           "prompt": "Be careful! Don't hurt ___.",
           "options": [
-            "you",
             "your",
-            "yourself"
+            "yourself",
+            "you"
           ],
           "answer": "yourself",
           "explanation": "hurt yourself 伤到你自己。"
@@ -3318,8 +3318,8 @@
           "prompt": "The children enjoyed ___ at the party.",
           "options": [
             "them",
-            "themselves",
-            "their"
+            "their",
+            "themselves"
           ],
           "answer": "themselves",
           "explanation": "enjoy oneself 玩得开心，children 对应 themselves。"
@@ -3340,9 +3340,9 @@
           "grammarId": "g7b_u11_g2",
           "prompt": "You ___ stop when the light is red.",
           "options": [
-            "must",
+            "shouldn't",
             "mustn't",
-            "shouldn't"
+            "must"
           ],
           "answer": "must",
           "explanation": "红灯必须停，用 must。"
@@ -3353,8 +3353,8 @@
           "grammarId": "g7b_u11_g2",
           "prompt": "Students ___ run in the hallway. It's dangerous.",
           "options": [
-            "must",
             "mustn't",
+            "must",
             "should"
           ],
           "answer": "mustn't",
@@ -3366,9 +3366,9 @@
           "grammarId": "g7b_u11_g2",
           "prompt": "You look tired. You ___ go to bed early.",
           "options": [
-            "should",
+            "shouldn't",
             "mustn't",
-            "shouldn't"
+            "should"
           ],
           "answer": "should",
           "explanation": "建议早点睡，用 should。"
@@ -3392,8 +3392,8 @@
           "grammarId": "g7b_u11_g3",
           "prompt": "___ late for class again.",
           "options": [
-            "Don't be",
             "Not be",
+            "Don't be",
             "Be not"
           ],
           "answer": "Don't be",
@@ -3405,9 +3405,9 @@
           "grammarId": "g7b_u11_g3",
           "prompt": "Please hand ___ your homework after class.",
           "options": [
-            "in",
+            "up to",
             "on",
-            "up to"
+            "in"
           ],
           "answer": "in",
           "explanation": "hand in 上交。"
@@ -3418,9 +3418,9 @@
           "grammarId": "g7b_u11_g3",
           "prompt": "Listen to the teacher ___.",
           "options": [
+            "care",
             "careful",
-            "carefully",
-            "care"
+            "carefully"
           ],
           "answer": "carefully",
           "explanation": "修饰动词 listen 用副词 carefully。"
@@ -3454,8 +3454,8 @@
           "grammarId": "g7b_u11_g4",
           "prompt": "Wait ___ the green light.",
           "options": [
-            "for",
             "to",
+            "for",
             "at"
           ],
           "answer": "for",
@@ -3467,8 +3467,8 @@
           "grammarId": "g7b_u11_g4",
           "prompt": "When you ride a bike, wear a ___.",
           "options": [
-            "helmet",
             "hat of paper",
+            "helmet",
             "scarf"
           ],
           "answer": "helmet",
@@ -3614,9 +3614,9 @@
           "grammarId": "g7b_u12_g1",
           "prompt": "The adverb of “careful” is ___.",
           "options": [
-            "carefuly",
+            "carefullly",
             "carefully",
-            "carefullly"
+            "carefuly"
           ],
           "answer": "carefully",
           "explanation": "careful 直接加 ly 变 carefully。"
@@ -3627,8 +3627,8 @@
           "grammarId": "g7b_u12_g1",
           "prompt": "“Happy” becomes ___ as an adverb.",
           "options": [
-            "happyly",
             "happily",
+            "happyly",
             "happilly"
           ],
           "answer": "happily",
@@ -3641,8 +3641,8 @@
           "prompt": "He is a good singer. He sings ___.",
           "options": [
             "good",
-            "well",
-            "goodly"
+            "goodly",
+            "well"
           ],
           "answer": "well",
           "explanation": "good 的副词形式是 well。"
@@ -3664,8 +3664,8 @@
           "prompt": "I like English ___ maths.",
           "options": [
             "and",
-            "but",
-            "or"
+            "or",
+            "but"
           ],
           "answer": "and",
           "explanation": "并列两者用 and。"
@@ -3676,9 +3676,9 @@
           "grammarId": "g7b_u12_g2",
           "prompt": "He is small, ___ he runs very fast.",
           "options": [
+            "or",
             "and",
-            "but",
-            "or"
+            "but"
           ],
           "answer": "but",
           "explanation": "前后转折用 but。"
@@ -3689,9 +3689,9 @@
           "grammarId": "g7b_u12_g2",
           "prompt": "Would you like tea ___ coffee?",
           "options": [
+            "or",
             "and",
-            "but",
-            "or"
+            "but"
           ],
           "answer": "or",
           "explanation": "选择疑问句用 or。"
@@ -3725,9 +3725,9 @@
           "grammarId": "g7b_u12_g3",
           "prompt": "Let's ___ together to finish the project.",
           "options": [
-            "work",
+            "worked",
             "works",
-            "worked"
+            "work"
           ],
           "answer": "work",
           "explanation": "Let's 后接动词原形 work。"
@@ -3762,8 +3762,8 @@
           "prompt": "She smiled ___ when she heard the good news.",
           "options": [
             "happy",
-            "happily",
-            "happiness"
+            "happiness",
+            "happily"
           ],
           "answer": "happily",
           "explanation": "修饰动词 smiled 用副词 happily。"
@@ -3774,9 +3774,9 @@
           "grammarId": "g7b_u12_g4",
           "prompt": "Please listen ___ to the teacher.",
           "options": [
+            "care",
             "careful",
-            "carefully",
-            "care"
+            "carefully"
           ],
           "answer": "carefully",
           "explanation": "修饰 listen 用 carefully。"
@@ -3787,9 +3787,9 @@
           "grammarId": "g7b_u12_g4",
           "prompt": "The boy ran ___ and won the race.",
           "options": [
-            "quick",
             "quickly",
-            "quickness"
+            "quickness",
+            "quick"
           ],
           "answer": "quickly",
           "explanation": "修饰 ran 用副词 quickly。"
@@ -3931,8 +3931,8 @@
           "grammarId": "g8a_u1_g1",
           "prompt": "A person who teaches students is a ___.",
           "options": [
-            "teacher",
             "teachist",
+            "teacher",
             "teachian"
           ],
           "answer": "teacher",
@@ -3944,9 +3944,9 @@
           "grammarId": "g8a_u1_g1",
           "prompt": "My brother loves music. He wants to be a ___.",
           "options": [
+            "musicist",
             "musicer",
-            "musician",
-            "musicist"
+            "musician"
           ],
           "answer": "musician",
           "explanation": "music 加 -ian 构成 musician。"
@@ -3957,9 +3957,9 @@
           "grammarId": "g8a_u1_g1",
           "prompt": "“科学家”正确的拼写是？",
           "options": [
+            "scientian",
             "scientist",
-            "sciencer",
-            "scientian"
+            "sciencer"
           ],
           "answer": "scientist",
           "explanation": "science 加 -ist 构成 scientist。"
@@ -3980,9 +3980,9 @@
           "grammarId": "g8a_u1_g2",
           "prompt": "I ___ a doctor when I grow up. I have decided.",
           "options": [
-            "will be",
+            "was",
             "am",
-            "was"
+            "will be"
           ],
           "answer": "will be",
           "explanation": "表示将来，用 will be。"
@@ -3993,8 +3993,8 @@
           "grammarId": "g8a_u1_g2",
           "prompt": "Look at the clouds! It ___ rain soon.",
           "options": [
-            "is going to",
             "goes",
+            "is going to",
             "went"
           ],
           "answer": "is going to",
@@ -4006,8 +4006,8 @@
           "grammarId": "g8a_u1_g2",
           "prompt": "We ___ visit the science museum tomorrow.",
           "options": [
-            "are going to",
             "goes to",
+            "are going to",
             "went to"
           ],
           "answer": "are going to",
@@ -4039,9 +4039,9 @@
           "grammarId": "g8a_u1_g3",
           "prompt": "— What do you want to be when you grow up? — ___",
           "options": [
-            "I want to be a pilot.",
+            "I like planes.",
             "I am fine.",
-            "I like planes."
+            "I want to be a pilot."
           ],
           "answer": "I want to be a pilot.",
           "explanation": "问梦想职业，回答 I want to be ...。"
@@ -4101,9 +4101,9 @@
           "grammarId": "g8a_u1_g4",
           "prompt": "She studies hard ___ she wants to be a scientist.",
           "options": [
-            "because",
+            "but",
             "so",
-            "but"
+            "because"
           ],
           "answer": "because",
           "explanation": "后半句是原因，用 because。"
@@ -4114,9 +4114,9 @@
           "grammarId": "g8a_u1_g4",
           "prompt": "___ do you like this job? — Because it is fun.",
           "options": [
-            "What",
+            "Where",
             "Why",
-            "Where"
+            "What"
           ],
           "answer": "Why",
           "explanation": "问原因用 Why。"
@@ -4250,8 +4250,8 @@
           "grammarId": "g8a_u2_g1",
           "prompt": "I looked for my keys everywhere, but I found ___ .",
           "options": [
-            "nothing",
             "something",
+            "nothing",
             "anything"
           ],
           "answer": "nothing",
@@ -4263,8 +4263,8 @@
           "grammarId": "g8a_u2_g1",
           "prompt": "Is there ___ in the classroom?",
           "options": [
-            "someone",
             "anyone",
+            "someone",
             "no one"
           ],
           "answer": "anyone",
@@ -4276,9 +4276,9 @@
           "grammarId": "g8a_u2_g1",
           "prompt": "There is ___ interesting in today's art class.",
           "options": [
-            "something",
             "anything",
-            "nothing"
+            "nothing",
+            "something"
           ],
           "answer": "something",
           "explanation": "肯定句用 something，形容词后置。"
@@ -4309,9 +4309,9 @@
           "grammarId": "g8a_u2_g2",
           "prompt": "___ a beautiful song it is!",
           "options": [
+            "What a",
             "What",
-            "How",
-            "What a"
+            "How"
           ],
           "answer": "What",
           "explanation": "What a + 形容词 + 名词构成感叹句，此处 a 已给出。"
@@ -4322,8 +4322,8 @@
           "grammarId": "g8a_u2_g2",
           "prompt": "___ well she dances!",
           "options": [
-            "What",
             "How",
+            "What",
             "What a"
           ],
           "answer": "How",
@@ -4335,9 +4335,9 @@
           "grammarId": "g8a_u2_g2",
           "prompt": "What ___ pictures they are!",
           "options": [
-            "beautiful",
+            "beauty",
             "beautifully",
-            "beauty"
+            "beautiful"
           ],
           "answer": "beautiful",
           "explanation": "What + 形容词 + 复数名词。"
@@ -4358,8 +4358,8 @@
           "grammarId": "g8a_u2_g3",
           "prompt": "I am interested in ___.",
           "options": [
-            "painting",
             "paint",
+            "painting",
             "paints"
           ],
           "answer": "painting",
@@ -4371,8 +4371,8 @@
           "grammarId": "g8a_u2_g3",
           "prompt": "She is good at ___ paper.",
           "options": [
-            "cut",
             "cutting",
+            "cut",
             "cuts"
           ],
           "answer": "cutting",
@@ -4406,8 +4406,8 @@
           "grammarId": "g8a_u2_g4",
           "prompt": "We ___ watch a film this weekend.",
           "options": [
-            "are going to",
             "goes to",
+            "are going to",
             "went"
           ],
           "answer": "are going to",
@@ -4419,9 +4419,9 @@
           "grammarId": "g8a_u2_g4",
           "prompt": "— What are you going to do on Saturday? — ___",
           "options": [
-            "I'm going to draw pictures.",
             "I drew pictures.",
-            "I draw yesterday."
+            "I draw yesterday.",
+            "I'm going to draw pictures."
           ],
           "answer": "I'm going to draw pictures.",
           "explanation": "问计划用 be going to 回答。"
@@ -4432,9 +4432,9 @@
           "grammarId": "g8a_u2_g4",
           "prompt": "She is going to visit her grandparents ___.",
           "options": [
+            "last week",
             "tomorrow",
-            "yesterday",
-            "last week"
+            "yesterday"
           ],
           "answer": "tomorrow",
           "explanation": "be going to 与将来时间连用。"
@@ -4579,8 +4579,8 @@
           "grammarId": "g8a_u3_g1",
           "prompt": "It is ___ to finish the work in one minute.",
           "options": [
-            "impossible",
             "unpossible",
+            "impossible",
             "dispossible"
           ],
           "answer": "impossible",
@@ -4592,9 +4592,9 @@
           "grammarId": "g8a_u3_g1",
           "prompt": "I ___ with you. I think you are wrong.",
           "options": [
-            "disagree",
+            "misagree",
             "unagree",
-            "misagree"
+            "disagree"
           ],
           "answer": "disagree",
           "explanation": "agree 的反义词是 disagree。"
@@ -4623,9 +4623,9 @@
           "grammarId": "g8a_u3_g2",
           "prompt": "You ___ worry about the test. You are ready.",
           "options": [
+            "don't need",
             "needn't",
-            "needn't to",
-            "don't need"
+            "needn't to"
           ],
           "answer": "needn't",
           "explanation": "needn't 后直接跟动词原形。"
@@ -4636,8 +4636,8 @@
           "grammarId": "g8a_u3_g2",
           "prompt": "She ___ see a doctor. She has a high fever.",
           "options": [
-            "needs to",
             "need to",
+            "needs to",
             "needn't"
           ],
           "answer": "needs to",
@@ -4649,9 +4649,9 @@
           "grammarId": "g8a_u3_g2",
           "prompt": "You don't need ___ early tomorrow. It's Sunday.",
           "options": [
-            "get up",
             "to get up",
-            "getting up"
+            "getting up",
+            "get up"
           ],
           "answer": "to get up",
           "explanation": "don't need to do 表示不必做。"
@@ -4672,9 +4672,9 @@
           "grammarId": "g8a_u3_g3",
           "prompt": "— What's wrong with you? — ___",
           "options": [
-            "I have a headache.",
             "I am a student.",
-            "I like apples."
+            "I like apples.",
+            "I have a headache."
           ],
           "answer": "I have a headache.",
           "explanation": "问病情，回答 have a headache。"
@@ -4685,9 +4685,9 @@
           "grammarId": "g8a_u3_g3",
           "prompt": "“牙疼”用英语说是？",
           "options": [
-            "toothache",
             "headache",
-            "stomachache"
+            "stomachache",
+            "toothache"
           ],
           "answer": "toothache",
           "explanation": "toothache 是牙疼。"
@@ -4698,9 +4698,9 @@
           "grammarId": "g8a_u3_g3",
           "prompt": "You should ___ some medicine and rest.",
           "options": [
-            "take",
+            "drink",
             "eat",
-            "drink"
+            "take"
           ],
           "answer": "take",
           "explanation": "吃药用 take medicine。"
@@ -4733,8 +4733,8 @@
           "grammarId": "g8a_u3_g4",
           "prompt": "You ___ eat too much junk food.",
           "options": [
-            "shouldn't",
             "should",
+            "shouldn't",
             "must"
           ],
           "answer": "shouldn't",
@@ -4746,9 +4746,9 @@
           "grammarId": "g8a_u3_g4",
           "prompt": "Exercise every day helps us ___.",
           "options": [
+            "keep ill",
             "keep fit",
-            "keep fat",
-            "keep ill"
+            "keep fat"
           ],
           "answer": "keep fit",
           "explanation": "keep fit 保持健康。"
@@ -4881,8 +4881,8 @@
           "prompt": "Be ___ when you cross the road.",
           "options": [
             "careful",
-            "careless",
-            "care"
+            "care",
+            "careless"
           ],
           "answer": "careful",
           "explanation": "过马路要小心，careful。"
@@ -4894,8 +4894,8 @@
           "prompt": "This dictionary is very ___ for English learning.",
           "options": [
             "useful",
-            "useless",
-            "use"
+            "use",
+            "useless"
           ],
           "answer": "useful",
           "explanation": "useful 有用的。"
@@ -4906,9 +4906,9 @@
           "grammarId": "g8a_u4_g1",
           "prompt": "He made a ___ mistake and lost marks.",
           "options": [
-            "careless",
+            "carefully",
             "careful",
-            "carefully"
+            "careless"
           ],
           "answer": "careless",
           "explanation": "粗心的错误用 careless。"
@@ -4937,8 +4937,8 @@
           "grammarId": "g8a_u4_g2",
           "prompt": "At this time yesterday, we ___ a football match.",
           "options": [
-            "were watching",
             "watch",
+            "were watching",
             "watches"
           ],
           "answer": "were watching",
@@ -4950,9 +4950,9 @@
           "grammarId": "g8a_u4_g2",
           "prompt": "She ___ her homework at eight last night.",
           "options": [
+            "do",
             "was doing",
-            "does",
-            "do"
+            "does"
           ],
           "answer": "was doing",
           "explanation": "she 用 was doing。"
@@ -4964,8 +4964,8 @@
           "prompt": "What ___ you doing when I called you?",
           "options": [
             "were",
-            "was",
-            "are"
+            "are",
+            "was"
           ],
           "answer": "were",
           "explanation": "you 用 were。"
@@ -4995,8 +4995,8 @@
           "grammarId": "g8a_u4_g3",
           "prompt": "The story is very ___. I like it.",
           "options": [
-            "interesting",
             "interested",
+            "interesting",
             "interest"
           ],
           "answer": "interesting",
@@ -5021,8 +5021,8 @@
           "grammarId": "g8a_u4_g3",
           "prompt": "We felt ___ after the long walk.",
           "options": [
-            "tired",
             "tiring",
+            "tired",
             "tire"
           ],
           "answer": "tired",
@@ -5043,9 +5043,9 @@
           "grammarId": "g8a_u4_g4",
           "prompt": "You look ___ today. Did you sleep well?",
           "options": [
-            "tired",
             "tiredly",
-            "tire"
+            "tire",
+            "tired"
           ],
           "answer": "tired",
           "explanation": "look 后接形容词 tired。"
@@ -5056,9 +5056,9 @@
           "grammarId": "g8a_u4_g4",
           "prompt": "The music sounds ___.",
           "options": [
-            "beautiful",
             "beautifully",
-            "beauty"
+            "beauty",
+            "beautiful"
           ],
           "answer": "beautiful",
           "explanation": "sound 后接形容词。"
@@ -5069,9 +5069,9 @@
           "grammarId": "g8a_u4_g4",
           "prompt": "I feel ___ before the exam.（紧张的）",
           "options": [
-            "nervous",
             "nervously",
-            "nerve"
+            "nerve",
+            "nervous"
           ],
           "answer": "nervous",
           "explanation": "feel nervous 感到紧张。"
@@ -5193,9 +5193,9 @@
           "grammarId": "g8a_u5_g1",
           "prompt": "It is ___ today. Let's go for a walk.",
           "options": [
-            "sunny",
+            "suns",
             "sun",
-            "suns"
+            "sunny"
           ],
           "answer": "sunny",
           "explanation": "sun 加 -y 并双写 n，sunny。"
@@ -5206,9 +5206,9 @@
           "grammarId": "g8a_u5_g1",
           "prompt": "Take an umbrella. It is ___ outside.",
           "options": [
-            "rainy",
+            "rains",
             "rain",
-            "rains"
+            "rainy"
           ],
           "answer": "rainy",
           "explanation": "rain 加 -y 构成 rainy。"
@@ -5219,9 +5219,9 @@
           "grammarId": "g8a_u5_g1",
           "prompt": "Eating vegetables is good for us. It keeps us ___.",
           "options": [
-            "healthy",
+            "healthily",
             "health",
-            "healthily"
+            "healthy"
           ],
           "answer": "healthy",
           "explanation": "health 加 -y 构成 healthy。"
@@ -5250,8 +5250,8 @@
           "grammarId": "g8a_u5_g2",
           "prompt": "We decided ___ the Great Wall this summer.",
           "options": [
-            "visit",
             "to visit",
+            "visit",
             "visiting"
           ],
           "answer": "to visit",
@@ -5263,9 +5263,9 @@
           "grammarId": "g8a_u5_g2",
           "prompt": "He went to the library ___ books.",
           "options": [
+            "borrowed",
             "borrow",
-            "to borrow",
-            "borrowed"
+            "to borrow"
           ],
           "answer": "to borrow",
           "explanation": "不定式作目的状语。"
@@ -5276,8 +5276,8 @@
           "grammarId": "g8a_u5_g2",
           "prompt": "It is important ___ the environment.",
           "options": [
-            "protect",
             "to protect",
+            "protect",
             "protects"
           ],
           "answer": "to protect",
@@ -5307,8 +5307,8 @@
           "grammarId": "g8a_u5_g3",
           "prompt": "Beijing is famous ___ the Great Wall.",
           "options": [
-            "for",
             "as",
+            "for",
             "with"
           ],
           "answer": "for",
@@ -5321,8 +5321,8 @@
           "prompt": "The town is located ___ the river.",
           "options": [
             "by",
-            "for",
-            "to"
+            "to",
+            "for"
           ],
           "answer": "by",
           "explanation": "located by the river 位于河边。"
@@ -5333,9 +5333,9 @@
           "grammarId": "g8a_u5_g3",
           "prompt": "“因……而闻名”用英语说是？",
           "options": [
-            "be famous for",
             "be good at",
-            "be interested in"
+            "be interested in",
+            "be famous for"
           ],
           "answer": "be famous for",
           "explanation": "be famous for 表示因……闻名。"
@@ -5346,9 +5346,9 @@
           "grammarId": "g8a_u5_g3",
           "prompt": "Xi'an is famous ___ its long history.",
           "options": [
+            "with",
             "for",
-            "as",
-            "with"
+            "as"
           ],
           "answer": "for",
           "explanation": "be famous for + 名词。"
@@ -5359,9 +5359,9 @@
           "grammarId": "g8a_u5_g4",
           "prompt": "— How long will you stay in Beijing? — ___",
           "options": [
-            "For three days.",
             "By train.",
-            "Very far."
+            "Very far.",
+            "For three days."
           ],
           "answer": "For three days.",
           "explanation": "How long 问时长。"
@@ -5373,8 +5373,8 @@
           "prompt": "We will go to Shanghai ___ train.",
           "options": [
             "by",
-            "on",
-            "in"
+            "in",
+            "on"
           ],
           "answer": "by",
           "explanation": "by train 坐火车。"
@@ -5505,9 +5505,9 @@
           "grammarId": "g8a_u6_g1",
           "prompt": "Thank you for your ___. You are so kind.",
           "options": [
+            "kind",
             "kindness",
-            "kindly",
-            "kind"
+            "kindly"
           ],
           "answer": "kindness",
           "explanation": "kind 加 -ness 构成 kindness。"
@@ -5531,9 +5531,9 @@
           "grammarId": "g8a_u6_g1",
           "prompt": "He stayed at home because of his ___.",
           "options": [
-            "illness",
+            "illly",
             "ill",
-            "illly"
+            "illness"
           ],
           "answer": "illness",
           "explanation": "ill 加 -ness 构成 illness。"
@@ -5562,8 +5562,8 @@
           "grammarId": "g8a_u6_g2",
           "prompt": "Jupiter is ___ than the Earth.",
           "options": [
-            "bigger",
             "big",
+            "bigger",
             "biggest"
           ],
           "answer": "bigger",
@@ -5575,9 +5575,9 @@
           "grammarId": "g8a_u6_g2",
           "prompt": "The Moon is the ___ object to the Earth in space.",
           "options": [
-            "closest",
+            "close",
             "closer",
-            "close"
+            "closest"
           ],
           "answer": "closest",
           "explanation": "最高级 the closest。"
@@ -5589,8 +5589,8 @@
           "prompt": "This star is ___ than that one.",
           "options": [
             "brighter",
-            "bright",
-            "brightest"
+            "brightest",
+            "bright"
           ],
           "answer": "brighter",
           "explanation": "比较级 brighter than。"
@@ -5601,8 +5601,8 @@
           "grammarId": "g8a_u6_g2",
           "prompt": "Venus is one of the ___ planets in the solar system.",
           "options": [
-            "hottest",
             "hotter",
+            "hottest",
             "hot"
           ],
           "answer": "hottest",
@@ -5632,9 +5632,9 @@
           "grammarId": "g8a_u6_g3",
           "prompt": "The Earth goes ___ the Sun.",
           "options": [
-            "around",
             "round of",
-            "to"
+            "to",
+            "around"
           ],
           "answer": "around",
           "explanation": "go around 围绕……转。"
@@ -5645,9 +5645,9 @@
           "grammarId": "g8a_u6_g3",
           "prompt": "“行星”用英语说是？",
           "options": [
+            "moon",
             "planet",
-            "star",
-            "moon"
+            "star"
           ],
           "answer": "planet",
           "explanation": "planet 是行星。"
@@ -5658,8 +5658,8 @@
           "grammarId": "g8a_u6_g3",
           "prompt": "There are eight planets in the ___ system.",
           "options": [
-            "solar",
             "sunny",
+            "solar",
             "space"
           ],
           "answer": "solar",
@@ -5671,8 +5671,8 @@
           "grammarId": "g8a_u6_g3",
           "prompt": "The ___ goes around the Earth.（月球）",
           "options": [
-            "Moon",
             "Sun",
+            "Moon",
             "Mars"
           ],
           "answer": "Moon",
@@ -5817,9 +5817,9 @@
           "grammarId": "g8b_u7_g1",
           "prompt": "The word “national” comes from the noun ___.",
           "options": [
-            "nation",
             "nature",
-            "note"
+            "note",
+            "nation"
           ],
           "answer": "nation",
           "explanation": "nation + -al = national。"
@@ -5830,9 +5830,9 @@
           "grammarId": "g8b_u7_g1",
           "prompt": "Which word is an adjective with the suffix -al?",
           "options": [
-            "personal",
             "person",
-            "people"
+            "people",
+            "personal"
           ],
           "answer": "personal",
           "explanation": "person 加 -al 构成形容词 personal。"
@@ -5843,9 +5843,9 @@
           "grammarId": "g8b_u7_g1",
           "prompt": "This is a ___ park. Many wild animals live here naturally.",
           "options": [
-            "natural",
+            "nation",
             "nature",
-            "nation"
+            "natural"
           ],
           "answer": "natural",
           "explanation": "修饰名词 park 用形容词 natural。"
@@ -5866,8 +5866,8 @@
           "prompt": "___ I was doing my homework, my brother was playing the piano.",
           "options": [
             "While",
-            "Before",
-            "Until"
+            "Until",
+            "Before"
           ],
           "answer": "While",
           "explanation": "两个动作同时进行，用 while。"
@@ -5878,9 +5878,9 @@
           "grammarId": "g8b_u7_g2",
           "prompt": "Please turn off the light ___ you leave the room.",
           "options": [
+            "while",
             "before",
-            "after",
-            "while"
+            "after"
           ],
           "answer": "before",
           "explanation": "离开前关灯，用 before。"
@@ -5923,9 +5923,9 @@
           "grammarId": "g8b_u7_g3",
           "prompt": "I will send you a message as soon as I ___ at the station.",
           "options": [
-            "arrive",
             "will arrive",
-            "arrived"
+            "arrived",
+            "arrive"
           ],
           "answer": "arrive",
           "explanation": "as soon as 引导的时间状语从句用一般现在时表将来。"
@@ -5936,8 +5936,8 @@
           "grammarId": "g8b_u7_g3",
           "prompt": "She didn't stop practicing ___ she could play the song well.",
           "options": [
-            "until",
             "when",
+            "until",
             "before"
           ],
           "answer": "until",
@@ -5972,9 +5972,9 @@
           "grammarId": "g8b_u7_g4",
           "prompt": "You can learn pronunciation better ___ listening and repeating.",
           "options": [
-            "by",
+            "for",
             "with",
-            "for"
+            "by"
           ],
           "answer": "by",
           "explanation": "by doing 表示“通过做某事”。"
@@ -5985,8 +5985,8 @@
           "grammarId": "g8b_u7_g4",
           "prompt": "If you keep ___ every day, your English will improve.",
           "options": [
-            "reading",
             "read",
+            "reading",
             "to read"
           ],
           "answer": "reading",
@@ -5998,8 +5998,8 @@
           "grammarId": "g8b_u7_g4",
           "prompt": "I spend half an hour ___ English words every morning.",
           "options": [
-            "memorizing",
             "memorize",
+            "memorizing",
             "to memorize"
           ],
           "answer": "memorizing",
@@ -6132,9 +6132,9 @@
           "grammarId": "g8b_u8_g1",
           "prompt": "The noun form of “decide” is ___.",
           "options": [
-            "decision",
+            "deciding",
             "decide",
-            "deciding"
+            "decision"
           ],
           "answer": "decision",
           "explanation": "decide 的名词形式是 decision。"
@@ -6145,9 +6145,9 @@
           "grammarId": "g8b_u8_g1",
           "prompt": "His ___ of stamps is very large.",
           "options": [
-            "collection",
             "collect",
-            "collector"
+            "collector",
+            "collection"
           ],
           "answer": "collection",
           "explanation": "collect 加 -ion 构成名词 collection。"
@@ -6158,9 +6158,9 @@
           "grammarId": "g8b_u8_g1",
           "prompt": "We had a ___ about how to use our pocket money.",
           "options": [
+            "discussed",
             "discussion",
-            "discuss",
-            "discussed"
+            "discuss"
           ],
           "answer": "discussion",
           "explanation": "have a discussion 进行讨论。"
@@ -6193,9 +6193,9 @@
           "grammarId": "g8b_u8_g2",
           "prompt": "If it ___ sunny tomorrow, we will go shopping.",
           "options": [
+            "was",
             "is",
-            "will be",
-            "was"
+            "will be"
           ],
           "answer": "is",
           "explanation": "if 从句用一般现在时表将来。"
@@ -6206,9 +6206,9 @@
           "grammarId": "g8b_u8_g2",
           "prompt": "You will waste money if you ___ things you don't need.",
           "options": [
-            "buy",
             "will buy",
-            "bought"
+            "bought",
+            "buy"
           ],
           "answer": "buy",
           "explanation": "主句 will，从句用一般现在时。"
@@ -6237,8 +6237,8 @@
           "grammarId": "g8b_u8_g3",
           "prompt": "I spent fifty yuan ___ this schoolbag.",
           "options": [
-            "on",
             "for",
+            "on",
             "in"
           ],
           "answer": "on",
@@ -6250,9 +6250,9 @@
           "grammarId": "g8b_u8_g3",
           "prompt": "The dictionary ___ me eighty yuan.",
           "options": [
+            "paid",
             "cost",
-            "spent",
-            "paid"
+            "spent"
           ],
           "answer": "cost",
           "explanation": "物作主语表示花费用 cost。"
@@ -6263,9 +6263,9 @@
           "grammarId": "g8b_u8_g3",
           "prompt": "Who will ___ for the tickets?",
           "options": [
-            "pay",
             "cost",
-            "spend"
+            "spend",
+            "pay"
           ],
           "answer": "pay",
           "explanation": "pay for 为……付款。"
@@ -6285,9 +6285,9 @@
           "grammarId": "g8b_u8_g4",
           "prompt": "You ___ compare prices before you buy.",
           "options": [
-            "should",
             "shoulds",
-            "are should"
+            "are should",
+            "should"
           ],
           "answer": "should",
           "explanation": "should 后接动词原形。"
@@ -6298,9 +6298,9 @@
           "grammarId": "g8b_u8_g4",
           "prompt": "We had better ___ a shopping list first.",
           "options": [
+            "making",
             "make",
-            "makes",
-            "making"
+            "makes"
           ],
           "answer": "make",
           "explanation": "had better 后接动词原形。"
@@ -6311,8 +6311,8 @@
           "grammarId": "g8b_u8_g4",
           "prompt": "Save the money ___ spending it all at once.",
           "options": [
-            "instead of",
             "instead",
+            "instead of",
             "because of"
           ],
           "answer": "instead of",
@@ -6445,8 +6445,8 @@
           "prompt": "When there is a fire, you ___ use the lift.",
           "options": [
             "mustn't",
-            "must",
-            "should"
+            "should",
+            "must"
           ],
           "answer": "mustn't",
           "explanation": "火灾时禁止乘电梯，用 mustn't。"
@@ -6457,9 +6457,9 @@
           "grammarId": "g8b_u9_g1",
           "prompt": "We ___ keep a first-aid kit at home.",
           "options": [
+            "mustn't",
             "should",
-            "shouldn't",
-            "mustn't"
+            "shouldn't"
           ],
           "answer": "should",
           "explanation": "应该在家备急救箱，用 should。"
@@ -6470,9 +6470,9 @@
           "grammarId": "g8b_u9_g1",
           "prompt": "You must ___ your teacher's instructions in an earthquake drill.",
           "options": [
-            "follow",
+            "following",
             "follows",
-            "following"
+            "follow"
           ],
           "answer": "follow",
           "explanation": "must 后接动词原形。"
@@ -6493,9 +6493,9 @@
           "grammarId": "g8b_u9_g2",
           "prompt": "While people ___ in the square, the storm arrived.",
           "options": [
-            "were dancing",
+            "dances",
             "dance",
-            "dances"
+            "were dancing"
           ],
           "answer": "were dancing",
           "explanation": "while 接过去进行时表示当时正在进行的动作。"
@@ -6506,8 +6506,8 @@
           "grammarId": "g8b_u9_g2",
           "prompt": "When the earthquake started, I ___ a book in the library.",
           "options": [
-            "was reading",
             "read",
+            "was reading",
             "reads"
           ],
           "answer": "was reading",
@@ -6519,9 +6519,9 @@
           "grammarId": "g8b_u9_g2",
           "prompt": "The ground shook while we ___ lunch.",
           "options": [
-            "were having",
+            "has",
             "have",
-            "has"
+            "were having"
           ],
           "answer": "were having",
           "explanation": "while 从句用过去进行时。"
@@ -6551,8 +6551,8 @@
           "prompt": "We stayed inside ___ the typhoon was coming.",
           "options": [
             "because",
-            "so",
-            "but"
+            "but",
+            "so"
           ],
           "answer": "because",
           "explanation": "because 引导原因从句。"
@@ -6563,9 +6563,9 @@
           "grammarId": "g8b_u9_g3",
           "prompt": "The river rose quickly, ___ people moved to higher ground.",
           "options": [
-            "so",
+            "if",
             "because",
-            "if"
+            "so"
           ],
           "answer": "so",
           "explanation": "so 表示结果。"
@@ -6576,9 +6576,9 @@
           "grammarId": "g8b_u9_g3",
           "prompt": "___ the road was flooded, the bus stopped.",
           "options": [
-            "Since",
             "So",
-            "And"
+            "And",
+            "Since"
           ],
           "answer": "Since",
           "explanation": "since 引导原因从句放句首。"
@@ -6602,9 +6602,9 @@
           "grammarId": "g8b_u9_g4",
           "prompt": "The wind was ___ strong that trees fell down.",
           "options": [
+            "very",
             "so",
-            "too",
-            "very"
+            "too"
           ],
           "answer": "so",
           "explanation": "so…that… 结构。"
@@ -6615,8 +6615,8 @@
           "grammarId": "g8b_u9_g4",
           "prompt": "The water was too deep ___ cross the street.",
           "options": [
-            "to",
             "that",
+            "to",
             "for"
           ],
           "answer": "to",
@@ -6628,9 +6628,9 @@
           "grammarId": "g8b_u9_g4",
           "prompt": "It rained so hard ___ we could not see the road.",
           "options": [
-            "that",
             "to",
-            "than"
+            "than",
+            "that"
           ],
           "answer": "that",
           "explanation": "so hard that…。"
@@ -6761,9 +6761,9 @@
           "grammarId": "g8b_u10_g1",
           "prompt": "The prefix “tele-” in “telescope” means ___.",
           "options": [
-            "far",
             "near",
-            "small"
+            "small",
+            "far"
           ],
           "answer": "far",
           "explanation": "tele- 表示“远程、远”。"
@@ -6774,8 +6774,8 @@
           "grammarId": "g8b_u10_g1",
           "prompt": "An ___ is a book you read on a phone or computer.",
           "options": [
-            "e-book",
             "notebook",
+            "e-book",
             "textbook"
           ],
           "answer": "e-book",
@@ -6787,9 +6787,9 @@
           "grammarId": "g8b_u10_g1",
           "prompt": "We use a ___ to talk to people far away.",
           "options": [
-            "telephone",
+            "television",
             "telescope",
-            "television"
+            "telephone"
           ],
           "answer": "telephone",
           "explanation": "telephone 电话，用于远距离通话。"
@@ -6810,9 +6810,9 @@
           "grammarId": "g8b_u10_g2",
           "prompt": "Don't spend too much time ___ games online.",
           "options": [
-            "playing",
             "play",
-            "plays"
+            "plays",
+            "playing"
           ],
           "answer": "playing",
           "explanation": "spend time doing sth.。"
@@ -6823,9 +6823,9 @@
           "grammarId": "g8b_u10_g2",
           "prompt": "Be careful ___ your password. Don't tell it to others.",
           "options": [
+            "for",
             "with",
-            "of",
-            "for"
+            "of"
           ],
           "answer": "with",
           "explanation": "be careful with 小心对待。"
@@ -6867,9 +6867,9 @@
           "grammarId": "g8b_u10_g3",
           "prompt": "The game is too hard for a child ___ play.",
           "options": [
-            "to",
+            "for",
             "that",
-            "for"
+            "to"
           ],
           "answer": "to",
           "explanation": "too…to… 结构。"
@@ -6880,9 +6880,9 @@
           "grammarId": "g8b_u10_g3",
           "prompt": "He is ___ to ride a bike to school.",
           "options": [
-            "old enough",
+            "too old",
             "enough old",
-            "too old"
+            "old enough"
           ],
           "answer": "old enough",
           "explanation": "enough 放在形容词之后。"
@@ -6893,9 +6893,9 @@
           "grammarId": "g8b_u10_g3",
           "prompt": "The box is too heavy for me ___ carry.",
           "options": [
-            "to",
             "that",
-            "with"
+            "with",
+            "to"
           ],
           "answer": "to",
           "explanation": "too heavy to carry 太重搬不动。"
@@ -6916,9 +6916,9 @@
           "grammarId": "g8b_u10_g4",
           "prompt": "I think ___ online classes are helpful.",
           "options": [
-            "that",
             "what",
-            "how"
+            "how",
+            "that"
           ],
           "answer": "that",
           "explanation": "think 后跟 that 宾语从句。"
@@ -6929,8 +6929,8 @@
           "grammarId": "g8b_u10_g4",
           "prompt": "I don't think ___ is a good idea to stay up late playing games.",
           "options": [
-            "it",
             "that",
+            "it",
             "this"
           ],
           "answer": "it",
@@ -6942,9 +6942,9 @@
           "grammarId": "g8b_u10_g4",
           "prompt": "She believes ___ she can learn coding online.",
           "options": [
-            "that",
             "who",
-            "where"
+            "where",
+            "that"
           ],
           "answer": "that",
           "explanation": "believe that… 相信……。"
@@ -7076,8 +7076,8 @@
           "prompt": "This desk is made ___ wood.",
           "options": [
             "of",
-            "from",
-            "in"
+            "in",
+            "from"
           ],
           "answer": "of",
           "explanation": "看得见原料用 be made of。"
@@ -7088,9 +7088,9 @@
           "grammarId": "g8b_u11_g1",
           "prompt": "Paper is made ___ wood and bamboo.",
           "options": [
+            "by",
             "from",
-            "of",
-            "by"
+            "of"
           ],
           "answer": "from",
           "explanation": "原料已改变原样用 be made from。"
@@ -7123,8 +7123,8 @@
           "grammarId": "g8b_u11_g2",
           "prompt": "Beijing is famous ___ the Forbidden City.",
           "options": [
-            "for",
             "as",
+            "for",
             "with"
           ],
           "answer": "for",
@@ -7136,9 +7136,9 @@
           "grammarId": "g8b_u11_g2",
           "prompt": "He is known ___ a great calligrapher.",
           "options": [
-            "as",
+            "by",
             "for",
-            "by"
+            "as"
           ],
           "answer": "as",
           "explanation": "be known as 作为……而出名。"
@@ -7149,8 +7149,8 @@
           "grammarId": "g8b_u11_g2",
           "prompt": "Chengdu is known ___ its hot food and pandas.",
           "options": [
-            "for",
             "as",
+            "for",
             "to"
           ],
           "answer": "for",
@@ -7180,9 +7180,9 @@
           "grammarId": "g8b_u11_g3",
           "prompt": "The Great Wall ___ long ago.",
           "options": [
+            "builds",
             "was built",
-            "built",
-            "builds"
+            "built"
           ],
           "answer": "was built",
           "explanation": "长城是被建造的，用过去时被动。"
@@ -7193,9 +7193,9 @@
           "grammarId": "g8b_u11_g3",
           "prompt": "Tea ___ in many countries today.",
           "options": [
-            "is grown",
             "grows",
-            "grow"
+            "grow",
+            "is grown"
           ],
           "answer": "is grown",
           "explanation": "茶被种植，用现在时被动。"
@@ -7206,9 +7206,9 @@
           "grammarId": "g8b_u11_g3",
           "prompt": "These lanterns ___ by hand every year.",
           "options": [
+            "makes",
             "are made",
-            "make",
-            "makes"
+            "make"
           ],
           "answer": "are made",
           "explanation": "灯笼被制作，are + 过去分词。"
@@ -7228,8 +7228,8 @@
           "grammarId": "g8b_u11_g4",
           "prompt": "Paper cutting is a ___ Chinese art.",
           "options": [
-            "traditional",
             "tradition",
+            "traditional",
             "traditionally"
           ],
           "answer": "traditional",
@@ -7241,9 +7241,9 @@
           "grammarId": "g8b_u11_g4",
           "prompt": "The festival has a history ___ more than two thousand years.",
           "options": [
-            "of",
             "for",
-            "in"
+            "in",
+            "of"
           ],
           "answer": "of",
           "explanation": "a history of… 有……的历史。"
@@ -7388,8 +7388,8 @@
           "grammarId": "g8b_u12_g1",
           "prompt": "The book ___ I bought yesterday is very interesting.",
           "options": [
-            "which",
             "who",
+            "which",
             "whom"
           ],
           "answer": "which",
@@ -7401,9 +7401,9 @@
           "grammarId": "g8b_u12_g1",
           "prompt": "This is the poem ___ won the first prize.",
           "options": [
-            "that",
             "who",
-            "whose"
+            "whose",
+            "that"
           ],
           "answer": "that",
           "explanation": "先行词 poem 是物，用 that。"
@@ -7450,8 +7450,8 @@
           "grammarId": "g8b_u12_g2",
           "prompt": "She is the student ___ reads the most books in our class.",
           "options": [
-            "who",
             "which",
+            "who",
             "what"
           ],
           "answer": "who",
@@ -7496,9 +7496,9 @@
           "grammarId": "g8b_u12_g3",
           "prompt": "This novel is ___ a young girl's dream.",
           "options": [
-            "about",
             "by",
-            "with"
+            "with",
+            "about"
           ],
           "answer": "about",
           "explanation": "be about 关于。"
@@ -7509,9 +7509,9 @@
           "grammarId": "g8b_u12_g3",
           "prompt": "The story was written ___ a famous writer.",
           "options": [
+            "from",
             "by",
-            "with",
-            "from"
+            "with"
           ],
           "answer": "by",
           "explanation": "be written by 由……所写。"
@@ -7522,8 +7522,8 @@
           "grammarId": "g8b_u12_g3",
           "prompt": "The ___ of the novel is a brave sailor.",
           "options": [
-            "main character",
             "writer",
+            "main character",
             "poem"
           ],
           "answer": "main character",
@@ -7558,9 +7558,9 @@
           "grammarId": "g8b_u12_g4",
           "prompt": "Writing poems ___ a lot of fun.",
           "options": [
-            "is",
+            "be",
             "are",
-            "be"
+            "is"
           ],
           "answer": "is",
           "explanation": "动名词作主语，谓语用单数。"
@@ -7571,8 +7571,8 @@
           "grammarId": "g8b_u12_g4",
           "prompt": "___ aloud helps us remember words.",
           "options": [
-            "Reading",
             "Read",
+            "Reading",
             "Reads"
           ],
           "answer": "Reading",
@@ -7704,8 +7704,8 @@
           "grammarId": "g9a_u1_g2",
           "prompt": "My hometown ___ a lot since 2015.",
           "options": [
-            "changed",
             "has changed",
+            "changed",
             "changes"
           ],
           "answer": "has changed",
@@ -7762,8 +7762,8 @@
           "grammarId": "g9a_u1_g3",
           "prompt": "People ___ write letters to keep in touch.",
           "options": [
-            "used to",
             "use to",
+            "used to",
             "are used to"
           ],
           "answer": "used to",
@@ -7775,9 +7775,9 @@
           "grammarId": "g9a_u1_g3",
           "prompt": "He didn't use to ___ late, but now he often does.",
           "options": [
+            "staying up",
             "stay up",
-            "stays up",
-            "staying up"
+            "stays up"
           ],
           "answer": "stay up",
           "explanation": "didn't use to 后接动词原形。"
@@ -7788,9 +7788,9 @@
           "grammarId": "g9a_u1_g3",
           "prompt": "— Did you use to play football? — Yes, I ___.",
           "options": [
-            "did",
+            "was",
             "do",
-            "was"
+            "did"
           ],
           "answer": "did",
           "explanation": "Did 引导的疑问句，肯定回答用 Yes, I did。"
@@ -7810,9 +7810,9 @@
           "grammarId": "g9a_u1_g1",
           "prompt": "The ___ of technology has changed our life.",
           "options": [
-            "develop",
             "development",
-            "developed"
+            "developed",
+            "develop"
           ],
           "answer": "development",
           "explanation": "the 后需要名词，develop 加 -ment 变 development。"
@@ -7823,9 +7823,9 @@
           "grammarId": "g9a_u1_g1",
           "prompt": "There is great ___ in his English this term.",
           "options": [
+            "improving",
             "improve",
-            "improvement",
-            "improving"
+            "improvement"
           ],
           "answer": "improvement",
           "explanation": "great 后接名词 improvement（改善）。"
@@ -7845,9 +7845,9 @@
           "grammarId": "g9a_u1_g4",
           "prompt": "Great changes have ___ in my village.",
           "options": [
-            "taken place",
+            "happened to",
             "been taken place",
-            "happened to"
+            "taken place"
           ],
           "answer": "taken place",
           "explanation": "take place 无被动语态，have taken place。"
@@ -7858,8 +7858,8 @@
           "grammarId": "g9a_u1_g4",
           "prompt": "In the past, people travelled by bus, but now many ___ the subway.",
           "options": [
-            "took",
             "take",
+            "took",
             "has taken"
           ],
           "answer": "take",
@@ -7871,9 +7871,9 @@
           "grammarId": "g9a_u1_g2",
           "prompt": "I have just ___ my homework.",
           "options": [
-            "finish",
+            "finishing",
             "finished",
-            "finishing"
+            "finish"
           ],
           "answer": "finished",
           "explanation": "just 与现在完成时连用，have finished。"
@@ -7885,8 +7885,8 @@
           "prompt": "— Has the train arrived ___? — Not yet.",
           "options": [
             "already",
-            "yet",
-            "ever"
+            "ever",
+            "yet"
           ],
           "answer": "yet",
           "explanation": "疑问句中“已经”用 yet。"
@@ -8018,9 +8018,9 @@
           "grammarId": "g9a_u2_g1",
           "prompt": "They have lived here ___ 2018.",
           "options": [
-            "for",
+            "in",
             "since",
-            "in"
+            "for"
           ],
           "answer": "since",
           "explanation": "2018 是时间点，用 since。"
@@ -8031,9 +8031,9 @@
           "grammarId": "g9a_u2_g1",
           "prompt": "She has studied English ___ six years.",
           "options": [
-            "since",
             "for",
-            "from"
+            "from",
+            "since"
           ],
           "answer": "for",
           "explanation": "six years 是时间段，用 for。"
@@ -8044,9 +8044,9 @@
           "grammarId": "g9a_u2_g1",
           "prompt": "His grandpa has ___ for two years.",
           "options": [
+            "dead",
             "died",
-            "been dead",
-            "dead"
+            "been dead"
           ],
           "answer": "been dead",
           "explanation": "die 是短暂性动词，与 for 连用要换成 have been dead。"
@@ -8066,9 +8066,9 @@
           "grammarId": "g9a_u2_g2",
           "prompt": "— Where is Tom? — He ___ to the recycling station.",
           "options": [
+            "have gone",
             "has been",
-            "has gone",
-            "have gone"
+            "has gone"
           ],
           "answer": "has gone",
           "explanation": "人不在现场，用 has gone to。"
@@ -8080,8 +8080,8 @@
           "prompt": "I ___ to Hangzhou twice. It's a beautiful city.",
           "options": [
             "have gone",
-            "have been",
-            "go"
+            "go",
+            "have been"
           ],
           "answer": "have been",
           "explanation": "去过两次且已回来，用 have been to。"
@@ -8092,9 +8092,9 @@
           "grammarId": "g9a_u2_g2",
           "prompt": "She has been ___ Beijing for three days.",
           "options": [
-            "to",
+            "at",
             "in",
-            "at"
+            "to"
           ],
           "answer": "in",
           "explanation": "have been in 表示在某地待了多久。"
@@ -8114,9 +8114,9 @@
           "grammarId": "g9a_u2_g3",
           "prompt": "___ is important to save every drop of water.",
           "options": [
+            "This",
             "That",
-            "It",
-            "This"
+            "It"
           ],
           "answer": "It",
           "explanation": "It is important to do 是固定句型。"
@@ -8127,9 +8127,9 @@
           "grammarId": "g9a_u2_g3",
           "prompt": "It is our duty ___ the environment.",
           "options": [
-            "protect",
             "to protect",
-            "protecting"
+            "protecting",
+            "protect"
           ],
           "answer": "to protect",
           "explanation": "It is our duty to do，真正主语是不定式。"
@@ -8150,8 +8150,8 @@
           "prompt": "We should plant more trees ___ cutting them down.",
           "options": [
             "instead of",
-            "because of",
-            "in order to"
+            "in order to",
+            "because of"
           ],
           "answer": "instead of",
           "explanation": "instead of doing 意为而不是做某事。"
@@ -8162,8 +8162,8 @@
           "grammarId": "g9a_u2_g4",
           "prompt": "You had better ___ a cloth bag when shopping.",
           "options": [
-            "take",
             "to take",
+            "take",
             "taking"
           ],
           "answer": "take",
@@ -8197,9 +8197,9 @@
           "grammarId": "g9a_u2_g2",
           "prompt": "— How long have you ___ here? — For two weeks.",
           "options": [
+            "went",
             "been",
-            "gone",
-            "went"
+            "gone"
           ],
           "answer": "been",
           "explanation": "have been here 表示待在这里多久。"
@@ -8331,9 +8331,9 @@
           "grammarId": "g9a_u3_g2",
           "prompt": "The light bulb ___ by Edison.",
           "options": [
-            "invented",
             "was invented",
-            "invents"
+            "invents",
+            "invented"
           ],
           "answer": "was invented",
           "explanation": "电灯是被发明的，用过去时被动 was invented。"
@@ -8344,9 +8344,9 @@
           "grammarId": "g9a_u3_g2",
           "prompt": "English ___ in many countries.",
           "options": [
+            "spoke",
             "speaks",
-            "is spoken",
-            "spoke"
+            "is spoken"
           ],
           "answer": "is spoken",
           "explanation": "英语被说，用现在时被动 is spoken。"
@@ -8388,9 +8388,9 @@
           "grammarId": "g9a_u3_g3",
           "prompt": "The table is made ___ wood. You can see the wood.",
           "options": [
-            "from",
             "of",
-            "by"
+            "by",
+            "from"
           ],
           "answer": "of",
           "explanation": "看得出原材料用 be made of。"
@@ -8401,9 +8401,9 @@
           "grammarId": "g9a_u3_g3",
           "prompt": "Wine is made ___ grapes.",
           "options": [
-            "of",
+            "in",
             "from",
-            "in"
+            "of"
           ],
           "answer": "from",
           "explanation": "看不出原材料用 be made from。"
@@ -8438,8 +8438,8 @@
           "prompt": "The ___ of printing changed the world.",
           "options": [
             "invent",
-            "invention",
-            "invented"
+            "invented",
+            "invention"
           ],
           "answer": "invention",
           "explanation": "the 后用名词 invention。"
@@ -8450,9 +8450,9 @@
           "grammarId": "g9a_u3_g1",
           "prompt": "Air ___ is a serious problem in big cities.",
           "options": [
-            "pollute",
+            "polluted",
             "pollution",
-            "polluted"
+            "pollute"
           ],
           "answer": "pollution",
           "explanation": "作主语用名词 pollution。"
@@ -8472,9 +8472,9 @@
           "grammarId": "g9a_u3_g4",
           "prompt": "Columbus ___ America in 1492.",
           "options": [
+            "made",
             "invented",
-            "discovered",
-            "made"
+            "discovered"
           ],
           "answer": "discovered",
           "explanation": "美洲原本存在，用 discover（发现）。"
@@ -8485,8 +8485,8 @@
           "grammarId": "g9a_u3_g4",
           "prompt": "— Who ___ the computer? — Many scientists worked on it.",
           "options": [
-            "invented",
             "discovered",
+            "invented",
             "found"
           ],
           "answer": "invented",
@@ -8499,8 +8499,8 @@
           "prompt": "These photos ___ last year.",
           "options": [
             "took",
-            "were taken",
-            "are taken"
+            "are taken",
+            "were taken"
           ],
           "answer": "were taken",
           "explanation": "照片被拍，last year 用 were taken。"
@@ -8511,9 +8511,9 @@
           "grammarId": "g9a_u3_g2",
           "prompt": "Rice ___ in the south of China.",
           "options": [
-            "grows",
+            "grew",
             "is grown",
-            "grew"
+            "grows"
           ],
           "answer": "is grown",
           "explanation": "水稻被种植，用 is grown。"
@@ -8645,9 +8645,9 @@
           "grammarId": "g9a_u4_g1",
           "prompt": "The book ___ I bought yesterday is interesting.",
           "options": [
+            "whom",
             "who",
-            "that",
-            "whom"
+            "that"
           ],
           "answer": "that",
           "explanation": "先行词 book 是事物，用 that。"
@@ -8659,8 +8659,8 @@
           "prompt": "I like music ___ makes me relaxed.",
           "options": [
             "who",
-            "which",
-            "whom"
+            "whom",
+            "which"
           ],
           "answer": "which",
           "explanation": "先行词 music 是事物，用 which。"
@@ -8671,9 +8671,9 @@
           "grammarId": "g9a_u4_g1",
           "prompt": "This is the house ___ Lu Xun lived in.",
           "options": [
-            "who",
+            "whom",
             "which",
-            "whom"
+            "who"
           ],
           "answer": "which",
           "explanation": "先行词 house 是事物，用 which。"
@@ -8695,8 +8695,8 @@
           "prompt": "He is reading a story ___ was written by a Chinese writer.",
           "options": [
             "who",
-            "that",
-            "whom"
+            "whom",
+            "that"
           ],
           "answer": "that",
           "explanation": "先行词 story 是事物且关系词作主语，用 that。"
@@ -8708,8 +8708,8 @@
           "prompt": "Which is a compound word?",
           "options": [
             "notebook",
-            "happy",
-            "quickly"
+            "quickly",
+            "happy"
           ],
           "answer": "notebook",
           "explanation": "notebook = note + book，是复合词。"
@@ -8720,9 +8720,9 @@
           "grammarId": "g9a_u4_g2",
           "prompt": "A ___ is a room where we have classes.",
           "options": [
+            "bathroom",
             "bedroom",
-            "classroom",
-            "bathroom"
+            "classroom"
           ],
           "answer": "classroom",
           "explanation": "classroom = class + room，教室。"
@@ -8742,9 +8742,9 @@
           "grammarId": "g9a_u4_g3",
           "prompt": "You can improve your English ___ reading aloud.",
           "options": [
-            "by",
+            "for",
             "with",
-            "for"
+            "by"
           ],
           "answer": "by",
           "explanation": "by doing 表示通过做某事。"
@@ -8777,9 +8777,9 @@
           "grammarId": "g9a_u4_g4",
           "prompt": "I think ___ English is useful.",
           "options": [
+            "if",
             "that",
-            "what",
-            "if"
+            "what"
           ],
           "answer": "that",
           "explanation": "think 后接 that 引导的宾语从句。"
@@ -8790,9 +8790,9 @@
           "grammarId": "g9a_u4_g4",
           "prompt": "I know that he ___ right.",
           "options": [
-            "is",
             "does",
-            "be"
+            "be",
+            "is"
           ],
           "answer": "is",
           "explanation": "宾语从句用陈述语序，he is right。"
@@ -8813,8 +8813,8 @@
           "grammarId": "g9a_u4_g1",
           "prompt": "The dictionary ___ is on the desk is mine.",
           "options": [
-            "who",
             "which",
+            "who",
             "whom"
           ],
           "answer": "which",
@@ -8826,9 +8826,9 @@
           "grammarId": "g9a_u4_g3",
           "prompt": "We go to school ___ bus every day.",
           "options": [
-            "by",
+            "in",
             "on",
-            "in"
+            "by"
           ],
           "answer": "by",
           "explanation": "by bus 乘公交车。"
@@ -8961,8 +8961,8 @@
           "prompt": "A new library ___ in our school next year.",
           "options": [
             "will build",
-            "will be built",
-            "builds"
+            "builds",
+            "will be built"
           ],
           "answer": "will be built",
           "explanation": "图书馆被建，next year 用 will be built。"
@@ -8973,9 +8973,9 @@
           "grammarId": "g9a_u5_g1",
           "prompt": "The work must ___ before Friday.",
           "options": [
+            "finished",
             "finish",
-            "be finished",
-            "finished"
+            "be finished"
           ],
           "answer": "be finished",
           "explanation": "情态动词被动 must be done。"
@@ -8987,8 +8987,8 @@
           "prompt": "This problem can ___ by the new technology.",
           "options": [
             "solve",
-            "be solved",
-            "solved"
+            "solved",
+            "be solved"
           ],
           "answer": "be solved",
           "explanation": "问题被解决，can be solved。"
@@ -9017,9 +9017,9 @@
           "grammarId": "g9a_u5_g2",
           "prompt": "He spoke slowly ___ everyone could understand him.",
           "options": [
-            "so that",
             "because",
-            "although"
+            "although",
+            "so that"
           ],
           "answer": "so that",
           "explanation": "so that 引导目的状语从句。"
@@ -9031,8 +9031,8 @@
           "prompt": "She saved money in order ___ a computer.",
           "options": [
             "buy",
-            "to buy",
-            "buying"
+            "buying",
+            "to buy"
           ],
           "answer": "to buy",
           "explanation": "in order to do 表示目的。"
@@ -9043,9 +9043,9 @@
           "grammarId": "g9a_u5_g2",
           "prompt": "We use solar energy so that we ___ save coal.",
           "options": [
+            "mustn't",
             "can",
-            "couldn't",
-            "mustn't"
+            "couldn't"
           ],
           "answer": "can",
           "explanation": "目的从句常用 can 表示能够。"
@@ -9082,9 +9082,9 @@
           "grammarId": "g9a_u5_g3",
           "prompt": "The Internet makes communication ___.",
           "options": [
-            "easy",
             "easily",
-            "easiness"
+            "easiness",
+            "easy"
           ],
           "answer": "easy",
           "explanation": "make sth. + 形容词。"
@@ -9105,9 +9105,9 @@
           "grammarId": "g9a_u5_g4",
           "prompt": "We need to ___ the plan to make it simple.",
           "options": [
+            "simply",
             "simplify",
-            "simple",
-            "simply"
+            "simple"
           ],
           "answer": "simplify",
           "explanation": "to 后用动词 simplify（使简化）。"
@@ -9118,9 +9118,9 @@
           "grammarId": "g9a_u5_g4",
           "prompt": "Trees help to ___ our city.",
           "options": [
+            "beautiful",
             "beauty",
-            "beautify",
-            "beautiful"
+            "beautify"
           ],
           "answer": "beautify",
           "explanation": "beautify 是动词，意为美化。"
@@ -9131,9 +9131,9 @@
           "grammarId": "g9a_u5_g1",
           "prompt": "Old phones should not ___ away carelessly.",
           "options": [
+            "thrown",
             "throw",
-            "be thrown",
-            "thrown"
+            "be thrown"
           ],
           "answer": "be thrown",
           "explanation": "情态动词被动否定 should not be thrown。"
@@ -9144,9 +9144,9 @@
           "grammarId": "g9a_u5_g2",
           "prompt": "___ to the Internet, we can learn at home.",
           "options": [
-            "Thanks",
             "Thank",
-            "Thanking"
+            "Thanking",
+            "Thanks"
           ],
           "answer": "Thanks",
           "explanation": "thanks to 意为多亏、由于。"
@@ -9278,9 +9278,9 @@
           "grammarId": "g9a_u6_g2",
           "prompt": "The man ___ lives next door is a doctor.",
           "options": [
-            "who",
             "which",
-            "whom"
+            "whom",
+            "who"
           ],
           "answer": "who",
           "explanation": "先行词是人且关系词作主语，用 who。"
@@ -9291,9 +9291,9 @@
           "grammarId": "g9a_u6_g2",
           "prompt": "The writer ___ books are famous came to our school.",
           "options": [
-            "who",
             "whose",
-            "whom"
+            "whom",
+            "who"
           ],
           "answer": "whose",
           "explanation": "表示所属“他的书”，用 whose。"
@@ -9304,9 +9304,9 @@
           "grammarId": "g9a_u6_g2",
           "prompt": "She is the teacher ___ we all love.",
           "options": [
-            "whom",
+            "whose",
             "which",
-            "whose"
+            "whom"
           ],
           "answer": "whom",
           "explanation": "先行词是人且关系词作宾语，用 whom。"
@@ -9327,9 +9327,9 @@
           "grammarId": "g9a_u6_g2",
           "prompt": "This is the scientist ___ won the Nobel Prize.",
           "options": [
-            "which",
             "who",
-            "whom"
+            "whom",
+            "which"
           ],
           "answer": "who",
           "explanation": "关系词作主语指人，用 who。"
@@ -9341,8 +9341,8 @@
           "prompt": "Reading can ___ our mind.",
           "options": [
             "rich",
-            "enrich",
-            "richly"
+            "richly",
+            "enrich"
           ],
           "answer": "enrich",
           "explanation": "enrich 使丰富，can 后用动词。"
@@ -9353,9 +9353,9 @@
           "grammarId": "g9a_u6_g1",
           "prompt": "Our teacher always ___ us to ask questions.",
           "options": [
-            "courage",
+            "encouragement",
             "encourages",
-            "encouragement"
+            "courage"
           ],
           "answer": "encourages",
           "explanation": "encourage sb. to do，主语单数加 s。"
@@ -9375,8 +9375,8 @@
           "grammarId": "g9a_u6_g3",
           "prompt": "He devoted his life ___ helping poor children.",
           "options": [
-            "to",
             "for",
+            "to",
             "with"
           ],
           "answer": "to",
@@ -9389,8 +9389,8 @@
           "prompt": "She encouraged me ___ again.",
           "options": [
             "try",
-            "to try",
-            "trying"
+            "trying",
+            "to try"
           ],
           "answer": "to try",
           "explanation": "encourage sb. to do。"
@@ -9411,8 +9411,8 @@
           "grammarId": "g9a_u6_g4",
           "prompt": "He failed many times, but he never ___.",
           "options": [
-            "gave up",
             "gave in",
+            "gave up",
             "gave away"
           ],
           "answer": "gave up",
@@ -9424,9 +9424,9 @@
           "grammarId": "g9a_u6_g4",
           "prompt": "A ___ person does not change his goal easily.",
           "options": [
-            "determined",
+            "determining",
             "determines",
-            "determining"
+            "determined"
           ],
           "answer": "determined",
           "explanation": "determined 意为坚定的，修饰 person。"
@@ -9446,9 +9446,9 @@
           "grammarId": "g9a_u6_g2",
           "prompt": "The girl ___ father is a pilot wants to fly planes.",
           "options": [
+            "whom",
             "who",
-            "whose",
-            "whom"
+            "whose"
           ],
           "answer": "whose",
           "explanation": "表示所属“她的父亲”，用 whose。"
@@ -9459,9 +9459,9 @@
           "grammarId": "g9a_u6_g1",
           "prompt": "We should ___ our knowledge by reading.",
           "options": [
-            "large",
             "enlarge",
-            "largely"
+            "largely",
+            "large"
           ],
           "answer": "enlarge",
           "explanation": "enlarge 扩大，should 后用动词原形。"
@@ -9593,8 +9593,8 @@
           "prompt": "She ___ her homework, so she can go out to play now.",
           "options": [
             "has finished",
-            "finish",
-            "finishes"
+            "finishes",
+            "finish"
           ],
           "answer": "has finished",
           "explanation": "动作对现在有影响（现在可以出去玩），用现在完成时；she 用 has。"
@@ -9605,9 +9605,9 @@
           "grammarId": "g9b_u7_g1",
           "prompt": "— Have you read this novel? — Yes, I ___ it last summer.",
           "options": [
-            "have read",
             "read",
-            "reads"
+            "reads",
+            "have read"
           ],
           "answer": "read",
           "explanation": "last summer 是明确的过去时间，要用一般过去时 read。"
@@ -9641,8 +9641,8 @@
           "prompt": "— How long have you learned English? — ___ about six years.",
           "options": [
             "Since",
-            "For",
-            "In"
+            "In",
+            "For"
           ],
           "answer": "For",
           "explanation": "six years 是一段时间，用 for。"
@@ -9663,9 +9663,9 @@
           "grammarId": "g9b_u7_g3",
           "prompt": "We have ___ cleaned the classroom. It looks tidy now.",
           "options": [
+            "never",
             "yet",
-            "already",
-            "never"
+            "already"
           ],
           "answer": "already",
           "explanation": "肯定句中表示“已经”用 already。"
@@ -9676,8 +9676,8 @@
           "grammarId": "g9b_u7_g3",
           "prompt": "I haven't packed my schoolbag ___.",
           "options": [
-            "already",
             "yet",
+            "already",
             "ever"
           ],
           "answer": "yet",
@@ -9699,9 +9699,9 @@
           "grammarId": "g9b_u7_g3",
           "prompt": "He has ___ been late for school. He always arrives early.",
           "options": [
-            "ever",
+            "yet",
             "never",
-            "yet"
+            "ever"
           ],
           "answer": "never",
           "explanation": "从未迟到用 never，句子本身不再加 not。"
@@ -9712,9 +9712,9 @@
           "grammarId": "g9b_u7_g4",
           "prompt": "— Where is Mr. Chen? — He ___ to the library. He will be back soon.",
           "options": [
+            "have gone",
             "has been",
-            "has gone",
-            "have gone"
+            "has gone"
           ],
           "answer": "has gone",
           "explanation": "人去了还没回来，用 has gone to。"
@@ -9725,9 +9725,9 @@
           "grammarId": "g9b_u7_g4",
           "prompt": "I ___ to Beijing three times, and I still want to go again.",
           "options": [
+            "go",
             "have gone",
-            "have been",
-            "go"
+            "have been"
           ],
           "answer": "have been",
           "explanation": "强调去过三次的经历，用 have been to。"
@@ -9749,8 +9749,8 @@
           "prompt": "My brother ___ the football team for two years.",
           "options": [
             "has joined",
-            "has been in",
-            "joins"
+            "joins",
+            "has been in"
           ],
           "answer": "has been in",
           "explanation": "join 是短暂性动词，与 for 连用要换成 be in。"
@@ -9762,8 +9762,8 @@
           "prompt": "Listen! The bell has ___ rung.",
           "options": [
             "just",
-            "yet",
-            "ever"
+            "ever",
+            "yet"
           ],
           "answer": "just",
           "explanation": "“刚刚”用 just，放在 has 之后；yet 用于否定/疑问句末。"
@@ -9907,9 +9907,9 @@
           "grammarId": "g9b_u8_g1",
           "prompt": "The classroom ___ every day by the students on duty.",
           "options": [
-            "cleans",
+            "cleaned",
             "is cleaned",
-            "cleaned"
+            "cleans"
           ],
           "answer": "is cleaned",
           "explanation": "classroom 是动作承受者，every day 表经常性，用一般现在时被动。"
@@ -9942,9 +9942,9 @@
           "grammarId": "g9b_u8_g2",
           "prompt": "A new bridge ___ over the river next year.",
           "options": [
-            "will build",
+            "builds",
             "will be built",
-            "builds"
+            "will build"
           ],
           "answer": "will be built",
           "explanation": "next year 表将来，bridge 是承受者，用 will be built。"
@@ -9977,8 +9977,8 @@
           "grammarId": "g9b_u8_g3",
           "prompt": "This kind of wine is made ___ grapes.",
           "options": [
-            "of",
             "from",
+            "of",
             "in"
           ],
           "answer": "from",
@@ -10013,9 +10013,9 @@
           "grammarId": "g9b_u8_g4",
           "prompt": "— ___ the letter sent yesterday? — Yes, it was.",
           "options": [
+            "Did",
             "Is",
-            "Was",
-            "Did"
+            "Was"
           ],
           "answer": "Was",
           "explanation": "被动句疑问把 be 提前，yesterday 用 Was。"
@@ -10027,8 +10027,8 @@
           "prompt": "The window ___ by the strong wind last night.",
           "options": [
             "wasn't broken",
-            "didn't break",
-            "isn't break"
+            "isn't break",
+            "didn't break"
           ],
           "answer": "wasn't broken",
           "explanation": "window 是承受者，过去时被动否定用 wasn't broken。"
@@ -10048,9 +10048,9 @@
           "grammarId": "g9b_u8_g1",
           "prompt": "Great changes ___ in our hometown in the past ten years.",
           "options": [
+            "took place yesterday",
             "have taken place",
-            "have been taken place",
-            "took place yesterday"
+            "have been taken place"
           ],
           "answer": "have taken place",
           "explanation": "take place 是不及物短语，没有被动语态。"
@@ -10061,9 +10061,9 @@
           "grammarId": "g9b_u8_g1",
           "prompt": "Students ___ to hand in their projects on time.",
           "options": [
-            "ask",
+            "asking",
             "are asked",
-            "asking"
+            "ask"
           ],
           "answer": "are asked",
           "explanation": "students 是被要求的一方，用被动 are asked to do。"
@@ -10083,9 +10083,9 @@
           "grammarId": "g9b_u8_g3",
           "prompt": "The kite is made ___ paper, so it is very light.",
           "options": [
+            "by",
             "from",
-            "of",
-            "by"
+            "of"
           ],
           "answer": "of",
           "explanation": "看得出原材料是纸，用 be made of。"
@@ -10096,8 +10096,8 @@
           "grammarId": "g9b_u8_g4",
           "prompt": "I ___ a dictionary by my uncle on my birthday.",
           "options": [
-            "gave",
             "was given",
+            "gave",
             "give"
           ],
           "answer": "was given",
@@ -10221,8 +10221,8 @@
           "prompt": "The man ___ is standing at the gate is our headmaster.",
           "options": [
             "which",
-            "who",
-            "whom"
+            "whom",
+            "who"
           ],
           "answer": "who",
           "explanation": "先行词 man 指人且在从句中作主语，用 who。"
@@ -10256,9 +10256,9 @@
           "grammarId": "g9b_u9_g2",
           "prompt": "The museum ___ we visited last week is famous for its old paintings.",
           "options": [
-            "who",
             "which",
-            "whose"
+            "whose",
+            "who"
           ],
           "answer": "which",
           "explanation": "先行词 museum 指物，用 which。"
@@ -10269,9 +10269,9 @@
           "grammarId": "g9b_u9_g2",
           "prompt": "This is the most interesting story ___ I have ever read.",
           "options": [
-            "which",
             "that",
-            "who"
+            "who",
+            "which"
           ],
           "answer": "that",
           "explanation": "先行词被最高级修饰，多用 that。"
@@ -10305,8 +10305,8 @@
           "grammarId": "g9b_u9_g3",
           "prompt": "He is the only one of the boys who ___ the piano well.",
           "options": [
-            "play",
             "plays",
+            "play",
             "playing"
           ],
           "answer": "plays",
@@ -10328,9 +10328,9 @@
           "grammarId": "g9b_u9_g4",
           "prompt": "I hope ___ a doctor when I grow up.",
           "options": [
-            "become",
+            "becoming",
             "to become",
-            "becoming"
+            "become"
           ],
           "answer": "to become",
           "explanation": "hope to do 表示希望做某事。"
@@ -10341,8 +10341,8 @@
           "grammarId": "g9b_u9_g4",
           "prompt": "We are looking forward to ___ you again at the reunion.",
           "options": [
-            "see",
             "seeing",
+            "see",
             "saw"
           ],
           "answer": "seeing",
@@ -10364,9 +10364,9 @@
           "grammarId": "g9b_u9_g1",
           "prompt": "The friends ___ helped me a lot will always stay in my heart.",
           "options": [
-            "which",
+            "whose",
             "who",
-            "whose"
+            "which"
           ],
           "answer": "who",
           "explanation": "先行词 friends 指人作主语，用 who。"
@@ -10377,9 +10377,9 @@
           "grammarId": "g9b_u9_g2",
           "prompt": "I like the songs ___ are written by young musicians.",
           "options": [
-            "who",
             "that",
-            "whose"
+            "whose",
+            "who"
           ],
           "answer": "that",
           "explanation": "先行词 songs 指物，用 that。"
@@ -10400,9 +10400,9 @@
           "grammarId": "g9b_u9_g4",
           "prompt": "— I'm going to a new school next term. — ___",
           "options": [
-            "Wish you success!",
+            "It doesn't matter.",
             "Never mind.",
-            "It doesn't matter."
+            "Wish you success!"
           ],
           "answer": "Wish you success!",
           "explanation": "对方谈未来去向，应用祝福语回应。"
@@ -10414,8 +10414,8 @@
           "prompt": "Mr. Li is the volunteer ___ advice helped us a lot during the activity.",
           "options": [
             "who",
-            "whose",
-            "which"
+            "which",
+            "whose"
           ],
           "answer": "whose",
           "explanation": "“他的建议”，所属关系用 whose。"

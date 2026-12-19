@@ -28,6 +28,19 @@ sealed class LocalImportResult {
     data class Error(val message: String) : LocalImportResult()
 }
 
+data class CatalogCourseEntry(
+    val path: String,
+    val language: String,
+    val fileName: String,
+    val displayTitle: String,
+    val courseIdGuess: String
+)
+
+sealed class CatalogListResult {
+    data class Success(val entries: List<CatalogCourseEntry>) : CatalogListResult()
+    data class Error(val message: String) : CatalogListResult()
+}
+
 private const val MAX_ZIP_ARCHIVE_BYTES = 12 * 1024 * 1024 // 12 MB
 private const val MAX_ZIP_ENTRY_BYTES = 2 * 1024 * 1024    // 2 MB per JSON
 private const val MAX_ZIP_TOTAL_UNCOMPRESSED = 12 * 1024 * 1024 // 12 MB total
@@ -258,26 +271,55 @@ class CourseRepository(
      * index.json 内容是课程文件名数组（字符串列表），每项拼接到 [base] 之后逐个拉取并导入。
      * 返回成功导入的课程数量。
      */
-    suspend fun syncFromCatalog(
-        catalogUrl: String,
-        base: String,
-        source: CourseSource = CourseSource.URL
-    ): Int = withContext(Dispatchers.IO) {
-        // Fetch index.json from GitHub Raw first so newly pushed courses appear immediately
-        // instead of waiting up to 12h for jsDelivr's @main cache to expire; fall back to CDN.
+    /**
+     * Fetches ONLY the tiny `index.json` (<1 KB) so users can explicitly choose which courses
+     * to download without consuming mobile data unexpectedly.
+     */
+    suspend fun fetchCatalogEntries(
+        catalogUrl: String = CourseSubscription.CATALOG_URL
+    ): CatalogListResult = withContext(Dispatchers.IO) {
         val rawCatalog = fetchRaw(CourseSubscription.RAW_CATALOG_URL, noCache = true)
             ?.takeIf { parseCatalogList(it).isNotEmpty() }
         val indexRaw = rawCatalog
             ?: fetchRaw(catalogUrl, noCache = true)
-            ?: return@withContext 0
+            ?: return@withContext CatalogListResult.Error("无法获取在线课程目录，请检查网络")
 
-        val courseFiles = parseCatalogList(indexRaw)
-        if (courseFiles.isEmpty()) return@withContext 0
+        val paths = parseCatalogList(indexRaw)
+        if (paths.isEmpty()) {
+            return@withContext CatalogListResult.Error("在线课程目录为空")
+        }
+        val entries = paths.mapNotNull { rawPath ->
+            val clean = rawPath.trim().replace('\\', '/')
+            if (clean.isBlank()) return@mapNotNull null
+            val lang = inferLanguageFolder(clean) ?: "EN"
+            val file = clean.substringAfterLast('/')
+            val stem = file.removeSuffix(".json")
+            val (friendlyTitle, idGuess) = KNOWN_COURSE_META[stem] ?: (humanizeStem(stem) to stem)
+            CatalogCourseEntry(
+                path = clean,
+                language = lang,
+                fileName = file,
+                displayTitle = friendlyTitle,
+                courseIdGuess = idGuess
+            )
+        }
+        CatalogListResult.Success(entries)
+    }
 
+    /**
+     * Downloads only the courses explicitly checked by the user.
+     */
+    suspend fun downloadSelectedCatalogCourses(
+        entries: List<CatalogCourseEntry>,
+        base: String = CourseSubscription.COURSES_BASE_URL,
+        source: CourseSource = CourseSource.URL,
+        onProgress: (done: Int, total: Int, title: String) -> Unit = { _, _, _ -> }
+    ): Int = withContext(Dispatchers.IO) {
         var count = 0
-        for (name in courseFiles) {
-            val cleanName = name.trim().replace('\\', '/')
-            if (cleanName.isBlank()) continue
+        val total = entries.size
+        entries.forEachIndexed { idx, entry ->
+            onProgress(idx, total, entry.displayTitle)
+            val cleanName = entry.path
             val isAbsolute = cleanName.startsWith("http://") || cleanName.startsWith("https://")
             val primaryUrl = if (isAbsolute) cleanName else base + cleanName
             val fallbackUrl = if (isAbsolute) null else CourseSubscription.RAW_COURSES_BASE_URL + cleanName
@@ -295,7 +337,7 @@ class CourseRepository(
                     }
                 }
                 else -> null
-            } ?: continue
+            } ?: return@forEachIndexed
 
             val (resolvedUrl, parsedCourse) = resolved
             val folderLang = inferLanguageFolder(cleanName)
@@ -308,7 +350,12 @@ class CourseRepository(
             cleanupLegacyMergedIds(course.id)
             count++
         }
+        onProgress(total, total, "")
         count
+    }
+
+    private fun humanizeStem(stem: String): String {
+        return stem.replace('-', ' ').replace('_', ' ').replaceFirstChar { it.uppercase() }
     }
 
     private fun parseCatalogList(raw: String): List<String> = runCatching {
@@ -350,6 +397,12 @@ class CourseRepository(
         val LEGACY_RENAI_IDS = listOf(
             "renai-g7a-2024", "renai-g7b-2024", "renai-g8a-2024",
             "renai-g8b-2024", "renai-g9a-2024", "renai-g9b-2024"
+        )
+        val KNOWN_COURSE_META = mapOf(
+            "english-progressive-core" to ("百练英语核心进阶" to "english-progressive-core"),
+            "word-sentence-builder" to ("选词造句进阶" to "word-sentence-builder"),
+            "pep-primary-english" to ("小学英语 PEP（1–6年级）" to "pep-primary-english"),
+            "renai-junior-english" to ("初中英语 仁爱版（7–9年级）" to "renai-junior-english")
         )
     }
 
@@ -417,6 +470,7 @@ class CourseRepository(
                     accentHex = unit.accentHex,
                     title = unit.title,
                     summary = unit.summary,
+                    wordsJson = CourseJsonParser.wordListAdapter.toJson(unit.words),
                     sentencesJson = CourseJsonParser.sentenceListAdapter.toJson(unit.sentences),
                     grammarJson = CourseJsonParser.grammarListAdapter.toJson(unit.grammarPoints),
                     phrasesJson = CourseJsonParser.phraseListAdapter.toJson(unit.phrases),

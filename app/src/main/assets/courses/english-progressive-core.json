@@ -5,7 +5,7 @@
   "subtitle": "从 Be 动词到自然连读，12 单元 × 3 精讲 × 17 题循序渐进",
   "author": "百练社区",
   "language": "EN",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "units": [
     {
       "id": "u1",
@@ -162,8 +162,8 @@
           "options": [
             "am",
             "is",
-            "are",
-            "be"
+            "be",
+            "are"
           ],
           "answer": "am",
           "explanation": "第一人称单数 I 固定搭配 am。"
@@ -174,10 +174,10 @@
           "grammarId": "g_be",
           "prompt": "选择正确的 be 动词：She ___ my best friend.",
           "options": [
+            "be",
             "is",
-            "am",
             "are",
-            "be"
+            "am"
           ],
           "answer": "is",
           "explanation": "第三人称单数 she 固定搭配 is。"
@@ -207,9 +207,9 @@
           "prompt": "选择正确的 be 动词：We ___ in the same office.",
           "options": [
             "are",
-            "is",
             "am",
-            "been"
+            "been",
+            "is"
           ],
           "answer": "are",
           "explanation": "复数主语 we 搭配 are。"
@@ -220,10 +220,10 @@
           "grammarId": "g_be_neg",
           "prompt": "哪一句正确表达“他现在不忙”？",
           "options": [
-            "He isn't busy now.",
-            "He don't busy now.",
+            "He aren't busy now.",
             "He not is busy now.",
-            "He aren't busy now."
+            "He isn't busy now.",
+            "He don't busy now."
           ],
           "answer": "He isn't busy now.",
           "explanation": "be 动词否定直接在 is 后加 not，缩写为 isn't。"
@@ -243,10 +243,10 @@
           "grammarId": "g_be_q",
           "prompt": "想问“你是哪里人？”，最地道的句子是：",
           "options": [
-            "Where are you from?",
-            "Where you is from?",
             "Where do you from?",
-            "Where am you from?"
+            "Where am you from?",
+            "Where you is from?",
+            "Where are you from?"
           ],
           "answer": "Where are you from?",
           "explanation": "疑问句要把 be 动词 are 放在主语 you 前面。"
@@ -266,9 +266,9 @@
           "grammarId": "g_meet",
           "prompt": "第一次认识新同事时应该说：",
           "options": [
+            "Long time no see.",
             "Nice to meet you.",
             "See you yesterday.",
-            "Long time no see.",
             "Good night."
           ],
           "answer": "Nice to meet you.",
@@ -306,10 +306,10 @@
           "grammarId": "g_be_neg",
           "prompt": "补全否定句：The bags ___ heavy.",
           "options": [
-            "aren't",
             "isn't",
-            "am not",
-            "don't"
+            "aren't",
+            "don't",
+            "am not"
           ],
           "answer": "aren't",
           "explanation": "bags 是复数，be 动词否定用 aren't。"
@@ -329,10 +329,10 @@
           "grammarId": "g_how_are_you",
           "prompt": "别人问 “How are you?”，最自然的回应是：",
           "options": [
-            "Pretty good, thanks!",
-            "Yes, I am Mike.",
             "I'm twenty.",
-            "No, I don't."
+            "No, I don't.",
+            "Pretty good, thanks!",
+            "Yes, I am Mike."
           ],
           "answer": "Pretty good, thanks!",
           "explanation": "Pretty good, thanks! 是地道轻松的回应。"
@@ -352,9 +352,9 @@
           "grammarId": "g_be",
           "prompt": "以下哪组缩写是完全正确的？",
           "options": [
-            "I'm / she's / they're",
             "I's / she're / they'm",
             "I're / she'm / they's",
+            "I'm / she's / they're",
             "I'am / he'are / we'is"
           ],
           "answer": "I'm / she's / they're",
@@ -529,10 +529,10 @@
           "grammarId": "g_here_togo",
           "prompt": "店员问 “For here or to go?”，你想打包带走：",
           "options": [
-            "To go, please.",
-            "Go home, please.",
             "Yes, I go.",
-            "Here to."
+            "Here to.",
+            "Go home, please.",
+            "To go, please."
           ],
           "answer": "To go, please.",
           "explanation": "北美点单场景里 to go 表示打包外带。"
@@ -544,9 +544,9 @@
           "prompt": "想点一杯美式，哪句最礼貌自然？",
           "options": [
             "Can I have an Americano, please?",
-            "Give me Americano.",
             "I want coffee now.",
-            "Bring Americano here."
+            "Bring Americano here.",
+            "Give me Americano."
           ],
           "answer": "Can I have an Americano, please?",
           "explanation": "Can/Could I have...? + please 礼貌且地道。"
@@ -569,10 +569,10 @@
           "grammarId": "g_custom",
           "prompt": "“少冰半糖”用英文怎么说？",
           "options": [
-            "Less ice, half sweet.",
             "Small ice, fifty sugar.",
-            "No ice, all sweet.",
-            "More ice, half cold."
+            "Less ice, half sweet.",
+            "More ice, half cold.",
+            "No ice, all sweet."
           ],
           "answer": "Less ice, half sweet.",
           "explanation": "less ice 表示少冰，half sweet 表示半糖。"
@@ -592,9 +592,9 @@
           "grammarId": "g_ill_take",
           "prompt": "决定了要买店员推荐的蛋糕，你可以说：",
           "options": [
-            "I'll take it, thanks.",
-            "I take it yesterday.",
             "I'm take this.",
+            "I take it yesterday.",
+            "I'll take it, thanks.",
             "I taking one."
           ],
           "answer": "I'll take it, thanks.",
@@ -618,10 +618,10 @@
           "grammarId": "g_could_get",
           "prompt": "在 iced oat latte 前应该用哪个冠词？",
           "options": [
-            "an",
-            "a",
             "the two",
-            "many"
+            "a",
+            "many",
+            "an"
           ],
           "answer": "an",
           "explanation": "iced 以元音音素 /aɪ/ 开头，用冠词 an。"
@@ -641,9 +641,9 @@
           "grammarId": "g_please",
           "prompt": "结账想问“能刷卡吗？”，正确表达是：",
           "options": [
-            "Can I pay by card?",
             "Can I card pay?",
             "Do I pay on card?",
+            "Can I pay by card?",
             "May I pay a card?"
           ],
           "answer": "Can I pay by card?",
@@ -668,10 +668,10 @@
           "grammarId": "g_here_togo",
           "prompt": "在英国咖啡店，听到 “Take away?” 表示：",
           "options": [
-            "要打包带走吗？",
             "要加糖吗？",
             "需要发票吗？",
-            "几个人用餐？"
+            "几个人用餐？",
+            "要打包带走吗？"
           ],
           "answer": "要打包带走吗？",
           "explanation": "英式英语中 take away 相当于美式的 to go。"
@@ -682,10 +682,10 @@
           "grammarId": "g_custom",
           "prompt": "表达“不要奶油”，应该说：",
           "options": [
-            "No cream, please.",
             "Not cream, please.",
+            "Don't cream.",
             "Zero with cream.",
-            "Don't cream."
+            "No cream, please."
           ],
           "answer": "No cream, please.",
           "explanation": "点单时常用 No + 配料名 表示去掉某配料。"
@@ -708,10 +708,10 @@
           "grammarId": "g_please",
           "prompt": "店员递给你咖啡并说 “Here you go”，你应该回：",
           "options": [
-            "Thank you!",
-            "Here you are too.",
             "Never mind.",
-            "I'm sorry."
+            "I'm sorry.",
+            "Here you are too.",
+            "Thank you!"
           ],
           "answer": "Thank you!",
           "explanation": "别人递东西给你说 Here you go，回应 Thank you!。"
@@ -869,8 +869,8 @@
           "prompt": "一般现在时，选择正确的动词形式：She ___ near the park.",
           "options": [
             "lives",
-            "live",
             "living",
+            "live",
             "is live"
           ],
           "answer": "lives",
@@ -903,9 +903,9 @@
           "grammarId": "g_time_prep",
           "prompt": "在具体时刻 7:30 前应使用哪个介词？",
           "options": [
-            "at",
-            "on",
             "in",
+            "on",
+            "at",
             "by"
           ],
           "answer": "at",
@@ -918,9 +918,9 @@
           "prompt": "填入正确形式：My brother ___ to the gym every Friday.",
           "options": [
             "goes",
-            "go",
+            "is go",
             "going",
-            "is go"
+            "go"
           ],
           "answer": "goes",
           "explanation": "go 的第三人称单数是 goes。"
@@ -940,10 +940,10 @@
           "grammarId": "g_freq",
           "prompt": "哪一句语序最自然正确？",
           "options": [
+            "I to usually walk work.",
             "I usually walk to work.",
             "I walk usually to work.",
-            "Usually I to work walk.",
-            "I to usually walk work."
+            "Usually I to work walk."
           ],
           "answer": "I usually walk to work.",
           "explanation": "频率副词 usually 放在实义动词 walk 前。"
@@ -964,9 +964,9 @@
           "prompt": "在 Does he ___ English? 中，空白处应填：",
           "options": [
             "speak",
-            "speaks",
+            "spoke",
             "speaking",
-            "spoke"
+            "speaks"
           ],
           "answer": "speak",
           "explanation": "前面已有助动词 Does，后面动词必须用原形 speak。"
@@ -986,10 +986,10 @@
           "grammarId": "g_freq",
           "prompt": "表示“从不迟到”，最准确的表达是：",
           "options": [
-            "He is never late.",
             "He never is late.",
+            "He late never is.",
             "He doesn't never late.",
-            "He late never is."
+            "He is never late."
           ],
           "answer": "He is never late.",
           "explanation": "频率副词放在 be 动词 is 之后。"
@@ -1009,10 +1009,10 @@
           "grammarId": "g_third_s",
           "prompt": "watch 的第三人称单数形式是：",
           "options": [
-            "watches",
-            "watchs",
             "watching",
-            "watchies"
+            "watches",
+            "watchies",
+            "watchs"
           ],
           "answer": "watches",
           "explanation": "以 ch 结尾的动词三单加 -es。"
@@ -1038,8 +1038,8 @@
           "options": [
             "They don't drive to work.",
             "They doesn't drive to work.",
-            "They aren't drive to work.",
-            "They not drive to work."
+            "They not drive to work.",
+            "They aren't drive to work."
           ],
           "answer": "They don't drive to work.",
           "explanation": "复数主语 they 用 don't + 动词原形。"
@@ -1050,10 +1050,10 @@
           "grammarId": "g_time_prep",
           "prompt": "“在周末”美式英语常用：",
           "options": [
+            "for Monday",
             "on weekends",
-            "in weekends",
             "at morning",
-            "for Monday"
+            "in weekends"
           ],
           "answer": "on weekends",
           "explanation": "美式常用 on weekends，英式常用 at weekends。"
@@ -1204,10 +1204,10 @@
           "grammarId": "g_excuse",
           "prompt": "想礼貌叫住路人问路，开头该说什么？",
           "options": [
-            "Excuse me",
-            "Watch out",
             "Forget it",
-            "Never mind"
+            "Never mind",
+            "Excuse me",
+            "Watch out"
           ],
           "answer": "Excuse me",
           "explanation": "向陌生人搭话或问路时用 Excuse me。"
@@ -1241,8 +1241,8 @@
           "options": [
             "across from",
             "next on",
-            "behind to",
-            "between at"
+            "between at",
+            "behind to"
           ],
           "answer": "across from",
           "explanation": "across from 表示“在……对面”。"
@@ -1253,10 +1253,10 @@
           "grammarId": "g_imperative",
           "prompt": "“在拐角处右转”最准确的表达是：",
           "options": [
-            "Turn right at the corner.",
-            "Go right on corner.",
             "Take left at light.",
-            "Turn on right corner."
+            "Turn right at the corner.",
+            "Turn on right corner.",
+            "Go right on corner."
           ],
           "answer": "Turn right at the corner.",
           "explanation": "turn right 表示右转，at the corner 表示在拐角处。"
@@ -1276,10 +1276,10 @@
           "grammarId": "g_get_to",
           "prompt": "“最近的药店在哪里？”正确说法是：",
           "options": [
-            "Where is the nearest pharmacy?",
-            "Where pharmacy is near?",
             "How near is pharmacy?",
-            "What is nearest pharmacy?"
+            "What is nearest pharmacy?",
+            "Where is the nearest pharmacy?",
+            "Where pharmacy is near?"
           ],
           "answer": "Where is the nearest pharmacy?",
           "explanation": "the nearest + 地点 表示“最近的……”。"
@@ -1299,10 +1299,10 @@
           "grammarId": "g_place_prep",
           "prompt": "表示“在银行和书店之间”，应该填：The café is ___ the bank and the bookshop.",
           "options": [
-            "between",
-            "across",
+            "next",
             "among",
-            "next"
+            "across",
+            "between"
           ],
           "answer": "between",
           "explanation": "两者之间用 between A and B。"
@@ -1325,10 +1325,10 @@
           "grammarId": "g_imperative",
           "prompt": "“步行五分钟就到”应该说：",
           "options": [
-            "It's a five-minute walk.",
-            "It walks five minute.",
+            "Walk is five minute.",
             "It has five minutes walking.",
-            "Walk is five minute."
+            "It walks five minute.",
+            "It's a five-minute walk."
           ],
           "answer": "It's a five-minute walk.",
           "explanation": "a five-minute walk 表示步行五分钟的路程。"
@@ -1339,10 +1339,10 @@
           "grammarId": "g_get_to",
           "prompt": "听到 “You can't miss it.” 说明这个地方：",
           "options": [
-            "非常显眼很好找",
             "已经关门了",
-            "需要坐很久车",
-            "今天修路进不去"
+            "非常显眼很好找",
+            "今天修路进不去",
+            "需要坐很久车"
           ],
           "answer": "非常显眼很好找",
           "explanation": "You can't miss it 是指路常用安慰语“绝对不会错过”。"
@@ -1362,10 +1362,10 @@
           "grammarId": "g_place_prep",
           "prompt": "表示“坐地铁上班”，地道表达是：",
           "options": [
-            "take the subway",
+            "make the subway",
             "ride subway on",
-            "get in subway by",
-            "make the subway"
+            "take the subway",
+            "get in subway by"
           ],
           "answer": "take the subway",
           "explanation": "take + the + 公共交通工具。"
@@ -1385,10 +1385,10 @@
           "grammarId": "g_imperative",
           "prompt": "“在下一站下车”应该用：",
           "options": [
+            "put off",
             "get off",
-            "get on",
             "turn off",
-            "put off"
+            "get on"
           ],
           "answer": "get off",
           "explanation": "get on 上车，get off 下车。"
@@ -1399,10 +1399,10 @@
           "grammarId": "g_excuse",
           "prompt": "不小心踩到别人的脚，应该先说：",
           "options": [
-            "I'm so sorry!",
+            "You're welcome.",
             "Excuse me please.",
-            "How do you do?",
-            "You're welcome."
+            "I'm so sorry!",
+            "How do you do?"
           ],
           "answer": "I'm so sorry!",
           "explanation": "犯错致歉用 sorry，引起注意用 excuse me。"
@@ -1555,9 +1555,9 @@
           "grammarId": "g_how_much",
           "prompt": "问这双鞋多少钱，正确的表达是：",
           "options": [
-            "How much are these shoes?",
             "How many is these shoes?",
             "How much is these shoes?",
+            "How much are these shoes?",
             "What money these shoes?"
           ],
           "answer": "How much are these shoes?",
@@ -1579,9 +1579,9 @@
           "prompt": "英语里 “20% off” 相当于中文的：",
           "options": [
             "打八折",
+            "满 20 减 2",
             "打两折",
-            "涨价 20%",
-            "满 20 减 2"
+            "涨价 20%"
           ],
           "answer": "打八折",
           "explanation": "off 是减掉的比例，减 20% 即付 80%，也就是八折。"
@@ -1601,10 +1601,10 @@
           "grammarId": "g_try_on",
           "prompt": "想试穿这件外套（用代词 it），正确语序是：",
           "options": [
-            "Can I try it on?",
-            "Can I try on it?",
+            "Can it try on I?",
             "Can I on try it?",
-            "Can it try on I?"
+            "Can I try on it?",
+            "Can I try it on?"
           ],
           "answer": "Can I try it on?",
           "explanation": "代词宾语 it 必须夹在 try 和 on 中间。"
@@ -1625,9 +1625,9 @@
           "prompt": "试穿后发现裤子太紧了，可以说：",
           "options": [
             "They are too tight.",
-            "They are very smalls.",
+            "They are tight too.",
             "They fit too tightly big.",
-            "They are tight too."
+            "They are very smalls."
           ],
           "answer": "They are too tight.",
           "explanation": "too + 形容词 tight 表示“太紧”。"
@@ -1650,10 +1650,10 @@
           "grammarId": "g_this_these",
           "prompt": "指着远处架子上的一顶帽子，应该用：",
           "options": [
-            "that hat",
+            "this hats",
             "those hat",
             "these hat",
-            "this hats"
+            "that hat"
           ],
           "answer": "that hat",
           "explanation": "远处单数用 that。"
@@ -1677,10 +1677,10 @@
           "grammarId": "g_sale",
           "prompt": "导购问 “Can I help you?”，你想先自己逛逛：",
           "options": [
+            "No, I don't look.",
             "I'm just looking, thanks.",
-            "I look nothing, go away.",
             "Yes, I am buy all.",
-            "No, I don't look."
+            "I look nothing, go away."
           ],
           "answer": "I'm just looking, thanks.",
           "explanation": "I'm just looking, thanks 是最礼貌常用的回应。"
@@ -1692,9 +1692,9 @@
           "prompt": "询问“你们有中号吗？”，最自然的是：",
           "options": [
             "Do you have this in a medium?",
-            "Do you have medium size?",
             "Is this middle one?",
-            "Are you medium?"
+            "Are you medium?",
+            "Do you have medium size?"
           ],
           "answer": "Do you have this in a medium?",
           "explanation": "in a + 尺码（small/medium/large）是地道购物说法。"
@@ -1717,10 +1717,10 @@
           "grammarId": "g_sale",
           "prompt": "“收据/小票”对应的英文单词是：",
           "options": [
-            "receipt",
+            "repeat",
             "recipe",
             "record",
-            "repeat"
+            "receipt"
           ],
           "answer": "receipt",
           "explanation": "receipt 是购物小票，recipe 是食谱。"
@@ -1743,10 +1743,10 @@
           "grammarId": "g_this_these",
           "prompt": "“远处那几件毛衣”应该用：",
           "options": [
-            "those sweaters",
             "that sweaters",
             "these sweaters",
-            "this sweater"
+            "this sweater",
+            "those sweaters"
           ],
           "answer": "those sweaters",
           "explanation": "远处复数用 those。"
@@ -1757,10 +1757,10 @@
           "grammarId": "g_too_adj",
           "prompt": "想委婉说“稍微有点贵”，最自然的是：",
           "options": [
+            "It costs too many.",
             "It's a bit too expensive.",
-            "It's very much money.",
             "It's extremely cheap.",
-            "It costs too many."
+            "It's very much money."
           ],
           "answer": "It's a bit too expensive.",
           "explanation": "a bit 柔和语气，表达“稍微有点”。"
@@ -1917,9 +1917,9 @@
           "grammarId": "g_past_irreg",
           "prompt": "go 的一般过去式是：",
           "options": [
+            "gone",
             "went",
             "goed",
-            "gone",
             "going"
           ],
           "answer": "went",
@@ -1940,9 +1940,9 @@
           "grammarId": "g_past_did",
           "prompt": "哪一句正确表达“她昨晚没来”？",
           "options": [
-            "She didn't come last night.",
-            "She didn't came last night.",
             "She doesn't came last night.",
+            "She didn't came last night.",
+            "She didn't come last night.",
             "She not come last night."
           ],
           "answer": "She didn't come last night.",
@@ -1986,10 +1986,10 @@
           "grammarId": "g_be_past",
           "prompt": "选择正确的 be 动词过去式：___ they at the party?",
           "options": [
-            "Were",
-            "Was",
             "Are",
-            "Did"
+            "Did",
+            "Were",
+            "Was"
           ],
           "answer": "Were",
           "explanation": "复数主语 they 过去时用 Were。"
@@ -2013,9 +2013,9 @@
           "prompt": "buy（买）的过去式是：",
           "options": [
             "bought",
-            "buyed",
+            "brought",
             "buied",
-            "brought"
+            "buyed"
           ],
           "answer": "bought",
           "explanation": "buy → bought（注意带 r 的 brought 是 bring 的过去式）。"
@@ -2036,9 +2036,9 @@
           "prompt": "在 Did you ___ the movie? 中，应该填：",
           "options": [
             "like",
-            "liked",
             "likes",
-            "liking"
+            "liking",
+            "liked"
           ],
           "answer": "like",
           "explanation": "助动词 Did 已体现过去时，后面动词用原形 like。"
@@ -2058,10 +2058,10 @@
           "grammarId": "g_past_irreg",
           "prompt": "“我昨天玩得很开心”地道说法是：",
           "options": [
-            "I had a great time yesterday.",
-            "I played very happy yesterday.",
             "I have a great time yesterday.",
-            "I did a happy time yesterday."
+            "I had a great time yesterday.",
+            "I did a happy time yesterday.",
+            "I played very happy yesterday."
           ],
           "answer": "I had a great time yesterday.",
           "explanation": "have a great time 过去式为 had a great time。"
@@ -2072,10 +2072,10 @@
           "grammarId": "g_be_past",
           "prompt": "Which sentence is correct?",
           "options": [
-            "She was busy last Monday.",
-            "She were busy last Monday.",
             "She was busy in last Monday.",
-            "She is busy last Monday."
+            "She is busy last Monday.",
+            "She was busy last Monday.",
+            "She were busy last Monday."
           ],
           "answer": "She was busy last Monday.",
           "explanation": "last Monday 前不加介词，she 配 was。"
@@ -2095,10 +2095,10 @@
           "grammarId": "g_past_irreg",
           "prompt": "make（制作）的过去式是：",
           "options": [
-            "made",
+            "mad",
             "maked",
             "makeed",
-            "mad"
+            "made"
           ],
           "answer": "made",
           "explanation": "make 的过去式是不规则形式 made。"
@@ -2241,9 +2241,9 @@
           "prompt": "表达“我打算明天去游泳”，最准确的是：",
           "options": [
             "I'm going to swim tomorrow.",
+            "I am swim tomorrow.",
             "I'm going swim tomorrow.",
-            "I go to swimming tomorrow.",
-            "I am swim tomorrow."
+            "I go to swimming tomorrow."
           ],
           "answer": "I'm going to swim tomorrow.",
           "explanation": "be going to + 动词原形 表示计划好的将来动作。"
@@ -2263,10 +2263,10 @@
           "grammarId": "g_will",
           "prompt": "听到电话响了，你立刻说“我去接”，最自然的是：",
           "options": [
-            "I'll get it.",
             "I'm going to get it yesterday.",
             "I got it tomorrow.",
-            "I'm getting to it."
+            "I'm getting to it.",
+            "I'll get it."
           ],
           "answer": "I'll get it.",
           "explanation": "当场临时决定主动去做某事用 will（缩写 'll）。"
@@ -2289,10 +2289,10 @@
           "grammarId": "g_invite",
           "prompt": "想礼貌邀约同事一起喝咖啡，哪句最地道？",
           "options": [
+            "Let go coffee you?",
             "Would you like to grab coffee?",
-            "Do you want go coffee?",
             "Would you liking coffee?",
-            "Let go coffee you?"
+            "Do you want go coffee?"
           ],
           "answer": "Would you like to grab coffee?",
           "explanation": "Would you like to + 动词原形 是礼貌邀约句型。"
@@ -2315,10 +2315,10 @@
           "grammarId": "g_reply",
           "prompt": "朋友提议周末野餐，你想爽快答应，可以说：",
           "options": [
+            "It doesn't matter.",
             "Sounds like a plan!",
             "Never mind.",
-            "Excuse me.",
-            "It doesn't matter."
+            "Excuse me."
           ],
           "answer": "Sounds like a plan!",
           "explanation": "Sounds like a plan! 表示“就这么定了”。"
@@ -2338,10 +2338,10 @@
           "grammarId": "g_reply",
           "prompt": "以下哪句是委婉拒绝邀约的礼貌说法？",
           "options": [
-            "I'd love to, but I'm busy.",
+            "Busy! Bye.",
             "No, I hate plans.",
-            "I won't go with you.",
-            "Busy! Bye."
+            "I'd love to, but I'm busy.",
+            "I won't go with you."
           ],
           "answer": "I'd love to, but I'm busy.",
           "explanation": "先表达意愿 I'd love to，再以 but 说明原因最礼貌。"
@@ -2365,10 +2365,10 @@
           "grammarId": "g_going_to",
           "prompt": "在 Are they going to ___ a car? 中，空白处填：",
           "options": [
-            "rent",
+            "rents",
             "rented",
-            "renting",
-            "rents"
+            "rent",
+            "renting"
           ],
           "answer": "rent",
           "explanation": "be going to 后接动词原形 rent。"
@@ -2402,10 +2402,10 @@
           "grammarId": "g_invite",
           "prompt": "表示“我们周五见吧”，最地道的是：",
           "options": [
-            "Let's meet up on Friday.",
+            "Let meeting Friday.",
             "Let's to meet in Friday.",
             "We let meet Friday.",
-            "Let meeting Friday."
+            "Let's meet up on Friday."
           ],
           "answer": "Let's meet up on Friday.",
           "explanation": "Let's + 动词原形 表示提议一起做某事。"
@@ -2425,10 +2425,10 @@
           "grammarId": "g_will",
           "prompt": "哪句正确表示“明天下雨的话我们就改期”？",
           "options": [
-            "If it rains, we'll reschedule.",
-            "If it will rain, we reschedule.",
             "If rains, we rescheduled.",
-            "If it rained, we'll reschedule."
+            "If it rained, we'll reschedule.",
+            "If it rains, we'll reschedule.",
+            "If it will rain, we reschedule."
           ],
           "answer": "If it rains, we'll reschedule.",
           "explanation": "主将从现：if 从句用一般现在时，主句用 will。"
@@ -2591,10 +2591,10 @@
           "grammarId": "g_comp_more",
           "prompt": "comfortable（舒服的）的比较级是：",
           "options": [
-            "more comfortable",
-            "comfortabler",
             "most comfortable",
-            "much comfortabler"
+            "much comfortabler",
+            "more comfortable",
+            "comfortabler"
           ],
           "answer": "more comfortable",
           "explanation": "多音节形容词比较级前加 more。"
@@ -2614,10 +2614,10 @@
           "grammarId": "g_comp_er",
           "prompt": "big 的正确比较级拼写是：",
           "options": [
+            "biggest",
             "bigger",
-            "biger",
             "more big",
-            "biggest"
+            "biger"
           ],
           "answer": "bigger",
           "explanation": "重读闭音节单音节词需双写尾字母加 -er。"
@@ -2628,10 +2628,10 @@
           "grammarId": "g_comp_more",
           "prompt": "下面哪一句的语法完全正确？",
           "options": [
-            "It's much better now.",
+            "It's best than before.",
             "It's more better now.",
             "It's very better now.",
-            "It's best than before."
+            "It's much better now."
           ],
           "answer": "It's much better now.",
           "explanation": "修饰比较级用 much / a bit / a lot，不能用 very 或 more。"
@@ -2652,9 +2652,9 @@
           "prompt": "“城里最受欢迎的餐厅”应该表达为：",
           "options": [
             "the most popular restaurant",
+            "a more popular restaurant",
             "the popularest restaurant",
-            "most popularer restaurant",
-            "a more popular restaurant"
+            "most popularer restaurant"
           ],
           "answer": "the most popular restaurant",
           "explanation": "多音节最高级用 the most + 原级。"
@@ -2674,10 +2674,10 @@
           "grammarId": "g_super",
           "prompt": "bad（坏的）的比较级和最高级分别是：",
           "options": [
-            "worse / the worst",
-            "badder / the baddest",
+            "less / the least",
             "more bad / the most bad",
-            "less / the least"
+            "badder / the baddest",
+            "worse / the worst"
           ],
           "answer": "worse / the worst",
           "explanation": "bad 是不规则变化：bad → worse → the worst。"
@@ -2697,10 +2697,10 @@
           "grammarId": "g_comp_er",
           "prompt": "easy（简单的）的比较级拼写是：",
           "options": [
-            "easier",
+            "easiest",
             "easyer",
-            "more easy",
-            "easiest"
+            "easier",
+            "more easy"
           ],
           "answer": "easier",
           "explanation": "辅音字母 + y 结尾，变 y 为 i 加 -er。"
@@ -2720,8 +2720,8 @@
           "grammarId": "g_opinion",
           "prompt": "礼貌回应他人不同意见时可以说：",
           "options": [
-            "I see your point.",
             "You are totally wrong.",
+            "I see your point.",
             "That's stupid.",
             "Shut up."
           ],
@@ -2743,9 +2743,9 @@
           "grammarId": "g_comp_er",
           "prompt": "表示“稍微快一点”，正确说法是：",
           "options": [
-            "a little faster",
-            "very faster",
             "more faster",
+            "very faster",
+            "a little faster",
             "much fast"
           ],
           "answer": "a little faster",
@@ -2758,9 +2758,9 @@
           "prompt": "“这是我吃过最好吃的披萨”应说：",
           "options": [
             "It's the best pizza I've ever had.",
-            "It's better pizza I had.",
+            "It's the goodest pizza.",
             "It's most good pizza.",
-            "It's the goodest pizza."
+            "It's better pizza I had."
           ],
           "answer": "It's the best pizza I've ever had.",
           "explanation": "the best + 名词 + I've ever had 是非常地道的赞美句式。"
@@ -2918,9 +2918,9 @@
           "prompt": "现在完成时的基本结构是：",
           "options": [
             "have/has + 过去分词",
+            "will + 过去分词",
             "am/is/are + 动词原形",
-            "did + 过去式",
-            "will + 过去分词"
+            "did + 过去式"
           ],
           "answer": "have/has + 过去分词",
           "explanation": "现在完成时由助动词 have/has 加过去分词构成。"
@@ -2949,10 +2949,10 @@
           "grammarId": "g_ever_never",
           "prompt": "想问“你曾经去过伦敦吗？”，正确句子是：",
           "options": [
-            "Have you ever been to London?",
-            "Did you ever been to London?",
             "Are you ever gone to London?",
-            "Have you ever go to London?"
+            "Have you ever been to London?",
+            "Have you ever go to London?",
+            "Did you ever been to London?"
           ],
           "answer": "Have you ever been to London?",
           "explanation": "询问经历用 Have you ever been to...?。"
@@ -2972,10 +2972,10 @@
           "grammarId": "g_been_gone",
           "prompt": "“她去超市了（还没回来）”应表达为：",
           "options": [
-            "She has gone to the store.",
             "She has been to the store.",
             "She goes to store yet.",
-            "She did gone to the store."
+            "She did gone to the store.",
+            "She has gone to the store."
           ],
           "answer": "She has gone to the store.",
           "explanation": "have gone to 表示去了尚未返回。"
@@ -2986,10 +2986,10 @@
           "grammarId": "g_perf_form",
           "prompt": "write 的过去分词是：",
           "options": [
-            "written",
             "wrote",
-            "writed",
-            "writing"
+            "writing",
+            "written",
+            "writed"
           ],
           "answer": "written",
           "explanation": "write → wrote → written。"
@@ -3012,8 +3012,8 @@
           "grammarId": "g_perf_form",
           "prompt": "一般疑问句 “Have you finished ___?”（还没有吗），句尾常用：",
           "options": [
-            "yet",
             "already",
+            "yet",
             "since",
             "ago"
           ],
@@ -3035,10 +3035,10 @@
           "grammarId": "g_perf_form",
           "prompt": "对方问 “Have you eaten lunch yet?”，回答“还没”是：",
           "options": [
+            "No, I didn't yet.",
             "Not yet.",
             "Not already.",
-            "Never ago.",
-            "No, I didn't yet."
+            "Never ago."
           ],
           "answer": "Not yet.",
           "explanation": "Not yet 是最地道简洁的回答。"
@@ -3058,10 +3058,10 @@
           "grammarId": "g_perf_form",
           "prompt": "哪句正确区分了过去时与现在完成时？",
           "options": [
-            "I watched that film yesterday.",
-            "I have watched that film yesterday.",
             "I have seen him two days ago.",
-            "I did already finish it."
+            "I have watched that film yesterday.",
+            "I did already finish it.",
+            "I watched that film yesterday."
           ],
           "answer": "I watched that film yesterday.",
           "explanation": "带 yesterday / ago 等具体过去时间点必须用一般过去时。"
@@ -3081,9 +3081,9 @@
           "grammarId": "g_perf_form",
           "prompt": "eat 的过去分词是：",
           "options": [
+            "eated",
             "eaten",
             "ate",
-            "eated",
             "eating"
           ],
           "answer": "eaten",
@@ -3105,9 +3105,9 @@
           "prompt": "在口语中 “So far, so good.” 的意思是：",
           "options": [
             "到目前为止一切顺利",
+            "马上就要结束了",
             "太远了所以很好",
-            "非常久没见面了",
-            "马上就要结束了"
+            "非常久没见面了"
           ],
           "answer": "到目前为止一切顺利",
           "explanation": "so far 表示“到目前为止”。"
@@ -3288,10 +3288,10 @@
           "grammarId": "g_should",
           "prompt": "下列哪一句语法正确？",
           "options": [
-            "She should rest more.",
             "She shoulds rest more.",
+            "She should resting more.",
             "She should to rest more.",
-            "She should resting more."
+            "She should rest more."
           ],
           "answer": "She should rest more.",
           "explanation": "情态动词无三单变化，后直接接动词原形。"
@@ -3302,10 +3302,10 @@
           "grammarId": "g_must_not",
           "prompt": "“这里严禁停车”应该翻译为：",
           "options": [
-            "You mustn't park here.",
-            "You don't have to park here.",
             "You might park here.",
-            "You needn't park here."
+            "You mustn't park here.",
+            "You needn't park here.",
+            "You don't have to park here."
           ],
           "answer": "You mustn't park here.",
           "explanation": "mustn't 表达明确“禁止”。"
@@ -3328,10 +3328,10 @@
           "grammarId": "g_should",
           "prompt": "用 Why don't you...? 提建议时，后面接：",
           "options": [
-            "动词原形",
-            "动词 -ing",
             "to + 动词原形",
-            "过去式"
+            "过去式",
+            "动词原形",
+            "动词 -ing"
           ],
           "answer": "动词原形",
           "explanation": "Why don't you take a break? 后接动词原形。"
@@ -3352,8 +3352,8 @@
           "prompt": "“他可能已经在家了”语气最委婉不确定的是：",
           "options": [
             "He might be at home.",
-            "He must be at home.",
             "He has to be at home.",
+            "He must be at home.",
             "He will be at home."
           ],
           "answer": "He might be at home.",
@@ -3377,9 +3377,9 @@
           "grammarId": "g_must_have_to",
           "prompt": "看到灯还亮着，很有把握推测“他一定在办公室”：",
           "options": [
-            "He must be in the office.",
-            "He shouldn't be in the office.",
             "He don't have to be there.",
+            "He shouldn't be in the office.",
+            "He must be in the office.",
             "He can't be there."
           ],
           "answer": "He must be in the office.",
@@ -3403,10 +3403,10 @@
           "grammarId": "g_should",
           "prompt": "朋友特别焦虑，最贴心的安慰是：",
           "options": [
-            "Take it easy.",
-            "Hurry up now.",
             "Stop talking.",
-            "It's your fault."
+            "Hurry up now.",
+            "It's your fault.",
+            "Take it easy."
           ],
           "answer": "Take it easy.",
           "explanation": "Take it easy 表示“放轻松/别紧张”。"
@@ -3417,10 +3417,10 @@
           "grammarId": "g_might",
           "prompt": "向老师礼貌请假“我能早走吗？”，最合适的是：",
           "options": [
-            "May I leave early today?",
+            "Will I left early?",
             "Must I leave early today?",
-            "Should I leaves early?",
-            "Will I left early?"
+            "May I leave early today?",
+            "Should I leaves early?"
           ],
           "answer": "May I leave early today?",
           "explanation": "May I...? 比 Can I...? 更加正式礼貌。"
@@ -3440,10 +3440,10 @@
           "grammarId": "g_must_have_to",
           "prompt": "“你昨天不得不加班吗？”正确问法是：",
           "options": [
-            "Did you have to work late?",
             "Must you worked late?",
+            "Do you had to work late?",
             "Have you must work late?",
-            "Do you had to work late?"
+            "Did you have to work late?"
           ],
           "answer": "Did you have to work late?",
           "explanation": "have to 的过去时疑问句借助 Did + have to。"
@@ -3454,10 +3454,10 @@
           "grammarId": "g_should",
           "prompt": "朋友夸你 “Good call!” 意思是：",
           "options": [
-            "这个决定很明智",
-            "打电话信号真好",
             "快给我回电话",
-            "你声音很大"
+            "你声音很大",
+            "打电话信号真好",
+            "这个决定很明智"
           ],
           "answer": "这个决定很明智",
           "explanation": "Good call 在口语里指“好主意/明智判断”。"
@@ -3596,9 +3596,9 @@
           "prompt": "开会没听清对方说话，最礼貌的表达是：",
           "options": [
             "Sorry, I didn't catch that.",
+            "I don't hear you.",
             "What? Speak loud!",
-            "Say again now.",
-            "I don't hear you."
+            "Say again now."
           ],
           "answer": "Sorry, I didn't catch that.",
           "explanation": "I didn't catch that 是地道礼貌的“没听清”。"
@@ -3618,10 +3618,10 @@
           "grammarId": "g_same_page",
           "prompt": "同事说 “Let's get on the same page.”，意思是：",
           "options": [
-            "我们把信息对齐一下",
-            "我们一起看同一本书",
             "请把文件翻到下一页",
-            "大家一起去打印"
+            "大家一起去打印",
+            "我们把信息对齐一下",
+            "我们一起看同一本书"
           ],
           "answer": "我们把信息对齐一下",
           "explanation": "on the same page 引申为“共识一致”。"
@@ -3645,9 +3645,9 @@
           "grammarId": "g_schedule",
           "prompt": "想把明天的会议“改期”到周五，应该用：",
           "options": [
+            "review",
             "reschedule",
             "repeat",
-            "review",
             "return"
           ],
           "answer": "reschedule",
@@ -3671,9 +3671,9 @@
           "grammarId": "g_follow_up",
           "prompt": "邮件末尾想表达“有进展随时通知我”，用：",
           "options": [
-            "Keep me posted.",
             "Keep me paper.",
             "Tell me news.",
+            "Keep me posted.",
             "Send me fast."
           ],
           "answer": "Keep me posted.",
@@ -3696,8 +3696,8 @@
           "options": [
             "I'll get back to you soon.",
             "I'll come back your email.",
-            "I'll reply you back.",
-            "I'll back to you."
+            "I'll back to you.",
+            "I'll reply you back."
           ],
           "answer": "I'll get back to you soon.",
           "explanation": "get back to someone 表示“稍后回复某人”。"
@@ -3717,10 +3717,10 @@
           "grammarId": "g_clarify",
           "prompt": "电话信号断断续续听不清对方声音，可以说：",
           "options": [
-            "You're breaking up.",
             "You are broken.",
-            "Your voice fell down.",
-            "You cut off me."
+            "You're breaking up.",
+            "You cut off me.",
+            "Your voice fell down."
           ],
           "answer": "You're breaking up.",
           "explanation": "You're breaking up 是英语通话里“你那边声音断断续续”。"
@@ -3744,10 +3744,10 @@
           "grammarId": "g_follow_up",
           "prompt": "写邮件催促对方但想保持礼貌，最好用：",
           "options": [
-            "Just a gentle reminder...",
             "Hurry up and reply!",
             "Why didn't you answer?",
-            "Reply right now."
+            "Reply right now.",
+            "Just a gentle reminder..."
           ],
           "answer": "Just a gentle reminder...",
           "explanation": "Just a gentle reminder 专业又体贴。"
@@ -3771,10 +3771,10 @@
           "grammarId": "g_schedule",
           "prompt": "“期待您的回复”在商务邮件里常写：",
           "options": [
-            "Looking forward to hearing from you.",
-            "Look forward to hear you.",
             "Waiting your reply soon.",
-            "Hope you hearing me."
+            "Hope you hearing me.",
+            "Looking forward to hearing from you.",
+            "Look forward to hear you."
           ],
           "answer": "Looking forward to hearing from you.",
           "explanation": "look forward to 后接动名词 hearing。"
@@ -3785,10 +3785,10 @@
           "grammarId": "g_same_page",
           "prompt": "会议中请大家发言轮到下一个人，可以说：",
           "options": [
-            "Over to you, Mark.",
             "You do now, Mark.",
+            "Take word, Mark.",
             "Go ahead mouth, Mark.",
-            "Take word, Mark."
+            "Over to you, Mark."
           ],
           "answer": "Over to you, Mark.",
           "explanation": "Over to you 是交接发言权的自然表达。"
@@ -3951,8 +3951,8 @@
           "options": [
             "Pick it up",
             "Big cat",
-            "Go home",
-            "My book"
+            "My book",
+            "Go home"
           ],
           "answer": "Pick it up",
           "explanation": "pick(k)+it(ɪ)+up(ʌ) 都是辅音结尾接元音开头。"
@@ -3963,10 +3963,10 @@
           "grammarId": "g_rhythm",
           "prompt": "自然语流中，通常需要「重读」的是哪类词？",
           "options": [
-            "名词和实义动词",
+            "所有单词同样响",
             "介词和冠词",
             "人称代词",
-            "所有单词同样响"
+            "名词和实义动词"
           ],
           "answer": "名词和实义动词",
           "explanation": "承载核心信息的实词重读，功能虚词弱读。"
@@ -3986,8 +3986,8 @@
           "grammarId": "g_flap_t",
           "prompt": "美音里 water 和 better 中的 t 夹在元音间通常会发成：",
           "options": [
-            "轻快的闪音（近似轻 d）",
             "特别重的爆破音 t",
+            "轻快的闪音（近似轻 d）",
             "直接变成音 k",
             "拉长两秒的 s"
           ],
@@ -4009,10 +4009,10 @@
           "grammarId": "g_linking",
           "prompt": "Check it out! 连读时听感最接近：",
           "options": [
-            "che-ki-tout",
             "check / it / out",
-            "che-out-it",
-            "ch-kit-o"
+            "che-ki-tout",
+            "ch-kit-o",
+            "che-out-it"
           ],
           "answer": "che-ki-tout",
           "explanation": "k 与 i 连读，t 与 ou 连读。"
@@ -4033,8 +4033,8 @@
           "prompt": "在句子 “I want to buy a cup of coffee.” 中，通常弱读的是：",
           "options": [
             "to / a / of",
-            "want / buy / coffee",
             "buy / cup / coffee",
+            "want / buy / coffee",
             "want / coffee"
           ],
           "answer": "to / a / of",
@@ -4055,9 +4055,9 @@
           "grammarId": "g_reduction",
           "prompt": "关于 gonna / wanna 的使用，下面哪种说法正确？",
           "options": [
-            "多用于日常口语，正式邮件要写完整形式",
             "正式合同里必须写 gonna",
             "只能在英国使用",
+            "多用于日常口语，正式邮件要写完整形式",
             "表示过去时"
           ],
           "answer": "多用于日常口语，正式邮件要写完整形式",
@@ -4069,10 +4069,10 @@
           "grammarId": "g_linking",
           "prompt": "听到 “Did you eat?” 被说成类似 “Didja eat?”，发生了：",
           "options": [
-            "同化音变（d + y → j）",
+            "被动语态",
             "拼写错误",
             "美式倒装",
-            "被动语态"
+            "同化音变（d + y → j）"
           ],
           "answer": "同化音变（d + y → j）",
           "explanation": "d 遇上后面的 y 容易自然同化成 /dʒ/。"
@@ -4092,10 +4092,10 @@
           "grammarId": "g_rhythm",
           "prompt": "在 “Can you help me?” 里，虚词 can 的弱读发音接近：",
           "options": [
+            "/kiːn/",
             "/kən/",
-            "/kæn/ 重读拉长",
             "/kɑːnt/",
-            "/kiːn/"
+            "/kæn/ 重读拉长"
           ],
           "answer": "/kən/",
           "explanation": "肯定疑问句中 can 常弱读为轻短的 /kən/。"
@@ -4115,10 +4115,10 @@
           "grammarId": "g_linking",
           "prompt": "哪一组短语会出现“前词辅音 + 后词相同辅音”的叠音合并？",
           "options": [
-            "next time",
             "nice car",
             "big apple",
-            "red orange"
+            "red orange",
+            "next time"
           ],
           "answer": "next time",
           "explanation": "next(t) + time(t) 相同爆破音合并停顿只发一次。"
@@ -4129,10 +4129,10 @@
           "grammarId": "g_reduction",
           "prompt": "口语中 “I have to go” 常听成 “I hafta go”，是因为：",
           "options": [
+            "表达不同意思",
             "have to 的 v 发生了清化弱读",
-            "拼写改版了",
             "主语变复数了",
-            "表达不同意思"
+            "拼写改版了"
           ],
           "answer": "have to 的 v 发生了清化弱读",
           "explanation": "浊辅音 v 受后面清辅音 t 影响清化为 f。"

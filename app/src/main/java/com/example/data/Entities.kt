@@ -46,6 +46,7 @@ data class UnitEntity(
     val accentHex: String,
     val title: String,
     val summary: String,
+    val wordsJson: String = "[]",
     val sentencesJson: String,
     val grammarJson: String,
     val phrasesJson: String,
@@ -70,6 +71,7 @@ data class UnitItem(
     val accentHex: String,
     val title: String,
     val summary: String,
+    val words: List<WordJson> = emptyList(),
     val sentences: List<SentenceJson>,
     val grammarPoints: List<GrammarPointJson>,
     val phrases: List<PhraseJson>,
@@ -92,6 +94,8 @@ data class CourseOverview(
 }
 
 fun UnitEntity.toDomain(courseTitle: String): UnitItem {
+    val words = runCatching { CourseJsonParser.wordListAdapter.fromJson(wordsJson) }
+        .getOrNull().orEmpty()
     val sentences = runCatching { CourseJsonParser.sentenceListAdapter.fromJson(sentencesJson) }
         .getOrNull().orEmpty()
     val grammar = runCatching { CourseJsonParser.grammarListAdapter.fromJson(grammarJson) }
@@ -110,6 +114,7 @@ fun UnitEntity.toDomain(courseTitle: String): UnitItem {
         accentHex = accentHex,
         title = title,
         summary = summary,
+        words = words,
         sentences = sentences,
         grammarPoints = grammar,
         phrases = phrases,

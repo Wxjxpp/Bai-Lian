@@ -27,10 +27,21 @@ data class UnitJson(
     val accentHex: String = "#008CB3",
     val title: String = "",
     val summary: String = "",
+    val words: List<WordJson> = emptyList(),
     val sentences: List<SentenceJson> = emptyList(),
     val grammarPoints: List<GrammarPointJson> = emptyList(),
     val phrases: List<PhraseJson> = emptyList(),
     val quizzes: List<QuizJson> = emptyList()
+)
+
+data class WordJson(
+    val id: String = "",
+    val word: String = "",
+    val phonetic: String = "",
+    val pos: String = "",
+    val meaning: String = "",
+    val exampleEn: String = "",
+    val exampleZh: String = ""
 )
 
 data class SentenceJson(
@@ -63,9 +74,10 @@ data class PhraseJson(
 
 data class QuizJson(
     val id: String = "",
-    val type: String = "choice", // "choice" | "fill"
+    val type: String = "choice", // "choice" | "fill" | "order"
     val prompt: String = "",
     val options: List<String> = emptyList(),
+    val wordBank: List<String> = emptyList(),
     val answer: String = "",
     val acceptAnswers: List<String> = emptyList(),
     val explanation: String = "",
@@ -84,11 +96,13 @@ object CourseJsonParser {
         .build()
 
     private val courseAdapter: JsonAdapter<CourseJson> = moshi.adapter(CourseJson::class.java)
+    private val wordListType = Types.newParameterizedType(List::class.java, WordJson::class.java)
     private val sentenceListType = Types.newParameterizedType(List::class.java, SentenceJson::class.java)
     private val grammarListType = Types.newParameterizedType(List::class.java, GrammarPointJson::class.java)
     private val phraseListType = Types.newParameterizedType(List::class.java, PhraseJson::class.java)
     private val quizListType = Types.newParameterizedType(List::class.java, QuizJson::class.java)
 
+    val wordListAdapter: JsonAdapter<List<WordJson>> = moshi.adapter(wordListType)
     val sentenceListAdapter: JsonAdapter<List<SentenceJson>> = moshi.adapter(sentenceListType)
     val grammarListAdapter: JsonAdapter<List<GrammarPointJson>> = moshi.adapter(grammarListType)
     val phraseListAdapter: JsonAdapter<List<PhraseJson>> = moshi.adapter(phraseListType)
@@ -140,6 +154,9 @@ object CourseJsonParser {
                 badgeTop = unit.badgeTop.ifBlank { "U" }.take(2),
                 badgeBottom = unit.badgeBottom.ifBlank { "${idx + 1}" }.take(3),
                 accentHex = sanitizeHex(unit.accentHex),
+                words = unit.words.mapIndexed { wIdx, w ->
+                    w.copy(id = w.id.ifBlank { "${safeId}_w${wIdx + 1}" })
+                },
                 sentences = safeSentences,
                 grammarPoints = unit.grammarPoints.mapIndexed { gIdx, g ->
                     g.copy(id = g.id.ifBlank { "${safeId}_g${gIdx + 1}" })
@@ -148,9 +165,14 @@ object CourseJsonParser {
                     p.copy(id = p.id.ifBlank { "${safeId}_p${pIdx + 1}" })
                 },
                 quizzes = unit.quizzes.mapIndexed { qIdx, q ->
+                    val normalizedType = when {
+                        q.type.equals("fill", ignoreCase = true) -> "fill"
+                        q.type.equals("order", ignoreCase = true) -> "order"
+                        else -> "choice"
+                    }
                     q.copy(
                         id = q.id.ifBlank { "${safeId}_q${qIdx + 1}" },
-                        type = if (q.type.equals("fill", ignoreCase = true)) "fill" else "choice"
+                        type = normalizedType
                     )
                 }
             )

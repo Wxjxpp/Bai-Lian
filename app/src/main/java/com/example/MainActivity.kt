@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Spring
@@ -19,41 +20,56 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Snackbar
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.CourseTemplateAndSeed
 import com.example.tts.EnglishTtsController
 import com.example.ui.ActiveRoute
 import com.example.ui.BailianViewModel
+import com.example.ui.ToastTone
 import com.example.ui.components.AiSettingsSheet
+import com.example.ui.components.CatalogDownloadSheet
 import com.example.ui.components.CourseLibrarySheet
 import com.example.ui.components.ImportAndTemplateSheet
 import com.example.ui.components.SettingsSheet
@@ -63,8 +79,19 @@ import com.example.ui.screens.SavedAndNotesScreen
 import com.example.ui.screens.UnitListScreen
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.BailianTheme
+import com.example.ui.theme.ErrorRed
+import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.PaperBackground
-import kotlinx.coroutines.launch
+import com.example.ui.theme.SuccessGreen
+import kotlinx.coroutines.delay
+
+private data class TopBannerState(
+    val text: String,
+    val tone: ToastTone,
+    val actionLabel: String? = null,
+    val onAction: (() -> Unit)? = null,
+    val id: Long = System.nanoTime()
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,8 +121,7 @@ private fun BailianApp(
 ) {
     val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val snackbarHostState = remember { SnackbarHostState() }
-    val coroutineScope = rememberCoroutineScope()
+    var topBanner by remember { mutableStateOf<TopBannerState?>(null) }
 
     val ttsController = remember(context) { EnglishTtsController(context) }
     val ttsState by ttsController.state.collectAsStateWithLifecycle()
@@ -103,23 +129,27 @@ private fun BailianApp(
     val ttsUnavailableMsg = context.getString(R.string.toast_tts_unavailable)
     val templateCopiedMsg = context.getString(R.string.toast_template_copied)
 
-    val showTtsSettingsSnackbar: () -> Unit = remember(context, ttsUnavailableMsg) {
+    val showTtsSettingsBanner: () -> Unit = remember(context, ttsUnavailableMsg) {
         {
-            coroutineScope.launch {
-                val res = snackbarHostState.showSnackbar(
-                    message = ttsUnavailableMsg,
-                    actionLabel = "去设置",
-                    duration = SnackbarDuration.Long
-                )
-                if (res == SnackbarResult.ActionPerformed) {
-                    EnglishTtsController.openTtsSettings(context)
-                }
-            }
+            topBanner = TopBannerState(
+                text = ttsUnavailableMsg,
+                tone = ToastTone.ERROR,
+                actionLabel = "去设置",
+                onAction = { EnglishTtsController.openTtsSettings(context) }
+            )
         }
     }
 
-    DisposableEffect(ttsController, showTtsSettingsSnackbar) {
-        ttsController.setOnUnavailableListener(showTtsSettingsSnackbar)
+    LaunchedEffect(topBanner?.id) {
+        val current = topBanner ?: return@LaunchedEffect
+        delay(if (current.actionLabel != null) 4200L else 2600L)
+        if (topBanner?.id == current.id) {
+            topBanner = null
+        }
+    }
+
+    DisposableEffect(ttsController, showTtsSettingsBanner) {
+        ttsController.setOnUnavailableListener(showTtsSettingsBanner)
         onDispose {
             ttsController.setOnUnavailableListener(null)
             ttsController.shutdown()
@@ -133,8 +163,12 @@ private fun BailianApp(
     }
 
     LaunchedEffect(Unit) {
-        viewModel.messages.collect { msg ->
-            snackbarHostState.showSnackbar(msg)
+        viewModel.messages.collect { toast ->
+            topBanner = TopBannerState(
+                text = toast.text,
+                tone = toast.tone,
+                id = toast.id
+            )
         }
     }
 
@@ -174,19 +208,12 @@ private fun BailianApp(
                     transitionSpec = {
                         when {
                             (initialState == ActiveRoute.DECK && targetState == ActiveRoute.UNIT_LIST) ||
-                                (initialState == ActiveRoute.UNIT_LIST && targetState == ActiveRoute.DECK) ->
+                                (initialState == ActiveRoute.UNIT_LIST && targetState == ActiveRoute.DECK) ||
+                                (initialState == ActiveRoute.UNIT_LIST && targetState == ActiveRoute.DETAIL) ||
+                                (initialState == ActiveRoute.DETAIL && targetState == ActiveRoute.UNIT_LIST) ->
                                 fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
-                            targetState == ActiveRoute.DETAIL ->
-                                (scaleIn(
-                                    initialScale = 0.88f,
-                                    animationSpec = spring(dampingRatio = 0.86f, stiffness = Spring.StiffnessMediumLow)
-                                ) + fadeIn(tween(180))) togetherWith fadeOut(tween(140))
-                            initialState == ActiveRoute.DETAIL ->
-                                fadeIn(tween(160)) togetherWith
-                                    (scaleOut(
-                                        targetScale = 0.88f,
-                                        animationSpec = spring(dampingRatio = 0.90f, stiffness = Spring.StiffnessMedium)
-                                    ) + fadeOut(tween(150)))
+                            targetState == ActiveRoute.DETAIL || initialState == ActiveRoute.DETAIL ->
+                                fadeIn(tween(180)) togetherWith fadeOut(tween(160))
                             targetState == ActiveRoute.SAVED ->
                                 (slideInHorizontally(initialOffsetX = { it / 2 }) + fadeIn()) togetherWith
                                     fadeOut(tween(140))
@@ -225,13 +252,11 @@ private fun BailianApp(
                                     onBack = viewModel::closeUnitList,
                                     onOpenUnit = { unit -> viewModel.openLessonDetail(unit) },
                                     onLockedUnitClick = { _, prev ->
-                                        coroutineScope.launch {
-                                            val prevLabel = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
-                                            snackbarHostState.showSnackbar(
-                                                message = "请先完成 $prevLabel 后解锁本单元",
-                                                duration = SnackbarDuration.Short
-                                            )
-                                        }
+                                        val prevLabel = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
+                                        topBanner = TopBannerState(
+                                            text = "请先完成 $prevLabel 后解锁本单元",
+                                            tone = ToastTone.ERROR
+                                        )
                                     }
                                 )
                             } else {
@@ -266,11 +291,13 @@ private fun BailianApp(
                                     onSaveNote = { note -> viewModel.saveNote(unit, note) },
                                     onSpeak = { text, slow, id ->
                                         val ok = ttsController.speak(text, slow, id)
-                                        if (!ok) showTtsSettingsSnackbar()
+                                        if (!ok) showTtsSettingsBanner()
                                     },
                                     onRecordQuizScore = { score, total ->
                                         viewModel.recordQuizResult(unit, score, total)
-                                    }
+                                    },
+                                    sharedTransitionScope = this@SharedTransitionLayout,
+                                    animatedVisibilityScope = this@AnimatedContent
                                 )
                             }
                         }
@@ -290,13 +317,12 @@ private fun BailianApp(
 
         if (state.showSettingsSheet) {
             SettingsSheet(
-                isSyncing = state.isSyncingCatalog,
                 aiConfig = state.aiConfig,
                 onImportLocalJson = {
                     viewModel.setSettingsSheetVisible(false)
                     launchCoursePicker()
                 },
-                onSyncCatalog = { viewModel.syncOnlineCatalog() },
+                onOpenCatalogPicker = viewModel::openCatalogSheet,
                 onOpenTemplate = {
                     viewModel.setSettingsSheetVisible(false)
                     viewModel.setImportSheetVisible(true, initialTab = 1)
@@ -311,12 +337,29 @@ private fun BailianApp(
                 },
                 onTestTts = {
                     val ok = ttsController.speak("Hello! Welcome to Bai Lian English.", false, "tts_test")
-                    if (!ok) showTtsSettingsSnackbar()
+                    if (!ok) showTtsSettingsBanner()
                 },
                 onOpenTtsSettings = {
                     EnglishTtsController.openTtsSettings(context)
                 },
                 onDismiss = { viewModel.setSettingsSheetVisible(false) }
+            )
+        }
+
+        if (state.showCatalogSheet) {
+            CatalogDownloadSheet(
+                entries = state.catalogEntries,
+                installedCourseIds = state.courses.map { it.entity.id }.toSet(),
+                selectedPaths = state.selectedCatalogPaths,
+                isLoading = state.isLoadingCatalog,
+                isDownloading = state.isDownloadingCatalog,
+                progressText = state.downloadProgressText,
+                errorMessage = state.catalogError,
+                onToggleSelect = viewModel::toggleCatalogSelection,
+                onToggleSelectAll = viewModel::toggleSelectAllCatalog,
+                onRefresh = viewModel::refreshCatalogEntries,
+                onDownloadSelected = viewModel::downloadSelectedCatalogCourses,
+                onDismiss = viewModel::closeCatalogSheet
             )
         }
 
@@ -335,7 +378,8 @@ private fun BailianApp(
             CourseLibrarySheet(
                 courses = state.courses,
                 activeCourseId = state.activeCourse?.entity?.id,
-                onSelectCourse = { id -> viewModel.openUnitList(id) },
+                // Switch course back to Home collection carousel (单元集), NOT directly into unit list
+                onSelectCourse = { id -> viewModel.selectCourse(id, openUnits = false) },
                 onDeleteCourse = viewModel::deleteCourse,
                 onRestoreBundled = viewModel::restoreBundledCourse,
                 onOpenImport = {
@@ -356,7 +400,7 @@ private fun BailianApp(
                 },
                 onCopyTemplate = {
                     copyToClipboard(context, "百练 JSON 模板", CourseTemplateAndSeed.TEMPLATE_JSON)
-                    viewModel.emitMessage(templateCopiedMsg)
+                    viewModel.emitMessage(templateCopiedMsg, ToastTone.SUCCESS)
                 },
                 onShareTemplate = {
                     shareText(context, "百练社区课程 JSON 模板", CourseTemplateAndSeed.TEMPLATE_JSON)
@@ -365,22 +409,83 @@ private fun BailianApp(
             )
         }
 
-        SnackbarHost(
-            hostState = snackbarHostState,
-            snackbar = { data ->
-                Snackbar(
-                    snackbarData = data,
-                    containerColor = Color(0xFF1E2631),
-                    contentColor = Color.White,
-                    actionColor = Color(0xFF7CC0FF),
-                    shape = RoundedCornerShape(14.dp)
-                )
-            },
+        // Top floating color-coded toast banner (Green = success, Red = error, Ink = info)
+        AnimatedVisibility(
+            visible = topBanner != null,
+            enter = slideInVertically(
+                initialOffsetY = { -it },
+                animationSpec = spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow)
+            ) + fadeIn(tween(160)),
+            exit = slideOutVertically(
+                targetOffsetY = { -it },
+                animationSpec = tween(180)
+            ) + fadeOut(tween(150)),
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 20.dp)
-        )
+                .align(Alignment.TopCenter)
+                .zIndex(100f)
+                .statusBarsPadding()
+                .padding(horizontal = 18.dp, vertical = 12.dp)
+        ) {
+            val banner = topBanner
+            if (banner != null) {
+                val bgColor = when (banner.tone) {
+                    ToastTone.SUCCESS -> SuccessGreen
+                    ToastTone.ERROR -> ErrorRed
+                    ToastTone.INFO -> InkPrimary
+                }
+                val icon = when (banner.tone) {
+                    ToastTone.SUCCESS -> Icons.Default.CheckCircle
+                    ToastTone.ERROR -> Icons.Default.ErrorOutline
+                    ToastTone.INFO -> Icons.Default.Info
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = bgColor,
+                    shadowElevation = 8.dp,
+                    modifier = Modifier
+                        .widthIn(max = 460.dp)
+                        .clickable { topBanner = null }
+                        .testTag("top_toast_banner")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = banner.text,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        if (banner.actionLabel != null && banner.onAction != null) {
+                            Text(
+                                text = banner.actionLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.White,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier
+                                    .clickable {
+                                        val act = banner.onAction
+                                        topBanner = null
+                                        act()
+                                    }
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
