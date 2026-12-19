@@ -1,5 +1,6 @@
 package com.example.data
 
+import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -13,7 +14,10 @@ sealed class FetchResult {
     data class Error(val message: String) : FetchResult()
 }
 
-class CourseRepository(private val dao: CourseDao) {
+class CourseRepository(
+    private val dao: CourseDao,
+    private val appContext: Context
+) {
 
     private val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(12, TimeUnit.SECONDS)
@@ -43,9 +47,11 @@ class CourseRepository(private val dao: CourseDao) {
 
     suspend fun ensureSeeded() {
         withContext(Dispatchers.IO) {
-            if (dao.getCourseCount() == 0) {
+            val bundled = CourseTemplateAndSeed.bundledCourse(appContext)
+            val existing = dao.getCourseById(bundled.id)
+            if (dao.getCourseCount() == 0 || existing == null || existing.version != bundled.version) {
                 importCourseJson(
-                    courseJson = CourseTemplateAndSeed.bundledCourse(),
+                    courseJson = bundled,
                     source = CourseSource.BUNDLED,
                     sourceUrl = null
                 )
@@ -188,7 +194,7 @@ class CourseRepository(private val dao: CourseDao) {
     suspend fun restoreBundledCourse() {
         withContext(Dispatchers.IO) {
             importCourseJson(
-                courseJson = CourseTemplateAndSeed.bundledCourse(),
+                courseJson = CourseTemplateAndSeed.bundledCourse(appContext),
                 source = CourseSource.BUNDLED,
                 sourceUrl = null
             )

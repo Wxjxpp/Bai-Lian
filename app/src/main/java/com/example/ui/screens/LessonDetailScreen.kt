@@ -21,6 +21,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +41,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -85,12 +88,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -968,40 +979,69 @@ private fun QuizStepView(
                 }
             }
 
-            Text(
-                text = quiz.prompt,
-                style = MaterialTheme.typography.headlineSmall,
-                lineHeight = 30.sp,
-                color = InkPrimary,
-                modifier = Modifier.padding(vertical = 4.dp)
-            )
+            val (instructionLine, sentenceLine) = remember(quiz.prompt) {
+                splitPromptIntoTwoLines(quiz.prompt)
+            }
 
             if (quiz.type == "fill") {
-                OutlinedTextField(
+                Text(
+                    text = instructionLine,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = InkSecondary,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 2.dp)
+                )
+
+                InlineFillBlankCard(
+                    quizId = quiz.id,
+                    sentenceTemplate = sentenceLine ?: "___",
                     value = fillText,
+                    answer = quiz.answer,
+                    accent = accent,
+                    isChecked = isChecked,
+                    isCorrect = isCorrectNow,
+                    ttsState = ttsState,
                     onValueChange = onFillChange,
-                    placeholder = { Text("输入英文单词或短语") },
-                    singleLine = true,
-                    enabled = !isChecked,
-                    shape = RoundedCornerShape(18.dp),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(
-                        onDone = { if (canCheck && !isChecked) onCheck() }
-                    ),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = accent,
-                        unfocusedBorderColor = HairlineDivider,
-                        focusedContainerColor = CardWhite,
-                        unfocusedContainerColor = CardWhite,
-                        disabledContainerColor = if (isCorrectNow) SuccessGreenSoft else ErrorRedSoft,
-                        disabledBorderColor = if (isCorrectNow) SuccessGreen else ErrorRed,
-                        disabledTextColor = InkPrimary
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("quiz_fill_input")
+                    onDone = { if (canCheck && !isChecked) onCheck() },
+                    onSpeak = onSpeak
                 )
             } else {
+                if (sentenceLine != null) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = instructionLine,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = InkSecondary,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.padding(horizontal = 2.dp)
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(22.dp),
+                            color = CardWhite,
+                            shadowElevation = 2.dp,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = sentenceLine,
+                                style = MaterialTheme.typography.headlineSmall.copy(
+                                    fontFamily = EditorialSerifFamily,
+                                    fontSize = 23.sp,
+                                    lineHeight = 34.sp
+                                ),
+                                color = InkPrimary,
+                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)
+                            )
+                        }
+                    }
+                } else {
+                    Text(
+                        text = quiz.prompt,
+                        style = MaterialTheme.typography.headlineSmall,
+                        lineHeight = 30.sp,
+                        color = InkPrimary,
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    )
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     quiz.options.forEachIndexed { idx, option ->
                         val picked = selectedOption == option
@@ -1573,6 +1613,252 @@ private fun TtsPillButton(
                 text = label,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (active) Color.White else accent
+            )
+        }
+    }
+}
+
+private fun splitPromptIntoTwoLines(prompt: String): Pair<String, String?> {
+    val trimmed = prompt.trim()
+    val cnIdx = trimmed.indexOf('：')
+    if (cnIdx > 0 && cnIdx < trimmed.lastIndex) {
+        val left = trimmed.substring(0, cnIdx).trim()
+        val right = trimmed.substring(cnIdx + 1).trim()
+        if (right.isNotEmpty() && (right.contains("___") || right.any { it in 'a'..'z' || it in 'A'..'Z' })) {
+            return left to right
+        }
+    }
+    val enIdx = trimmed.indexOf(':')
+    if (enIdx > 0 && enIdx < trimmed.lastIndex) {
+        val left = trimmed.substring(0, enIdx).trim()
+        val right = trimmed.substring(enIdx + 1).trim()
+        if (right.isNotEmpty() && right.contains("___")) {
+            return left to right
+        }
+    }
+    return trimmed to null
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun InlineFillBlankCard(
+    quizId: String,
+    sentenceTemplate: String,
+    value: String,
+    answer: String,
+    accent: Color,
+    isChecked: Boolean,
+    isCorrect: Boolean,
+    ttsState: TtsUiState,
+    onValueChange: (String) -> Unit,
+    onDone: () -> Unit,
+    onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit
+) {
+    val focusRequester = remember(quizId) { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+    var isFocused by remember(quizId) { mutableStateOf(false) }
+
+    val blankIdx = sentenceTemplate.indexOf("___")
+    val beforeRaw = if (blankIdx >= 0) sentenceTemplate.substring(0, blankIdx) else sentenceTemplate
+    val afterRaw = if (blankIdx >= 0) sentenceTemplate.substring(blankIdx + 3) else ""
+
+    // Keep immediate trailing punctuation glued closely to the blank underline
+    val punctMatch = Regex("^([,.;:!?]+)(.*)$").find(afterRaw)
+    val attachedPunct = punctMatch?.groupValues?.get(1).orEmpty()
+    val afterWordsRaw = if (punctMatch != null) punctMatch.groupValues[2] else afterRaw
+
+    val beforeTokens = remember(beforeRaw) {
+        beforeRaw.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    }
+    val afterTokens = remember(afterWordsRaw) {
+        afterWordsRaw.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    }
+
+    val blankWidth = remember(value, answer) {
+        val charCount = maxOf(value.length, answer.trim().length, 3)
+        (charCount * 14 + 28).coerceIn(72, 224).dp
+    }
+
+    val underlineColor = when {
+        isChecked && isCorrect -> SuccessGreen
+        isChecked && !isCorrect -> ErrorRed
+        isFocused -> accent
+        else -> InkTertiary
+    }
+    val textColor = when {
+        isChecked && isCorrect -> SuccessGreen
+        isChecked && !isCorrect -> ErrorRed
+        else -> accent
+    }
+    val chipBg = when {
+        isChecked && isCorrect -> SuccessGreenSoft.copy(alpha = 0.7f)
+        isChecked && !isCorrect -> ErrorRedSoft.copy(alpha = 0.7f)
+        isFocused -> accent.copy(alpha = 0.08f)
+        else -> Color.Transparent
+    }
+
+    val completedSentence = remember(sentenceTemplate, answer) {
+        if (sentenceTemplate.contains("___")) {
+            sentenceTemplate.replace("___", answer.trim())
+        } else {
+            answer.trim()
+        }
+    }
+    val speakId = "quiz_fill_ans_$quizId"
+    val isSpeaking = ttsState.activeUtteranceId == speakId
+
+    val sentenceTextStyle = TextStyle(
+        fontFamily = EditorialSerifFamily,
+        fontSize = 24.sp,
+        lineHeight = 36.sp,
+        color = InkPrimary,
+        fontWeight = FontWeight.Normal
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = CardWhite,
+            shadowElevation = if (isFocused && !isChecked) 5.dp else 2.dp,
+            border = BorderStroke(
+                width = if (isFocused && !isChecked) 1.5.dp else 1.dp,
+                color = when {
+                    isChecked && isCorrect -> SuccessGreen.copy(alpha = 0.55f)
+                    isChecked && !isCorrect -> ErrorRed.copy(alpha = 0.55f)
+                    isFocused -> accent.copy(alpha = 0.65f)
+                    else -> HairlineDivider
+                }
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(enabled = !isChecked) {
+                    focusRequester.requestFocus()
+                    keyboardController?.show()
+                }
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 22.dp, vertical = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    beforeTokens.forEach { token ->
+                        Text(
+                            text = token,
+                            style = sentenceTextStyle,
+                            modifier = Modifier.align(Alignment.CenterVertically)
+                        )
+                    }
+
+                    // Keep blank underline glued with immediate punctuation (e.g., "___," or "___?")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.align(Alignment.CenterVertically)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .width(blankWidth)
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
+                                .background(chipBg)
+                                .drawBehind {
+                                    val strokePx = (if (isFocused || isChecked) 2.5.dp else 2.dp).toPx()
+                                    val y = size.height - 6.dp.toPx()
+                                    drawLine(
+                                        color = underlineColor,
+                                        start = Offset(0f, y),
+                                        end = Offset(size.width, y),
+                                        strokeWidth = strokePx
+                                    )
+                                }
+                                .padding(horizontal = 6.dp, vertical = 4.dp)
+                        ) {
+                            BasicTextField(
+                                value = value,
+                                onValueChange = onValueChange,
+                                enabled = !isChecked,
+                                singleLine = true,
+                                cursorBrush = SolidColor(accent),
+                                textStyle = sentenceTextStyle.copy(
+                                    color = textColor,
+                                    fontWeight = FontWeight.SemiBold,
+                                    textAlign = TextAlign.Center
+                                ),
+                                keyboardOptions = KeyboardOptions(
+                                    imeAction = ImeAction.Done,
+                                    capitalization = KeyboardCapitalization.None
+                                ),
+                                keyboardActions = KeyboardActions(onDone = { onDone() }),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusRequester(focusRequester)
+                                    .onFocusChanged { isFocused = it.isFocused }
+                                    .testTag("quiz_fill_input")
+                            )
+                        }
+                        if (attachedPunct.isNotEmpty()) {
+                            Text(
+                                text = attachedPunct,
+                                style = sentenceTextStyle
+                            )
+                        }
+                    }
+
+                    afterTokens.forEach { token ->
+                        Text(
+                            text = token,
+                            style = sentenceTextStyle,
+                            modifier = Modifier.align(Alignment.CenterVertically)
+                        )
+                    }
+                }
+
+                AnimatedVisibility(visible = isChecked) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        if (!isCorrect) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = SuccessGreenSoft
+                            ) {
+                                Text(
+                                    text = "填入：${answer.trim()}",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = SuccessGreen,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
+                        } else {
+                            Spacer(modifier = Modifier.width(1.dp))
+                        }
+
+                        TtsPillButton(
+                            label = if (isSpeaking) "停止" else "听整句",
+                            icon = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            active = isSpeaking,
+                            accent = accent,
+                            onClick = { onSpeak(completedSentence, false, speakId) },
+                            testTag = "speak_fill_completed_$quizId"
+                        )
+                    }
+                }
+            }
+        }
+
+        AnimatedVisibility(visible = !isChecked && value.isEmpty()) {
+            Text(
+                text = "点击横线位置即可直接输入",
+                style = MaterialTheme.typography.labelMedium,
+                color = InkTertiary,
+                modifier = Modifier.padding(horizontal = 6.dp)
             )
         }
     }

@@ -7,6 +7,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +46,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -450,10 +454,15 @@ fun CourseDeckScreen(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
-                // Pagination dots reflecting locked / completed / current state
+                // Scrollable, clickable pagination dots reflecting locked / completed / current state
+                val dotScrollState = rememberScrollState()
+                val pagerScope = rememberCoroutineScope()
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .horizontalScroll(dotScrollState)
+                        .padding(horizontal = 20.dp)
                 ) {
                     units.forEachIndexed { index, unit ->
                         val isCurrent = index == pagerState.currentPage
@@ -465,12 +474,22 @@ fun CourseDeckScreen(
                             else -> InkTertiary.copy(alpha = 0.25f)
                         }
                         Box(
+                            contentAlignment = Alignment.Center,
                             modifier = Modifier
-                                .height(6.dp)
-                                .width(if (isCurrent) 22.dp else 6.dp)
                                 .clip(CircleShape)
-                                .background(dotColor)
-                        )
+                                .clickable {
+                                    pagerScope.launch { pagerState.animateScrollToPage(index) }
+                                }
+                                .padding(vertical = 8.dp, horizontal = 2.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .height(6.dp)
+                                    .width(if (isCurrent) 22.dp else 6.dp)
+                                    .clip(CircleShape)
+                                    .background(dotColor)
+                            )
+                        }
                     }
                 }
             }

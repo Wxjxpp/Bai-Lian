@@ -99,7 +99,7 @@ fun isUnitUnlocked(orderedUnits: List<UnitItem>, index: Int): Boolean {
 
 class BailianViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: CourseRepository =
-        CourseRepository(AppDatabase.getInstance(application).courseDao())
+        CourseRepository(AppDatabase.getInstance(application).courseDao(), application)
 
     private val _uiState = MutableStateFlow(BailianUiState())
     val uiState: StateFlow<BailianUiState> = _uiState.asStateFlow()
