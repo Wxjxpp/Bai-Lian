@@ -31,7 +31,7 @@ object CourseTemplateAndSeed {
   "title": "我的英文进阶课程",
   "subtitle": "一句话介绍这套社区课程",
   "author": "你的昵称",
-  "language": "en",
+  "language": "EN",
   "version": "1.0.0",
   "units": [
     {
@@ -95,10 +95,11 @@ object CourseTemplateAndSeed {
           "id": "q2",
           "type": "fill",
           "grammarId": "g_greet",
-          "prompt": "填入合适的问候词：___ are you today?",
-          "zh": "你今天过得怎么样？",
-          "answer": "How",
-          "explanation": "How are you today? 表示你今天怎么样？"
+          "prompt": "想表达“你好”，常用英文是：___!",
+          "zh": "你好！",
+          "answer": "Hello",
+          "acceptAnswers": ["Hi", "Hey"],
+          "explanation": "Hello / Hi / Hey 都可用于日常打招呼。"
         }
       ]
     }

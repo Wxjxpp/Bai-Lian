@@ -190,8 +190,15 @@ class CourseRepository(
                         val rawJson = baos.toByteArray().toString(Charsets.UTF_8)
                         when (val parsed = CourseJsonParser.parseAndValidate(rawJson)) {
                             is ParseCourseResult.Success -> {
-                                importCourseJson(parsed.course, CourseSource.LOCAL, null)
-                                imported.add(parsed.course)
+                                val folderLang = inferLanguageFolder(name)
+                                val course = if (folderLang != null) {
+                                    parsed.course.copy(language = folderLang)
+                                } else {
+                                    parsed.course
+                                }
+                                importCourseJson(course, CourseSource.LOCAL, null)
+                                cleanupLegacyMergedIds(course.id)
+                                imported.add(course)
                             }
                             is ParseCourseResult.Error -> {
                                 skipped++
@@ -270,19 +277,59 @@ class CourseRepository(
 
         var count = 0
         for (name in courseFiles) {
-            val cleanName = name.trim()
+            val cleanName = name.trim().replace('\\', '/')
             if (cleanName.isBlank()) continue
             val url = if (cleanName.startsWith("http")) cleanName else base + cleanName
             val raw = fetchRaw(url) ?: continue
             when (val parsed = CourseJsonParser.parseAndValidate(raw)) {
                 is ParseCourseResult.Success -> {
-                    importCourseJson(parsed.course, source, url)
+                    val folderLang = inferLanguageFolder(cleanName)
+                    val course = if (folderLang != null) {
+                        parsed.course.copy(language = folderLang)
+                    } else {
+                        parsed.course
+                    }
+                    importCourseJson(course, source, url)
+                    cleanupLegacyMergedIds(course.id)
                     count++
                 }
                 is ParseCourseResult.Error -> { }
             }
         }
         count
+    }
+
+    private fun inferLanguageFolder(path: String): String? {
+        val clean = path.replace('\\', '/').trimStart('/')
+        val segments = clean.split('/').filter { it.isNotBlank() }
+        if (segments.size < 2) return null
+        val parent = segments[segments.size - 2].trim()
+        return if (Regex("^[A-Za-z]{2,8}$").matches(parent)) parent.uppercase() else null
+    }
+
+    private suspend fun cleanupLegacyMergedIds(importedId: String) {
+        val obsolete = when (importedId) {
+            "pep-primary-english" -> LEGACY_PEP_IDS
+            "renai-junior-english" -> LEGACY_RENAI_IDS
+            else -> return
+        }
+        for (oldId in obsolete) {
+            if (dao.getCourseById(oldId) != null) {
+                dao.deleteCourseById(oldId)
+            }
+        }
+    }
+
+    private companion object {
+        val LEGACY_PEP_IDS = listOf(
+            "pep-g1a-2024", "pep-g1b-2024", "pep-g2a-2024", "pep-g2b-2024",
+            "pep-g3a-2024", "pep-g3b-2024", "pep-g4a-2024", "pep-g4b-2024",
+            "pep-g5a-2024", "pep-g5b-2024", "pep-g6a-2024", "pep-g6b-2024"
+        )
+        val LEGACY_RENAI_IDS = listOf(
+            "renai-g7a-2024", "renai-g7b-2024", "renai-g8a-2024",
+            "renai-g8b-2024", "renai-g9a-2024", "renai-g9b-2024"
+        )
     }
 
     private fun fetchRaw(url: String): String? = runCatching {
@@ -331,7 +378,7 @@ class CourseRepository(
                 title = courseJson.title.trim(),
                 subtitle = courseJson.subtitle.trim(),
                 author = courseJson.author.ifBlank { "社区作者" }.trim(),
-                language = courseJson.language.ifBlank { "en" }.trim(),
+                language = courseJson.language.ifBlank { "EN" }.trim().uppercase(),
                 version = courseJson.version.ifBlank { "1.0.0" }.trim(),
                 sourceType = source.name,
                 sourceUrl = sourceUrl,

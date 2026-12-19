@@ -11,7 +11,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -21,6 +23,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,7 +45,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,12 +53,14 @@ import com.example.data.CourseTemplateAndSeed
 import com.example.tts.EnglishTtsController
 import com.example.ui.ActiveRoute
 import com.example.ui.BailianViewModel
+import com.example.ui.components.AiSettingsSheet
 import com.example.ui.components.CourseLibrarySheet
 import com.example.ui.components.ImportAndTemplateSheet
 import com.example.ui.components.SettingsSheet
 import com.example.ui.screens.CourseDeckScreen
 import com.example.ui.screens.LessonDetailScreen
 import com.example.ui.screens.SavedAndNotesScreen
+import com.example.ui.screens.UnitListScreen
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.BailianTheme
 import com.example.ui.theme.PaperBackground
@@ -83,6 +87,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun BailianApp(
     viewModel: BailianViewModel = viewModel()
@@ -163,88 +168,130 @@ private fun BailianApp(
                 modifier = Modifier.align(Alignment.Center)
             )
         } else {
-            CourseDeckScreen(
-                activeCourse = state.activeCourse,
-                units = state.activeCourseUnits,
-                selectedUnitIndex = state.selectedUnitIndex,
-                savedCount = state.bookmarkedUnits.size + state.notedUnits.size,
-                onUnitIndexChanged = viewModel::selectUnitIndex,
-                onOpenCourseSheet = { viewModel.setCourseSheetVisible(true) },
-                onOpenSavedScreen = viewModel::openSavedAndNotes,
-                onOpenSettingsSheet = { viewModel.setSettingsSheetVisible(true) },
-                onOpenLessonDetail = { unit -> viewModel.openLessonDetail(unit) },
-                onLockedUnitClick = { _, prev ->
-                    coroutineScope.launch {
-                        val prevLabel = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
-                        val res = snackbarHostState.showSnackbar(
-                            message = "请先完成 $prevLabel 后解锁本单元",
-                            actionLabel = "前往",
-                            duration = SnackbarDuration.Short
-                        )
-                        if (res == SnackbarResult.ActionPerformed) {
-                            viewModel.jumpToNextUncompletedUnit()
+            SharedTransitionLayout {
+                AnimatedContent(
+                    targetState = state.route,
+                    transitionSpec = {
+                        when {
+                            (initialState == ActiveRoute.DECK && targetState == ActiveRoute.UNIT_LIST) ||
+                                (initialState == ActiveRoute.UNIT_LIST && targetState == ActiveRoute.DECK) ->
+                                fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
+                            targetState == ActiveRoute.DETAIL ->
+                                (scaleIn(
+                                    initialScale = 0.88f,
+                                    animationSpec = spring(dampingRatio = 0.86f, stiffness = Spring.StiffnessMediumLow)
+                                ) + fadeIn(tween(180))) togetherWith fadeOut(tween(140))
+                            initialState == ActiveRoute.DETAIL ->
+                                fadeIn(tween(160)) togetherWith
+                                    (scaleOut(
+                                        targetScale = 0.88f,
+                                        animationSpec = spring(dampingRatio = 0.90f, stiffness = Spring.StiffnessMedium)
+                                    ) + fadeOut(tween(150)))
+                            targetState == ActiveRoute.SAVED ->
+                                (slideInHorizontally(initialOffsetX = { it / 2 }) + fadeIn()) togetherWith
+                                    fadeOut(tween(140))
+                            else ->
+                                fadeIn(tween(160)) togetherWith
+                                    (slideOutHorizontally(targetOffsetX = { it / 2 }) + fadeOut())
+                        }
+                    },
+                    label = "root_navigation_transition"
+                ) { targetRoute ->
+                    when (targetRoute) {
+                        ActiveRoute.DECK -> {
+                            CourseDeckScreen(
+                                courses = state.courses,
+                                allUnits = state.allUnits,
+                                selectedCourseId = state.selectedCourseId,
+                                savedCount = state.bookmarkedUnits.size + state.notedUnits.size,
+                                sharedTransitionScope = this@SharedTransitionLayout,
+                                animatedVisibilityScope = this@AnimatedContent,
+                                onCollectionSelected = viewModel::selectCollectionIdOnly,
+                                onOpenCourseSheet = { viewModel.setCourseSheetVisible(true) },
+                                onOpenSavedScreen = viewModel::openSavedAndNotes,
+                                onOpenSettingsSheet = { viewModel.setSettingsSheetVisible(true) },
+                                onEnterCollection = { course -> viewModel.openUnitList(course.entity.id) }
+                            )
+                        }
+
+                        ActiveRoute.UNIT_LIST -> {
+                            val activeCourse = state.activeCourse
+                            if (activeCourse != null) {
+                                UnitListScreen(
+                                    course = activeCourse,
+                                    units = state.activeCourseUnits,
+                                    sharedTransitionScope = this@SharedTransitionLayout,
+                                    animatedVisibilityScope = this@AnimatedContent,
+                                    onBack = viewModel::closeUnitList,
+                                    onOpenUnit = { unit -> viewModel.openLessonDetail(unit) },
+                                    onLockedUnitClick = { _, prev ->
+                                        coroutineScope.launch {
+                                            val prevLabel = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
+                                            snackbarHostState.showSnackbar(
+                                                message = "请先完成 $prevLabel 后解锁本单元",
+                                                duration = SnackbarDuration.Short
+                                            )
+                                        }
+                                    }
+                                )
+                            } else {
+                                CourseDeckScreen(
+                                    courses = state.courses,
+                                    allUnits = state.allUnits,
+                                    selectedCourseId = state.selectedCourseId,
+                                    savedCount = state.bookmarkedUnits.size + state.notedUnits.size,
+                                    sharedTransitionScope = this@SharedTransitionLayout,
+                                    animatedVisibilityScope = this@AnimatedContent,
+                                    onCollectionSelected = viewModel::selectCollectionIdOnly,
+                                    onOpenCourseSheet = { viewModel.setCourseSheetVisible(true) },
+                                    onOpenSavedScreen = viewModel::openSavedAndNotes,
+                                    onOpenSettingsSheet = { viewModel.setSettingsSheetVisible(true) },
+                                    onEnterCollection = { course -> viewModel.openUnitList(course.entity.id) }
+                                )
+                            }
+                        }
+
+                        ActiveRoute.DETAIL -> {
+                            state.expandedUnit?.let { unit ->
+                                LessonDetailScreen(
+                                    unit = unit,
+                                    isReviewMode = state.isReviewMode,
+                                    ttsState = ttsState,
+                                    aiConfig = state.aiConfig,
+                                    aiJudgeClient = viewModel.openAiJudgeClient,
+                                    onBack = viewModel::closeLessonDetail,
+                                    onToggleBookmark = { viewModel.toggleUnitBookmarked(unit) },
+                                    onToggleComplete = { viewModel.toggleUnitCompleted(unit) },
+                                    onMarkCompleted = { viewModel.markUnitCompleted(unit) },
+                                    onSaveNote = { note -> viewModel.saveNote(unit, note) },
+                                    onSpeak = { text, slow, id ->
+                                        val ok = ttsController.speak(text, slow, id)
+                                        if (!ok) showTtsSettingsSnackbar()
+                                    },
+                                    onRecordQuizScore = { score, total ->
+                                        viewModel.recordQuizResult(unit, score, total)
+                                    }
+                                )
+                            }
+                        }
+
+                        ActiveRoute.SAVED -> {
+                            SavedAndNotesScreen(
+                                bookmarkedUnits = state.bookmarkedUnits,
+                                notedUnits = state.notedUnits,
+                                onBack = viewModel::navigateBackToDeck,
+                                onOpenUnit = { unit -> viewModel.openLessonDetail(unit) }
+                            )
                         }
                     }
                 }
-            )
-
-            AnimatedVisibility(
-                visible = state.route == ActiveRoute.DETAIL && state.expandedUnit != null,
-                enter = scaleIn(
-                    initialScale = 0.62f,
-                    transformOrigin = TransformOrigin(0.5f, 0.40f),
-                    animationSpec = spring(
-                        dampingRatio = 0.84f,
-                        stiffness = Spring.StiffnessMediumLow
-                    )
-                ) + fadeIn(animationSpec = tween(180)),
-                exit = scaleOut(
-                    targetScale = 0.62f,
-                    transformOrigin = TransformOrigin(0.5f, 0.40f),
-                    animationSpec = spring(
-                        dampingRatio = 0.90f,
-                        stiffness = Spring.StiffnessMedium
-                    )
-                ) + fadeOut(animationSpec = tween(160))
-            ) {
-                state.expandedUnit?.let { unit ->
-                    LessonDetailScreen(
-                        unit = unit,
-                        isReviewMode = state.isReviewMode,
-                        ttsState = ttsState,
-                        onBack = viewModel::closeLessonDetail,
-                        onToggleBookmark = { viewModel.toggleUnitBookmarked(unit) },
-                        onToggleComplete = { viewModel.toggleUnitCompleted(unit) },
-                        onMarkCompleted = { viewModel.markUnitCompleted(unit) },
-                        onSaveNote = { note -> viewModel.saveNote(unit, note) },
-                        onSpeak = { text, slow, id ->
-                            val ok = ttsController.speak(text, slow, id)
-                            if (!ok) showTtsSettingsSnackbar()
-                        },
-                        onRecordQuizScore = { score, total ->
-                            viewModel.recordQuizResult(unit, score, total)
-                        }
-                    )
-                }
-            }
-
-            AnimatedVisibility(
-                visible = state.route == ActiveRoute.SAVED,
-                enter = slideInHorizontally(initialOffsetX = { it / 2 }) + fadeIn(),
-                exit = slideOutHorizontally(targetOffsetX = { it / 2 }) + fadeOut()
-            ) {
-                SavedAndNotesScreen(
-                    bookmarkedUnits = state.bookmarkedUnits,
-                    notedUnits = state.notedUnits,
-                    onBack = viewModel::navigateBackToDeck,
-                    onOpenUnit = { unit -> viewModel.openLessonDetail(unit) }
-                )
             }
         }
 
         if (state.showSettingsSheet) {
             SettingsSheet(
                 isSyncing = state.isSyncingCatalog,
+                aiConfig = state.aiConfig,
                 onImportLocalJson = {
                     viewModel.setSettingsSheetVisible(false)
                     launchCoursePicker()
@@ -258,6 +305,10 @@ private fun BailianApp(
                     viewModel.setSettingsSheetVisible(false)
                     viewModel.setCourseSheetVisible(true)
                 },
+                onOpenAiSettings = {
+                    viewModel.setSettingsSheetVisible(false)
+                    viewModel.setAiSettingsSheetVisible(true)
+                },
                 onTestTts = {
                     val ok = ttsController.speak("Hello! Welcome to Bai Lian English.", false, "tts_test")
                     if (!ok) showTtsSettingsSnackbar()
@@ -269,11 +320,22 @@ private fun BailianApp(
             )
         }
 
+        if (state.showAiSettingsSheet) {
+            AiSettingsSheet(
+                initialConfig = state.aiConfig,
+                isTesting = state.isTestingAi,
+                testFeedback = state.aiTestFeedback,
+                onSave = viewModel::saveAiConfig,
+                onTestConnection = viewModel::testAiConnection,
+                onDismiss = { viewModel.setAiSettingsSheetVisible(false) }
+            )
+        }
+
         if (state.showCourseSheet) {
             CourseLibrarySheet(
                 courses = state.courses,
                 activeCourseId = state.activeCourse?.entity?.id,
-                onSelectCourse = viewModel::selectCourse,
+                onSelectCourse = { id -> viewModel.openUnitList(id) },
                 onDeleteCourse = viewModel::deleteCourse,
                 onRestoreBundled = viewModel::restoreBundledCourse,
                 onOpenImport = {

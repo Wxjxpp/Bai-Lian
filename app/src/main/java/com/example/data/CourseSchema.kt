@@ -67,6 +67,7 @@ data class QuizJson(
     val prompt: String = "",
     val options: List<String> = emptyList(),
     val answer: String = "",
+    val acceptAnswers: List<String> = emptyList(),
     val explanation: String = "",
     val grammarId: String? = null,
     val zh: String? = null

@@ -4,6 +4,10 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ai.AiJudgeConfig
+import com.example.ai.AiJudgeResult
+import com.example.ai.AiJudgeSettingsStore
+import com.example.ai.OpenAiJudgeClient
 import com.example.data.AppDatabase
 import com.example.data.CourseJson
 import com.example.data.CourseOverview
@@ -11,7 +15,6 @@ import com.example.data.CourseRepository
 import com.example.data.CourseSource
 import com.example.data.CourseSubscription
 import com.example.data.CourseTemplateAndSeed
-import com.example.data.FetchResult
 import com.example.data.LocalImportResult
 import com.example.data.ParseCourseResult
 import com.example.data.UnitItem
@@ -38,6 +41,7 @@ sealed interface ImportPreviewState {
 
 enum class ActiveRoute {
     DECK,
+    UNIT_LIST,
     DETAIL,
     SAVED
 }
@@ -49,16 +53,21 @@ data class BailianUiState(
     val selectedCourseId: String? = null,
     val selectedUnitIndex: Int = 0,
     val route: ActiveRoute = ActiveRoute.DECK,
+    val previousRouteBeforeDetail: ActiveRoute = ActiveRoute.UNIT_LIST,
     val expandedUnitKey: String? = null, // "$courseId::$unitId"
     val isReviewMode: Boolean = false,
     val showCourseSheet: Boolean = false,
     val showSettingsSheet: Boolean = false,
+    val showAiSettingsSheet: Boolean = false,
     val showImportSheet: Boolean = false,
     val isSyncingCatalog: Boolean = false,
     val importTabIndex: Int = 0, // 0=导入, 1=模板
     val urlInput: String = "",
     val urlImportState: ImportPreviewState = ImportPreviewState.Idle,
-    val localImportError: String? = null
+    val localImportError: String? = null,
+    val aiConfig: AiJudgeConfig = AiJudgeConfig(),
+    val isTestingAi: Boolean = false,
+    val aiTestFeedback: Pair<Boolean, String>? = null
 ) {
     val activeCourse: CourseOverview?
         get() = courses.firstOrNull { it.entity.id == selectedCourseId } ?: courses.firstOrNull()
@@ -102,8 +111,10 @@ fun isUnitUnlocked(orderedUnits: List<UnitItem>, index: Int): Boolean {
 class BailianViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: CourseRepository =
         CourseRepository(AppDatabase.getInstance(application).courseDao(), application)
+    private val aiStore: AiJudgeSettingsStore = AiJudgeSettingsStore(application)
+    val openAiJudgeClient: OpenAiJudgeClient = OpenAiJudgeClient()
 
-    private val _uiState = MutableStateFlow(BailianUiState())
+    private val _uiState = MutableStateFlow(BailianUiState(aiConfig = aiStore.load()))
     val uiState: StateFlow<BailianUiState> = _uiState.asStateFlow()
 
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
@@ -170,7 +181,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun selectCourse(courseId: String) {
+    fun selectCourse(courseId: String, openUnits: Boolean = false) {
         _uiState.update { state ->
             val units = state.allUnits.filter { it.courseId == courseId }.sortedBy { it.orderIndex }
             val startIdx = units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
@@ -179,9 +190,27 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                 selectedCourseId = courseId,
                 selectedUnitIndex = startIdx,
                 showCourseSheet = false,
-                route = ActiveRoute.DECK
+                route = if (openUnits) ActiveRoute.UNIT_LIST else ActiveRoute.DECK
             )
         }
+    }
+
+    fun selectCollectionIdOnly(courseId: String) {
+        _uiState.update { state ->
+            if (state.selectedCourseId == courseId) return@update state
+            val units = state.allUnits.filter { it.courseId == courseId }.sortedBy { it.orderIndex }
+            val startIdx = units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
+                ?: (units.size - 1).coerceAtLeast(0)
+            state.copy(selectedCourseId = courseId, selectedUnitIndex = startIdx)
+        }
+    }
+
+    fun openUnitList(courseId: String) {
+        selectCourse(courseId, openUnits = true)
+    }
+
+    fun closeUnitList() {
+        _uiState.update { it.copy(route = ActiveRoute.DECK) }
     }
 
     /**
@@ -203,11 +232,13 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
 
         val reviewMode = forceReview || unit.isCompleted
         _uiState.update {
+            val prevRoute = if (it.route == ActiveRoute.SAVED) ActiveRoute.SAVED else ActiveRoute.UNIT_LIST
             it.copy(
                 selectedCourseId = unit.courseId,
                 selectedUnitIndex = idx,
                 expandedUnitKey = "${unit.courseId}::${unit.id}",
                 isReviewMode = reviewMode,
+                previousRouteBeforeDetail = prevRoute,
                 route = ActiveRoute.DETAIL
             )
         }
@@ -217,7 +248,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { state ->
             val nextIdx = state.nextRecommendedUnitIndex
             state.copy(
-                route = ActiveRoute.DECK,
+                route = state.previousRouteBeforeDetail,
                 selectedUnitIndex = nextIdx
             )
         }
@@ -237,6 +268,46 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
 
     fun setSettingsSheetVisible(visible: Boolean) {
         _uiState.update { it.copy(showSettingsSheet = visible) }
+    }
+
+    fun setAiSettingsSheetVisible(visible: Boolean) {
+        _uiState.update {
+            it.copy(
+                showAiSettingsSheet = visible,
+                aiTestFeedback = if (!visible) null else it.aiTestFeedback
+            )
+        }
+    }
+
+    fun saveAiConfig(config: AiJudgeConfig) {
+        aiStore.save(config)
+        _uiState.update {
+            it.copy(
+                aiConfig = config,
+                showAiSettingsSheet = false,
+                aiTestFeedback = null
+            )
+        }
+        _messages.tryEmit(
+            when {
+                config.isConfigured -> "已保存并启用 AI 语义判题（${config.model}）"
+                config.enabled -> "已保存，但请补全 Base URL / API Key / 模型名"
+                else -> "已关闭 AI 语义判题"
+            }
+        )
+    }
+
+    fun testAiConnection(config: AiJudgeConfig) {
+        if (_uiState.value.isTestingAi) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isTestingAi = true, aiTestFeedback = null) }
+            val result = openAiJudgeClient.testConnection(config)
+            val feedback = when (result) {
+                is AiJudgeResult.Verdict -> true to result.reason
+                is AiJudgeResult.Error -> false to result.message
+            }
+            _uiState.update { it.copy(isTestingAi = false, aiTestFeedback = feedback) }
+        }
     }
 
     fun setImportSheetVisible(visible: Boolean, initialTab: Int = 0) {

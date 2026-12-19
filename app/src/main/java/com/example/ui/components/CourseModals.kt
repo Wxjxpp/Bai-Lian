@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
@@ -35,6 +36,8 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SettingsVoice
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -46,7 +49,11 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabRowDefaults
@@ -54,6 +61,10 @@ import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,9 +73,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ai.AiJudgeConfig
 import com.example.data.CourseOverview
 import com.example.data.CourseSource
 import com.example.data.CourseTemplateAndSeed
@@ -84,10 +98,12 @@ import com.example.ui.theme.SuccessGreen
 @Composable
 fun SettingsSheet(
     isSyncing: Boolean,
+    aiConfig: AiJudgeConfig,
     onImportLocalJson: () -> Unit,
     onSyncCatalog: () -> Unit,
     onOpenTemplate: () -> Unit,
     onOpenCourseLibrary: () -> Unit,
+    onOpenAiSettings: () -> Unit,
     onTestTts: () -> Unit,
     onOpenTtsSettings: () -> Unit,
     onDismiss: () -> Unit
@@ -178,6 +194,33 @@ fun SettingsSheet(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
+                text = "智能判题（可选）",
+                style = MaterialTheme.typography.labelSmall,
+                color = InkTertiary,
+                modifier = Modifier.padding(horizontal = 4.dp)
+            )
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = CardSubtleSurface,
+                border = BorderStroke(1.dp, HairlineDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                SettingsRowItem(
+                    icon = Icons.Default.AutoAwesome,
+                    title = "AI 语义判题（OpenAI 格式）",
+                    subtitle = when {
+                        aiConfig.isConfigured -> "已启用 · ${aiConfig.model}"
+                        aiConfig.enabled -> "已开启，待完善 Base URL / Key"
+                        else -> "关闭 · 可自定义 Base URL、API Key 与模型"
+                    },
+                    onClick = onOpenAiSettings,
+                    testTag = "settings_ai_judge"
+                )
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
                 text = "语音朗读 (TTS)",
                 style = MaterialTheme.typography.labelSmall,
                 color = InkTertiary,
@@ -205,6 +248,206 @@ fun SettingsSheet(
                         onClick = onOpenTtsSettings,
                         testTag = "settings_system_tts"
                     )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AiSettingsSheet(
+    initialConfig: AiJudgeConfig,
+    isTesting: Boolean,
+    testFeedback: Pair<Boolean, String>?,
+    onSave: (AiJudgeConfig) -> Unit,
+    onTestConnection: (AiJudgeConfig) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var enabled by remember(initialConfig) { mutableStateOf(initialConfig.enabled) }
+    var baseUrl by remember(initialConfig) { mutableStateOf(initialConfig.baseUrl) }
+    var apiKey by remember(initialConfig) { mutableStateOf(initialConfig.apiKey) }
+    var model by remember(initialConfig) { mutableStateOf(initialConfig.model) }
+    var showKey by remember { mutableStateOf(false) }
+
+    val draft = AiJudgeConfig(
+        enabled = enabled,
+        baseUrl = baseUrl.trim(),
+        apiKey = apiKey.trim(),
+        model = model.trim()
+    )
+
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = CardWhite,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = "AI 语义判题设置",
+                style = MaterialTheme.typography.titleLarge
+            )
+            Text(
+                text = "兼容任意 OpenAI Chat Completions 格式接口。当填空或翻译与标准答案（最多 3 个）不完全一致时，可选择调用 AI 进行宽容语义判定（忽略标点）。密钥仅保存在本机。",
+                style = MaterialTheme.typography.bodySmall,
+                color = InkSecondary
+            )
+
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = CardSubtleSurface,
+                border = BorderStroke(1.dp, HairlineDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "启用 AI 辅助判题",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = InkPrimary
+                        )
+                        Text(
+                            text = "关闭时仅使用本地同义词与拼写容错",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = InkSecondary
+                        )
+                    }
+                    Switch(
+                        checked = enabled,
+                        onCheckedChange = { enabled = it },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color.White,
+                            checkedTrackColor = ActionBlue
+                        ),
+                        modifier = Modifier.testTag("ai_enable_switch")
+                    )
+                }
+            }
+
+            OutlinedTextField(
+                value = baseUrl,
+                onValueChange = { baseUrl = it },
+                label = { Text("Base URL") },
+                placeholder = { Text("https://api.openai.com/v1") },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = ActionBlue,
+                    unfocusedBorderColor = HairlineDivider
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("ai_base_url_input")
+            )
+
+            OutlinedTextField(
+                value = apiKey,
+                onValueChange = { apiKey = it },
+                label = { Text("API Key") },
+                placeholder = { Text("sk-...") },
+                singleLine = true,
+                visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { showKey = !showKey }) {
+                        Icon(
+                            imageVector = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                            contentDescription = if (showKey) "隐藏密钥" else "显示密钥",
+                            tint = InkSecondary
+                        )
+                    }
+                },
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = ActionBlue,
+                    unfocusedBorderColor = HairlineDivider
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("ai_api_key_input")
+            )
+
+            OutlinedTextField(
+                value = model,
+                onValueChange = { model = it },
+                label = { Text("Model Name") },
+                placeholder = { Text("gpt-4o-mini / deepseek-chat / qwen-plus") },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = ActionBlue,
+                    unfocusedBorderColor = HairlineDivider
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("ai_model_input")
+            )
+
+            if (testFeedback != null) {
+                val (ok, msg) = testFeedback
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (ok) Color(0xFFE6F8F2) else ErrorRedSoft,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (ok) SuccessGreen else ErrorRed,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedButton(
+                    onClick = { onTestConnection(draft) },
+                    enabled = !isTesting,
+                    shape = RoundedCornerShape(50),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("ai_test_connection_button")
+                ) {
+                    if (isTesting) {
+                        CircularProgressIndicator(
+                            color = ActionBlue,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    } else {
+                        Text("测试连接")
+                    }
+                }
+                Button(
+                    onClick = { onSave(draft) },
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("ai_save_settings_button")
+                ) {
+                    Text("保存设置", color = Color.White, fontWeight = FontWeight.Bold)
                 }
             }
         }

@@ -1,14 +1,15 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,20 +27,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
-import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,7 +48,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -70,13 +69,10 @@ import androidx.compose.ui.zIndex
 import com.example.R
 import com.example.data.CourseOverview
 import com.example.data.UnitItem
-import com.example.ui.components.AnnotatedSentenceText
-import com.example.ui.components.BookmarkRibbon
-import com.example.ui.isUnitUnlocked
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.ActionBlueSoft
-import com.example.ui.theme.BookmarkGold
 import com.example.ui.theme.CardWhite
+import com.example.ui.theme.EditorialSerifFamily
 import com.example.ui.theme.HairlineDivider
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -86,20 +82,23 @@ import com.example.ui.theme.PaperBackgroundTint
 import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.parseAccentColor
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun CourseDeckScreen(
-    activeCourse: CourseOverview?,
-    units: List<UnitItem>,
-    selectedUnitIndex: Int,
+    courses: List<CourseOverview>,
+    allUnits: List<UnitItem>,
+    selectedCourseId: String?,
     savedCount: Int,
-    onUnitIndexChanged: (Int) -> Unit,
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope,
+    onCollectionSelected: (String) -> Unit,
     onOpenCourseSheet: () -> Unit,
     onOpenSavedScreen: () -> Unit,
     onOpenSettingsSheet: () -> Unit,
-    onOpenLessonDetail: (UnitItem) -> Unit,
-    onLockedUnitClick: (UnitItem, UnitItem?) -> Unit,
+    onEnterCollection: (CourseOverview) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -117,7 +116,7 @@ fun CourseDeckScreen(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Honest, purposeful top bar: Library | Course Pill | Bookmarks | Settings
+            // Clean top bar: Library | Brand title pill | Bookmarks | Settings
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -140,53 +139,34 @@ fun CourseDeckScreen(
 
                 Spacer(modifier = Modifier.width(10.dp))
 
-                val activeUnit = units.getOrNull(selectedUnitIndex)
                 Surface(
                     onClick = onOpenCourseSheet,
                     shape = RoundedCornerShape(28.dp),
                     color = CardWhite,
                     shadowElevation = 4.dp,
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .testTag("course_switcher_pill")
+                    modifier = Modifier.testTag("course_switcher_pill")
                 ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = activeCourse?.entity?.title ?: "百练课程库",
-                            style = MaterialTheme.typography.labelLarge,
+                            text = "百练",
+                            style = MaterialTheme.typography.titleMedium,
                             color = InkPrimary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            fontWeight = FontWeight.ExtraBold
                         )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            val pageLabel = if (units.isNotEmpty()) {
-                                "第 ${selectedUnitIndex + 1}/${units.size} 页"
-                            } else {
-                                "暂无单元"
-                            }
-                            Text(
-                                text = activeUnit?.let { "$pageLabel · ${it.badgeTop}${it.badgeBottom}" }
-                                    ?: pageLabel,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = InkSecondary,
-                                maxLines = 1
-                            )
-                            Spacer(modifier = Modifier.width(2.dp))
-                            Icon(
-                                imageVector = Icons.Default.KeyboardArrowDown,
-                                contentDescription = stringResource(R.string.cd_switch_course),
-                                tint = InkSecondary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
+                        Text(
+                            text = "· ${courses.size} 个单元集",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = InkSecondary
+                        )
                     }
                 }
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                // Saved & Notes bookmark icon
                 Box {
                     FloatingCircleButton(
                         onClick = onOpenSavedScreen,
@@ -214,7 +194,6 @@ fun CourseDeckScreen(
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Unified Settings button (houses local import, catalog sync, JSON template, TTS settings)
                 FloatingCircleButton(
                     onClick = onOpenSettingsSheet,
                     contentDescription = "设置",
@@ -229,229 +208,184 @@ fun CourseDeckScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(0.6f))
+            Spacer(modifier = Modifier.weight(0.55f))
 
-            if (units.isEmpty()) {
+            if (courses.isEmpty()) {
                 EmptyDeckPlaceholder(
                     onOpenSettings = onOpenSettingsSheet,
                     modifier = Modifier.padding(horizontal = 28.dp)
                 )
             } else {
-                val safeInitial = selectedUnitIndex.coerceIn(0, units.lastIndex)
+                val initialIndex = remember(courses, selectedCourseId) {
+                    courses.indexOfFirst { it.entity.id == selectedCourseId }.takeIf { it >= 0 } ?: 0
+                }
                 val pagerState = rememberPagerState(
-                    initialPage = safeInitial,
-                    pageCount = { units.size }
+                    initialPage = initialIndex,
+                    pageCount = { courses.size }
                 )
 
-                LaunchedEffect(units.firstOrNull()?.courseId, selectedUnitIndex) {
-                    val target = selectedUnitIndex.coerceIn(0, (units.size - 1).coerceAtLeast(0))
-                    if (pagerState.currentPage != target && !pagerState.isScrollInProgress) {
+                LaunchedEffect(selectedCourseId, courses.size) {
+                    val target = courses.indexOfFirst { it.entity.id == selectedCourseId }
+                    if (target >= 0 && target != pagerState.currentPage && !pagerState.isScrollInProgress) {
                         pagerState.scrollToPage(target)
                     }
                 }
 
-                LaunchedEffect(pagerState) {
+                LaunchedEffect(pagerState, courses) {
                     snapshotFlow { pagerState.settledPage }
                         .distinctUntilChanged()
                         .collect { page ->
-                            onUnitIndexChanged(page)
+                            courses.getOrNull(page)?.let { onCollectionSelected(it.entity.id) }
                         }
                 }
 
+                val unitsByCourse = remember(allUnits) {
+                    allUnits.groupBy { it.courseId }
+                        .mapValues { (_, list) -> list.sortedBy { it.orderIndex } }
+                }
+
+                // Dominant center collection card with noticeably smaller side cards
                 HorizontalPager(
                     state = pagerState,
-                    contentPadding = PaddingValues(horizontal = 66.dp),
-                    pageSpacing = (-12).dp,
+                    contentPadding = PaddingValues(horizontal = 44.dp),
+                    pageSpacing = (-8).dp,
                     beyondViewportPageCount = 2,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .widthIn(max = 620.dp)
-                        .height(352.dp)
-                        .testTag("unit_card_pager")
+                        .widthIn(max = 680.dp)
+                        .height(388.dp)
+                        .testTag("collection_card_pager")
                 ) { page ->
-                    val unit = units[page]
-                    val unlocked = isUnitUnlocked(units, page)
-                    val prevUnit = units.getOrNull(page - 1)
+                    val course = courses[page]
+                    val courseUnits = unitsByCourse[course.entity.id].orEmpty()
+                    val accent = remember(course.entity.id, courseUnits.firstOrNull()?.accentHex) {
+                        collectionAccent(course, courseUnits)
+                    }
                     val pageOffset = ((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction)
                     val absOffset = pageOffset.absoluteValue.coerceIn(0f, 1.5f)
-                    val rotation = (-pageOffset * 8.5f).coerceIn(-13f, 13f)
-                    val scale = lerp(1f, 0.88f, absOffset.coerceIn(0f, 1f))
-                    val verticalDrop = lerp(0f, 26f, absOffset.coerceIn(0f, 1f))
-                    val contentAlpha = lerp(1f, 0.35f, absOffset.coerceIn(0f, 1f))
+                    val rotation = (-pageOffset * 6.5f).coerceIn(-11f, 11f)
+                    // Make center card unmistakably dominant compared to left/right flanking cards
+                    val scale = lerp(1.0f, 0.74f, absOffset.coerceIn(0f, 1f))
+                    val verticalDrop = lerp(0f, 34f, absOffset.coerceIn(0f, 1f))
+                    val contentAlpha = lerp(1f, 0.42f, absOffset.coerceIn(0f, 1f))
+                    val isCenterPage = page == pagerState.currentPage
 
                     val pagerScope = rememberCoroutineScope()
-                    UnitDeckCard(
-                        unit = unit,
-                        unlocked = unlocked,
-                        contentAlpha = contentAlpha,
-                        onCardClick = if (pagerState.currentPage != page) {
-                            { pagerScope.launch { pagerState.animateScrollToPage(page) } }
-                        } else {
-                            null // Action reserved exclusively for the bottom capsule button
-                        },
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .zIndex(if (absOffset < 0.5f) 2f else 1f)
-                            .graphicsLayer {
-                                rotationZ = rotation
-                                scaleX = scale
-                                scaleY = scale
-                                translationY = verticalDrop * density
-                                transformOrigin = TransformOrigin(0.5f, 0.82f)
-                            }
-                            .padding(vertical = 12.dp)
-                    )
+                    with(sharedTransitionScope) {
+                        CollectionDeckCard(
+                            course = course,
+                            units = courseUnits,
+                            accent = accent,
+                            contentAlpha = contentAlpha,
+                            isCenter = isCenterPage,
+                            onSideCardClick = if (!isCenterPage) {
+                                { pagerScope.launch { pagerState.animateScrollToPage(page) } }
+                            } else {
+                                null // Bottom capsule button exclusively opens the collection
+                            },
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .zIndex(if (absOffset < 0.5f) 3f else 1f)
+                                .graphicsLayer {
+                                    rotationZ = rotation
+                                    scaleX = scale
+                                    scaleY = scale
+                                    translationY = verticalDrop * density
+                                    transformOrigin = TransformOrigin(0.5f, 0.65f)
+                                }
+                                .padding(vertical = 8.dp)
+                                .let { base ->
+                                    if (isCenterPage) {
+                                        base.sharedBounds(
+                                            sharedContentState = rememberSharedContentState(
+                                                key = "collection_card_${course.entity.id}"
+                                            ),
+                                            animatedVisibilityScope = animatedVisibilityScope,
+                                            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds
+                                        )
+                                    } else {
+                                        base
+                                    }
+                                }
+                        )
+                    }
                 }
 
-                Spacer(modifier = Modifier.height(26.dp))
+                Spacer(modifier = Modifier.height(22.dp))
 
-                val currentIdx = pagerState.currentPage.coerceIn(0, units.lastIndex)
-                val activeUnit = units[currentIdx]
-                val activeUnlocked = isUnitUnlocked(units, currentIdx)
-                val prevUnit = units.getOrNull(currentIdx - 1)
-                val activeAccent = remember(activeUnit.accentHex) { parseAccentColor(activeUnit.accentHex) }
+                val currentIdx = pagerState.currentPage.coerceIn(0, courses.lastIndex)
+                val activeCourse = courses[currentIdx]
+                val activeUnits = unitsByCourse[activeCourse.entity.id].orEmpty()
+                val activeAccent = remember(activeCourse.entity.id, activeUnits.firstOrNull()?.accentHex) {
+                    collectionAccent(activeCourse, activeUnits)
+                }
 
                 AnimatedContent(
-                    targetState = Triple(activeUnit, activeUnlocked, prevUnit?.badgeBottom),
+                    targetState = activeCourse,
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
-                    label = "unit_title_transition"
-                ) { (unit, unlocked, prevBadge) ->
+                    label = "collection_title_transition"
+                ) { item ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.padding(horizontal = 24.dp)
                     ) {
                         Text(
-                            text = unit.title,
+                            text = item.entity.title,
                             style = MaterialTheme.typography.headlineSmall,
-                            color = if (unlocked) InkPrimary else InkSecondary,
-                            textAlign = TextAlign.Center
+                            color = InkPrimary,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Spacer(modifier = Modifier.height(6.dp))
-                        when {
-                            !unlocked -> StatusPill(
-                                text = "完成 U${prevBadge ?: currentIdx} 后解锁",
-                                color = InkSecondary,
-                                icon = Icons.Default.Lock
-                            )
-                            unit.isCompleted -> StatusPill(
-                                text = "已完成 · 点击可无注释复习",
-                                color = SuccessGreen,
-                                icon = Icons.Default.CheckCircle
-                            )
-                            else -> Text(
-                                text = unit.summary.ifBlank { "点击下方按钮开始学习" },
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = InkSecondary,
-                                textAlign = TextAlign.Center,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                        Text(
+                            text = item.entity.subtitle.ifBlank {
+                                "共 ${item.totalUnits} 个单元 · 已完成 ${item.completedUnits} 个"
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = InkSecondary,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(22.dp))
 
-                // Sleek editorial capsule primary CTA replacing the oversized blue checkmark
-                when {
-                    !activeUnlocked -> {
-                        Surface(
-                            onClick = { onLockedUnitClick(activeUnit, prevUnit) },
-                            shape = RoundedCornerShape(50),
-                            color = Color(0xFFE5EAF0),
-                            border = BorderStroke(1.dp, HairlineDivider),
-                            modifier = Modifier
-                                .height(54.dp)
-                                .testTag("confirm_expand_button")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 28.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Lock,
-                                    contentDescription = "未解锁",
-                                    tint = InkSecondary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Text(
-                                    text = "完成 ${prevUnit?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"} 解锁",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = InkSecondary,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                            }
-                        }
-                    }
-
-                    activeUnit.isCompleted -> {
-                        Surface(
-                            onClick = { onOpenLessonDetail(activeUnit) },
-                            shape = RoundedCornerShape(50),
-                            color = CardWhite,
-                            shadowElevation = 4.dp,
-                            border = BorderStroke(1.5.dp, activeAccent),
-                            modifier = Modifier
-                                .height(54.dp)
-                                .testTag("confirm_expand_button")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 32.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Replay,
-                                    contentDescription = "复习本单元",
-                                    tint = activeAccent,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Text(
-                                    text = "复习本单元",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = activeAccent,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                        }
-                    }
-
-                    else -> {
-                        Surface(
-                            onClick = { onOpenLessonDetail(activeUnit) },
-                            shape = RoundedCornerShape(50),
-                            color = activeAccent,
-                            shadowElevation = 8.dp,
-                            modifier = Modifier
-                                .height(54.dp)
-                                .testTag("confirm_expand_button")
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 36.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = "开始学习",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = Color.White,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = stringResource(R.string.cd_open_lesson),
-                                    tint = Color.White,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
-                        }
+                // Primary capsule CTA exclusively opens the selected collection's flat unit list
+                Surface(
+                    onClick = { onEnterCollection(activeCourse) },
+                    shape = RoundedCornerShape(50),
+                    color = activeAccent,
+                    shadowElevation = 8.dp,
+                    modifier = Modifier
+                        .height(56.dp)
+                        .testTag("enter_collection_button")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 40.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = "进入单元集",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = "进入单元集",
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(18.dp))
 
-                // Scrollable, clickable pagination dots reflecting locked / completed / current state
                 val dotScrollState = rememberScrollState()
                 val pagerScope = rememberCoroutineScope()
                 Row(
@@ -461,15 +395,10 @@ fun CourseDeckScreen(
                         .horizontalScroll(dotScrollState)
                         .padding(horizontal = 20.dp)
                 ) {
-                    units.forEachIndexed { index, unit ->
+                    courses.forEachIndexed { index, item ->
                         val isCurrent = index == pagerState.currentPage
-                        val unlocked = isUnitUnlocked(units, index)
-                        val dotColor = when {
-                            isCurrent -> if (unlocked) parseAccentColor(unit.accentHex) else InkSecondary
-                            unit.isCompleted -> SuccessGreen.copy(alpha = 0.75f)
-                            unlocked -> ActionBlue.copy(alpha = 0.35f)
-                            else -> InkTertiary.copy(alpha = 0.25f)
-                        }
+                        val itemAccent = collectionAccent(item, unitsByCourse[item.entity.id].orEmpty())
+                        val dotColor = if (isCurrent) itemAccent else InkTertiary.copy(alpha = 0.30f)
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
@@ -481,8 +410,8 @@ fun CourseDeckScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .height(6.dp)
-                                    .width(if (isCurrent) 22.dp else 6.dp)
+                                    .height(7.dp)
+                                    .width(if (isCurrent) 24.dp else 7.dp)
                                     .clip(CircleShape)
                                     .background(dotColor)
                             )
@@ -491,158 +420,182 @@ fun CourseDeckScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.weight(0.95f))
         }
     }
 }
 
+private fun collectionAccent(course: CourseOverview, units: List<UnitItem>): Color {
+    return when {
+        course.entity.id == "pep-primary-english" -> Color(0xFF00897B)
+        course.entity.id == "renai-junior-english" -> Color(0xFF2563EB)
+        course.entity.language.equals("RU", ignoreCase = true) -> Color(0xFF7C3AED)
+        course.entity.language.equals("HK", ignoreCase = true) -> Color(0xFFD97706)
+        units.isNotEmpty() -> parseAccentColor(units.first().accentHex)
+        else -> ActionBlue
+    }
+}
+
 @Composable
-private fun UnitDeckCard(
-    unit: UnitItem,
-    unlocked: Boolean,
+private fun CollectionDeckCard(
+    course: CourseOverview,
+    units: List<UnitItem>,
+    accent: Color,
     contentAlpha: Float,
-    onCardClick: (() -> Unit)?,
+    isCenter: Boolean,
+    onSideCardClick: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    val rawAccent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
-    val displayAccent = if (unlocked) rawAccent else Color(0xFF94A3B8)
-    val firstSentence = unit.sentences.firstOrNull()
+    val totalUnits = course.totalUnits
+    val completedUnits = course.completedUnits
+    val progress = if (totalUnits > 0) completedUnits.toFloat() / totalUnits.toFloat() else 0f
+    val totalQuizzes = remember(units) { units.sumOf { it.quizzes.size } }
+    val previewSentence = units.firstOrNull { it.sentences.isNotEmpty() }?.sentences?.firstOrNull()?.en.orEmpty()
+    val langCode = course.entity.language.ifBlank { "EN" }.uppercase()
+    val langLabel = when (langCode) {
+        "EN" -> "EN · 英语"
+        "RU" -> "RU · 俄语"
+        "HK" -> "HK · 粤语"
+        "JA", "JP" -> "$langCode · 日语"
+        "KO", "KR" -> "$langCode · 韩语"
+        "FR" -> "FR · 法语"
+        "DE" -> "DE · 德语"
+        "ES" -> "ES · 西语"
+        else -> langCode
+    }
 
     Surface(
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(28.dp),
         color = CardWhite,
         modifier = modifier
             .shadow(
-                elevation = if (unlocked) 16.dp else 8.dp,
-                shape = RoundedCornerShape(24.dp),
-                ambientColor = Color(0x220F172A),
-                spotColor = Color(0x260F172A)
+                elevation = if (isCenter) 22.dp else 8.dp,
+                shape = RoundedCornerShape(28.dp),
+                ambientColor = Color(0x280F172A),
+                spotColor = Color(0x2E0F172A)
             )
-            .clip(RoundedCornerShape(24.dp))
-            .then(if (onCardClick != null) Modifier.clickable(onClick = onCardClick) else Modifier)
+            .clip(RoundedCornerShape(28.dp))
+            .then(if (onSideCardClick != null) Modifier.clickable(onClick = onSideCardClick) else Modifier)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            BookmarkRibbon(
-                topText = unit.badgeTop,
-                bottomText = unit.badgeBottom,
-                accentColor = displayAccent,
-                modifier = Modifier.align(Alignment.TopEnd)
+            // Subtle top accent wash for visual identity
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(132.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(accent.copy(alpha = 0.16f), Color.Transparent)
+                        )
+                    )
             )
 
-            // Main editorial sentence preview (slightly dimmed when locked, still previewable!)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 24.dp, end = 24.dp, top = 74.dp, bottom = 24.dp)
-                    .alpha(if (unlocked) contentAlpha else contentAlpha * 0.52f),
-                verticalArrangement = Arrangement.Center
-            ) {
-                if (firstSentence != null && firstSentence.segments.isNotEmpty()) {
-                    AnnotatedSentenceText(
-                        segments = firstSentence.segments,
-                        accentColor = displayAccent,
-                        fontSize = 24.sp,
-                        lineHeight = 35.sp,
-                        interactive = false
-                    )
-                } else {
-                    Text(
-                        text = unit.summary.ifBlank { unit.title },
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = InkPrimary
-                    )
-                }
-            }
-
-            // Bottom status strip inside card
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(start = 20.dp, bottom = 16.dp)
+                    .padding(horizontal = 24.dp, vertical = 22.dp)
                     .alpha(contentAlpha),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.SpaceBetween
             ) {
-                when {
-                    !unlocked -> {
-                        Row(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(50))
-                                .background(Color(0xFFF1F5F9))
-                                .padding(horizontal = 10.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Lock,
-                                contentDescription = "已锁定",
-                                tint = InkSecondary,
-                                modifier = Modifier.size(13.dp)
-                            )
-                            Text(
-                                text = "未解锁",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = InkSecondary,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
+                // Top language folder badge + unit count pill
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(accent.copy(alpha = 0.16f))
+                            .padding(horizontal = 12.dp, vertical = 5.dp)
+                    ) {
+                        Text(
+                            text = langLabel,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = accent,
+                            fontWeight = FontWeight.ExtraBold
+                        )
                     }
-                    else -> {
-                        if (unit.isBookmarked) {
-                            Icon(
-                                imageVector = Icons.Default.Bookmark,
-                                contentDescription = "已收藏",
-                                tint = BookmarkGold,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                        if (unit.isCompleted) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = "已打卡",
-                                tint = SuccessGreen,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        } else {
-                            Text(
-                                text = "${unit.grammarPoints.size} 语法 · ${unit.quizzes.size} 题",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = InkTertiary
-                            )
-                        }
+                    if (completedUnits >= totalUnits && totalUnits > 0) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = "已全部完成",
+                            tint = SuccessGreen,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.MenuBook,
+                            contentDescription = null,
+                            tint = accent.copy(alpha = 0.7f),
+                            modifier = Modifier.size(22.dp)
+                        )
                     }
+                }
+
+                // Dominant middle collection title & sample line
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = course.entity.title,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontSize = 25.sp,
+                        lineHeight = 33.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = InkPrimary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (previewSentence.isNotBlank()) {
+                        Text(
+                            text = "“$previewSentence”",
+                            fontFamily = EditorialSerifFamily,
+                            fontSize = 16.sp,
+                            lineHeight = 23.sp,
+                            color = InkSecondary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                // Bottom progress & stats strip
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "$totalUnits 个单元 · $totalQuizzes 道题",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = InkSecondary,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = "$completedUnits/$totalUnits",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (progress >= 1f) SuccessGreen else accent,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        color = if (progress >= 1f) SuccessGreen else accent,
+                        trackColor = HairlineDivider,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(50))
+                    )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun StatusPill(
-    text: String,
-    color: Color,
-    icon: androidx.compose.ui.graphics.vector.ImageVector
-) {
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(color.copy(alpha = 0.12f))
-            .padding(horizontal = 12.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = color,
-            modifier = Modifier.size(14.dp)
-        )
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
-            color = color,
-            fontWeight = FontWeight.SemiBold
-        )
     }
 }
 
@@ -677,11 +630,11 @@ private fun EmptyDeckPlaceholder(
                 )
             }
             Text(
-                text = "还没有课程卡片",
+                text = "还没有单元集",
                 style = MaterialTheme.typography.titleLarge
             )
             Text(
-                text = "前往设置中导入本地 JSON 课程或同步在线课程库。",
+                text = "前往设置中导入本地 JSON / ZIP 课程或同步在线课程库。",
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )

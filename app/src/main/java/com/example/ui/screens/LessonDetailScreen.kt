@@ -62,6 +62,7 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -84,6 +85,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,23 +100,35 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.ai.AiJudgeConfig
+import com.example.ai.AiJudgeResult
+import com.example.ai.OpenAiJudgeClient
 import com.example.data.GrammarPointJson
 import com.example.data.PhraseJson
 import com.example.data.QuizJson
 import com.example.data.SentenceJson
 import com.example.data.UnitItem
+import com.example.quiz.AnswerEvaluator
+import com.example.quiz.EvaluationResult
 import com.example.tts.TtsUiState
 import com.example.ui.components.AnnotatedSentenceText
 import com.example.ui.theme.ActionBlue
+import com.example.ui.theme.ActionBlueSoft
 import com.example.ui.theme.BookmarkGold
 import com.example.ui.theme.BookmarkGoldSoft
 import com.example.ui.theme.CardSubtleSurface
@@ -131,6 +145,7 @@ import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.SuccessGreenSoft
 import com.example.ui.theme.parseAccentColor
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private sealed interface LessonPhase {
     data class Study(val sentenceIndex: Int) : LessonPhase
@@ -148,7 +163,11 @@ private sealed interface QuizFeedbackState {
     data class Checked(
         val isCorrect: Boolean,
         val answer: String,
-        val explanation: String
+        val explanation: String,
+        val typoIndices: Set<Int> = emptySet(),
+        val missingCount: Int = 0,
+        val aiNote: String? = null,
+        val usedAi: Boolean = false
     ) : QuizFeedbackState
 }
 
@@ -158,6 +177,8 @@ fun LessonDetailScreen(
     unit: UnitItem,
     isReviewMode: Boolean,
     ttsState: TtsUiState,
+    aiConfig: AiJudgeConfig,
+    aiJudgeClient: OpenAiJudgeClient,
     onBack: () -> Unit,
     onToggleBookmark: () -> Unit,
     onToggleComplete: () -> Unit,
@@ -169,6 +190,7 @@ fun LessonDetailScreen(
 ) {
     val accent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
     val keyboardController = LocalSoftwareKeyboardController.current
+    val coroutineScope = rememberCoroutineScope()
 
     // Note draft debounced to Room
     var noteDraft by remember(unit.courseId, unit.id) { mutableStateOf(unit.userNote) }
@@ -179,14 +201,9 @@ fun LessonDetailScreen(
         }
     }
 
-    val safeBack: () -> Unit = {
-        if (noteDraft != unit.userNote) onSaveNote(noteDraft)
-        onBack()
-    }
-    BackHandler(onBack = safeBack)
-
     var showNotesSheet by remember { mutableStateOf(false) }
     var showPhrasesSheet by remember { mutableStateOf(false) }
+    var showExitConfirmSheet by remember { mutableStateOf(false) }
 
     // Sequential lesson state machine
     val totalSentences = if (isReviewMode) 0 else unit.sentences.size
@@ -211,13 +228,13 @@ fun LessonDetailScreen(
     var selectedOption by remember { mutableStateOf<String?>(null) }
     var fillText by remember { mutableStateOf("") }
     var feedbackState by remember { mutableStateOf<QuizFeedbackState>(QuizFeedbackState.Unchecked) }
-    var showGrammarHint by remember { mutableStateOf(false) }
+    var isAiJudging by remember { mutableStateOf(false) }
 
     fun resetQuestionInput() {
         selectedOption = null
         fillText = ""
         feedbackState = QuizFeedbackState.Unchecked
-        showGrammarHint = false
+        isAiJudging = false
     }
 
     fun restartLesson() {
@@ -242,6 +259,30 @@ fun LessonDetailScreen(
         retryQueue.isNotEmpty() -> LessonPhase.RetryIntro(retryQueue.size)
         else -> LessonPhase.Summary
     }
+
+    val hasUnsavedLearningProgress = phase !is LessonPhase.Summary && (
+        studyCursor > 0 ||
+            masteredCount > 0 ||
+            attemptedFirstRoundIds.isNotEmpty() ||
+            fillText.isNotBlank() ||
+            selectedOption != null
+        )
+
+    val performExit: () -> Unit = {
+        if (noteDraft != unit.userNote) onSaveNote(noteDraft)
+        showExitConfirmSheet = false
+        onBack()
+    }
+
+    val requestBack: () -> Unit = {
+        if (hasUnsavedLearningProgress) {
+            keyboardController?.hide()
+            showExitConfirmSheet = true
+        } else {
+            performExit()
+        }
+    }
+    BackHandler(onBack = requestBack)
 
     LaunchedEffect(phase) {
         if (phase is LessonPhase.Summary && !scoreRecorded && totalQuizzes > 0) {
@@ -279,16 +320,16 @@ fun LessonDetailScreen(
                 .imePadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Minimal Top Bar with Progress Meter + Mode Indicator
+            // Ultra-clean top bar: Close | Progress bar | Phrases | Notes | Bookmark (all micro-labels removed)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-                    onClick = safeBack,
+                    onClick = requestBack,
                     modifier = Modifier.testTag("detail_back_button")
                 ) {
                     Icon(
@@ -298,85 +339,16 @@ fun LessonDetailScreen(
                     )
                 }
 
-                Column(
+                LinearProgressIndicator(
+                    progress = { animatedProgress },
+                    color = barColor,
+                    trackColor = HairlineDivider,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(horizontal = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    LinearProgressIndicator(
-                        progress = { animatedProgress },
-                        color = barColor,
-                        trackColor = HairlineDivider,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(10.dp)
-                            .clip(RoundedCornerShape(50))
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = "${unit.badgeTop}${unit.badgeBottom} · ${unit.title}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = InkSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false)
-                            )
-                            if (isReviewMode) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(6.dp))
-                                        .background(Color(0xFFEDE9FE))
-                                        .padding(horizontal = 6.dp, vertical = 1.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.VisibilityOff,
-                                        contentDescription = null,
-                                        tint = Color(0xFF6D28D9),
-                                        modifier = Modifier.size(11.dp)
-                                    )
-                                    Text(
-                                        text = "复习",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = Color(0xFF6D28D9),
-                                        fontWeight = FontWeight.Bold,
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
-                                }
-                            }
-                        }
-                        val counterText = when (phase) {
-                            is LessonPhase.Study -> "精讲 ${studyCursor + 1}/$totalSentences"
-                            is LessonPhase.Quiz -> if (inRetryRound) {
-                                "重练·剩 ${quizQueue.size + retryQueue.size}"
-                            } else {
-                                "${if (isReviewMode) "复习" else "测验"} ${masteredCount + 1}/$totalQuizzes"
-                            }
-                            is LessonPhase.RetryIntro -> "错题待重练"
-                            is LessonPhase.Summary -> "全部通关"
-                        }
-                        Text(
-                            text = counterText,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (inRetryRound && phase !is LessonPhase.Summary) Color(0xFFB45309) else barColor,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
-                }
+                        .padding(horizontal = 8.dp)
+                        .height(10.dp)
+                        .clip(RoundedCornerShape(50))
+                )
 
                 // Hide phrase lookup sheet in Review Mode (no hints allowed during review)
                 if (!isReviewMode && unit.phrases.isNotEmpty()) {
@@ -470,13 +442,6 @@ fun LessonDetailScreen(
 
                         is LessonPhase.Quiz -> {
                             val quiz = currentPhase.quiz
-                            val matchedGrammar = if (isReviewMode) {
-                                null // Review mode strictly disables word/grammar annotations!
-                            } else {
-                                remember(quiz, unit.grammarPoints) {
-                                    resolveGrammarForQuiz(quiz, unit.grammarPoints)
-                                }
-                            }
                             val canCheck = if (quiz.type == "fill") {
                                 fillText.isNotBlank()
                             } else {
@@ -485,19 +450,13 @@ fun LessonDetailScreen(
 
                             QuizStepView(
                                 quiz = quiz,
-                                isRetry = currentPhase.isRetry,
-                                isReviewMode = isReviewMode,
-                                matchedGrammar = matchedGrammar,
-                                showGrammarHint = showGrammarHint && !isReviewMode,
                                 selectedOption = selectedOption,
                                 fillText = fillText,
                                 feedbackState = feedbackState,
-                                canCheck = canCheck,
+                                isAiJudging = isAiJudging,
+                                canCheck = canCheck && !isAiJudging,
                                 accent = accent,
                                 ttsState = ttsState,
-                                onToggleGrammarHint = {
-                                    if (!isReviewMode) showGrammarHint = !showGrammarHint
-                                },
                                 onSelectOption = {
                                     if (feedbackState is QuizFeedbackState.Unchecked) selectedOption = it
                                 },
@@ -506,22 +465,104 @@ fun LessonDetailScreen(
                                 },
                                 onSpeak = onSpeak,
                                 onCheck = {
+                                    if (isAiJudging) return@QuizStepView
                                     keyboardController?.hide()
-                                    val userVal = if (quiz.type == "fill") {
-                                        fillText.trim()
-                                    } else {
-                                        selectedOption.orEmpty().trim()
+
+                                    fun recordResult(checked: QuizFeedbackState.Checked) {
+                                        feedbackState = checked
+                                        if (!inRetryRound && attemptedFirstRoundIds.add(quiz.id)) {
+                                            if (checked.isCorrect) firstRoundCorrectIds.add(quiz.id)
+                                        } else if (inRetryRound) {
+                                            totalRetryAttempts += 1
+                                        }
                                     }
-                                    val correct = userVal.equals(quiz.answer.trim(), ignoreCase = true)
-                                    feedbackState = QuizFeedbackState.Checked(
-                                        isCorrect = correct,
-                                        answer = quiz.answer,
-                                        explanation = quiz.explanation
-                                    )
-                                    if (!inRetryRound && attemptedFirstRoundIds.add(quiz.id)) {
-                                        if (correct) firstRoundCorrectIds.add(quiz.id)
-                                    } else if (inRetryRound) {
-                                        totalRetryAttempts += 1
+
+                                    if (quiz.type != "fill") {
+                                        val picked = selectedOption.orEmpty().trim()
+                                        val accepted = AnswerEvaluator.acceptedAnswers(quiz)
+                                        val correct = accepted.any {
+                                            AnswerEvaluator.normalizeAnswer(it) == AnswerEvaluator.normalizeAnswer(picked)
+                                        }
+                                        recordResult(
+                                            QuizFeedbackState.Checked(
+                                                isCorrect = correct,
+                                                answer = quiz.answer,
+                                                explanation = quiz.explanation
+                                            )
+                                        )
+                                        return@QuizStepView
+                                    }
+
+                                    when (val eval = AnswerEvaluator.evaluate(fillText, quiz)) {
+                                        is EvaluationResult.ExactMatch -> {
+                                            recordResult(
+                                                QuizFeedbackState.Checked(
+                                                    isCorrect = true,
+                                                    answer = eval.matchedAnswer,
+                                                    explanation = quiz.explanation
+                                                )
+                                            )
+                                        }
+                                        is EvaluationResult.AcceptedWithTypos -> {
+                                            val typoTip = buildString {
+                                                append("拼写有小瑕疵，已算答对（标蓝字母需留意")
+                                                if (eval.missingCount > 0) append("，另有 ${eval.missingCount} 个字母遗漏")
+                                                append("）")
+                                            }
+                                            recordResult(
+                                                QuizFeedbackState.Checked(
+                                                    isCorrect = true,
+                                                    answer = eval.matchedAnswer,
+                                                    explanation = quiz.explanation,
+                                                    typoIndices = eval.typoIndices,
+                                                    missingCount = eval.missingCount,
+                                                    aiNote = typoTip
+                                                )
+                                            )
+                                        }
+                                        is EvaluationResult.NeedsAiOrWrong -> {
+                                            if (aiConfig.isConfigured) {
+                                                isAiJudging = true
+                                                coroutineScope.launch {
+                                                    val verdict = aiJudgeClient.judgeAnswer(
+                                                        config = aiConfig,
+                                                        prompt = quiz.prompt,
+                                                        zhTranslation = quiz.zh,
+                                                        acceptedAnswers = eval.acceptedAnswers,
+                                                        userAnswer = fillText.trim()
+                                                    )
+                                                    isAiJudging = false
+                                                    when (verdict) {
+                                                        is AiJudgeResult.Verdict -> recordResult(
+                                                            QuizFeedbackState.Checked(
+                                                                isCorrect = verdict.isCorrect,
+                                                                answer = eval.acceptedAnswers.joinToString(" / "),
+                                                                explanation = quiz.explanation,
+                                                                aiNote = verdict.reason,
+                                                                usedAi = true
+                                                            )
+                                                        )
+                                                        is AiJudgeResult.Error -> recordResult(
+                                                            QuizFeedbackState.Checked(
+                                                                isCorrect = false,
+                                                                answer = eval.acceptedAnswers.joinToString(" / "),
+                                                                explanation = quiz.explanation,
+                                                                aiNote = verdict.message,
+                                                                usedAi = true
+                                                            )
+                                                        )
+                                                    }
+                                                }
+                                            } else {
+                                                recordResult(
+                                                    QuizFeedbackState.Checked(
+                                                        isCorrect = false,
+                                                        answer = eval.acceptedAnswers.joinToString(" / "),
+                                                        explanation = quiz.explanation
+                                                    )
+                                                )
+                                            }
+                                        }
                                     }
                                 },
                                 onNextAfterFeedback = {
@@ -566,7 +607,7 @@ fun LessonDetailScreen(
                                 retryAttempts = totalRetryAttempts,
                                 onCompleteAndBack = {
                                     onMarkCompleted()
-                                    safeBack()
+                                    performExit()
                                 },
                                 onRestart = { restartLesson() },
                                 onOpenNotes = { showNotesSheet = true }
@@ -661,6 +702,87 @@ fun LessonDetailScreen(
                             onSpeak = onSpeak
                         )
                     }
+                }
+            }
+        }
+    }
+
+    // Secondary exit confirmation BottomSheet when leaving mid-lesson
+    if (showExitConfirmSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showExitConfirmSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = CardWhite,
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = 26.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .background(BookmarkGoldSoft)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ErrorOutline,
+                        contentDescription = null,
+                        tint = BookmarkGold,
+                        modifier = Modifier.size(30.dp)
+                    )
+                }
+                Text(
+                    text = "确定要退出当前学习吗？",
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = InkPrimary,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = "本次答题进度将不会保留，学完后即可解锁下一单元。",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = InkSecondary,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Button(
+                    onClick = { showExitConfirmSheet = false },
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.buttonColors(containerColor = accent),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(54.dp)
+                        .testTag("exit_sheet_continue_button")
+                ) {
+                    Text(
+                        text = "继续学习",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+                OutlinedButton(
+                    onClick = performExit,
+                    shape = RoundedCornerShape(50),
+                    border = BorderStroke(1.2.dp, HairlineDivider),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .testTag("exit_sheet_confirm_leave_button")
+                ) {
+                    Text(
+                        text = "退出学习",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = InkSecondary
+                    )
                 }
             }
         }
@@ -861,17 +983,13 @@ private fun StudyStepView(
 @Composable
 private fun QuizStepView(
     quiz: QuizJson,
-    isRetry: Boolean,
-    isReviewMode: Boolean,
-    matchedGrammar: GrammarPointJson?,
-    showGrammarHint: Boolean,
     selectedOption: String?,
     fillText: String,
     feedbackState: QuizFeedbackState,
+    isAiJudging: Boolean,
     canCheck: Boolean,
     accent: Color,
     ttsState: TtsUiState,
-    onToggleGrammarHint: () -> Unit,
     onSelectOption: (String) -> Unit,
     onFillChange: (String) -> Unit,
     onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit,
@@ -887,115 +1005,24 @@ private fun QuizStepView(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = 18.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                if (isRetry) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = BookmarkGoldSoft
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Replay,
-                                contentDescription = null,
-                                tint = Color(0xFFB45309),
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "错题重练",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = Color(0xFFB45309),
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = accent.copy(alpha = 0.12f)
-                ) {
-                    Text(
-                        text = if (quiz.type == "fill") "填空题" else "单选题",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = accent,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.weight(1f))
-
-                // Learning mode shows grammar hint chip; Review mode strictly hides all annotations
-                if (!isReviewMode && matchedGrammar != null) {
-                    Surface(
-                        onClick = onToggleGrammarHint,
-                        shape = RoundedCornerShape(50),
-                        color = if (showGrammarHint) accent else CardWhite,
-                        border = BorderStroke(1.dp, if (showGrammarHint) accent else HairlineDivider),
-                        modifier = Modifier.testTag("quiz_grammar_hint_chip")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Lightbulb,
-                                contentDescription = null,
-                                tint = if (showGrammarHint) Color.White else accent,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "注释：${matchedGrammar.tag}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (showGrammarHint) Color.White else accent,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
-                } else if (isReviewMode) {
-                    Text(
-                        text = "无注释挑战",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = InkTertiary
-                    )
-                }
-            }
-
-            AnimatedVisibility(
-                visible = !isReviewMode && showGrammarHint && matchedGrammar != null,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                matchedGrammar?.let { gp ->
-                    GrammarDetailCard(
-                        grammar = gp,
-                        accent = accent,
-                        ttsState = ttsState,
-                        onSpeak = onSpeak
-                    )
-                }
-            }
-
             val (instructionLine, sentenceLine) = remember(quiz.prompt) {
                 splitPromptIntoTwoLines(quiz.prompt)
+            }
+            val boldInstruction = remember(instructionLine) {
+                formatPromptWithBoldQuotes(instructionLine)
             }
 
             if (quiz.type == "fill") {
                 Text(
-                    text = instructionLine,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = InkSecondary,
+                    text = boldInstruction,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontSize = 20.sp,
+                        lineHeight = 29.sp
+                    ),
+                    color = InkPrimary,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(horizontal = 2.dp)
                 )
@@ -1005,10 +1032,12 @@ private fun QuizStepView(
                     sentenceTemplate = sentenceLine ?: "___",
                     zhTranslation = quiz.zh,
                     value = fillText,
-                    answer = quiz.answer,
+                    answer = checkedSnapshot?.answer ?: quiz.answer,
                     accent = accent,
                     isChecked = isChecked,
                     isCorrect = isCorrectNow,
+                    typoIndices = checkedSnapshot?.typoIndices.orEmpty(),
+                    missingCount = checkedSnapshot?.missingCount ?: 0,
                     ttsState = ttsState,
                     onValueChange = onFillChange,
                     onDone = { if (canCheck && !isChecked) onCheck() },
@@ -1016,11 +1045,14 @@ private fun QuizStepView(
                 )
             } else {
                 if (sentenceLine != null) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            text = instructionLine,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = InkSecondary,
+                            text = boldInstruction,
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontSize = 20.sp,
+                                lineHeight = 29.sp
+                            ),
+                            color = InkPrimary,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 2.dp)
                         )
@@ -1044,17 +1076,24 @@ private fun QuizStepView(
                     }
                 } else {
                     Text(
-                        text = quiz.prompt,
-                        style = MaterialTheme.typography.headlineSmall,
-                        lineHeight = 30.sp,
+                        text = boldInstruction,
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            fontSize = 22.sp,
+                            lineHeight = 32.sp
+                        ),
                         color = InkPrimary,
                         modifier = Modifier.padding(vertical = 4.dp)
                     )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val acceptedNorms = remember(quiz) {
+                        AnswerEvaluator.acceptedAnswers(quiz)
+                            .map { AnswerEvaluator.normalizeAnswer(it) }
+                            .toSet()
+                    }
                     quiz.options.forEachIndexed { idx, option ->
                         val picked = selectedOption == option
-                        val isCorrectOption = option.equals(quiz.answer.trim(), ignoreCase = true)
+                        val isCorrectOption = AnswerEvaluator.normalizeAnswer(option) in acceptedNorms
                         val bg = when {
                             isChecked && isCorrectOption -> SuccessGreenSoft
                             isChecked && picked && !isCorrectNow -> ErrorRedSoft
@@ -1166,15 +1205,30 @@ private fun QuizStepView(
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(54.dp)
+                                    .height(56.dp)
                                     .testTag("quiz_check_button")
                             ) {
-                                Text(
-                                    text = "检查",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = if (canCheck) Color.White else InkTertiary,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                if (isAiJudging) {
+                                    CircularProgressIndicator(
+                                        color = Color.White,
+                                        strokeWidth = 2.5.dp,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = "AI 判定中…",
+                                        fontSize = 17.sp,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                } else {
+                                    Text(
+                                        text = "检查",
+                                        fontSize = 17.sp,
+                                        color = if (canCheck) Color.White else InkTertiary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                             }
                         }
                     }
@@ -1185,65 +1239,96 @@ private fun QuizStepView(
                     val statusColor = if (snap.isCorrect) SuccessGreen else ErrorRed
                     Surface(
                         color = panelBg,
-                        shadowElevation = 8.dp,
+                        shadowElevation = 10.dp,
+                        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 20.dp, vertical = 18.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                                .padding(horizontal = 22.dp, vertical = 22.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Icon(
                                     imageVector = if (snap.isCorrect) Icons.Default.CheckCircle else Icons.Default.ErrorOutline,
                                     contentDescription = null,
                                     tint = statusColor,
-                                    modifier = Modifier.size(24.dp)
+                                    modifier = Modifier.size(28.dp)
                                 )
                                 Text(
-                                    text = if (snap.isCorrect) {
-                                        "太棒了，回答正确！"
-                                    } else {
-                                        "再想想 · 已记入错题重练"
+                                    text = when {
+                                        snap.isCorrect && snap.typoIndices.isNotEmpty() -> "答对了，拼写可再留意"
+                                        snap.isCorrect && snap.usedAi -> "AI 判定：回答正确！"
+                                        snap.isCorrect -> "太棒了，回答正确！"
+                                        else -> "再想想 · 已记入错题重练"
                                     },
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 22.sp,
+                                    lineHeight = 28.sp,
+                                    fontWeight = FontWeight.ExtraBold,
                                     color = statusColor
                                 )
                             }
-                            if (!snap.isCorrect) {
+                            if (!snap.isCorrect || snap.typoIndices.isNotEmpty() || snap.missingCount > 0) {
                                 Text(
                                     text = "参考答案：${snap.answer}",
-                                    style = MaterialTheme.typography.labelLarge,
+                                    fontSize = 17.sp,
+                                    lineHeight = 24.sp,
+                                    fontWeight = FontWeight.Bold,
                                     color = InkPrimary
                                 )
+                            }
+                            if (!snap.aiNote.isNullOrBlank()) {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = if (snap.typoIndices.isNotEmpty() || snap.missingCount > 0) {
+                                        ActionBlueSoft
+                                    } else {
+                                        Color.White.copy(alpha = 0.72f)
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = snap.aiNote,
+                                        fontSize = 15.sp,
+                                        lineHeight = 22.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = if (snap.typoIndices.isNotEmpty() || snap.missingCount > 0) {
+                                            ActionBlue
+                                        } else {
+                                            InkPrimary
+                                        },
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
+                                    )
+                                }
                             }
                             if (snap.explanation.isNotBlank()) {
                                 Text(
                                     text = snap.explanation,
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontSize = 16.sp,
+                                    lineHeight = 24.sp,
+                                    fontWeight = FontWeight.Medium,
                                     color = InkPrimary
                                 )
                             }
-                            Spacer(modifier = Modifier.height(2.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
                             Button(
                                 onClick = onNextAfterFeedback,
                                 shape = RoundedCornerShape(50),
                                 colors = ButtonDefaults.buttonColors(containerColor = statusColor),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(52.dp)
+                                    .height(56.dp)
                                     .testTag("quiz_next_button")
                             ) {
                                 Text(
                                     text = if (snap.isCorrect) "下一题" else "知道了，继续",
-                                    style = MaterialTheme.typography.labelLarge,
+                                    fontSize = 17.sp,
                                     color = Color.White,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.ExtraBold
                                 )
                             }
                         }
@@ -1648,6 +1733,69 @@ private fun splitPromptIntoTwoLines(prompt: String): Pair<String, String?> {
     return trimmed to null
 }
 
+/**
+ * Renders quoted key phrases (e.g. “你是哪里人？”, 「...」, "...", ‘...’) in ExtraBold so the core
+ * target stands out immediately. Single straight apostrophes inside English words (I'm, don't)
+ * are intentionally ignored.
+ */
+private fun formatPromptWithBoldQuotes(prompt: String): AnnotatedString {
+    val patterns = listOf(
+        Regex("“([^”]+)”"),
+        Regex("「([^」]+)」"),
+        Regex("‘([^’]+)’"),
+        Regex("\"([^\"]+)\""),
+        Regex("(?<![A-Za-z])'([^']+)'(?![A-Za-z])")
+    )
+    val ranges = mutableListOf<IntRange>()
+    for (pattern in patterns) {
+        pattern.findAll(prompt).forEach { m ->
+            val group = m.groups[1] ?: return@forEach
+            ranges.add(group.range)
+        }
+    }
+    return buildAnnotatedString {
+        append(prompt)
+        ranges.forEach { range ->
+            addStyle(
+                style = SpanStyle(
+                    fontWeight = FontWeight.ExtraBold,
+                    color = InkPrimary
+                ),
+                start = range.first,
+                end = range.last + 1
+            )
+        }
+    }
+}
+
+private class TypoHighlightVisualTransformation(
+    private val typoIndices: Set<Int>,
+    private val highlightColor: Color
+) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        if (typoIndices.isEmpty()) {
+            return TransformedText(text, OffsetMapping.Identity)
+        }
+        val styled = buildAnnotatedString {
+            append(text.text)
+            typoIndices.forEach { idx ->
+                if (idx in text.text.indices) {
+                    addStyle(
+                        style = SpanStyle(
+                            color = highlightColor,
+                            fontWeight = FontWeight.ExtraBold,
+                            textDecoration = TextDecoration.Underline
+                        ),
+                        start = idx,
+                        end = idx + 1
+                    )
+                }
+            }
+        }
+        return TransformedText(styled, OffsetMapping.Identity)
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun InlineFillBlankCard(
@@ -1659,6 +1807,8 @@ private fun InlineFillBlankCard(
     accent: Color,
     isChecked: Boolean,
     isCorrect: Boolean,
+    typoIndices: Set<Int>,
+    missingCount: Int,
     ttsState: TtsUiState,
     onValueChange: (String) -> Unit,
     onDone: () -> Unit,
@@ -1684,12 +1834,19 @@ private fun InlineFillBlankCard(
         afterWordsRaw.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
     }
 
-    val blankWidth = remember(value, answer) {
-        val charCount = maxOf(value.length, answer.trim().length, 3)
-        (charCount * 14 + 22).coerceIn(66, 224).dp
+    val primaryAnswer = remember(answer) {
+        answer.split(" / ").firstOrNull().orEmpty().trim()
     }
 
+    val blankWidth = remember(value, primaryAnswer) {
+        val charCount = maxOf(value.length, primaryAnswer.length, 3)
+        (charCount * 14 + 24).coerceIn(68, 240).dp
+    }
+
+    val hasTypos = isChecked && isCorrect && (typoIndices.isNotEmpty() || missingCount > 0)
+
     val underlineColor = when {
+        hasTypos -> ActionBlue
         isChecked && isCorrect -> SuccessGreen
         isChecked && !isCorrect -> ErrorRed
         isFocused -> accent
@@ -1701,11 +1858,19 @@ private fun InlineFillBlankCard(
         else -> accent
     }
 
-    val completedSentence = remember(sentenceTemplate, answer) {
-        if (sentenceTemplate.contains("___")) {
-            sentenceTemplate.replace("___", answer.trim())
+    val typoVisualTransformation = remember(isChecked, typoIndices) {
+        if (isChecked && typoIndices.isNotEmpty()) {
+            TypoHighlightVisualTransformation(typoIndices, ActionBlue)
         } else {
-            answer.trim()
+            VisualTransformation.None
+        }
+    }
+
+    val completedSentence = remember(sentenceTemplate, primaryAnswer) {
+        if (sentenceTemplate.contains("___")) {
+            sentenceTemplate.replace("___", primaryAnswer)
+        } else {
+            primaryAnswer
         }
     }
     val speakId = "quiz_fill_ans_$quizId"
@@ -1727,6 +1892,7 @@ private fun InlineFillBlankCard(
             border = BorderStroke(
                 width = if (isFocused && !isChecked) 1.5.dp else 1.dp,
                 color = when {
+                    hasTypos -> ActionBlue.copy(alpha = 0.55f)
                     isChecked && isCorrect -> SuccessGreen.copy(alpha = 0.55f)
                     isChecked && !isCorrect -> ErrorRed.copy(alpha = 0.55f)
                     isFocused -> accent.copy(alpha = 0.65f)
@@ -1757,7 +1923,6 @@ private fun InlineFillBlankCard(
                         )
                     }
 
-                    // Align BasicTextField baseline directly with surrounding sentence words
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.alignByBaseline()
@@ -1767,6 +1932,7 @@ private fun InlineFillBlankCard(
                             onValueChange = onValueChange,
                             enabled = !isChecked,
                             singleLine = true,
+                            visualTransformation = typoVisualTransformation,
                             cursorBrush = SolidColor(accent),
                             textStyle = sentenceTextStyle.copy(
                                 color = textColor,
@@ -1823,7 +1989,6 @@ private fun InlineFillBlankCard(
                     }
                 }
 
-                // Clear Chinese sentence translation right beneath the English blank sentence
                 if (!zhTranslation.isNullOrBlank()) {
                     HorizontalDivider(color = HairlineDivider)
                     Text(
@@ -1839,16 +2004,16 @@ private fun InlineFillBlankCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        if (!isCorrect) {
+                        if (!isCorrect || hasTypos) {
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = SuccessGreenSoft
+                                color = if (hasTypos) ActionBlueSoft else SuccessGreenSoft
                             ) {
                                 Text(
-                                    text = "填入：${answer.trim()}",
+                                    text = "标准：$primaryAnswer",
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = SuccessGreen,
-                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (hasTypos) ActionBlue else SuccessGreen,
+                                    fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                 )
                             }
@@ -1868,40 +2033,5 @@ private fun InlineFillBlankCard(
                 }
             }
         }
-
-        AnimatedVisibility(visible = !isChecked && value.isEmpty()) {
-            Text(
-                text = "点击横线位置即可直接输入",
-                style = MaterialTheme.typography.labelMedium,
-                color = InkTertiary,
-                modifier = Modifier.padding(horizontal = 6.dp)
-            )
-        }
     }
-}
-
-private fun resolveGrammarForQuiz(
-    quiz: QuizJson,
-    grammarPoints: List<GrammarPointJson>
-): GrammarPointJson? {
-    if (grammarPoints.isEmpty()) return null
-    val explicitId = quiz.grammarId
-    if (!explicitId.isNullOrBlank()) {
-        grammarPoints.firstOrNull { it.id == explicitId }?.let { return it }
-    }
-    val haystack = "${quiz.prompt} ${quiz.answer} ${quiz.explanation}".lowercase()
-    return grammarPoints.maxByOrNull { gp ->
-        var score = 0
-        if (haystack.contains(gp.tag.lowercase())) score += 3
-        gp.title.lowercase()
-            .split(Regex("[^a-z0-9\\u4e00-\\u9fa5]+"))
-            .filter { it.length >= 2 }
-            .forEach { token -> if (haystack.contains(token)) score += 2 }
-        score
-    }?.takeIf { gp ->
-        haystack.contains(gp.tag.lowercase()) ||
-            gp.title.lowercase()
-                .split(Regex("[^a-z0-9\\u4e00-\\u9fa5]+"))
-                .any { it.length >= 2 && haystack.contains(it) }
-    } ?: grammarPoints.firstOrNull()
 }

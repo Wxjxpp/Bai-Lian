@@ -4,8 +4,8 @@
   "title": "百练英语核心进阶",
   "subtitle": "从 Be 动词到自然连读，12 单元 × 3 精讲 × 17 题循序渐进",
   "author": "百练社区",
-  "language": "en",
-  "version": "3.1.0",
+  "language": "EN",
+  "version": "3.2.0",
   "units": [
     {
       "id": "u1",
@@ -281,7 +281,10 @@
           "prompt": "补全初次见面用语：Nice to ___ you!",
           "answer": "meet",
           "explanation": "Nice to meet you 表示“很高兴认识你”。",
-          "zh": "很高兴认识你！"
+          "zh": "很高兴认识你！",
+          "acceptAnswers": [
+            "see"
+          ]
         },
         {
           "id": "u1_q12",
@@ -514,7 +517,11 @@
           "prompt": "填出更礼貌的点单情态动词：___ I get an iced latte, please?",
           "answer": "Could",
           "explanation": "Could I get...? 是最地道委婉的英文点单句型。",
-          "zh": "可以给我来一杯冰拿铁吗？"
+          "zh": "可以给我来一杯冰拿铁吗？",
+          "acceptAnswers": [
+            "Can",
+            "May"
+          ]
         },
         {
           "id": "u2_q2",
@@ -551,7 +558,10 @@
           "prompt": "补全句尾礼貌词：One cappuccino, ___.",
           "answer": "please",
           "explanation": "提出请求时句尾加 please 更礼貌。",
-          "zh": "请给我一杯卡布奇诺。"
+          "zh": "请给我一杯卡布奇诺。",
+          "acceptAnswers": [
+            "Pls"
+          ]
         },
         {
           "id": "u2_q5",
@@ -597,7 +607,10 @@
           "prompt": "补全定制杯型动词：___ it a large, please.",
           "answer": "Make",
           "explanation": "Make it + 杯型/口味 表示“请把它做成……”。",
-          "zh": "请做成大杯的。"
+          "zh": "请做成大杯的。",
+          "acceptAnswers": [
+            "Get"
+          ]
         },
         {
           "id": "u2_q9",
@@ -643,7 +656,11 @@
           "prompt": "补全决定点单的动词：I'll ___ the croissant.",
           "answer": "take",
           "explanation": "I'll take + 餐品 表示“我要点这个”。",
-          "zh": "我要这个牛角包。"
+          "zh": "我要这个牛角包。",
+          "acceptAnswers": [
+            "get",
+            "have"
+          ]
         },
         {
           "id": "u2_q13",
@@ -680,7 +697,10 @@
           "prompt": "补全点单常用动词：Could I ___ a glass of water?",
           "answer": "have",
           "explanation": "Could I have/get...? 均可礼貌索取物品。",
-          "zh": "可以给我一杯水吗？"
+          "zh": "可以给我一杯水吗？",
+          "acceptAnswers": [
+            "get"
+          ]
         },
         {
           "id": "u2_q16",
@@ -703,7 +723,10 @@
           "prompt": "补全“热饮”形容词：One ___ chocolate, please.",
           "answer": "hot",
           "explanation": "hot chocolate 表示热巧克力。",
-          "zh": "请给我一杯热巧克力。"
+          "zh": "请给我一杯热巧克力。",
+          "acceptAnswers": [
+            "warm"
+          ]
         }
       ]
     },
@@ -869,7 +892,10 @@
           "prompt": "补全第三人称否定助动词：He ___ drink coffee at night.",
           "answer": "doesn't",
           "explanation": "单数第三人称 he 的一般现在时否定用 doesn't。",
-          "zh": "他晚上不喝咖啡。"
+          "zh": "他晚上不喝咖啡。",
+          "acceptAnswers": [
+            "does not"
+          ]
         },
         {
           "id": "u3_q4",
@@ -998,7 +1024,11 @@
           "prompt": "填入表示“经常”的副词：We ___ cook together.",
           "answer": "often",
           "explanation": "often 表示“经常”。",
-          "zh": "我们经常一起做饭。"
+          "zh": "我们经常一起做饭。",
+          "acceptAnswers": [
+            "usually",
+            "frequently"
+          ]
         },
         {
           "id": "u3_q15",
@@ -1198,7 +1228,10 @@
           "prompt": "补全“直走”副词：Go ___ for two blocks.",
           "answer": "straight",
           "explanation": "go straight 表示“直走”。",
-          "zh": "直走两个街区。"
+          "zh": "直走两个街区。",
+          "acceptAnswers": [
+            "ahead"
+          ]
         },
         {
           "id": "u4_q4",
@@ -1281,7 +1314,10 @@
           "prompt": "补全搭话短语：___ me, does this bus stop downtown?",
           "answer": "Excuse",
           "explanation": "Excuse me 用于礼貌引起注意。",
-          "zh": "打扰一下，这趟公交去市中心吗？"
+          "zh": "打扰一下，这趟公交去市中心吗？",
+          "acceptAnswers": [
+            "Pardon"
+          ]
         },
         {
           "id": "u4_q11",
@@ -1603,7 +1639,10 @@
           "prompt": "补全询问数量的短语：How ___ apples do you want?",
           "answer": "many",
           "explanation": "可数名词复数数量用 how many，价格或不可数用 how much。",
-          "zh": "你想要多少个苹果？"
+          "zh": "你想要多少个苹果？",
+          "acceptAnswers": [
+            "several"
+          ]
         },
         {
           "id": "u5_q9",
@@ -1626,7 +1665,11 @@
           "prompt": "补全“太贵”副词：This watch is ___ expensive for me.",
           "answer": "too",
           "explanation": "too expensive 表示“太贵了”。",
-          "zh": "这块手表对我来说太贵了。"
+          "zh": "这块手表对我来说太贵了。",
+          "acceptAnswers": [
+            "very",
+            "so"
+          ]
         },
         {
           "id": "u5_q11",
@@ -1663,7 +1706,10 @@
           "prompt": "补全表示“非常合身”的动词：This dress ___ perfectly.",
           "answer": "fits",
           "explanation": "fit 表示尺寸合身，主语单数用 fits。",
-          "zh": "这条连衣裙非常合身。"
+          "zh": "这条连衣裙非常合身。",
+          "acceptAnswers": [
+            "suits"
+          ]
         },
         {
           "id": "u5_q14",
@@ -1686,7 +1732,10 @@
           "prompt": "补全询价词：How ___ is this backpack?",
           "answer": "much",
           "explanation": "询价统一用 How much。",
-          "zh": "这个双肩包多少钱？"
+          "zh": "这个双肩包多少钱？",
+          "acceptAnswers": [
+            "expensive"
+          ]
         },
         {
           "id": "u5_q16",
@@ -1952,7 +2001,10 @@
           "prompt": "补全否定助动词：I ___ buy anything there.",
           "answer": "didn't",
           "explanation": "一般过去时否定用 didn't + 动词原形。",
-          "zh": "我在那里什么也没买。"
+          "zh": "我在那里什么也没买。",
+          "acceptAnswers": [
+            "did not"
+          ]
         },
         {
           "id": "u6_q10",
@@ -2226,7 +2278,10 @@
           "prompt": "填入 will 的否定缩写：Don't worry, I ___ forget.",
           "answer": "won't",
           "explanation": "will not 缩写为 won't。",
-          "zh": "别担心，我不会忘的。"
+          "zh": "别担心，我不会忘的。",
+          "acceptAnswers": [
+            "will not"
+          ]
         },
         {
           "id": "u7_q5",
@@ -2249,7 +2304,10 @@
           "prompt": "补全询问是否有空的形容词：Are you ___ this weekend?",
           "answer": "free",
           "explanation": "Are you free...? 表示“你有空吗？”。",
-          "zh": "你这周末有空吗？"
+          "zh": "你这周末有空吗？",
+          "acceptAnswers": [
+            "available"
+          ]
         },
         {
           "id": "u7_q7",
@@ -2295,7 +2353,11 @@
           "prompt": "补全承诺用助动词：I ___ send you the photos tonight.",
           "answer": "will",
           "explanation": "will 用于承诺将来会做的事。",
-          "zh": "我今晚把照片发给你。"
+          "zh": "我今晚把照片发给你。",
+          "acceptAnswers": [
+            "'ll",
+            "shall"
+          ]
         },
         {
           "id": "u7_q11",
@@ -2710,7 +2772,10 @@
           "prompt": "补全“说实话”短语：To be ___, I prefer tea.",
           "answer": "honest",
           "explanation": "To be honest 表示“说实话/老实说”。",
-          "zh": "说实话，我更喜欢喝茶。"
+          "zh": "说实话，我更喜欢喝茶。",
+          "acceptAnswers": [
+            "frank"
+          ]
         }
       ]
     },
@@ -2936,7 +3001,10 @@
           "prompt": "填入表示“从未”的副词：I have ___ tried sushi.",
           "answer": "never",
           "explanation": "have never + 过去分词 表示“从未做过”。",
-          "zh": "我从没吃过寿司。"
+          "zh": "我从没吃过寿司。",
+          "acceptAnswers": [
+            "not ever"
+          ]
         },
         {
           "id": "u9_q9",
@@ -3181,7 +3249,11 @@
           "prompt": "补全建议情态动词：You ___ see a doctor soon.",
           "answer": "should",
           "explanation": "提出温和建议用 should + 动词原形。",
-          "zh": "你应该尽快去看医生。"
+          "zh": "你应该尽快去看医生。",
+          "acceptAnswers": [
+            "ought to",
+            "must"
+          ]
         },
         {
           "id": "u10_q2",
@@ -3204,7 +3276,11 @@
           "prompt": "填入表示“可能”的情态动词：Bring a coat; it ___ get cold.",
           "answer": "might",
           "explanation": "might 表示不确定的可能性。",
-          "zh": "带件外套吧，天气可能会变冷。"
+          "zh": "带件外套吧，天气可能会变冷。",
+          "acceptAnswers": [
+            "may",
+            "could"
+          ]
         },
         {
           "id": "u10_q4",
@@ -3241,7 +3317,10 @@
           "prompt": "补全“不得不”短语：We ___ to finish this by Friday.",
           "answer": "have",
           "explanation": "have to 表示客观必须做某事。",
-          "zh": "我们必须在周五前完成这件事。"
+          "zh": "我们必须在周五前完成这件事。",
+          "acceptAnswers": [
+            "get"
+          ]
         },
         {
           "id": "u10_q7",
@@ -3287,7 +3366,10 @@
           "prompt": "补全否定建议：You ___ stay up too late.",
           "answer": "shouldn't",
           "explanation": "shouldn't 表示“不应该”。",
-          "zh": "你不应该熬夜太晚。"
+          "zh": "你不应该熬夜太晚。",
+          "acceptAnswers": [
+            "should not"
+          ]
         },
         {
           "id": "u10_q11",
@@ -3310,7 +3392,10 @@
           "prompt": "补全“没必要着急”：No ___ to rush.",
           "answer": "need",
           "explanation": "No need to... 表示“没必要……”。",
-          "zh": "没必要着急。"
+          "zh": "没必要着急。",
+          "acceptAnswers": [
+            "have to"
+          ]
         },
         {
           "id": "u10_q13",
@@ -3548,7 +3633,11 @@
           "prompt": "补全约时间常用动词：Does 2 PM ___ for you?",
           "answer": "work",
           "explanation": "Does + 时间 + work for you? 表示“这个时间你方便吗？”。",
-          "zh": "下午两点你方便吗？"
+          "zh": "下午两点你方便吗？",
+          "acceptAnswers": [
+            "suit",
+            "fit"
+          ]
         },
         {
           "id": "u11_q5",
@@ -3571,7 +3660,10 @@
           "prompt": "补全礼貌请求动词：Could you ___ that, please?",
           "answer": "repeat",
           "explanation": "Could you repeat that? 表示“能再说一遍吗？”。",
-          "zh": "您能再重复一遍吗？"
+          "zh": "您能再重复一遍吗？",
+          "acceptAnswers": [
+            "say again"
+          ]
         },
         {
           "id": "u11_q7",
@@ -3640,7 +3732,11 @@
           "prompt": "补全约电话动词：Let's ___ a quick call tomorrow.",
           "answer": "schedule",
           "explanation": "schedule a call 表示“安排一次电话”。",
-          "zh": "我们明天安排一个简短电话吧。"
+          "zh": "我们明天安排一个简短电话吧。",
+          "acceptAnswers": [
+            "book",
+            "set up"
+          ]
         },
         {
           "id": "u11_q13",
@@ -3663,7 +3759,11 @@
           "prompt": "补全“没听清”的动词：Sorry, I didn't ___ your name.",
           "answer": "catch",
           "explanation": "didn't catch + 信息 表示“没听清楚”。",
-          "zh": "抱歉，我没听清您的名字。"
+          "zh": "抱歉，我没听清您的名字。",
+          "acceptAnswers": [
+            "hear",
+            "get"
+          ]
         },
         {
           "id": "u11_q15",
@@ -3700,7 +3800,10 @@
           "prompt": "补全邮件收尾礼貌词：Best ___, Mike.",
           "answer": "regards",
           "explanation": "Best regards 是最常用的专业邮件落款之一。",
-          "zh": "此致敬礼，迈克。"
+          "zh": "此致敬礼，迈克。",
+          "acceptAnswers": [
+            "wishes"
+          ]
         }
       ]
     },
@@ -4041,7 +4144,10 @@
           "prompt": "补全常见结尾短语：Let me ___ if you need anything.",
           "answer": "know",
           "explanation": "Let me know 表示“告诉我一声”。",
-          "zh": "如果你需要什么随时告诉我一声。"
+          "zh": "如果你需要什么随时告诉我一声。",
+          "acceptAnswers": [
+            "tell"
+          ]
         }
       ]
     }
