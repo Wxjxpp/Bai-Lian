@@ -31,32 +31,13 @@ jobs:
             -dname "CN=Debug, OU=Bailian, O=Bailian, L=Beijing, ST=BJ, C=CN" \
             -keyalg RSA -keysize 2048 -validity 10000
 
-      - name: Generate release keystore
-        run: |
-          keytool -genkeypair \
-            -v -keystore my-upload-key.jks \
-            -alias upload \
-            -storepass ci-store-pass -keypass ci-key-pass \
-            -dname "CN=Upload, OU=Bailian, O=Bailian, L=Beijing, ST=BJ, C=CN" \
-            -keyalg RSA -keysize 2048 -validity 10000
-
       - name: Build APKs
-        env:
-          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
-          STORE_PASSWORD: ci-store-pass
-          KEY_PASSWORD: ci-key-pass
         run: |
           gradle wrapper --gradle-version 9.3.1
-          ./gradlew assembleDebug assembleRelease --no-daemon
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: bailian-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload Release APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: bailian-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
