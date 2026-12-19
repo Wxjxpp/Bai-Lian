@@ -84,7 +84,9 @@ class CourseRepository(private val dao: CourseDao) {
             val listType = com.squareup.moshi.Types.newParameterizedType(
                 List::class.java, String::class.java
             )
-            CourseJsonParser.moshi.adapter(listType).fromJson(indexRaw) ?: emptyList()
+            val adapter: com.squareup.moshi.JsonAdapter<List<String>> =
+                CourseJsonParser.moshi.adapter(listType)
+            adapter.fromJson(indexRaw) ?: emptyList()
         }.getOrElse { emptyList() }
 
         var count = 0
