@@ -28,13 +28,17 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -55,6 +59,7 @@ import com.example.ui.screens.SavedAndNotesScreen
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.BailianTheme
 import com.example.ui.theme.PaperBackground
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -84,12 +89,35 @@ private fun BailianApp(
     val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
 
     val ttsController = remember(context) { EnglishTtsController(context) }
     val ttsState by ttsController.state.collectAsStateWithLifecycle()
 
-    DisposableEffect(ttsController) {
-        onDispose { ttsController.shutdown() }
+    val ttsUnavailableMsg = context.getString(R.string.toast_tts_unavailable)
+    val templateCopiedMsg = context.getString(R.string.toast_template_copied)
+
+    val showTtsSettingsSnackbar: () -> Unit = remember(context, ttsUnavailableMsg) {
+        {
+            coroutineScope.launch {
+                val res = snackbarHostState.showSnackbar(
+                    message = ttsUnavailableMsg,
+                    actionLabel = "去设置",
+                    duration = SnackbarDuration.Long
+                )
+                if (res == SnackbarResult.ActionPerformed) {
+                    EnglishTtsController.openTtsSettings(context)
+                }
+            }
+        }
+    }
+
+    DisposableEffect(ttsController, showTtsSettingsSnackbar) {
+        ttsController.setOnUnavailableListener(showTtsSettingsSnackbar)
+        onDispose {
+            ttsController.setOnUnavailableListener(null)
+            ttsController.shutdown()
+        }
     }
 
     // Stop TTS when navigating back to the deck
@@ -121,8 +149,6 @@ private fun BailianApp(
         }
     }
 
-    val ttsUnavailableMsg = context.getString(R.string.toast_tts_unavailable)
-    val templateCopiedMsg = context.getString(R.string.toast_template_copied)
 
     Box(
         modifier = Modifier
@@ -183,7 +209,7 @@ private fun BailianApp(
                         onSaveNote = { note -> viewModel.saveNote(unit, note) },
                         onSpeak = { text, slow, id ->
                             val ok = ttsController.speak(text, slow, id)
-                            if (!ok) viewModel.emitMessage(ttsUnavailableMsg)
+                            if (!ok) showTtsSettingsSnackbar()
                         },
                         onRecordQuizScore = { score, total ->
                             viewModel.recordQuizResult(unit, score, total)
@@ -244,6 +270,15 @@ private fun BailianApp(
 
         SnackbarHost(
             hostState = snackbarHostState,
+            snackbar = { data ->
+                Snackbar(
+                    snackbarData = data,
+                    containerColor = Color(0xFF1E2631),
+                    contentColor = Color.White,
+                    actionColor = Color(0xFF7CC0FF),
+                    shape = RoundedCornerShape(14.dp)
+                )
+            },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()

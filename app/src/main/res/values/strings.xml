@@ -26,5 +26,5 @@
     <string name="empty_notes">还没有记笔记，在课程精讲页下方写下你的心得吧。</string>
     <string name="empty_courses">暂无已导入课程，点击右下角按钮导入 JSON 课程文件或拉取在线链接。</string>
     <string name="toast_template_copied">JSON 课程模板已复制到剪贴板</string>
-    <string name="toast_tts_unavailable">设备暂未安装英语朗读语音包，请在系统设置中下载英语 TTS 语音。</string>
+    <string name="toast_tts_unavailable">未检测到可用的英语 TTS 语音引擎，请点击「去设置」确认已启用语音输出。</string>
 </resources>

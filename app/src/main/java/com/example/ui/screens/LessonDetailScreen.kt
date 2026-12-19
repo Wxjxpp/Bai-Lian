@@ -1,16 +1,23 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +27,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,50 +37,61 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
-import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -84,6 +104,7 @@ import com.example.tts.TtsUiState
 import com.example.ui.components.AnnotatedSentenceText
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.BookmarkGold
+import com.example.ui.theme.BookmarkGoldSoft
 import com.example.ui.theme.CardSubtleSurface
 import com.example.ui.theme.CardWhite
 import com.example.ui.theme.EditorialSerifFamily
@@ -99,6 +120,22 @@ import com.example.ui.theme.SuccessGreenSoft
 import com.example.ui.theme.parseAccentColor
 import kotlinx.coroutines.delay
 
+private sealed interface LessonPhase {
+    data class Study(val sentenceIndex: Int) : LessonPhase
+    data class Quiz(val quiz: QuizJson, val isRetry: Boolean) : LessonPhase
+    data class RetryIntro(val wrongCount: Int) : LessonPhase
+    data object Summary : LessonPhase
+}
+
+/**
+ * Duolingo-style sequential lesson experience:
+ * - Zero redundant tabs or duplicate buttons.
+ * - Walks smoothly from one sentence/grammar study card per screen -> one quiz question per screen.
+ * - Each quiz surfaces its linked grammar point (via explicit `grammarId` or smart keyword match).
+ * - Wrong answers automatically loop into a dedicated Wrong-Answer Retry round until 100% mastered.
+ * - Phrases and personal Notes live cleanly in top-bar bottom sheets.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LessonDetailScreen(
     unit: UnitItem,
@@ -112,15 +149,10 @@ fun LessonDetailScreen(
     onRecordQuizScore: (score: Int, total: Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BackHandler(onBack = onBack)
-
     val accent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
-    var selectedTab by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
-    var selectedGrammarId by remember(unit.courseId, unit.id) {
-        mutableStateOf(unit.grammarPoints.firstOrNull()?.id)
-    }
+    val keyboardController = LocalSoftwareKeyboardController.current
 
-    // Local note draft debounced to Room
+    // Note draft debounced to Room
     var noteDraft by remember(unit.courseId, unit.id) { mutableStateOf(unit.userNote) }
     LaunchedEffect(noteDraft) {
         if (noteDraft != unit.userNote) {
@@ -129,68 +161,207 @@ fun LessonDetailScreen(
         }
     }
 
+    val safeBack: () -> Unit = {
+        if (noteDraft != unit.userNote) onSaveNote(noteDraft)
+        onBack()
+    }
+    BackHandler(onBack = safeBack)
+
+    // Bottom sheets for auxiliary Phrases & Notes without cluttering the lesson path
+    var showNotesSheet by remember { mutableStateOf(false) }
+    var showPhrasesSheet by remember { mutableStateOf(false) }
+
+    // Sequential lesson state machine
+    val totalSentences = unit.sentences.size
+    val totalQuizzes = unit.quizzes.size
+    val totalCoreSteps = (totalSentences + totalQuizzes).coerceAtLeast(1)
+
+    var studyCursor by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
+    val quizQueue = remember(unit.courseId, unit.id) {
+        mutableStateListOf<QuizJson>().apply { addAll(unit.quizzes) }
+    }
+    val retryQueue = remember(unit.courseId, unit.id) { mutableStateListOf<QuizJson>() }
+    val attemptedFirstRoundIds = remember(unit.courseId, unit.id) { mutableStateSetOf<String>() }
+    val firstRoundCorrectIds = remember(unit.courseId, unit.id) { mutableStateSetOf<String>() }
+
+    var inRetryRound by remember(unit.courseId, unit.id) { mutableStateOf(false) }
+    var showingRetryIntro by remember(unit.courseId, unit.id) { mutableStateOf(false) }
+    var totalRetryAttempts by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
+    var masteredCount by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
+    var scoreRecorded by remember(unit.courseId, unit.id) { mutableStateOf(false) }
+
+    // Current quiz interaction state
+    var selectedOption by remember { mutableStateOf<String?>(null) }
+    var fillText by remember { mutableStateOf("") }
+    var isChecked by remember { mutableStateOf(false) }
+    var lastAnswerCorrect by remember { mutableStateOf(false) }
+    var showGrammarHint by remember { mutableStateOf(false) }
+
+    fun resetQuestionInput() {
+        selectedOption = null
+        fillText = ""
+        isChecked = false
+        lastAnswerCorrect = false
+        showGrammarHint = false
+    }
+
+    fun restartLesson() {
+        studyCursor = 0
+        quizQueue.clear()
+        quizQueue.addAll(unit.quizzes)
+        retryQueue.clear()
+        attemptedFirstRoundIds.clear()
+        firstRoundCorrectIds.clear()
+        inRetryRound = false
+        showingRetryIntro = false
+        totalRetryAttempts = 0
+        masteredCount = 0
+        scoreRecorded = false
+        resetQuestionInput()
+    }
+
+    val phase: LessonPhase = when {
+        studyCursor < totalSentences -> LessonPhase.Study(studyCursor)
+        showingRetryIntro -> LessonPhase.RetryIntro(retryQueue.size)
+        quizQueue.isNotEmpty() -> LessonPhase.Quiz(quizQueue.first(), isRetry = inRetryRound)
+        retryQueue.isNotEmpty() -> LessonPhase.RetryIntro(retryQueue.size)
+        else -> LessonPhase.Summary
+    }
+
+    LaunchedEffect(phase) {
+        if (phase is LessonPhase.Summary && !scoreRecorded && totalQuizzes > 0) {
+            scoreRecorded = true
+            onRecordQuizScore(firstRoundCorrectIds.size, totalQuizzes)
+        }
+    }
+
+    val targetProgress = when (phase) {
+        is LessonPhase.Study -> (studyCursor + 1).toFloat() / totalCoreSteps.toFloat()
+        is LessonPhase.Quiz -> if (inRetryRound) {
+            ((totalSentences + masteredCount).toFloat() / totalCoreSteps.toFloat()).coerceIn(0f, 0.99f)
+        } else {
+            ((totalSentences + masteredCount + 0.35f).toFloat() / totalCoreSteps.toFloat()).coerceIn(0f, 0.99f)
+        }
+        is LessonPhase.RetryIntro -> ((totalSentences + masteredCount).toFloat() / totalCoreSteps.toFloat()).coerceIn(0.15f, 0.96f)
+        is LessonPhase.Summary -> 1f
+    }
+    val animatedProgress by animateFloatAsState(
+        targetValue = targetProgress.coerceIn(0.05f, 1f),
+        animationSpec = spring(dampingRatio = 0.85f),
+        label = "lesson_progress"
+    )
+    val barColor = if (inRetryRound && phase !is LessonPhase.Summary) BookmarkGold else accent
+
     Surface(
-        color = CardWhite,
+        color = PaperBackground,
         modifier = modifier.fillMaxSize()
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .navigationBarsPadding(),
+                .navigationBarsPadding()
+                .imePadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Top bar with accent unit badge, bookmark, and check-in toggles
+            // Minimal Duolingo-style Top Bar with Progress Meter + Utility Icons
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-                    onClick = {
-                        if (noteDraft != unit.userNote) onSaveNote(noteDraft)
-                        onBack()
-                    },
+                    onClick = safeBack,
                     modifier = Modifier.testTag("detail_back_button")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.Default.Close,
                         contentDescription = stringResource(R.string.cd_back_to_deck),
-                        tint = InkPrimary
+                        tint = InkSecondary
                     )
                 }
 
-                Box(
+                Column(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(accent)
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .weight(1f)
+                        .padding(horizontal = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(
-                        text = "${unit.badgeTop}${unit.badgeBottom}",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
+                    LinearProgressIndicator(
+                        progress = { animatedProgress },
+                        color = barColor,
+                        trackColor = HairlineDivider,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(10.dp)
+                            .clip(RoundedCornerShape(50))
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "${unit.badgeTop}${unit.badgeBottom} · ${unit.title}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = InkSecondary,
+                            maxLines = 1
+                        )
+                        val counterText = when (phase) {
+                            is LessonPhase.Study -> "精讲 ${studyCursor + 1}/$totalSentences"
+                            is LessonPhase.Quiz -> if (inRetryRound) {
+                                "错题重练 · 剩 ${quizQueue.size + retryQueue.size}"
+                            } else {
+                                "测验 ${masteredCount + 1}/$totalQuizzes"
+                            }
+                            is LessonPhase.RetryIntro -> "错题待重练"
+                            is LessonPhase.Summary -> "全部通关"
+                        }
+                        Text(
+                            text = counterText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (inRetryRound && phase !is LessonPhase.Summary) Color(0xFFB45309) else barColor,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
 
-                Spacer(modifier = Modifier.width(10.dp))
+                if (unit.phrases.isNotEmpty()) {
+                    IconButton(
+                        onClick = { showPhrasesSheet = true },
+                        modifier = Modifier.testTag("open_phrases_sheet_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MenuBook,
+                            contentDescription = "拓展表达",
+                            tint = InkSecondary
+                        )
+                    }
+                }
 
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = unit.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1
-                    )
-                    Text(
-                        text = unit.courseTitle,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = InkTertiary,
-                        maxLines = 1
-                    )
+                Box {
+                    IconButton(
+                        onClick = { showNotesSheet = true },
+                        modifier = Modifier.testTag("open_notes_sheet_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.EditNote,
+                            contentDescription = stringResource(R.string.label_my_notes),
+                            tint = if (noteDraft.isNotBlank()) accent else InkSecondary
+                        )
+                    }
+                    if (noteDraft.isNotBlank()) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(top = 10.dp, end = 10.dp)
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(accent)
+                        )
+                    }
                 }
 
                 IconButton(
@@ -203,94 +374,227 @@ fun LessonDetailScreen(
                         tint = if (unit.isBookmarked) BookmarkGold else InkSecondary
                     )
                 }
-
-                IconButton(
-                    onClick = onToggleComplete,
-                    modifier = Modifier.testTag("detail_complete_button")
-                ) {
-                    Icon(
-                        imageVector = if (unit.isCompleted) Icons.Default.CheckCircle else Icons.Outlined.CheckCircle,
-                        contentDescription = stringResource(R.string.cd_toggle_complete),
-                        tint = if (unit.isCompleted) SuccessGreen else InkSecondary
-                    )
-                }
             }
 
-            // Segmented Tabs
-            val tabs = listOf(
-                stringResource(R.string.tab_study),
-                "${stringResource(R.string.tab_quiz)} (${unit.quizzes.size})",
-                "${stringResource(R.string.tab_phrases)} (${unit.phrases.size})"
-            )
-            TabRow(
-                selectedTabIndex = selectedTab,
-                containerColor = CardWhite,
-                contentColor = accent,
-                indicator = { tabPositions ->
-                    if (selectedTab < tabPositions.size) {
-                        TabRowDefaults.SecondaryIndicator(
-                            modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                            color = accent,
-                            height = 3.dp
-                        )
-                    }
-                },
-                divider = { HorizontalDivider(color = HairlineDivider) },
-                modifier = Modifier.widthIn(max = 720.dp)
-            ) {
-                tabs.forEachIndexed { idx, label ->
-                    Tab(
-                        selected = selectedTab == idx,
-                        onClick = { selectedTab = idx },
-                        text = {
-                            Text(
-                                text = label,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = if (selectedTab == idx) FontWeight.Bold else FontWeight.Medium,
-                                color = if (selectedTab == idx) accent else InkSecondary
-                            )
-                        },
-                        modifier = Modifier.testTag("detail_tab_$idx")
-                    )
-                }
-            }
-
+            // Main Step Canvas — strictly ONE card or ONE question per screen
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
-                    .background(PaperBackground),
+                    .fillMaxWidth(),
                 contentAlignment = Alignment.TopCenter
             ) {
-                when (selectedTab) {
-                    0 -> StudyTabContent(
-                        unit = unit,
-                        accent = accent,
-                        selectedGrammarId = selectedGrammarId,
-                        noteDraft = noteDraft,
-                        ttsState = ttsState,
-                        onGrammarSelect = { selectedGrammarId = it },
-                        onNoteChange = { noteDraft = it },
-                        onSpeak = onSpeak,
-                        onStartQuiz = { selectedTab = 1 },
-                        modifier = Modifier.widthIn(max = 720.dp)
+                AnimatedContent(
+                    targetState = phase,
+                    transitionSpec = {
+                        (slideInHorizontally(initialOffsetX = { it / 3 }) + fadeIn()) togetherWith
+                            (slideOutHorizontally(targetOffsetX = { -it / 3 }) + fadeOut())
+                    },
+                    label = "lesson_step_content",
+                    modifier = Modifier.widthIn(max = 720.dp).fillMaxSize()
+                ) { currentPhase ->
+                    when (currentPhase) {
+                        is LessonPhase.Study -> {
+                            val sentence = unit.sentences[currentPhase.sentenceIndex]
+                            val linkedGrammar = remember(sentence, unit.grammarPoints) {
+                                val ids = sentence.segments.mapNotNull { it.grammarId }.toSet()
+                                unit.grammarPoints.filter { it.id in ids }.ifEmpty {
+                                    if (currentPhase.sentenceIndex == 0) unit.grammarPoints else emptyList()
+                                }
+                            }
+                            StudyStepView(
+                                unit = unit,
+                                sentence = sentence,
+                                grammarPoints = linkedGrammar,
+                                accent = accent,
+                                ttsState = ttsState,
+                                onSpeak = onSpeak,
+                                isLastStudy = currentPhase.sentenceIndex == totalSentences - 1,
+                                hasQuizAfter = totalQuizzes > 0,
+                                onContinue = {
+                                    studyCursor += 1
+                                    resetQuestionInput()
+                                }
+                            )
+                        }
+
+                        is LessonPhase.Quiz -> {
+                            val quiz = currentPhase.quiz
+                            val matchedGrammar = remember(quiz, unit.grammarPoints) {
+                                resolveGrammarForQuiz(quiz, unit.grammarPoints)
+                            }
+                            val canCheck = if (quiz.type == "fill") {
+                                fillText.isNotBlank()
+                            } else {
+                                selectedOption != null
+                            }
+
+                            QuizStepView(
+                                quiz = quiz,
+                                isRetry = currentPhase.isRetry,
+                                matchedGrammar = matchedGrammar,
+                                showGrammarHint = showGrammarHint,
+                                selectedOption = selectedOption,
+                                fillText = fillText,
+                                isChecked = isChecked,
+                                lastAnswerCorrect = lastAnswerCorrect,
+                                canCheck = canCheck,
+                                accent = accent,
+                                ttsState = ttsState,
+                                onToggleGrammarHint = { showGrammarHint = !showGrammarHint },
+                                onSelectOption = { if (!isChecked) selectedOption = it },
+                                onFillChange = { if (!isChecked) fillText = it },
+                                onSpeak = onSpeak,
+                                onCheck = {
+                                    keyboardController?.hide()
+                                    val userVal = if (quiz.type == "fill") {
+                                        fillText.trim()
+                                    } else {
+                                        selectedOption.orEmpty().trim()
+                                    }
+                                    val correct = userVal.equals(quiz.answer.trim(), ignoreCase = true)
+                                    lastAnswerCorrect = correct
+                                    isChecked = true
+                                    if (!inRetryRound && attemptedFirstRoundIds.add(quiz.id)) {
+                                        if (correct) firstRoundCorrectIds.add(quiz.id)
+                                    } else if (inRetryRound) {
+                                        totalRetryAttempts += 1
+                                    }
+                                },
+                                onNextAfterFeedback = {
+                                    if (quizQueue.isNotEmpty()) {
+                                        val finished = quizQueue.removeAt(0)
+                                        if (lastAnswerCorrect) {
+                                            masteredCount += 1
+                                        } else {
+                                            // Wrong answer strictly goes to retry queue until mastered!
+                                            retryQueue.add(finished)
+                                        }
+                                    }
+                                    if (quizQueue.isEmpty() && retryQueue.isNotEmpty()) {
+                                        showingRetryIntro = true
+                                    }
+                                    resetQuestionInput()
+                                }
+                            )
+                        }
+
+                        is LessonPhase.RetryIntro -> {
+                            RetryIntroView(
+                                wrongCount = currentPhase.wrongCount,
+                                onStartRetry = {
+                                    quizQueue.addAll(retryQueue)
+                                    retryQueue.clear()
+                                    inRetryRound = true
+                                    showingRetryIntro = false
+                                    resetQuestionInput()
+                                }
+                            )
+                        }
+
+                        is LessonPhase.Summary -> {
+                            LessonSummaryView(
+                                unit = unit,
+                                accent = accent,
+                                firstRoundCorrect = firstRoundCorrectIds.size,
+                                totalQuizzes = totalQuizzes,
+                                retryAttempts = totalRetryAttempts,
+                                onCompleteAndBack = {
+                                    onMarkCompleted()
+                                    safeBack()
+                                },
+                                onRestart = { restartLesson() },
+                                onOpenNotes = { showNotesSheet = true }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showNotesSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showNotesSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = CardWhite,
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.EditNote, contentDescription = null, tint = accent)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.label_my_notes),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.weight(1f)
                     )
-                    1 -> QuizTabContent(
-                        unit = unit,
-                        accent = accent,
-                        onQuizSubmitted = { score, total ->
-                            onRecordQuizScore(score, total)
-                        },
-                        onCompleteUnit = onMarkCompleted,
-                        modifier = Modifier.widthIn(max = 720.dp)
+                    Text(
+                        text = "自动保存",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = InkTertiary
                     )
-                    else -> PhrasesTabContent(
-                        phrases = unit.phrases,
-                        accent = accent,
-                        ttsState = ttsState,
-                        onSpeak = onSpeak,
-                        modifier = Modifier.widthIn(max = 720.dp)
-                    )
+                }
+                OutlinedTextField(
+                    value = noteDraft,
+                    onValueChange = { noteDraft = it },
+                    placeholder = { Text(stringResource(R.string.hint_note_input)) },
+                    minLines = 4,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = accent,
+                        unfocusedBorderColor = HairlineDivider,
+                        focusedContainerColor = CardSubtleSurface,
+                        unfocusedContainerColor = CardSubtleSurface
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("unit_note_input")
+                )
+            }
+        }
+    }
+
+    if (showPhrasesSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showPhrasesSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            containerColor = CardWhite,
+            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "本单元拓展表达",
+                    style = MaterialTheme.typography.titleLarge
+                )
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.heightIn(max = 380.dp)
+                ) {
+                    items(unit.phrases, key = { it.id }) { phrase ->
+                        PhraseRowCard(
+                            phrase = phrase,
+                            accent = accent,
+                            ttsState = ttsState,
+                            onSpeak = onSpeak
+                        )
+                    }
                 }
             }
         }
@@ -298,62 +602,110 @@ fun LessonDetailScreen(
 }
 
 @Composable
-private fun StudyTabContent(
+private fun StudyStepView(
     unit: UnitItem,
+    sentence: SentenceJson,
+    grammarPoints: List<GrammarPointJson>,
     accent: Color,
-    selectedGrammarId: String?,
-    noteDraft: String,
     ttsState: TtsUiState,
-    onGrammarSelect: (String) -> Unit,
-    onNoteChange: (String) -> Unit,
     onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit,
-    onStartQuiz: () -> Unit,
-    modifier: Modifier = Modifier
+    isLastStudy: Boolean,
+    hasQuizAfter: Boolean,
+    onContinue: () -> Unit
 ) {
-    val activeGrammar = remember(selectedGrammarId, unit.grammarPoints) {
-        unit.grammarPoints.firstOrNull { it.id == selectedGrammarId }
+    var selectedGrammarId by remember(sentence.id) {
+        mutableStateOf(grammarPoints.firstOrNull()?.id)
+    }
+    val activeGrammar = remember(selectedGrammarId, grammarPoints) {
+        grammarPoints.firstOrNull { it.id == selectedGrammarId }
     }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        if (unit.summary.isNotBlank()) {
-            item {
+    val normalId = "sent_${sentence.id}_n"
+    val slowId = "sent_${sentence.id}_s"
+    val isSpeakingNormal = ttsState.activeUtteranceId == normalId
+    val isSpeakingSlow = ttsState.activeUtteranceId == slowId
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            if (unit.summary.isNotBlank()) {
                 Text(
                     text = unit.summary,
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkSecondary,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = 2.dp)
                 )
             }
-        }
 
-        // Sentences with clickable underlined grammar & TTS buttons
-        items(unit.sentences, key = { it.id }) { sentence ->
-            SentenceStudyCard(
-                sentence = sentence,
-                accent = accent,
-                selectedGrammarId = selectedGrammarId,
-                ttsState = ttsState,
-                onGrammarClick = onGrammarSelect,
-                onSpeak = onSpeak
-            )
-        }
+            // Focused Editorial Sentence Card
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = CardWhite,
+                shadowElevation = 2.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    AnnotatedSentenceText(
+                        segments = sentence.segments,
+                        accentColor = accent,
+                        selectedGrammarId = selectedGrammarId,
+                        fontSize = 26.sp,
+                        lineHeight = 38.sp,
+                        interactive = true,
+                        onGrammarClick = { selectedGrammarId = it }
+                    )
+                    if (sentence.zh.isNotBlank()) {
+                        Text(
+                            text = sentence.zh,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = InkSecondary
+                        )
+                    }
+                    HorizontalDivider(color = HairlineDivider)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TtsPillButton(
+                            label = if (isSpeakingNormal) "停止" else "朗读",
+                            icon = if (isSpeakingNormal) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            active = isSpeakingNormal,
+                            accent = accent,
+                            onClick = { onSpeak(sentence.en, false, normalId) },
+                            testTag = "speak_normal_${sentence.id}"
+                        )
+                        TtsPillButton(
+                            label = if (isSpeakingSlow) "停止" else "慢速 0.7×",
+                            icon = if (isSpeakingSlow) Icons.Default.Stop else Icons.Default.SlowMotionVideo,
+                            active = isSpeakingSlow,
+                            accent = accent,
+                            onClick = { onSpeak(sentence.en, true, slowId) },
+                            testTag = "speak_slow_${sentence.id}"
+                        )
+                    }
+                }
+            }
 
-        if (unit.grammarPoints.isNotEmpty()) {
-            item {
+            if (grammarPoints.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "语法精讲",
+                            text = "核心语法",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            color = InkPrimary
                         )
                         Text(
                             text = stringResource(R.string.hint_tap_grammar),
@@ -362,17 +714,16 @@ private fun StudyTabContent(
                         )
                     }
 
-                    // Horizontally scrollable grammar pills so any number of points fits cleanly
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        unit.grammarPoints.forEach { gp ->
+                        grammarPoints.forEach { gp ->
                             val isSelected = gp.id == selectedGrammarId
                             Surface(
-                                onClick = { onGrammarSelect(gp.id) },
+                                onClick = { selectedGrammarId = gp.id },
                                 shape = RoundedCornerShape(50),
                                 color = if (isSelected) accent else CardWhite,
                                 border = BorderStroke(1.dp, if (isSelected) accent else HairlineDivider)
@@ -407,80 +758,35 @@ private fun StudyTabContent(
             }
         }
 
-        // Personal Notes card
-        item {
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = CardWhite,
-                modifier = Modifier.fillMaxWidth()
+        // Single clean pinned primary action at bottom — NO duplicate buttons!
+        Surface(
+            color = CardWhite,
+            shadowElevation = 6.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 14.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.EditNote,
-                            contentDescription = null,
-                            tint = accent,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.label_my_notes),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = InkPrimary
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        Text(
-                            text = "自动保存",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = InkTertiary
-                        )
-                    }
-                    OutlinedTextField(
-                        value = noteDraft,
-                        onValueChange = onNoteChange,
-                        placeholder = {
-                            Text(
-                                text = stringResource(R.string.hint_note_input),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = InkTertiary
-                            )
-                        },
-                        minLines = 3,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = accent,
-                            unfocusedBorderColor = HairlineDivider,
-                            focusedContainerColor = CardSubtleSurface,
-                            unfocusedContainerColor = CardSubtleSurface
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("unit_note_input")
-                    )
-                }
-            }
-        }
-
-        if (unit.quizzes.isNotEmpty()) {
-            item {
                 Button(
-                    onClick = onStartQuiz,
+                    onClick = onContinue,
                     shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = accent),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
-                        .testTag("go_to_quiz_button")
+                        .height(54.dp)
+                        .testTag("study_continue_button")
                 ) {
                     Text(
-                        text = "进入随堂测验（${unit.quizzes.size} 题）",
+                        text = when {
+                            !isLastStudy -> "继续下一句"
+                            hasQuizAfter -> "开始闯关测验"
+                            else -> "完成本单元学习"
+                        },
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color.White
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
@@ -489,67 +795,552 @@ private fun StudyTabContent(
 }
 
 @Composable
-private fun SentenceStudyCard(
-    sentence: SentenceJson,
+private fun QuizStepView(
+    quiz: QuizJson,
+    isRetry: Boolean,
+    matchedGrammar: GrammarPointJson?,
+    showGrammarHint: Boolean,
+    selectedOption: String?,
+    fillText: String,
+    isChecked: Boolean,
+    lastAnswerCorrect: Boolean,
+    canCheck: Boolean,
     accent: Color,
-    selectedGrammarId: String?,
     ttsState: TtsUiState,
-    onGrammarClick: (String) -> Unit,
-    onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit
+    onToggleGrammarHint: () -> Unit,
+    onSelectOption: (String) -> Unit,
+    onFillChange: (String) -> Unit,
+    onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit,
+    onCheck: () -> Unit,
+    onNextAfterFeedback: () -> Unit
 ) {
-    val normalId = "sent_${sentence.id}_n"
-    val slowId = "sent_${sentence.id}_s"
-    val isSpeakingNormal = ttsState.activeUtteranceId == normalId
-    val isSpeakingSlow = ttsState.activeUtteranceId == slowId
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Badges row: question type + retry indicator + clickable grammar point cue
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (isRetry) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = BookmarkGoldSoft
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Replay,
+                                contentDescription = null,
+                                tint = Color(0xFFB45309),
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Text(
+                                text = "错题重练",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color(0xFFB45309),
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = accent.copy(alpha = 0.12f)
+                ) {
+                    Text(
+                        text = if (quiz.type == "fill") "填空题" else "单选题",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = accent,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
 
+                Spacer(modifier = Modifier.weight(1f))
+
+                if (matchedGrammar != null) {
+                    Surface(
+                        onClick = onToggleGrammarHint,
+                        shape = RoundedCornerShape(50),
+                        color = if (showGrammarHint) accent else CardWhite,
+                        border = BorderStroke(1.dp, if (showGrammarHint) accent else HairlineDivider),
+                        modifier = Modifier.testTag("quiz_grammar_hint_chip")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Lightbulb,
+                                contentDescription = null,
+                                tint = if (showGrammarHint) Color.White else accent,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Text(
+                                text = "语法：${matchedGrammar.tag}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (showGrammarHint) Color.White else accent,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Expandable grammar cue right inside the question screen
+            AnimatedVisibility(
+                visible = showGrammarHint && matchedGrammar != null,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                matchedGrammar?.let { gp ->
+                    GrammarDetailCard(
+                        grammar = gp,
+                        accent = accent,
+                        ttsState = ttsState,
+                        onSpeak = onSpeak
+                    )
+                }
+            }
+
+            // Focused Question Prompt Card
+            Text(
+                text = quiz.prompt,
+                style = MaterialTheme.typography.headlineSmall,
+                lineHeight = 30.sp,
+                color = InkPrimary,
+                modifier = Modifier.padding(vertical = 4.dp)
+            )
+
+            // Answer Input Area
+            if (quiz.type == "fill") {
+                OutlinedTextField(
+                    value = fillText,
+                    onValueChange = onFillChange,
+                    placeholder = { Text("输入英文单词或短语") },
+                    singleLine = true,
+                    enabled = !isChecked,
+                    shape = RoundedCornerShape(18.dp),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(
+                        onDone = { if (canCheck && !isChecked) onCheck() }
+                    ),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = accent,
+                        unfocusedBorderColor = HairlineDivider,
+                        focusedContainerColor = CardWhite,
+                        unfocusedContainerColor = CardWhite,
+                        disabledContainerColor = if (lastAnswerCorrect) SuccessGreenSoft else ErrorRedSoft,
+                        disabledBorderColor = if (lastAnswerCorrect) SuccessGreen else ErrorRed,
+                        disabledTextColor = InkPrimary
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("quiz_fill_input")
+                )
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    quiz.options.forEachIndexed { idx, option ->
+                        val picked = selectedOption == option
+                        val isCorrectOption = option.equals(quiz.answer.trim(), ignoreCase = true)
+                        val bg = when {
+                            isChecked && isCorrectOption -> SuccessGreenSoft
+                            isChecked && picked && !lastAnswerCorrect -> ErrorRedSoft
+                            picked -> accent.copy(alpha = 0.1f)
+                            else -> CardWhite
+                        }
+                        val border = when {
+                            isChecked && isCorrectOption -> SuccessGreen
+                            isChecked && picked && !lastAnswerCorrect -> ErrorRed
+                            picked -> accent
+                            else -> HairlineDivider
+                        }
+                        val letter = ('A' + idx).toString()
+
+                        Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = bg,
+                            border = BorderStroke(if (picked || (isChecked && isCorrectOption)) 2.dp else 1.2.dp, border),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(18.dp))
+                                .clickable(enabled = !isChecked) { onSelectOption(option) }
+                                .testTag("quiz_option_$idx")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            when {
+                                                isChecked && isCorrectOption -> SuccessGreen
+                                                isChecked && picked && !lastAnswerCorrect -> ErrorRed
+                                                picked -> accent
+                                                else -> CardSubtleSurface
+                                            }
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = letter,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (picked || (isChecked && isCorrectOption)) Color.White else InkSecondary
+                                    )
+                                }
+                                Text(
+                                    text = option,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = InkPrimary,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                if (isChecked && isCorrectOption) {
+                                    Icon(
+                                        imageVector = Icons.Default.Check,
+                                        contentDescription = "正确答案",
+                                        tint = SuccessGreen,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                } else if (isChecked && picked && !lastAnswerCorrect) {
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = "选择错误",
+                                        tint = ErrorRed,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Duolingo-style bottom action bar or animated feedback banner
+        AnimatedContent(
+            targetState = isChecked,
+            transitionSpec = {
+                (slideInVertically { it / 2 } + fadeIn()) togetherWith
+                    (slideOutVertically { it / 2 } + fadeOut())
+            },
+            label = "quiz_bottom_bar"
+        ) { checked ->
+            if (!checked) {
+                Surface(
+                    color = CardWhite,
+                    shadowElevation = 6.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 14.dp)
+                    ) {
+                        Button(
+                            onClick = onCheck,
+                            enabled = canCheck,
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = accent,
+                                disabledContainerColor = HairlineDivider
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(54.dp)
+                                .testTag("quiz_check_button")
+                        ) {
+                            Text(
+                                text = "检查",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (canCheck) Color.White else InkTertiary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            } else {
+                val panelBg = if (lastAnswerCorrect) SuccessGreenSoft else ErrorRedSoft
+                val statusColor = if (lastAnswerCorrect) SuccessGreen else ErrorRed
+                Surface(
+                    color = panelBg,
+                    shadowElevation = 8.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (lastAnswerCorrect) Icons.Default.CheckCircle else Icons.Default.ErrorOutline,
+                                contentDescription = null,
+                                tint = statusColor,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Text(
+                                text = if (lastAnswerCorrect) {
+                                    "太棒了，回答正确！"
+                                } else {
+                                    "再想想 · 已记入错题重练"
+                                },
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = statusColor
+                            )
+                        }
+                        if (!lastAnswerCorrect) {
+                            Text(
+                                text = "参考答案：${quiz.answer}",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = InkPrimary
+                            )
+                        }
+                        if (quiz.explanation.isNotBlank()) {
+                            Text(
+                                text = quiz.explanation,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = InkPrimary
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Button(
+                            onClick = onNextAfterFeedback,
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = statusColor),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(52.dp)
+                                .testTag("quiz_next_button")
+                        ) {
+                            Text(
+                                text = if (lastAnswerCorrect) "下一题" else "知道了，继续",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RetryIntroView(
+    wrongCount: Int,
+    onStartRetry: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 28.dp, vertical = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(84.dp)
+                .clip(CircleShape)
+                .background(BookmarkGoldSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Replay,
+                contentDescription = null,
+                tint = BookmarkGold,
+                modifier = Modifier.size(42.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(22.dp))
+        Text(
+            text = "来巩固刚才的错题！",
+            style = MaterialTheme.typography.headlineSmall,
+            color = InkPrimary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(
+            text = "刚才有 $wrongCount 道题答错了，再练一遍并全部答对即可通关本单元。",
+            style = MaterialTheme.typography.bodyLarge,
+            color = InkSecondary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(34.dp))
+        Button(
+            onClick = onStartRetry,
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = BookmarkGold),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(54.dp)
+                .testTag("start_retry_round_button")
+        ) {
+            Text(
+                text = "开始错题重练（$wrongCount 题）",
+                style = MaterialTheme.typography.labelLarge,
+                color = Color.White,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+@Composable
+private fun LessonSummaryView(
+    unit: UnitItem,
+    accent: Color,
+    firstRoundCorrect: Int,
+    totalQuizzes: Int,
+    retryAttempts: Int,
+    onCompleteAndBack: () -> Unit,
+    onRestart: () -> Unit,
+    onOpenNotes: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(88.dp)
+                .clip(CircleShape)
+                .background(SuccessGreenSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.CheckCircle,
+                contentDescription = null,
+                tint = SuccessGreen,
+                modifier = Modifier.size(48.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(
+            text = "太棒了，本单元已通关！",
+            style = MaterialTheme.typography.headlineSmall,
+            color = InkPrimary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = unit.title,
+            style = MaterialTheme.typography.bodyMedium,
+            color = InkSecondary
+        )
+
+        if (totalQuizzes > 0) {
+            Spacer(modifier = Modifier.height(24.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                SummaryStatCard(
+                    label = "首次答对",
+                    value = "$firstRoundCorrect / $totalQuizzes",
+                    color = accent,
+                    modifier = Modifier.weight(1f)
+                )
+                SummaryStatCard(
+                    label = "错题重练",
+                    value = if (retryAttempts == 0) "一次全对" else "$retryAttempts 次",
+                    color = if (retryAttempts == 0) SuccessGreen else BookmarkGold,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(30.dp))
+        Button(
+            onClick = onCompleteAndBack,
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(54.dp)
+                .testTag("summary_complete_button")
+        ) {
+            Text(
+                text = if (unit.isCompleted) "返回选课台" else "完成打卡并返回",
+                style = MaterialTheme.typography.labelLarge,
+                color = Color.White,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            OutlinedButton(
+                onClick = onRestart,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.weight(1f).height(48.dp)
+            ) {
+                Text("再练一遍")
+            }
+            TextButton(
+                onClick = onOpenNotes,
+                modifier = Modifier.weight(1f).height(48.dp)
+            ) {
+                Text("写学习笔记", color = accent)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SummaryStatCard(
+    label: String,
+    value: String,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(18.dp),
         color = CardWhite,
-        shadowElevation = 2.dp,
-        modifier = Modifier.fillMaxWidth()
+        border = BorderStroke(1.dp, color.copy(alpha = 0.25f)),
+        modifier = modifier
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.padding(vertical = 16.dp, horizontal = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            AnnotatedSentenceText(
-                segments = sentence.segments,
-                accentColor = accent,
-                selectedGrammarId = selectedGrammarId,
-                fontSize = 24.sp,
-                lineHeight = 35.sp,
-                interactive = true,
-                onGrammarClick = onGrammarClick
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = color
             )
-            if (sentence.zh.isNotBlank()) {
-                Text(
-                    text = sentence.zh,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = InkSecondary
-                )
-            }
-            HorizontalDivider(color = HairlineDivider)
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                TtsPillButton(
-                    label = if (isSpeakingNormal) "停止" else "朗读",
-                    icon = if (isSpeakingNormal) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                    active = isSpeakingNormal,
-                    accent = accent,
-                    onClick = { onSpeak(sentence.en, false, normalId) },
-                    testTag = "speak_normal_${sentence.id}"
-                )
-                TtsPillButton(
-                    label = if (isSpeakingSlow) "停止" else "慢速 0.7×",
-                    icon = if (isSpeakingSlow) Icons.Default.Stop else Icons.Default.SlowMotionVideo,
-                    active = isSpeakingSlow,
-                    accent = accent,
-                    onClick = { onSpeak(sentence.en, true, slowId) },
-                    testTag = "speak_slow_${sentence.id}"
-                )
-            }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = InkSecondary
+            )
         }
     }
 }
@@ -641,354 +1432,52 @@ private fun GrammarDetailCard(
 }
 
 @Composable
-private fun QuizTabContent(
-    unit: UnitItem,
-    accent: Color,
-    onQuizSubmitted: (score: Int, total: Int) -> Unit,
-    onCompleteUnit: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    if (unit.quizzes.isEmpty()) {
-        Box(
-            modifier = modifier.fillMaxSize().padding(32.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "本单元暂无测验题目",
-                style = MaterialTheme.typography.bodyMedium,
-                color = InkSecondary
-            )
-        }
-        return
-    }
-
-    val choiceSelections = remember(unit.courseId, unit.id) { mutableStateMapOf<String, String>() }
-    val fillInputs = remember(unit.courseId, unit.id) { mutableStateMapOf<String, String>() }
-    var submitted by remember(unit.courseId, unit.id) { mutableStateOf(false) }
-
-    fun isCorrect(q: QuizJson): Boolean {
-        val userVal = if (q.type == "fill") {
-            fillInputs[q.id].orEmpty().trim()
-        } else {
-            choiceSelections[q.id].orEmpty().trim()
-        }
-        return userVal.equals(q.answer.trim(), ignoreCase = true)
-    }
-
-    val score = unit.quizzes.count { isCorrect(it) }
-
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        if (unit.bestQuizScore != null) {
-            item {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = accent.copy(alpha = 0.1f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = "历史最高：${unit.bestQuizScore} / ${unit.quizzes.size} 题答对",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = accent,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
-                    )
-                }
-            }
-        }
-
-        items(unit.quizzes.withIndex().toList(), key = { it.value.id }) { (index, quiz) ->
-            val correct = isCorrect(quiz)
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = CardWhite,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(accent.copy(alpha = 0.12f))
-                                .padding(horizontal = 8.dp, vertical = 2.dp)
-                        ) {
-                            Text(
-                                text = if (quiz.type == "fill") "填空 ${index + 1}" else "单选 ${index + 1}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = accent,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-
-                    Text(
-                        text = quiz.prompt,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = InkPrimary
-                    )
-
-                    if (quiz.type == "fill") {
-                        OutlinedTextField(
-                            value = fillInputs[quiz.id].orEmpty(),
-                            onValueChange = { if (!submitted) fillInputs[quiz.id] = it },
-                            placeholder = { Text("输入英文单词或短语") },
-                            singleLine = true,
-                            enabled = !submitted,
-                            shape = RoundedCornerShape(14.dp),
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = accent,
-                                unfocusedBorderColor = HairlineDivider,
-                                disabledBorderColor = if (submitted) {
-                                    if (correct) SuccessGreen else ErrorRed
-                                } else {
-                                    HairlineDivider
-                                }
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("quiz_fill_${quiz.id}")
-                        )
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            quiz.options.forEach { option ->
-                                val picked = choiceSelections[quiz.id] == option
-                                val isAnswer = option.equals(quiz.answer, ignoreCase = true)
-                                val bgColor = when {
-                                    submitted && isAnswer -> SuccessGreenSoft
-                                    submitted && picked && !correct -> ErrorRedSoft
-                                    picked -> accent.copy(alpha = 0.1f)
-                                    else -> CardSubtleSurface
-                                }
-                                val borderColor = when {
-                                    submitted && isAnswer -> SuccessGreen
-                                    submitted && picked && !correct -> ErrorRed
-                                    picked -> accent
-                                    else -> HairlineDivider
-                                }
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = bgColor,
-                                    border = BorderStroke(1.2.dp, borderColor),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .clickable(enabled = !submitted) {
-                                            choiceSelections[quiz.id] = option
-                                        }
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Text(
-                                            text = option,
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            color = InkPrimary,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                        if (submitted && isAnswer) {
-                                            Icon(
-                                                imageVector = Icons.Default.Check,
-                                                contentDescription = "正确答案",
-                                                tint = SuccessGreen,
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        } else if (submitted && picked && !correct) {
-                                            Icon(
-                                                imageVector = Icons.Default.Close,
-                                                contentDescription = "回答错误",
-                                                tint = ErrorRed,
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    if (submitted) {
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = if (correct) SuccessGreenSoft else ErrorRedSoft,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Text(
-                                    text = if (correct) "回答正确！" else "参考答案：${quiz.answer}",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = if (correct) SuccessGreen else ErrorRed
-                                )
-                                if (quiz.explanation.isNotBlank()) {
-                                    Text(
-                                        text = quiz.explanation,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = InkPrimary
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        item {
-            if (!submitted) {
-                Button(
-                    onClick = {
-                        submitted = true
-                        onQuizSubmitted(score, unit.quizzes.size)
-                    },
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .testTag("submit_quiz_button")
-                ) {
-                    Text(
-                        text = "提交查看解析",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Color.White
-                    )
-                }
-            } else {
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = CardWhite,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = "本轮成绩：$score / ${unit.quizzes.size}",
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = if (score == unit.quizzes.size) SuccessGreen else InkPrimary
-                        )
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            OutlinedButton(
-                                onClick = {
-                                    submitted = false
-                                    choiceSelections.clear()
-                                    fillInputs.clear()
-                                },
-                                shape = RoundedCornerShape(14.dp),
-                                modifier = Modifier.weight(1f).height(48.dp)
-                            ) {
-                                Text("重新练习")
-                            }
-                            Button(
-                                onClick = onCompleteUnit,
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (unit.isCompleted) SuccessGreen else ActionBlue
-                                ),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(48.dp)
-                                    .testTag("quiz_complete_unit_button")
-                            ) {
-                                Text(
-                                    text = if (unit.isCompleted) "已完成打卡" else "完成本单元打卡",
-                                    color = Color.White
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PhrasesTabContent(
-    phrases: List<PhraseJson>,
+private fun PhraseRowCard(
+    phrase: PhraseJson,
     accent: Color,
     ttsState: TtsUiState,
-    onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit,
-    modifier: Modifier = Modifier
+    onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit
 ) {
-    if (phrases.isEmpty()) {
-        Box(
-            modifier = modifier.fillMaxSize().padding(32.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "本单元暂无拓展表达",
-                style = MaterialTheme.typography.bodyMedium,
-                color = InkSecondary
-            )
-        }
-        return
-    }
-
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    val speakId = "phrase_${phrase.id}"
+    val isSpeaking = ttsState.activeUtteranceId == speakId
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = CardSubtleSurface,
+        modifier = Modifier.fillMaxWidth()
     ) {
-        items(phrases, key = { it.id }) { phrase ->
-            val speakId = "phrase_${phrase.id}"
-            val isSpeaking = ttsState.activeUtteranceId == speakId
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = CardWhite,
-                modifier = Modifier.fillMaxWidth()
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = phrase.en,
-                            fontFamily = EditorialSerifFamily,
-                            fontSize = 18.sp,
-                            color = InkPrimary
-                        )
-                        Text(
-                            text = phrase.zh,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = InkSecondary
-                        )
-                        if (phrase.note.isNotBlank()) {
-                            Text(
-                                text = phrase.note,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = accent
-                            )
-                        }
-                    }
-                    IconButton(onClick = { onSpeak(phrase.en, false, speakId) }) {
-                        Icon(
-                            imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = stringResource(R.string.cd_speak_normal),
-                            tint = accent
-                        )
-                    }
+                Text(
+                    text = phrase.en,
+                    fontFamily = EditorialSerifFamily,
+                    fontSize = 17.sp,
+                    color = InkPrimary
+                )
+                Text(
+                    text = phrase.zh,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = InkSecondary
+                )
+                if (phrase.note.isNotBlank()) {
+                    Text(
+                        text = phrase.note,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = accent
+                    )
                 }
+            }
+            IconButton(onClick = { onSpeak(phrase.en, false, speakId) }) {
+                Icon(
+                    imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                    contentDescription = stringResource(R.string.cd_speak_normal),
+                    tint = accent
+                )
             }
         }
     }
@@ -1027,4 +1516,35 @@ private fun TtsPillButton(
             )
         }
     }
+}
+
+/**
+ * Links a quiz question to a unit grammar point via explicit `grammarId` first,
+ * falling back to keyword overlap so legacy community JSON files still surface helpful grammar cues.
+ */
+private fun resolveGrammarForQuiz(
+    quiz: QuizJson,
+    grammarPoints: List<GrammarPointJson>
+): GrammarPointJson? {
+    if (grammarPoints.isEmpty()) return null
+    val explicitId = quiz.grammarId
+    if (!explicitId.isNullOrBlank()) {
+        grammarPoints.firstOrNull { it.id == explicitId }?.let { return it }
+    }
+    val haystack = "${quiz.prompt} ${quiz.answer} ${quiz.explanation}".lowercase()
+    return grammarPoints.maxByOrNull { gp ->
+        var score = 0
+        if (haystack.contains(gp.tag.lowercase())) score += 3
+        gp.title.lowercase()
+            .split(Regex("[^a-z0-9\\u4e00-\\u9fa5]+"))
+            .filter { it.length >= 2 }
+            .forEach { token -> if (haystack.contains(token)) score += 2 }
+        score
+    }?.takeIf { gp ->
+        val scoreCheck = "${quiz.prompt} ${quiz.answer} ${quiz.explanation}".lowercase()
+        scoreCheck.contains(gp.tag.lowercase()) ||
+            gp.title.lowercase()
+                .split(Regex("[^a-z0-9\\u4e00-\\u9fa5]+"))
+                .any { it.length >= 2 && scoreCheck.contains(it) }
+    } ?: grammarPoints.firstOrNull()
 }

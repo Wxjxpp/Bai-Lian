@@ -67,7 +67,8 @@ data class QuizJson(
     val prompt: String = "",
     val options: List<String> = emptyList(),
     val answer: String = "",
-    val explanation: String = ""
+    val explanation: String = "",
+    val grammarId: String? = null
 )
 
 sealed class ParseCourseResult {
