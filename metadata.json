@@ -1,0 +1,5 @@
+{
+  "name": "百练",
+  "description": "社区单文件 JSON 卡片式英语学习应用，支持倾斜卡片滑动选课、全屏展开精讲、语法点击解析、TTS 朗读、随堂测验与学习打卡。",
+  "requestFramePermissions": []
+}
