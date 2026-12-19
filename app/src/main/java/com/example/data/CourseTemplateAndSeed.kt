@@ -96,6 +96,7 @@ object CourseTemplateAndSeed {
           "type": "fill",
           "grammarId": "g_greet",
           "prompt": "填入合适的问候词：___ are you today?",
+          "zh": "你今天过得怎么样？",
           "answer": "How",
           "explanation": "How are you today? 表示你今天怎么样？"
         }

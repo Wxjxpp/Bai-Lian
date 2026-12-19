@@ -279,18 +279,15 @@ fun CourseDeckScreen(
                     val verticalDrop = lerp(0f, 26f, absOffset.coerceIn(0f, 1f))
                     val contentAlpha = lerp(1f, 0.35f, absOffset.coerceIn(0f, 1f))
 
+                    val pagerScope = rememberCoroutineScope()
                     UnitDeckCard(
                         unit = unit,
                         unlocked = unlocked,
                         contentAlpha = contentAlpha,
-                        onCardClick = {
-                            if (pagerState.currentPage == page) {
-                                if (unlocked) {
-                                    onOpenLessonDetail(unit)
-                                } else {
-                                    onLockedUnitClick(unit, prevUnit)
-                                }
-                            }
+                        onCardClick = if (pagerState.currentPage != page) {
+                            { pagerScope.launch { pagerState.animateScrollToPage(page) } }
+                        } else {
+                            null // Action reserved exclusively for the bottom capsule button
                         },
                         modifier = Modifier
                             .fillMaxSize()
@@ -504,7 +501,7 @@ private fun UnitDeckCard(
     unit: UnitItem,
     unlocked: Boolean,
     contentAlpha: Float,
-    onCardClick: () -> Unit,
+    onCardClick: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     val rawAccent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
@@ -522,7 +519,7 @@ private fun UnitDeckCard(
                 spotColor = Color(0x260F172A)
             )
             .clip(RoundedCornerShape(24.dp))
-            .clickable(onClick = onCardClick)
+            .then(if (onCardClick != null) Modifier.clickable(onClick = onCardClick) else Modifier)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             BookmarkRibbon(

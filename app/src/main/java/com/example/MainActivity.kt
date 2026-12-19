@@ -133,19 +133,23 @@ private fun BailianApp(
         }
     }
 
-    val openJsonLauncher = rememberLauncherForActivityResult(
+    val openCourseLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        runCatching {
-            context.contentResolver.openInputStream(uri)?.use { stream ->
-                stream.bufferedReader(Charsets.UTF_8).readText()
-            }.orEmpty()
-        }.onSuccess { content ->
-            viewModel.importLocalJson(content)
-        }.onFailure { err ->
-            viewModel.emitMessage("读取文件失败：${err.localizedMessage ?: "请重试"}")
-        }
+        val displayName = resolveDocumentDisplayName(context, uri)
+        viewModel.importLocalUri(uri, displayName)
+    }
+    val launchCoursePicker = {
+        openCourseLauncher.launch(
+            arrayOf(
+                "application/json",
+                "application/zip",
+                "application/x-zip-compressed",
+                "text/plain",
+                "*/*"
+            )
+        )
     }
 
     Box(
@@ -243,7 +247,7 @@ private fun BailianApp(
                 isSyncing = state.isSyncingCatalog,
                 onImportLocalJson = {
                     viewModel.setSettingsSheetVisible(false)
-                    openJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                    launchCoursePicker()
                 },
                 onSyncCatalog = { viewModel.syncOnlineCatalog() },
                 onOpenTemplate = {
@@ -286,7 +290,7 @@ private fun BailianApp(
                 localImportError = state.localImportError,
                 onSelectTab = viewModel::setImportTab,
                 onPickLocalFile = {
-                    openJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                    launchCoursePicker()
                 },
                 onCopyTemplate = {
                     copyToClipboard(context, "百练 JSON 模板", CourseTemplateAndSeed.TEMPLATE_JSON)
@@ -321,6 +325,20 @@ private fun BailianApp(
 private fun copyToClipboard(context: Context, label: String, text: String) {
     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     cm.setPrimaryClip(ClipData.newPlainText(label, text))
+}
+
+private fun resolveDocumentDisplayName(context: Context, uri: android.net.Uri): String? {
+    return runCatching {
+        context.contentResolver.query(
+            uri,
+            arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+    }.getOrNull() ?: uri.lastPathSegment
 }
 
 private fun shareText(context: Context, subject: String, text: String) {

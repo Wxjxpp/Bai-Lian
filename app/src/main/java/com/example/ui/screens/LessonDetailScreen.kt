@@ -103,6 +103,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -314,10 +315,11 @@ fun LessonDetailScreen(
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(
+                            modifier = Modifier.weight(1f),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
@@ -325,7 +327,9 @@ fun LessonDetailScreen(
                                 text = "${unit.badgeTop}${unit.badgeBottom} · ${unit.title}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = InkSecondary,
-                                maxLines = 1
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
                             )
                             if (isReviewMode) {
                                 Row(
@@ -343,10 +347,12 @@ fun LessonDetailScreen(
                                         modifier = Modifier.size(11.dp)
                                     )
                                     Text(
-                                        text = "复习·无注释",
+                                        text = "复习",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = Color(0xFF6D28D9),
-                                        fontWeight = FontWeight.Bold
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        softWrap = false
                                     )
                                 }
                             }
@@ -365,7 +371,9 @@ fun LessonDetailScreen(
                             text = counterText,
                             style = MaterialTheme.typography.labelSmall,
                             color = if (inRetryRound && phase !is LessonPhase.Summary) Color(0xFFB45309) else barColor,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -995,6 +1003,7 @@ private fun QuizStepView(
                 InlineFillBlankCard(
                     quizId = quiz.id,
                     sentenceTemplate = sentenceLine ?: "___",
+                    zhTranslation = quiz.zh,
                     value = fillText,
                     answer = quiz.answer,
                     accent = accent,
@@ -1644,6 +1653,7 @@ private fun splitPromptIntoTwoLines(prompt: String): Pair<String, String?> {
 private fun InlineFillBlankCard(
     quizId: String,
     sentenceTemplate: String,
+    zhTranslation: String?,
     value: String,
     answer: String,
     accent: Color,
@@ -1676,25 +1686,19 @@ private fun InlineFillBlankCard(
 
     val blankWidth = remember(value, answer) {
         val charCount = maxOf(value.length, answer.trim().length, 3)
-        (charCount * 14 + 28).coerceIn(72, 224).dp
+        (charCount * 14 + 22).coerceIn(66, 224).dp
     }
 
     val underlineColor = when {
         isChecked && isCorrect -> SuccessGreen
         isChecked && !isCorrect -> ErrorRed
         isFocused -> accent
-        else -> InkTertiary
+        else -> InkTertiary.copy(alpha = 0.75f)
     }
     val textColor = when {
         isChecked && isCorrect -> SuccessGreen
         isChecked && !isCorrect -> ErrorRed
         else -> accent
-    }
-    val chipBg = when {
-        isChecked && isCorrect -> SuccessGreenSoft.copy(alpha = 0.7f)
-        isChecked && !isCorrect -> ErrorRedSoft.copy(alpha = 0.7f)
-        isFocused -> accent.copy(alpha = 0.08f)
-        else -> Color.Transparent
     }
 
     val completedSentence = remember(sentenceTemplate, answer) {
@@ -1737,73 +1741,75 @@ private fun InlineFillBlankCard(
                 }
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 22.dp, vertical = 24.dp),
+                modifier = Modifier.padding(horizontal = 22.dp, vertical = 22.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     beforeTokens.forEach { token ->
                         Text(
                             text = token,
                             style = sentenceTextStyle,
-                            modifier = Modifier.align(Alignment.CenterVertically)
+                            modifier = Modifier.alignByBaseline()
                         )
                     }
 
-                    // Keep blank underline glued with immediate punctuation (e.g., "___," or "___?")
+                    // Align BasicTextField baseline directly with surrounding sentence words
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.align(Alignment.CenterVertically)
+                        modifier = Modifier.alignByBaseline()
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
+                        BasicTextField(
+                            value = value,
+                            onValueChange = onValueChange,
+                            enabled = !isChecked,
+                            singleLine = true,
+                            cursorBrush = SolidColor(accent),
+                            textStyle = sentenceTextStyle.copy(
+                                color = textColor,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center
+                            ),
+                            keyboardOptions = KeyboardOptions(
+                                imeAction = ImeAction.Done,
+                                capitalization = KeyboardCapitalization.None
+                            ),
+                            keyboardActions = KeyboardActions(onDone = { onDone() }),
+                            decorationBox = { innerTextField ->
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .drawBehind {
+                                            val strokePx = (if (isFocused || isChecked) 2.5.dp else 1.8.dp).toPx()
+                                            val y = size.height - 2.dp.toPx()
+                                            drawLine(
+                                                color = underlineColor,
+                                                start = Offset(0f, y),
+                                                end = Offset(size.width, y),
+                                                strokeWidth = strokePx
+                                            )
+                                        }
+                                        .padding(horizontal = 4.dp)
+                                ) {
+                                    innerTextField()
+                                }
+                            },
                             modifier = Modifier
                                 .width(blankWidth)
-                                .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
-                                .background(chipBg)
-                                .drawBehind {
-                                    val strokePx = (if (isFocused || isChecked) 2.5.dp else 2.dp).toPx()
-                                    val y = size.height - 6.dp.toPx()
-                                    drawLine(
-                                        color = underlineColor,
-                                        start = Offset(0f, y),
-                                        end = Offset(size.width, y),
-                                        strokeWidth = strokePx
-                                    )
-                                }
-                                .padding(horizontal = 6.dp, vertical = 4.dp)
-                        ) {
-                            BasicTextField(
-                                value = value,
-                                onValueChange = onValueChange,
-                                enabled = !isChecked,
-                                singleLine = true,
-                                cursorBrush = SolidColor(accent),
-                                textStyle = sentenceTextStyle.copy(
-                                    color = textColor,
-                                    fontWeight = FontWeight.SemiBold,
-                                    textAlign = TextAlign.Center
-                                ),
-                                keyboardOptions = KeyboardOptions(
-                                    imeAction = ImeAction.Done,
-                                    capitalization = KeyboardCapitalization.None
-                                ),
-                                keyboardActions = KeyboardActions(onDone = { onDone() }),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .focusRequester(focusRequester)
-                                    .onFocusChanged { isFocused = it.isFocused }
-                                    .testTag("quiz_fill_input")
-                            )
-                        }
+                                .alignByBaseline()
+                                .focusRequester(focusRequester)
+                                .onFocusChanged { isFocused = it.isFocused }
+                                .testTag("quiz_fill_input")
+                        )
                         if (attachedPunct.isNotEmpty()) {
                             Text(
                                 text = attachedPunct,
-                                style = sentenceTextStyle
+                                style = sentenceTextStyle,
+                                modifier = Modifier.alignByBaseline()
                             )
                         }
                     }
@@ -1812,9 +1818,19 @@ private fun InlineFillBlankCard(
                         Text(
                             text = token,
                             style = sentenceTextStyle,
-                            modifier = Modifier.align(Alignment.CenterVertically)
+                            modifier = Modifier.alignByBaseline()
                         )
                     }
+                }
+
+                // Clear Chinese sentence translation right beneath the English blank sentence
+                if (!zhTranslation.isNullOrBlank()) {
+                    HorizontalDivider(color = HairlineDivider)
+                    Text(
+                        text = zhTranslation,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = InkSecondary
+                    )
                 }
 
                 AnimatedVisibility(visible = isChecked) {

@@ -1,6 +1,7 @@
 package com.example.ui
 
 import android.app.Application
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AppDatabase
@@ -11,6 +12,7 @@ import com.example.data.CourseSource
 import com.example.data.CourseSubscription
 import com.example.data.CourseTemplateAndSeed
 import com.example.data.FetchResult
+import com.example.data.LocalImportResult
 import com.example.data.ParseCourseResult
 import com.example.data.UnitItem
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -300,6 +302,41 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
     fun recordQuizResult(unit: UnitItem, score: Int, total: Int) {
         viewModelScope.launch {
             repository.recordQuizScore(unit.courseId, unit.id, score, total)
+        }
+    }
+
+    fun importLocalUri(uri: Uri, displayName: String? = null) {
+        viewModelScope.launch {
+            when (val result = repository.importFromUri(uri, displayName)) {
+                is LocalImportResult.Success -> {
+                    val targetCourse = result.importedCourses.first()
+                    _uiState.update {
+                        it.copy(
+                            selectedCourseId = targetCourse.id,
+                            selectedUnitIndex = 0,
+                            showImportSheet = false,
+                            showSettingsSheet = false,
+                            localImportError = null,
+                            route = ActiveRoute.DECK
+                        )
+                    }
+                    val skipSuffix = if (result.skippedCount > 0) "（跳过 ${result.skippedCount} 个无效文件）" else ""
+                    val msg = if (result.fromZip) {
+                        if (result.importedCourses.size == 1) {
+                            "已从 ZIP 导入「${targetCourse.title}」（${targetCourse.units.size} 个单元）$skipSuffix"
+                        } else {
+                            "已从 ZIP 导入 ${result.importedCourses.size} 套课程$skipSuffix"
+                        }
+                    } else {
+                        "已导入「${targetCourse.title}」（${targetCourse.units.size} 个单元）"
+                    }
+                    _messages.tryEmit(msg)
+                }
+                is LocalImportResult.Error -> {
+                    _uiState.update { it.copy(localImportError = result.message) }
+                    _messages.tryEmit(result.message)
+                }
+            }
         }
     }
 

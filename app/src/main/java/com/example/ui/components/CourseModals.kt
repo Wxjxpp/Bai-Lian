@@ -128,8 +128,8 @@ fun SettingsSheet(
                 Column {
                     SettingsRowItem(
                         icon = Icons.Default.FileOpen,
-                        title = "从本地导入 JSON 课程",
-                        subtitle = "零权限选择 UTF-8 单文件课程包，自动保留已有进度",
+                        title = "从本地导入 JSON / ZIP 课程",
+                        subtitle = "支持单文件 .json 或多课程 .zip 压缩包，自动保留已有进度",
                         onClick = onImportLocalJson,
                         testTag = "settings_import_local"
                     )
@@ -470,7 +470,7 @@ fun ImportAndTemplateSheet(
                 Tab(
                     selected = selectedTab == 0,
                     onClick = { onSelectTab(0) },
-                    text = { Text("导入 JSON 课程") }
+                    text = { Text("导入 JSON / ZIP") }
                 )
                 Tab(
                     selected = selectedTab == 1,
@@ -502,7 +502,7 @@ fun ImportAndTemplateSheet(
                                 color = InkPrimary
                             )
                             Text(
-                                text = "支持单文件 UTF-8 `.json` 课程包（无需存储权限）。同 id 课程将自动保留你的原有进度和笔记。",
+                                text = "支持 UTF-8 单文件 `.json` 或包含多套课程的 `.zip` 压缩包（无需存储权限）。同 id 课程将自动保留你的原有进度和笔记。",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = InkSecondary
                             )
@@ -517,7 +517,7 @@ fun ImportAndTemplateSheet(
                             ) {
                                 Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("选择本地 JSON 文件")
+                                Text("选择本地 JSON 或 ZIP 文件")
                             }
                             if (!localImportError.isNullOrBlank()) {
                                 ErrorBanner(localImportError)

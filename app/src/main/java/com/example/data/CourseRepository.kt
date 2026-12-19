@@ -1,18 +1,37 @@
 package com.example.data
 
 import android.content.Context
+import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.util.concurrent.TimeUnit
+import java.util.zip.ZipInputStream
 
 sealed class FetchResult {
     data class Success(val rawJson: String, val course: CourseJson) : FetchResult()
     data class Error(val message: String) : FetchResult()
 }
+
+sealed class LocalImportResult {
+    data class Success(
+        val importedCourses: List<CourseJson>,
+        val skippedCount: Int,
+        val fromZip: Boolean
+    ) : LocalImportResult()
+
+    data class Error(val message: String) : LocalImportResult()
+}
+
+private const val MAX_ZIP_ARCHIVE_BYTES = 12 * 1024 * 1024 // 12 MB
+private const val MAX_ZIP_ENTRY_BYTES = 2 * 1024 * 1024    // 2 MB per JSON
+private const val MAX_ZIP_TOTAL_UNCOMPRESSED = 12 * 1024 * 1024 // 12 MB total
+private const val MAX_ZIP_JSON_ENTRIES = 50
 
 class CourseRepository(
     private val dao: CourseDao,
@@ -71,6 +90,160 @@ class CourseRepository(
             }
             is ParseCourseResult.Error -> result
         }
+    }
+
+    /**
+     * Imports either a single UTF-8 `.json` course file or a `.zip` archive containing
+     * one or more `.json` course files. Detects ZIP via magic bytes (`PK\x03\x04`) and
+     * reads entries strictly in memory (zero filesystem writes -> immune to Zip Slip).
+     */
+    suspend fun importFromUri(
+        uri: Uri,
+        displayName: String? = null
+    ): LocalImportResult = withContext(Dispatchers.IO) {
+        val bytes = try {
+            appContext.contentResolver.openInputStream(uri)?.use { input ->
+                readBoundedBytes(input, MAX_ZIP_ARCHIVE_BYTES)
+            }
+        } catch (e: IllegalStateException) {
+            return@withContext LocalImportResult.Error(e.message ?: "文件过大，请控制在 12MB 以内。")
+        } catch (e: Exception) {
+            return@withContext LocalImportResult.Error("读取文件失败：${e.localizedMessage ?: "请重试"}")
+        } ?: return@withContext LocalImportResult.Error("无法打开所选文件，请重新选择。")
+
+        if (bytes.isEmpty()) {
+            return@withContext LocalImportResult.Error("文件内容为空，请选择有效的 JSON 或 ZIP 课程包。")
+        }
+
+        val isZip = isZipMagic(bytes) || (displayName?.lowercase()?.endsWith(".zip") == true)
+        if (isZip) {
+            importZipBytes(bytes)
+        } else {
+            val text = bytes.toString(Charsets.UTF_8)
+            when (val res = CourseJsonParser.parseAndValidate(text)) {
+                is ParseCourseResult.Success -> {
+                    importCourseJson(res.course, CourseSource.LOCAL, null)
+                    LocalImportResult.Success(listOf(res.course), skippedCount = 0, fromZip = false)
+                }
+                is ParseCourseResult.Error -> LocalImportResult.Error(res.message)
+            }
+        }
+    }
+
+    private suspend fun importZipBytes(zipBytes: ByteArray): LocalImportResult {
+        val imported = mutableListOf<CourseJson>()
+        var skipped = 0
+        var totalRead = 0
+        var seenJsonEntries = 0
+        var lastError: String? = null
+
+        try {
+            ZipInputStream(ByteArrayInputStream(zipBytes)).use { zis ->
+                val buffer = ByteArray(8192)
+                while (true) {
+                    val entry = zis.nextEntry ?: break
+                    try {
+                        val name = entry.name.replace('\\', '/')
+                        // Skip directories, macOS metadata, hidden files, and unsafe paths
+                        if (entry.isDirectory ||
+                            name.contains("..") ||
+                            name.startsWith("/") ||
+                            name.contains("__MACOSX/") ||
+                            name.substringAfterLast('/').startsWith(".")
+                        ) {
+                            continue
+                        }
+                        if (!name.lowercase().endsWith(".json")) {
+                            continue
+                        }
+                        // Skip catalog index.json if user zipped a whole courses/ folder
+                        if (name.substringAfterLast('/').equals("index.json", ignoreCase = true)) {
+                            continue
+                        }
+
+                        seenJsonEntries++
+                        if (seenJsonEntries > MAX_ZIP_JSON_ENTRIES) {
+                            skipped++
+                            continue
+                        }
+
+                        val baos = ByteArrayOutputStream()
+                        var entryBytes = 0
+                        var exceeded = false
+                        while (true) {
+                            val n = zis.read(buffer)
+                            if (n <= 0) break
+                            entryBytes += n
+                            totalRead += n
+                            if (entryBytes > MAX_ZIP_ENTRY_BYTES || totalRead > MAX_ZIP_TOTAL_UNCOMPRESSED) {
+                                exceeded = true
+                                break
+                            }
+                            baos.write(buffer, 0, n)
+                        }
+                        if (exceeded) {
+                            skipped++
+                            lastError = "ZIP 内存在超大文件，已跳过。"
+                            continue
+                        }
+
+                        val rawJson = baos.toByteArray().toString(Charsets.UTF_8)
+                        when (val parsed = CourseJsonParser.parseAndValidate(rawJson)) {
+                            is ParseCourseResult.Success -> {
+                                importCourseJson(parsed.course, CourseSource.LOCAL, null)
+                                imported.add(parsed.course)
+                            }
+                            is ParseCourseResult.Error -> {
+                                skipped++
+                                lastError = parsed.message
+                            }
+                        }
+                    } finally {
+                        zis.closeEntry()
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            return LocalImportResult.Error("ZIP 解压失败：请确认是标准 ZIP 压缩包（${e.localizedMessage ?: "格式异常"}）。")
+        }
+
+        if (imported.isEmpty()) {
+            val detail = when {
+                seenJsonEntries == 0 -> "ZIP 包中未找到任何 .json 课程文件。"
+                !lastError.isNullOrBlank() -> "ZIP 中没有可导入的有效课程：$lastError"
+                else -> "ZIP 中未包含有效课程文件，请对照 JSON 模板检查格式。"
+            }
+            return LocalImportResult.Error(detail)
+        }
+
+        return LocalImportResult.Success(
+            importedCourses = imported,
+            skippedCount = skipped,
+            fromZip = true
+        )
+    }
+
+    private fun isZipMagic(bytes: ByteArray): Boolean {
+        return bytes.size >= 4 &&
+            bytes[0] == 0x50.toByte() && // P
+            bytes[1] == 0x4B.toByte() && // K
+            (bytes[2] == 0x03.toByte() || bytes[2] == 0x05.toByte() || bytes[2] == 0x07.toByte())
+    }
+
+    private fun readBoundedBytes(input: java.io.InputStream, maxBytes: Int): ByteArray {
+        val baos = ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val n = input.read(buf)
+            if (n <= 0) break
+            total += n
+            if (total > maxBytes) {
+                throw IllegalStateException("文件超过 12MB 上限，请拆分后再导入。")
+            }
+            baos.write(buf, 0, n)
+        }
+        return baos.toByteArray()
     }
 
     /**
