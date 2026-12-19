@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": 1,
+  "id": "renai-g7b-2024",
+  "title": "七年级下册 · 仁爱版",
+  "subtitle": "2024新版同步课程：购物、蓝色星球、出行、助人、规则与合作",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "g7b_u7",
+      "badgeTop": "U",
+      "badgeBottom": "7",
+      "accentHex": "#F59E0B",
+      "title": "Unit 7 Being a Smart Shopper 做个聪明的购物者",
+      "summary": "谈论购物和价格，学会列购物清单，做理性消费者",
+      "sentences": [
+        {
+          "id": "g7b_u7_s1",
+          "en": "How much is this schoolbag? It's eighty yuan.",
+          "zh": "这个书包多少钱？八十元。",
+          "segments": [
+            {
+              "text": "How much is this schoolbag? ",
+              "grammarId": "g7b_u7_g2"
+            },
+            {
+              "text": "It's eighty yuan.",
+              "grammarId": "g7b_u7_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u7_s2",
+          "en": "I'd like two bottles of water and a pair of sports shoes.",
+          "zh": "我想买两瓶水和一双运动鞋。",
+          "segments": [
+            {
+              "text": "I'd like ",
+              "grammarId": "g7b_u7_g3"
+            },
+            {
+              "text": "two bottles of water",
+              "grammarId": "g7b_u7_g1"
+            },
+            {
+              "text": " and ",
+              "grammarId": "g7b_u7_g3"
+            },
+            {
+              "text": "a pair of sports shoes.",
+              "grammarId": "g7b_u7_g1"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u7_s3",
+          "en": "How many apples do you need? I need only a few. Don't buy too many.",
+          "zh": "你需要多少苹果？我只需要几个，别买太多。",
+          "segments": [
+            {
+              "text": "How many apples do you need? ",
+              "grammarId": "g7b_u7_g2"
+            },
+            {
+              "text": "I need only a few. Don't buy too many.",
+              "grammarId": "g7b_u7_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7b_u7_g1",
+          "title": "量词与数量表达：a bottle of / a pair of / some / any",
+          "tag": "语法精讲",
+          "explanation": "不可数名词要借助量词计数：a bottle of water 一瓶水、a cup of tea 一杯茶；成对物品用 a pair of：a pair of shoes 一双鞋。some 多用于肯定句，any 多用于疑问句和否定句；a few 修饰可数名词复数，a little 修饰不可数名词。",
+          "exampleEn": "I need a bottle of milk and a pair of socks. Do you have any pens?",
+          "exampleZh": "我需要一瓶牛奶和一双袜子。你有钢笔吗？"
+        },
+        {
+          "id": "g7b_u7_g2",
+          "title": "How many…? / How much…? 问数量",
+          "tag": "语法精讲",
+          "explanation": "How many 后接可数名词复数，问“多少个”；How much 后接不可数名词，问“多少”，也可单独问价格：How much is it? 它多少钱？回答价格用 It's + 数字 + yuan。",
+          "exampleEn": "How many books do you have? How much is the T-shirt?",
+          "exampleZh": "你有多少本书？这件T恤多少钱？"
+        },
+        {
+          "id": "g7b_u7_g3",
+          "title": "购物常用句型",
+          "tag": "句型精讲",
+          "explanation": "售货员招呼顾客：Can I help you? 您需要什么？顾客表达意愿：I'd like… 我想要……；问价：How much is/are…?；觉得贵：It's too expensive. 太贵了。结账：Here is the money. 给你钱。",
+          "exampleEn": "Can I help you? I'd like a red pen. How much is it?",
+          "exampleZh": "您需要什么？我想要一支红笔。它多少钱？"
+        },
+        {
+          "id": "g7b_u7_g4",
+          "title": "理性消费：need 与 want",
+          "tag": "句型精讲",
+          "explanation": "聪明的购物者先列购物清单（shopping list），分清 need（真正需要的）和 want（想要的）。句型：I need…, but I don't need…；Don't buy too many. 不要买太多。",
+          "exampleEn": "I need a notebook, but I don't need a new toy.",
+          "exampleZh": "我需要一个笔记本，但我不需要新玩具。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7b_u7_p1",
+          "en": "shopping list",
+          "zh": "购物清单",
+          "note": "make a shopping list 列购物清单"
+        },
+        {
+          "id": "g7b_u7_p2",
+          "en": "try on",
+          "zh": "试穿",
+          "note": "Can I try on these shoes? 我能试穿这双鞋吗？"
+        },
+        {
+          "id": "g7b_u7_p3",
+          "en": "on sale",
+          "zh": "打折出售",
+          "note": "The shoes are on sale today. 今天鞋子打折。"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7b_u7_q1",
+          "type": "choice",
+          "grammarId": "g7b_u7_g1",
+          "prompt": "I want ___ bottle of water, please.",
+          "options": [
+            "a",
+            "an",
+            "two"
+          ],
+          "answer": "a",
+          "explanation": "a bottle of water 一瓶水，量词前用 a。"
+        },
+        {
+          "id": "g7b_u7_q2",
+          "type": "choice",
+          "grammarId": "g7b_u7_g1",
+          "prompt": "These ___ are too small for me.",
+          "options": [
+            "a pair of shoe",
+            "pair of shoes",
+            "a pair of shoes"
+          ],
+          "answer": "a pair of shoes",
+          "explanation": "一双鞋用 a pair of shoes，shoes 用复数。"
+        },
+        {
+          "id": "g7b_u7_q3",
+          "type": "choice",
+          "grammarId": "g7b_u7_g1",
+          "prompt": "Do you have ___ apples? I need some for the party.",
+          "options": [
+            "some",
+            "any",
+            "much"
+          ],
+          "answer": "any",
+          "explanation": "疑问句中一般用 any。"
+        },
+        {
+          "id": "g7b_u7_q4",
+          "type": "fill",
+          "grammarId": "g7b_u7_g1",
+          "prompt": "There is only ___ little milk in the bottle.（填 a / an）",
+          "options": [],
+          "answer": "a",
+          "explanation": "a little 表示“一点儿”，修饰不可数名词 milk。"
+        },
+        {
+          "id": "g7b_u7_q5",
+          "type": "choice",
+          "grammarId": "g7b_u7_g2",
+          "prompt": "___ students are there in your class?",
+          "options": [
+            "How much",
+            "How many",
+            "How old"
+          ],
+          "answer": "How many",
+          "explanation": "students 是可数名词复数，用 How many。"
+        },
+        {
+          "id": "g7b_u7_q6",
+          "type": "choice",
+          "grammarId": "g7b_u7_g2",
+          "prompt": "___ milk do you need?",
+          "options": [
+            "How many",
+            "How much",
+            "How long"
+          ],
+          "answer": "How much",
+          "explanation": "milk 是不可数名词，用 How much。"
+        },
+        {
+          "id": "g7b_u7_q7",
+          "type": "choice",
+          "grammarId": "g7b_u7_g2",
+          "prompt": "—How much are the socks? —___ ten yuan.",
+          "options": [
+            "It is",
+            "They are",
+            "There are"
+          ],
+          "answer": "They are",
+          "explanation": "socks 是复数，回答价格用 They are。"
+        },
+        {
+          "id": "g7b_u7_q8",
+          "type": "fill",
+          "grammarId": "g7b_u7_g2",
+          "prompt": "How ___ is this bag?（问价格，填 many / much）",
+          "options": [],
+          "answer": "much",
+          "explanation": "问价格用 How much is…?"
+        },
+        {
+          "id": "g7b_u7_q9",
+          "type": "choice",
+          "grammarId": "g7b_u7_g3",
+          "prompt": "—Can I help you? —___",
+          "options": [
+            "Yes, please. I'd like a cap.",
+            "No, you can't.",
+            "You're welcome."
+          ],
+          "answer": "Yes, please. I'd like a cap.",
+          "explanation": "回答售货员的招呼，说明自己想要的东西。"
+        },
+        {
+          "id": "g7b_u7_q10",
+          "type": "choice",
+          "grammarId": "g7b_u7_g3",
+          "prompt": "I'd like ___ the blue dress.",
+          "options": [
+            "try on",
+            "to try on",
+            "trying on"
+          ],
+          "answer": "to try on",
+          "explanation": "I'd like to do sth. 我想要做某事。"
+        },
+        {
+          "id": "g7b_u7_q11",
+          "type": "choice",
+          "grammarId": "g7b_u7_g3",
+          "prompt": "This watch is 500 yuan. It's too ___.",
+          "options": [
+            "cheap",
+            "expensive",
+            "small"
+          ],
+          "answer": "expensive",
+          "explanation": "500 元太贵了，用 expensive。"
+        },
+        {
+          "id": "g7b_u7_q12",
+          "type": "fill",
+          "grammarId": "g7b_u7_g3",
+          "prompt": "Here ___ the money.（填 is / are）",
+          "options": [],
+          "answer": "is",
+          "explanation": "Here is the money. 给你钱，money 不可数用 is。"
+        },
+        {
+          "id": "g7b_u7_q13",
+          "type": "choice",
+          "grammarId": "g7b_u7_g4",
+          "prompt": "Before shopping, a smart shopper makes a ___.",
+          "options": [
+            "shopping list",
+            "birthday card",
+            "school report"
+          ],
+          "answer": "shopping list",
+          "explanation": "购物前先列购物清单。"
+        },
+        {
+          "id": "g7b_u7_q14",
+          "type": "choice",
+          "grammarId": "g7b_u7_g4",
+          "prompt": "I ___ a new ruler for school, but I don't need another toy.",
+          "options": [
+            "want",
+            "need",
+            "like"
+          ],
+          "answer": "need",
+          "explanation": "上学真正需要的是 need，与后句形成对比。"
+        },
+        {
+          "id": "g7b_u7_q15",
+          "type": "choice",
+          "grammarId": "g7b_u7_g4",
+          "prompt": "Don't buy too ___ snacks. They are not healthy.",
+          "options": [
+            "much",
+            "many",
+            "little"
+          ],
+          "answer": "many",
+          "explanation": "snacks 可数，用 too many。"
+        },
+        {
+          "id": "g7b_u7_q16",
+          "type": "fill",
+          "grammarId": "g7b_u7_g4",
+          "prompt": "We should buy what we ___, not everything we want.（填 need / needs）",
+          "options": [],
+          "answer": "need",
+          "explanation": "主语 we 后用动词原形 need。"
+        },
+        {
+          "id": "g7b_u7_q17",
+          "type": "fill",
+          "grammarId": "g7b_u7_g4",
+          "prompt": "The shoes are on sale, so they are at a ___ price.（填 lower / higher）",
+          "options": [],
+          "answer": "lower",
+          "explanation": "on sale 表示打折，价格更低。"
+        }
+      ]
+    },
+    {
+      "id": "g7b_u8",
+      "badgeTop": "U",
+      "badgeBottom": "8",
+      "accentHex": "#0284C7",
+      "title": "Unit 8 Our Blue Planet 我们蓝色的星球",
+      "summary": "认识水资源的重要性，学会用英语谈节水和保护地球",
+      "sentences": [
+        {
+          "id": "g7b_u8_s1",
+          "en": "There are about seven billion people on Earth. Water is important for everyone.",
+          "zh": "地球上大约有七十亿人，水对每个人都很重要。",
+          "segments": [
+            {
+              "text": "There are about seven billion people on Earth. ",
+              "grammarId": "g7b_u8_g1"
+            },
+            {
+              "text": "Water is important for everyone.",
+              "grammarId": "g7b_u8_g4"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u8_s2",
+          "en": "Don't waste water. Turn off the tap when you brush your teeth.",
+          "zh": "不要浪费水。刷牙时关掉水龙头。",
+          "segments": [
+            {
+              "text": "Don't waste water. ",
+              "grammarId": "g7b_u8_g2"
+            },
+            {
+              "text": "Turn off the tap when you brush your teeth.",
+              "grammarId": "g7b_u8_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u8_s3",
+          "en": "We should save water and protect our blue planet.",
+          "zh": "我们应该节约用水，保护我们蓝色的星球。",
+          "segments": [
+            {
+              "text": "We should save water ",
+              "grammarId": "g7b_u8_g3"
+            },
+            {
+              "text": "and protect our blue planet.",
+              "grammarId": "g7b_u8_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7b_u8_g1",
+          "title": "大数的读法：hundred / thousand / million / billion",
+          "tag": "语法精讲",
+          "explanation": "英语大数从右往左每三位一读：hundred 百、thousand 千、million 百万、billion 十亿。hundred/thousand 前有具体数字时不加 s：two hundred 两百、five thousand 五千。1,200 读作 one thousand two hundred。",
+          "exampleEn": "There are about eight billion people in the world.",
+          "exampleZh": "世界上有大约八十亿人。"
+        },
+        {
+          "id": "g7b_u8_g2",
+          "title": "祈使句：肯定与否定",
+          "tag": "语法精讲",
+          "explanation": "祈使句以动词原形开头，表示命令、建议或提醒：Save water! 节约用水！否定形式在句首加 Don't：Don't waste water. 不要浪费水。句末可用 please 使语气更礼貌。",
+          "exampleEn": "Turn off the light, please. Don't throw rubbish here.",
+          "exampleZh": "请关灯。不要在这里扔垃圾。"
+        },
+        {
+          "id": "g7b_u8_g3",
+          "title": "节水与环保句型：should / shouldn't",
+          "tag": "句型精讲",
+          "explanation": "提建议用 should（应该）和 shouldn't（不应该），后接动词原形：We should save water. 我们应该节约用水。We shouldn't waste water. 我们不应该浪费水。",
+          "exampleEn": "We should plant more trees. We shouldn't cut them down.",
+          "exampleZh": "我们应该多种树，不应该砍伐它们。"
+        },
+        {
+          "id": "g7b_u8_g4",
+          "title": "谈论地球与水",
+          "tag": "句型精讲",
+          "explanation": "介绍地球：Earth is our home. 地球是我们的家。谈水的重要性：Water is important for people, animals and plants. 水对人、动物和植物都很重要。most of… 表示“……的大部分”。",
+          "exampleEn": "Most of Earth is covered by water.",
+          "exampleZh": "地球的大部分被水覆盖。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7b_u8_p1",
+          "en": "save water",
+          "zh": "节约用水",
+          "note": "We must save water every day. 我们每天都要节约用水。"
+        },
+        {
+          "id": "g7b_u8_p2",
+          "en": "turn off",
+          "zh": "关掉",
+          "note": "Turn off the tap. 关掉水龙头。"
+        },
+        {
+          "id": "g7b_u8_p3",
+          "en": "blue planet",
+          "zh": "蓝色的星球",
+          "note": "Earth is a blue planet. 地球是一颗蓝色的星球。"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7b_u8_q1",
+          "type": "choice",
+          "grammarId": "g7b_u8_g1",
+          "prompt": "“Three hundred” means ___.",
+          "options": [
+            "30",
+            "300",
+            "3,000"
+          ],
+          "answer": "300",
+          "explanation": "hundred 是百，three hundred 是三百。"
+        },
+        {
+          "id": "g7b_u8_q2",
+          "type": "choice",
+          "grammarId": "g7b_u8_g1",
+          "prompt": "There are about ___ people in this city. (2,000,000)",
+          "options": [
+            "two million",
+            "two millions",
+            "two hundred"
+          ],
+          "answer": "two million",
+          "explanation": "具体数字后 million 不加 s，2,000,000 是两百万。"
+        },
+        {
+          "id": "g7b_u8_q3",
+          "type": "choice",
+          "grammarId": "g7b_u8_g1",
+          "prompt": "5,000 is read as ___.",
+          "options": [
+            "five hundred",
+            "five thousand",
+            "fifty thousand"
+          ],
+          "answer": "five thousand",
+          "explanation": "5,000 是五千，读 five thousand。"
+        },
+        {
+          "id": "g7b_u8_q4",
+          "type": "fill",
+          "grammarId": "g7b_u8_g1",
+          "prompt": "One ___ is 1,000.（填 hundred / thousand）",
+          "options": [],
+          "answer": "thousand",
+          "explanation": "1,000 是一千，thousand。"
+        },
+        {
+          "id": "g7b_u8_q5",
+          "type": "choice",
+          "grammarId": "g7b_u8_g2",
+          "prompt": "___ the window, please. It's cold.",
+          "options": [
+            "Close",
+            "Closes",
+            "Closing"
+          ],
+          "answer": "Close",
+          "explanation": "祈使句以动词原形开头。"
+        },
+        {
+          "id": "g7b_u8_q6",
+          "type": "choice",
+          "grammarId": "g7b_u8_g2",
+          "prompt": "___ waste food. Many people are still hungry.",
+          "options": [
+            "Not",
+            "Don't",
+            "Doesn't"
+          ],
+          "answer": "Don't",
+          "explanation": "否定祈使句用 Don't + 动词原形。"
+        },
+        {
+          "id": "g7b_u8_q7",
+          "type": "choice",
+          "grammarId": "g7b_u8_g2",
+          "prompt": "___ careful! The floor is wet.",
+          "options": [
+            "Be",
+            "Is",
+            "Are"
+          ],
+          "answer": "Be",
+          "explanation": "祈使句中 be 动词用原形 Be。"
+        },
+        {
+          "id": "g7b_u8_q8",
+          "type": "fill",
+          "grammarId": "g7b_u8_g2",
+          "prompt": "___ throw rubbish into the river.（填 Don't / Doesn't）",
+          "options": [],
+          "answer": "Don't",
+          "explanation": "否定祈使句句首用 Don't。"
+        },
+        {
+          "id": "g7b_u8_q9",
+          "type": "choice",
+          "grammarId": "g7b_u8_g3",
+          "prompt": "We ___ save water in our daily life.",
+          "options": [
+            "should",
+            "shoulds",
+            "are should"
+          ],
+          "answer": "should",
+          "explanation": "should 后接动词原形。"
+        },
+        {
+          "id": "g7b_u8_q10",
+          "type": "choice",
+          "grammarId": "g7b_u8_g3",
+          "prompt": "We shouldn't ___ the tap running.",
+          "options": [
+            "leave",
+            "leaves",
+            "left"
+          ],
+          "answer": "leave",
+          "explanation": "shouldn't 后接动词原形 leave。"
+        },
+        {
+          "id": "g7b_u8_q11",
+          "type": "choice",
+          "grammarId": "g7b_u8_g3",
+          "prompt": "—What should we do to save water? —___",
+          "options": [
+            "Take shorter showers.",
+            "Waste more water.",
+            "Open all the taps."
+          ],
+          "answer": "Take shorter showers.",
+          "explanation": "缩短淋浴时间可以节水。"
+        },
+        {
+          "id": "g7b_u8_q12",
+          "type": "fill",
+          "grammarId": "g7b_u8_g3",
+          "prompt": "We should ___ off the light when we leave.（填 turn / turns）",
+          "options": [],
+          "answer": "turn",
+          "explanation": "should 后用原形 turn，turn off 关掉。"
+        },
+        {
+          "id": "g7b_u8_q13",
+          "type": "choice",
+          "grammarId": "g7b_u8_g4",
+          "prompt": "Earth is called a blue planet because ___.",
+          "options": [
+            "most of it is covered by water",
+            "the sky is always blue",
+            "people paint it blue"
+          ],
+          "answer": "most of it is covered by water",
+          "explanation": "地球大部分被水覆盖，所以叫蓝色星球。"
+        },
+        {
+          "id": "g7b_u8_q14",
+          "type": "choice",
+          "grammarId": "g7b_u8_g4",
+          "prompt": "Water is important ___ people, animals and plants.",
+          "options": [
+            "for",
+            "to of",
+            "with"
+          ],
+          "answer": "for",
+          "explanation": "be important for 对……重要。"
+        },
+        {
+          "id": "g7b_u8_q15",
+          "type": "choice",
+          "grammarId": "g7b_u8_g4",
+          "prompt": "___ of the students in our class walk to school.",
+          "options": [
+            "Most",
+            "Much",
+            "Every"
+          ],
+          "answer": "Most",
+          "explanation": "Most of the students 大多数学生。"
+        },
+        {
+          "id": "g7b_u8_q16",
+          "type": "fill",
+          "grammarId": "g7b_u8_g4",
+          "prompt": "Earth is our ___. We must protect it.（填 home / house 中的“家园”一词）",
+          "options": [],
+          "answer": "home",
+          "explanation": "Earth is our home. 地球是我们的家园。"
+        },
+        {
+          "id": "g7b_u8_q17",
+          "type": "fill",
+          "grammarId": "g7b_u8_g4",
+          "prompt": "Planting more trees is a good way to ___ our planet.（填 protect / waste）",
+          "options": [],
+          "answer": "protect",
+          "explanation": "种树是保护地球的好方法。"
+        }
+      ]
+    },
+    {
+      "id": "g7b_u9",
+      "badgeTop": "U",
+      "badgeBottom": "9",
+      "accentHex": "#16A34A",
+      "title": "Unit 9 From Here to There 从这里到那里",
+      "summary": "学会描述地点方位、问路指路，谈论旅行经历",
+      "sentences": [
+        {
+          "id": "g7b_u9_s1",
+          "en": "Excuse me, where is the library? It's next to the teaching building.",
+          "zh": "打扰一下，图书馆在哪里？它在教学楼旁边。",
+          "segments": [
+            {
+              "text": "Excuse me, where is the library? ",
+              "grammarId": "g7b_u9_g3"
+            },
+            {
+              "text": "It's next to the teaching building.",
+              "grammarId": "g7b_u9_g1"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u9_s2",
+          "en": "Go along this street and turn left at the second crossing.",
+          "zh": "沿着这条街走，在第二个路口左转。",
+          "segments": [
+            {
+              "text": "Go along this street ",
+              "grammarId": "g7b_u9_g3"
+            },
+            {
+              "text": "and turn left at the second crossing.",
+              "grammarId": "g7b_u9_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u9_s3",
+          "en": "Last summer I went to Xi'an and visited the old city wall.",
+          "zh": "去年夏天我去了西安，参观了古城墙。",
+          "segments": [
+            {
+              "text": "Last summer I went to Xi'an ",
+              "grammarId": "g7b_u9_g4"
+            },
+            {
+              "text": "and visited the old city wall.",
+              "grammarId": "g7b_u9_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7b_u9_g1",
+          "title": "方位介词：next to / in front of / behind / between",
+          "tag": "语法精讲",
+          "explanation": "描述位置用介词短语：next to 在……旁边、in front of 在……前面、behind 在……后面、between…and… 在……和……之间、across from 在……对面、on the left/right 在左/右边。",
+          "exampleEn": "The bank is between the school and the hospital.",
+          "exampleZh": "银行在学校和医院之间。"
+        },
+        {
+          "id": "g7b_u9_g2",
+          "title": "一般过去时（Ⅰ）：was / were 与规则动词 -ed",
+          "tag": "语法精讲",
+          "explanation": "过去时表示过去发生的事，常与 yesterday、last week 等连用。be 动词过去式：I/he/she 用 was，you/we/they 用 were。规则动词加 -ed：visit→visited、watch→watched；以 e 结尾只加 d：live→lived。",
+          "exampleEn": "I was at home yesterday. We visited a museum last Sunday.",
+          "exampleZh": "我昨天在家。我们上周日参观了博物馆。"
+        },
+        {
+          "id": "g7b_u9_g3",
+          "title": "问路与指路句型",
+          "tag": "句型精讲",
+          "explanation": "问路：Excuse me, where is…? 打扰一下，……在哪里？How can I get to…? 我怎么去……？指路：Go along… 沿着……走；Turn left/right. 左/右转；It's on your left. 它在你左边。",
+          "exampleEn": "Excuse me, how can I get to the station? Go along this road and turn right.",
+          "exampleZh": "打扰一下，我怎么去车站？沿这条路走，然后右转。"
+        },
+        {
+          "id": "g7b_u9_g4",
+          "title": "谈论旅行经历",
+          "tag": "句型精讲",
+          "explanation": "谈过去的旅行：I went to… last summer. 去年夏天我去了……；How was your trip? 你的旅行怎么样？It was great! 太棒了！I took many photos. 我拍了很多照片。",
+          "exampleEn": "How was your trip to Beijing? It was wonderful.",
+          "exampleZh": "你的北京之行怎么样？非常棒。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7b_u9_p1",
+          "en": "go along",
+          "zh": "沿着……走",
+          "note": "Go along this street. 沿着这条街走。"
+        },
+        {
+          "id": "g7b_u9_p2",
+          "en": "turn left",
+          "zh": "左转",
+          "note": "Turn left at the crossing. 在十字路口左转。"
+        },
+        {
+          "id": "g7b_u9_p3",
+          "en": "get to",
+          "zh": "到达",
+          "note": "How can I get to the park? 我怎么去公园？"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7b_u9_q1",
+          "type": "choice",
+          "grammarId": "g7b_u9_g1",
+          "prompt": "The post office is ___ the bank. They are side by side.",
+          "options": [
+            "next to",
+            "behind of",
+            "between"
+          ],
+          "answer": "next to",
+          "explanation": "并排相邻用 next to。"
+        },
+        {
+          "id": "g7b_u9_q2",
+          "type": "choice",
+          "grammarId": "g7b_u9_g1",
+          "prompt": "Our classroom is ___ the library and the lab.",
+          "options": [
+            "between",
+            "among of",
+            "across"
+          ],
+          "answer": "between",
+          "explanation": "between…and… 在两者之间。"
+        },
+        {
+          "id": "g7b_u9_q3",
+          "type": "choice",
+          "grammarId": "g7b_u9_g1",
+          "prompt": "The teacher stands ___ the blackboard, facing us.",
+          "options": [
+            "behind",
+            "in front of",
+            "under"
+          ],
+          "answer": "in front of",
+          "explanation": "老师站在黑板前面，面对我们。"
+        },
+        {
+          "id": "g7b_u9_q4",
+          "type": "fill",
+          "grammarId": "g7b_u9_g1",
+          "prompt": "The shop is across ___ the school.（填 from / of）",
+          "options": [],
+          "answer": "from",
+          "explanation": "across from 在……对面。"
+        },
+        {
+          "id": "g7b_u9_q5",
+          "type": "choice",
+          "grammarId": "g7b_u9_g2",
+          "prompt": "I ___ very happy yesterday.",
+          "options": [
+            "am",
+            "was",
+            "were"
+          ],
+          "answer": "was",
+          "explanation": "yesterday 用过去时，I 用 was。"
+        },
+        {
+          "id": "g7b_u9_q6",
+          "type": "choice",
+          "grammarId": "g7b_u9_g2",
+          "prompt": "They ___ in the park last Sunday.",
+          "options": [
+            "was",
+            "were",
+            "are"
+          ],
+          "answer": "were",
+          "explanation": "they 的 be 动词过去式是 were。"
+        },
+        {
+          "id": "g7b_u9_q7",
+          "type": "choice",
+          "grammarId": "g7b_u9_g2",
+          "prompt": "We ___ a film at home last night.",
+          "options": [
+            "watch",
+            "watched",
+            "watches"
+          ],
+          "answer": "watched",
+          "explanation": "last night 用过去时，watch 加 ed。"
+        },
+        {
+          "id": "g7b_u9_q8",
+          "type": "fill",
+          "grammarId": "g7b_u9_g2",
+          "prompt": "She ___ (visit) her grandparents last week.（填过去式）",
+          "options": [],
+          "answer": "visited",
+          "explanation": "visit 的过去式是 visited。"
+        },
+        {
+          "id": "g7b_u9_q9",
+          "type": "choice",
+          "grammarId": "g7b_u9_g3",
+          "prompt": "—Excuse me, where is the hospital? —___",
+          "options": [
+            "Go along this road and turn left.",
+            "I am fine, thanks.",
+            "It's a hospital."
+          ],
+          "answer": "Go along this road and turn left.",
+          "explanation": "问路时应给出路线指引。"
+        },
+        {
+          "id": "g7b_u9_q10",
+          "type": "choice",
+          "grammarId": "g7b_u9_g3",
+          "prompt": "How can I ___ to the zoo?",
+          "options": [
+            "get",
+            "gets",
+            "got"
+          ],
+          "answer": "get",
+          "explanation": "can 后接动词原形 get，get to 到达。"
+        },
+        {
+          "id": "g7b_u9_q11",
+          "type": "choice",
+          "grammarId": "g7b_u9_g3",
+          "prompt": "Turn right ___ the second crossing.",
+          "options": [
+            "at",
+            "in of",
+            "on to"
+          ],
+          "answer": "at",
+          "explanation": "at the crossing 在十字路口。"
+        },
+        {
+          "id": "g7b_u9_q12",
+          "type": "fill",
+          "grammarId": "g7b_u9_g3",
+          "prompt": "It's ___ your left.（填 on / in）",
+          "options": [],
+          "answer": "on",
+          "explanation": "on your left 在你的左边。"
+        },
+        {
+          "id": "g7b_u9_q13",
+          "type": "choice",
+          "grammarId": "g7b_u9_g4",
+          "prompt": "—How was your trip? —___",
+          "options": [
+            "It was great!",
+            "I go by bus.",
+            "Next summer."
+          ],
+          "answer": "It was great!",
+          "explanation": "How was…? 用 It was… 回答。"
+        },
+        {
+          "id": "g7b_u9_q14",
+          "type": "choice",
+          "grammarId": "g7b_u9_g4",
+          "prompt": "Last summer, we ___ to Qingdao by train.",
+          "options": [
+            "go",
+            "went",
+            "goes"
+          ],
+          "answer": "went",
+          "explanation": "last summer 用过去时，go 的过去式是 went。"
+        },
+        {
+          "id": "g7b_u9_q15",
+          "type": "choice",
+          "grammarId": "g7b_u9_g4",
+          "prompt": "I took many ___ during the trip.",
+          "options": [
+            "photo",
+            "photos",
+            "photoes"
+          ],
+          "answer": "photos",
+          "explanation": "photo 的复数是 photos。"
+        },
+        {
+          "id": "g7b_u9_q16",
+          "type": "fill",
+          "grammarId": "g7b_u9_g4",
+          "prompt": "We had a good ___ in Hangzhou last year.（填 time / times）",
+          "options": [],
+          "answer": "time",
+          "explanation": "have a good time 玩得开心。"
+        },
+        {
+          "id": "g7b_u9_q17",
+          "type": "fill",
+          "grammarId": "g7b_u9_g4",
+          "prompt": "“I visited Xi'an last year” talks about a ___ trip.（填 past / future）",
+          "options": [],
+          "answer": "past",
+          "explanation": "visited + last year 表示过去的旅行。"
+        }
+      ]
+    },
+    {
+      "id": "g7b_u10",
+      "badgeTop": "U",
+      "badgeBottom": "10",
+      "accentHex": "#DB2777",
+      "title": "Unit 10 Lending a Helping Hand 伸出援手",
+      "summary": "谈论志愿服务和社区生活，学会讲述过去助人的经历",
+      "sentences": [
+        {
+          "id": "g7b_u10_s1",
+          "en": "This umbrella is mine, and that one is yours.",
+          "zh": "这把伞是我的，那把是你的。",
+          "segments": [
+            {
+              "text": "This umbrella is mine, ",
+              "grammarId": "g7b_u10_g1"
+            },
+            {
+              "text": "and that one is yours.",
+              "grammarId": "g7b_u10_g1"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u10_s2",
+          "en": "Last Saturday we went to an old people's home and helped them clean their rooms.",
+          "zh": "上周六我们去敬老院看望老人，还帮他们打扫了房间。",
+          "segments": [
+            {
+              "text": "Last Saturday we went to an old people's home ",
+              "grammarId": "g7b_u10_g3"
+            },
+            {
+              "text": "and helped them clean their rooms.",
+              "grammarId": "g7b_u10_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u10_s3",
+          "en": "Did you join the volunteer activity yesterday? Yes, I helped out at the community library.",
+          "zh": "你昨天参加志愿活动了吗？是的，我在社区图书馆帮忙。",
+          "segments": [
+            {
+              "text": "Did you join the volunteer activity yesterday? ",
+              "grammarId": "g7b_u10_g2"
+            },
+            {
+              "text": "Yes, I helped out at the community library.",
+              "grammarId": "g7b_u10_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7b_u10_g1",
+          "title": "名词性物主代词：mine / yours / his / hers / ours / theirs",
+          "tag": "语法精讲",
+          "explanation": "名词性物主代词可单独使用，相当于“形容词性物主代词 + 名词”：my book = mine。注意 his 形式不变，its 一般不用作名词性。例：This pen is mine. 这支笔是我的。",
+          "exampleEn": "That bike is hers, and this one is mine.",
+          "exampleZh": "那辆自行车是她的，这辆是我的。"
+        },
+        {
+          "id": "g7b_u10_g2",
+          "title": "一般过去时（Ⅱ）：不规则动词、否定与疑问",
+          "tag": "语法精讲",
+          "explanation": "许多动词过去式不规则：go→went、see→saw、buy→bought、help 是规则的 helped。否定用 didn't + 动词原形：I didn't go. 疑问用 Did + 主语 + 动词原形：Did you go? 回答 Yes, I did. / No, I didn't.",
+          "exampleEn": "We saw a film yesterday. Did you enjoy it?",
+          "exampleZh": "我们昨天看了一部电影。你喜欢吗？"
+        },
+        {
+          "id": "g7b_u10_g3",
+          "title": "志愿服务句型：help sb. do sth. / volunteer to do",
+          "tag": "句型精讲",
+          "explanation": "帮助某人做某事：help sb. (to) do sth.；主动提出做志愿者：volunteer to do sth.；give a hand 帮忙。例：We helped the old man carry the bags. 我们帮老人提袋子。",
+          "exampleEn": "She volunteered to teach children English.",
+          "exampleZh": "她主动提出教孩子们英语。"
+        },
+        {
+          "id": "g7b_u10_g4",
+          "title": "谈论社区生活",
+          "tag": "句型精讲",
+          "explanation": "介绍社区设施：There is a library in our community. 我们社区有个图书馆。谈社区活动：People often help each other here. 这里的人们经常互相帮助。过去的时间表达：yesterday、last week、two days ago。",
+          "exampleEn": "There is a small park in our community. People exercise there every morning.",
+          "exampleZh": "我们社区有个小公园，人们每天早上在那里锻炼。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7b_u10_p1",
+          "en": "help out",
+          "zh": "帮忙，协助",
+          "note": "I helped out at the library. 我在图书馆帮忙。"
+        },
+        {
+          "id": "g7b_u10_p2",
+          "en": "clean up",
+          "zh": "打扫干净",
+          "note": "We cleaned up the park. 我们打扫了公园。"
+        },
+        {
+          "id": "g7b_u10_p3",
+          "en": "look after",
+          "zh": "照顾",
+          "note": "She looks after her little brother. 她照顾弟弟。"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7b_u10_q1",
+          "type": "choice",
+          "grammarId": "g7b_u10_g1",
+          "prompt": "This is my book. That one is ___.",
+          "options": [
+            "your",
+            "yours",
+            "you"
+          ],
+          "answer": "yours",
+          "explanation": "单独使用用名词性物主代词 yours。"
+        },
+        {
+          "id": "g7b_u10_q2",
+          "type": "choice",
+          "grammarId": "g7b_u10_g1",
+          "prompt": "—Whose bag is this? —It's ___.",
+          "options": [
+            "her",
+            "hers",
+            "she"
+          ],
+          "answer": "hers",
+          "explanation": "回答“她的”用 hers。"
+        },
+        {
+          "id": "g7b_u10_q3",
+          "type": "choice",
+          "grammarId": "g7b_u10_g1",
+          "prompt": "Our classroom is big. ___ is small.",
+          "options": [
+            "Their",
+            "Theirs",
+            "Them"
+          ],
+          "answer": "Theirs",
+          "explanation": "句首作主语，用名词性物主代词 theirs。"
+        },
+        {
+          "id": "g7b_u10_q4",
+          "type": "fill",
+          "grammarId": "g7b_u10_g1",
+          "prompt": "I can't find my pen. Can I use ___?（填 yours / your）",
+          "options": [],
+          "answer": "yours",
+          "explanation": "use 后单独使用，用 yours。"
+        },
+        {
+          "id": "g7b_u10_q5",
+          "type": "choice",
+          "grammarId": "g7b_u10_g2",
+          "prompt": "We ___ to the park yesterday.",
+          "options": [
+            "go",
+            "went",
+            "goes"
+          ],
+          "answer": "went",
+          "explanation": "yesterday 用过去式 went。"
+        },
+        {
+          "id": "g7b_u10_q6",
+          "type": "choice",
+          "grammarId": "g7b_u10_g2",
+          "prompt": "She ___ a new dress last week.",
+          "options": [
+            "buy",
+            "bought",
+            "buys"
+          ],
+          "answer": "bought",
+          "explanation": "buy 的过去式是 bought。"
+        },
+        {
+          "id": "g7b_u10_q7",
+          "type": "choice",
+          "grammarId": "g7b_u10_g2",
+          "prompt": "I ___ watch TV last night. I did my homework.",
+          "options": [
+            "didn't",
+            "doesn't",
+            "wasn't"
+          ],
+          "answer": "didn't",
+          "explanation": "过去时否定用 didn't + 原形。"
+        },
+        {
+          "id": "g7b_u10_q8",
+          "type": "fill",
+          "grammarId": "g7b_u10_g2",
+          "prompt": "___ you see the film yesterday?（填 Did / Do）",
+          "options": [],
+          "answer": "Did",
+          "explanation": "yesterday 用 Did 提问。"
+        },
+        {
+          "id": "g7b_u10_q9",
+          "type": "choice",
+          "grammarId": "g7b_u10_g3",
+          "prompt": "We helped the old lady ___ the road.",
+          "options": [
+            "cross",
+            "crosses",
+            "crossed"
+          ],
+          "answer": "cross",
+          "explanation": "help sb. do sth.，用动词原形 cross。"
+        },
+        {
+          "id": "g7b_u10_q10",
+          "type": "choice",
+          "grammarId": "g7b_u10_g3",
+          "prompt": "He volunteered ___ in the community hospital.",
+          "options": [
+            "work",
+            "to work",
+            "worked"
+          ],
+          "answer": "to work",
+          "explanation": "volunteer to do sth. 主动提出做某事。"
+        },
+        {
+          "id": "g7b_u10_q11",
+          "type": "choice",
+          "grammarId": "g7b_u10_g3",
+          "prompt": "Can you give me a ___ with these boxes?",
+          "options": [
+            "hand",
+            "head",
+            "foot"
+          ],
+          "answer": "hand",
+          "explanation": "give sb. a hand 帮某人一把。"
+        },
+        {
+          "id": "g7b_u10_q12",
+          "type": "fill",
+          "grammarId": "g7b_u10_g3",
+          "prompt": "They helped ___ the park last Sunday.（填 clean up / cleans up）",
+          "options": [],
+          "answer": "clean up",
+          "explanation": "help 后接原形，clean up 打扫干净。"
+        },
+        {
+          "id": "g7b_u10_q13",
+          "type": "choice",
+          "grammarId": "g7b_u10_g4",
+          "prompt": "There ___ a library in our community.",
+          "options": [
+            "is",
+            "are",
+            "have"
+          ],
+          "answer": "is",
+          "explanation": "a library 单数，There is…。"
+        },
+        {
+          "id": "g7b_u10_q14",
+          "type": "choice",
+          "grammarId": "g7b_u10_g4",
+          "prompt": "Two days ___, we visited an old people's home.",
+          "options": [
+            "before",
+            "ago",
+            "later"
+          ],
+          "answer": "ago",
+          "explanation": "two days ago 两天前，用于过去时。"
+        },
+        {
+          "id": "g7b_u10_q15",
+          "type": "choice",
+          "grammarId": "g7b_u10_g4",
+          "prompt": "People in our community often help ___.",
+          "options": [
+            "each other",
+            "each others",
+            "one another's"
+          ],
+          "answer": "each other",
+          "explanation": "help each other 互相帮助。"
+        },
+        {
+          "id": "g7b_u10_q16",
+          "type": "fill",
+          "grammarId": "g7b_u10_g4",
+          "prompt": "We ___ (go) to help in the community last Saturday.（填过去式）",
+          "options": [],
+          "answer": "went",
+          "explanation": "go 的过去式是 went。"
+        },
+        {
+          "id": "g7b_u10_q17",
+          "type": "fill",
+          "grammarId": "g7b_u10_g4",
+          "prompt": "Cleaning up the community park is a ___ activity.（填 volunteer / school）",
+          "options": [],
+          "answer": "volunteer",
+          "explanation": "打扫社区公园是志愿活动。"
+        }
+      ]
+    },
+    {
+      "id": "g7b_u11",
+      "badgeTop": "U",
+      "badgeBottom": "11",
+      "accentHex": "#7C3AED",
+      "title": "Unit 11 Rules Matter! 规则很重要",
+      "summary": "谈论班规和交通规则，学会用英语表达必须与应该",
+      "sentences": [
+        {
+          "id": "g7b_u11_s1",
+          "en": "We must get to school on time, and we mustn't shout in the classroom.",
+          "zh": "我们必须按时到校，不能在教室里大声喧哗。",
+          "segments": [
+            {
+              "text": "We must get to school on time, ",
+              "grammarId": "g7b_u11_g2"
+            },
+            {
+              "text": "and we mustn't shout in the classroom.",
+              "grammarId": "g7b_u11_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u11_s2",
+          "en": "You should look both ways when you cross the road and take care of yourself.",
+          "zh": "过马路时你应该左右看，照顾好自己。",
+          "segments": [
+            {
+              "text": "You should look both ways when you cross the road ",
+              "grammarId": "g7b_u11_g4"
+            },
+            {
+              "text": "and take care of yourself.",
+              "grammarId": "g7b_u11_g1"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u11_s3",
+          "en": "He finished his homework by himself without asking anyone for help.",
+          "zh": "他自己完成了作业，没有求助任何人。",
+          "segments": [
+            {
+              "text": "He finished his homework by himself ",
+              "grammarId": "g7b_u11_g1"
+            },
+            {
+              "text": "without asking anyone for help.",
+              "grammarId": "g7b_u11_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7b_u11_g1",
+          "title": "反身代词：myself / yourself / himself / herself / ourselves / themselves",
+          "tag": "语法精讲",
+          "explanation": "反身代词表示动作回到主语自身：I→myself、you→yourself（复数 yourselves）、he→himself、she→herself、we→ourselves、they→themselves。by oneself 表示“独自、靠自己”：by myself 我自己。",
+          "exampleEn": "Help yourselves to some fruit. She made the cake by herself.",
+          "exampleZh": "请随便吃点水果。她自己做了这个蛋糕。"
+        },
+        {
+          "id": "g7b_u11_g2",
+          "title": "must / mustn't 与 should / shouldn't",
+          "tag": "语法精讲",
+          "explanation": "must 表示“必须”，语气强；mustn't 表示“禁止、不准”。should 表示“应该”，是建议；shouldn't 表示“不应该”。两者后都接动词原形，且没有人称和数的变化。",
+          "exampleEn": "You must wear a helmet. You shouldn't be late for school.",
+          "exampleZh": "你必须戴头盔。你不应该上学迟到。"
+        },
+        {
+          "id": "g7b_u11_g3",
+          "title": "班规句型",
+          "tag": "句型精讲",
+          "explanation": "常见班规：Don't be late. 不要迟到。Keep quiet in class. 上课保持安静。Hand in your homework on time. 按时交作业。Listen to the teacher carefully. 认真听老师讲。",
+          "exampleEn": "Keep quiet, please. Hand in your homework on time.",
+          "exampleZh": "请保持安静。按时交作业。"
+        },
+        {
+          "id": "g7b_u11_g4",
+          "title": "交通规则句型",
+          "tag": "句型精讲",
+          "explanation": "过马路：Look both ways before crossing. 过马路前左右看。Wait for the green light. 等绿灯。骑车：Wear a helmet. 戴头盔。Don't ride too fast. 不要骑太快。",
+          "exampleEn": "Wait for the green light and look both ways.",
+          "exampleZh": "等绿灯，左右看看。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7b_u11_p1",
+          "en": "follow the rules",
+          "zh": "遵守规则",
+          "note": "Everyone should follow the rules. 每个人都应该遵守规则。"
+        },
+        {
+          "id": "g7b_u11_p2",
+          "en": "on time",
+          "zh": "按时",
+          "note": "Please arrive on time. 请按时到达。"
+        },
+        {
+          "id": "g7b_u11_p3",
+          "en": "keep quiet",
+          "zh": "保持安静",
+          "note": "Keep quiet in the library. 在图书馆保持安静。"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7b_u11_q1",
+          "type": "choice",
+          "grammarId": "g7b_u11_g1",
+          "prompt": "I made this card by ___.",
+          "options": [
+            "me",
+            "myself",
+            "my"
+          ],
+          "answer": "myself",
+          "explanation": "by oneself，I 对应 myself。"
+        },
+        {
+          "id": "g7b_u11_q2",
+          "type": "choice",
+          "grammarId": "g7b_u11_g1",
+          "prompt": "Be careful! Don't hurt ___.",
+          "options": [
+            "you",
+            "your",
+            "yourself"
+          ],
+          "answer": "yourself",
+          "explanation": "hurt yourself 伤到你自己。"
+        },
+        {
+          "id": "g7b_u11_q3",
+          "type": "choice",
+          "grammarId": "g7b_u11_g1",
+          "prompt": "The children enjoyed ___ at the party.",
+          "options": [
+            "them",
+            "themselves",
+            "their"
+          ],
+          "answer": "themselves",
+          "explanation": "enjoy oneself 玩得开心，children 对应 themselves。"
+        },
+        {
+          "id": "g7b_u11_q4",
+          "type": "fill",
+          "grammarId": "g7b_u11_g1",
+          "prompt": "She can look after ___ now.（填 herself / her）",
+          "options": [],
+          "answer": "herself",
+          "explanation": "look after herself 照顾她自己。"
+        },
+        {
+          "id": "g7b_u11_q5",
+          "type": "choice",
+          "grammarId": "g7b_u11_g2",
+          "prompt": "You ___ stop when the light is red.",
+          "options": [
+            "must",
+            "mustn't",
+            "shouldn't"
+          ],
+          "answer": "must",
+          "explanation": "红灯必须停，用 must。"
+        },
+        {
+          "id": "g7b_u11_q6",
+          "type": "choice",
+          "grammarId": "g7b_u11_g2",
+          "prompt": "Students ___ run in the hallway. It's dangerous.",
+          "options": [
+            "must",
+            "mustn't",
+            "should"
+          ],
+          "answer": "mustn't",
+          "explanation": "禁止在走廊奔跑，用 mustn't。"
+        },
+        {
+          "id": "g7b_u11_q7",
+          "type": "choice",
+          "grammarId": "g7b_u11_g2",
+          "prompt": "You look tired. You ___ go to bed early.",
+          "options": [
+            "should",
+            "mustn't",
+            "shouldn't"
+          ],
+          "answer": "should",
+          "explanation": "建议早点睡，用 should。"
+        },
+        {
+          "id": "g7b_u11_q8",
+          "type": "fill",
+          "grammarId": "g7b_u11_g2",
+          "prompt": "We ___ be late for school.（填 shouldn't / must 中的“不应该”）",
+          "options": [],
+          "answer": "shouldn't",
+          "explanation": "不应该迟到用 shouldn't。"
+        },
+        {
+          "id": "g7b_u11_q9",
+          "type": "choice",
+          "grammarId": "g7b_u11_g3",
+          "prompt": "___ late for class again.",
+          "options": [
+            "Don't be",
+            "Not be",
+            "Be not"
+          ],
+          "answer": "Don't be",
+          "explanation": "否定祈使句 Don't be late。"
+        },
+        {
+          "id": "g7b_u11_q10",
+          "type": "choice",
+          "grammarId": "g7b_u11_g3",
+          "prompt": "Please hand ___ your homework after class.",
+          "options": [
+            "in",
+            "on",
+            "up to"
+          ],
+          "answer": "in",
+          "explanation": "hand in 上交。"
+        },
+        {
+          "id": "g7b_u11_q11",
+          "type": "choice",
+          "grammarId": "g7b_u11_g3",
+          "prompt": "Listen to the teacher ___.",
+          "options": [
+            "careful",
+            "carefully",
+            "care"
+          ],
+          "answer": "carefully",
+          "explanation": "修饰动词 listen 用副词 carefully。"
+        },
+        {
+          "id": "g7b_u11_q12",
+          "type": "fill",
+          "grammarId": "g7b_u11_g3",
+          "prompt": "Keep ___ in the library.（填 quiet / quietly）",
+          "options": [],
+          "answer": "quiet",
+          "explanation": "keep quiet 保持安静，quiet 是形容词。"
+        },
+        {
+          "id": "g7b_u11_q13",
+          "type": "choice",
+          "grammarId": "g7b_u11_g4",
+          "prompt": "Before crossing the road, look ___.",
+          "options": [
+            "both ways",
+            "one way",
+            "at the sky"
+          ],
+          "answer": "both ways",
+          "explanation": "过马路前左右两边都看。"
+        },
+        {
+          "id": "g7b_u11_q14",
+          "type": "choice",
+          "grammarId": "g7b_u11_g4",
+          "prompt": "Wait ___ the green light.",
+          "options": [
+            "for",
+            "to",
+            "at"
+          ],
+          "answer": "for",
+          "explanation": "wait for 等待。"
+        },
+        {
+          "id": "g7b_u11_q15",
+          "type": "choice",
+          "grammarId": "g7b_u11_g4",
+          "prompt": "When you ride a bike, wear a ___.",
+          "options": [
+            "helmet",
+            "hat of paper",
+            "scarf"
+          ],
+          "answer": "helmet",
+          "explanation": "骑车要戴头盔 helmet。"
+        },
+        {
+          "id": "g7b_u11_q16",
+          "type": "fill",
+          "grammarId": "g7b_u11_g4",
+          "prompt": "Don't ride too ___.（填 fast / faster）",
+          "options": [],
+          "answer": "fast",
+          "explanation": "too fast 太快，用原级 fast。"
+        },
+        {
+          "id": "g7b_u11_q17",
+          "type": "fill",
+          "grammarId": "g7b_u11_g4",
+          "prompt": "“Stop at a red light” is a ___ rule.（填 traffic / class）",
+          "options": [],
+          "answer": "traffic",
+          "explanation": "红灯停是交通规则。"
+        }
+      ]
+    },
+    {
+      "id": "g7b_u12",
+      "badgeTop": "U",
+      "badgeBottom": "12",
+      "accentHex": "#EA580C",
+      "title": "Unit 12 Better Together 团结合作更美好",
+      "summary": "谈论团队合作和集体活动，学会描述做事的方式",
+      "sentences": [
+        {
+          "id": "g7b_u12_s1",
+          "en": "We worked together and finished the poster carefully.",
+          "zh": "我们一起努力工作，仔细地完成了海报。",
+          "segments": [
+            {
+              "text": "We worked together ",
+              "grammarId": "g7b_u12_g3"
+            },
+            {
+              "text": "and finished the poster carefully.",
+              "grammarId": "g7b_u12_g4"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u12_s2",
+          "en": "You can sing or dance, but you can't choose both.",
+          "zh": "你可以唱歌，也可以跳舞，但不能两者都选。",
+          "segments": [
+            {
+              "text": "You can sing or dance, ",
+              "grammarId": "g7b_u12_g2"
+            },
+            {
+              "text": "but you can't choose both.",
+              "grammarId": "g7b_u12_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7b_u12_s3",
+          "en": "She smiled happily and ran quickly to win the game for our team.",
+          "zh": "她开心地笑了，跑得很快，为我们队赢得了比赛。",
+          "segments": [
+            {
+              "text": "She smiled happily ",
+              "grammarId": "g7b_u12_g1"
+            },
+            {
+              "text": "and ran quickly to win the game for our team.",
+              "grammarId": "g7b_u12_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7b_u12_g1",
+          "title": "后缀 -ly：形容词变副词",
+          "tag": "语法精讲",
+          "explanation": "多数形容词加 -ly 变副词：careful→carefully、quick→quickly。以辅音字母 + y 结尾的，把 y 改 i 再加 ly：happy→happily、easy→easily。特殊：good→well。",
+          "exampleEn": "He speaks English well and writes carefully.",
+          "exampleZh": "他英语说得好，写得也认真。"
+        },
+        {
+          "id": "g7b_u12_g2",
+          "title": "连词 and / but / or",
+          "tag": "语法精讲",
+          "explanation": "and 连接并列成分，表示“和、并且”；but 表示转折“但是”；or 表示选择“或者”，也用于否定句“也不”：I don't like tea or coffee. 我不喜欢茶，也不喜欢咖啡。",
+          "exampleEn": "I like apples and bananas, but I don't like pears or oranges.",
+          "exampleZh": "我喜欢苹果和香蕉，但不喜欢梨和橙子。"
+        },
+        {
+          "id": "g7b_u12_g3",
+          "title": "团队合作句型",
+          "tag": "句型精讲",
+          "explanation": "谈合作：work together 一起工作、help each other 互相帮助、do one's best 尽力。Let's do it together! 我们一起做吧！Teamwork makes us stronger. 团队合作让我们更强大。",
+          "exampleEn": "Let's work together and help each other.",
+          "exampleZh": "让我们一起努力，互相帮助。"
+        },
+        {
+          "id": "g7b_u12_g4",
+          "title": "描述做事方式：动词 + 副词",
+          "tag": "句型精讲",
+          "explanation": "副词放在动词后说明“怎样做”：sing happily 开心地唱、run quickly 快速地跑、listen carefully 认真地听。注意不要用形容词修饰动词。",
+          "exampleEn": "The children played happily in the park.",
+          "exampleZh": "孩子们在公园里开心地玩耍。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7b_u12_p1",
+          "en": "work together",
+          "zh": "一起合作",
+          "note": "We work together as a team. 我们作为一个团队合作。"
+        },
+        {
+          "id": "g7b_u12_p2",
+          "en": "help each other",
+          "zh": "互相帮助",
+          "note": "Good teammates help each other. 好队友互相帮助。"
+        },
+        {
+          "id": "g7b_u12_p3",
+          "en": "do one's best",
+          "zh": "尽力",
+          "note": "Everyone did his best. 每个人都尽力了。"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7b_u12_q1",
+          "type": "choice",
+          "grammarId": "g7b_u12_g1",
+          "prompt": "The adverb of “careful” is ___.",
+          "options": [
+            "carefuly",
+            "carefully",
+            "carefullly"
+          ],
+          "answer": "carefully",
+          "explanation": "careful 直接加 ly 变 carefully。"
+        },
+        {
+          "id": "g7b_u12_q2",
+          "type": "choice",
+          "grammarId": "g7b_u12_g1",
+          "prompt": "“Happy” becomes ___ as an adverb.",
+          "options": [
+            "happyly",
+            "happily",
+            "happilly"
+          ],
+          "answer": "happily",
+          "explanation": "辅音 + y 结尾，y 改 i 加 ly。"
+        },
+        {
+          "id": "g7b_u12_q3",
+          "type": "choice",
+          "grammarId": "g7b_u12_g1",
+          "prompt": "He is a good singer. He sings ___.",
+          "options": [
+            "good",
+            "well",
+            "goodly"
+          ],
+          "answer": "well",
+          "explanation": "good 的副词形式是 well。"
+        },
+        {
+          "id": "g7b_u12_q4",
+          "type": "fill",
+          "grammarId": "g7b_u12_g1",
+          "prompt": "Please speak ___ (slow) so I can follow you.（填副词）",
+          "options": [],
+          "answer": "slowly",
+          "explanation": "slow 加 ly 变 slowly。"
+        },
+        {
+          "id": "g7b_u12_q5",
+          "type": "choice",
+          "grammarId": "g7b_u12_g2",
+          "prompt": "I like English ___ maths.",
+          "options": [
+            "and",
+            "but",
+            "or"
+          ],
+          "answer": "and",
+          "explanation": "并列两者用 and。"
+        },
+        {
+          "id": "g7b_u12_q6",
+          "type": "choice",
+          "grammarId": "g7b_u12_g2",
+          "prompt": "He is small, ___ he runs very fast.",
+          "options": [
+            "and",
+            "but",
+            "or"
+          ],
+          "answer": "but",
+          "explanation": "前后转折用 but。"
+        },
+        {
+          "id": "g7b_u12_q7",
+          "type": "choice",
+          "grammarId": "g7b_u12_g2",
+          "prompt": "Would you like tea ___ coffee?",
+          "options": [
+            "and",
+            "but",
+            "or"
+          ],
+          "answer": "or",
+          "explanation": "选择疑问句用 or。"
+        },
+        {
+          "id": "g7b_u12_q8",
+          "type": "fill",
+          "grammarId": "g7b_u12_g2",
+          "prompt": "I don't like football ___ basketball.（填 and / or）",
+          "options": [],
+          "answer": "or",
+          "explanation": "否定句中“也不”用 or。"
+        },
+        {
+          "id": "g7b_u12_q9",
+          "type": "choice",
+          "grammarId": "g7b_u12_g3",
+          "prompt": "Good teammates always help ___.",
+          "options": [
+            "each other",
+            "each others",
+            "one others"
+          ],
+          "answer": "each other",
+          "explanation": "help each other 互相帮助。"
+        },
+        {
+          "id": "g7b_u12_q10",
+          "type": "choice",
+          "grammarId": "g7b_u12_g3",
+          "prompt": "Let's ___ together to finish the project.",
+          "options": [
+            "work",
+            "works",
+            "worked"
+          ],
+          "answer": "work",
+          "explanation": "Let's 后接动词原形 work。"
+        },
+        {
+          "id": "g7b_u12_q11",
+          "type": "choice",
+          "grammarId": "g7b_u12_g3",
+          "prompt": "Everyone did ___ best in the game.",
+          "options": [
+            "his",
+            "he",
+            "him"
+          ],
+          "answer": "his",
+          "explanation": "do one's best，everyone 用 his。"
+        },
+        {
+          "id": "g7b_u12_q12",
+          "type": "fill",
+          "grammarId": "g7b_u12_g3",
+          "prompt": "Teamwork makes us ___ (strong).（填比较级）",
+          "options": [],
+          "answer": "stronger",
+          "explanation": "make us stronger 让我们更强大。"
+        },
+        {
+          "id": "g7b_u12_q13",
+          "type": "choice",
+          "grammarId": "g7b_u12_g4",
+          "prompt": "She smiled ___ when she heard the good news.",
+          "options": [
+            "happy",
+            "happily",
+            "happiness"
+          ],
+          "answer": "happily",
+          "explanation": "修饰动词 smiled 用副词 happily。"
+        },
+        {
+          "id": "g7b_u12_q14",
+          "type": "choice",
+          "grammarId": "g7b_u12_g4",
+          "prompt": "Please listen ___ to the teacher.",
+          "options": [
+            "careful",
+            "carefully",
+            "care"
+          ],
+          "answer": "carefully",
+          "explanation": "修饰 listen 用 carefully。"
+        },
+        {
+          "id": "g7b_u12_q15",
+          "type": "choice",
+          "grammarId": "g7b_u12_g4",
+          "prompt": "The boy ran ___ and won the race.",
+          "options": [
+            "quick",
+            "quickly",
+            "quickness"
+          ],
+          "answer": "quickly",
+          "explanation": "修饰 ran 用副词 quickly。"
+        },
+        {
+          "id": "g7b_u12_q16",
+          "type": "fill",
+          "grammarId": "g7b_u12_g4",
+          "prompt": "They finished the work ___ (easy).（填副词）",
+          "options": [],
+          "answer": "easily",
+          "explanation": "easy 变副词 easily。"
+        },
+        {
+          "id": "g7b_u12_q17",
+          "type": "fill",
+          "grammarId": "g7b_u12_g4",
+          "prompt": "He speaks English ___ .（填 good / well）",
+          "options": [],
+          "answer": "well",
+          "explanation": "修饰 speaks 用副词 well。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2195 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g3a-2024",
+  "title": "三年级上册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：交朋友、家庭、动物、植物、颜色与数字",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "g3a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F59E0B",
+      "title": "Unit 1 Making friends 交朋友",
+      "summary": "打招呼、自我介绍，和新朋友友好相处",
+      "sentences": [
+        {
+          "id": "g3a_u1_s1",
+          "en": "Hello! I'm Lily. What's your name?",
+          "zh": "你好！我是莉莉。你叫什么名字？",
+          "segments": [
+            {
+              "text": "Hello! I'm Lily.",
+              "grammarId": "g3a_u1_g1"
+            },
+            {
+              "text": " What's your name?",
+              "grammarId": "g3a_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u1_s2",
+          "en": "Hi, Lily. My name is Sam. Nice to meet you.",
+          "zh": "嗨，莉莉。我叫萨姆。很高兴认识你。",
+          "segments": [
+            {
+              "text": "Hi, Lily. My name is Sam.",
+              "grammarId": "g3a_u1_g1"
+            },
+            {
+              "text": " Nice to meet you.",
+              "grammarId": "g3a_u1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u1_s3",
+          "en": "How are you, Sam? I'm fine, thank you. I smile and help my friends.",
+          "zh": "你好吗，萨姆？我很好，谢谢。我微笑，也帮助我的朋友。",
+          "segments": [
+            {
+              "text": "How are you, Sam? I'm fine, thank you.",
+              "grammarId": "g3a_u1_g2"
+            },
+            {
+              "text": " I smile and help my friends.",
+              "grammarId": "g3a_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_u1_g1",
+          "title": "I'm ... / My name is ... 介绍自己",
+          "tag": "句型精讲",
+          "explanation": "介绍自己有两种说法：I'm 加名字，或者 My name is 加名字。问别人的名字用 What's your name?",
+          "exampleEn": "What's your name? I'm Lily.",
+          "exampleZh": "你叫什么名字？我是莉莉。"
+        },
+        {
+          "id": "g3a_u1_g2",
+          "title": "How are you? 你好吗？",
+          "tag": "句型精讲",
+          "explanation": "How are you? 是问候语，意思是“你好吗？”。回答说 I'm fine, thank you.（我很好，谢谢。）",
+          "exampleEn": "How are you? I'm fine, thank you.",
+          "exampleZh": "你好吗？我很好，谢谢。"
+        },
+        {
+          "id": "g3a_u1_g3",
+          "title": "Nice to meet you. 很高兴认识你",
+          "tag": "句型精讲",
+          "explanation": "第一次认识新朋友时说 Nice to meet you.，对方也这样回答，表示互相认识很开心。",
+          "exampleEn": "Nice to meet you, Sam.",
+          "exampleZh": "很高兴认识你，萨姆。"
+        },
+        {
+          "id": "g3a_u1_g4",
+          "title": "I smile. I help. 我微笑，我帮助",
+          "tag": "语法感知",
+          "explanation": "说自己经常做的事，用 I 加上动作词：I smile（我微笑）、I help（我帮助）、I play（我玩）。",
+          "exampleEn": "I help my friends.",
+          "exampleZh": "我帮助我的朋友。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_u1_p1",
+          "en": "Good morning!",
+          "zh": "早上好！",
+          "note": "早上见面打招呼"
+        },
+        {
+          "id": "g3a_u1_p2",
+          "en": "Let's be friends.",
+          "zh": "我们做朋友吧。",
+          "note": "交新朋友时说"
+        },
+        {
+          "id": "g3a_u1_p3",
+          "en": "Wave your hand.",
+          "zh": "挥挥你的手。",
+          "note": "打招呼时挥手"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_u1_q1",
+          "type": "choice",
+          "grammarId": "g3a_u1_g1",
+          "prompt": "介绍自己：___ Lily.",
+          "options": [
+            "I'm",
+            "Is",
+            "Are"
+          ],
+          "answer": "I'm",
+          "explanation": "介绍自己说 I'm 加名字。"
+        },
+        {
+          "id": "g3a_u1_q2",
+          "type": "choice",
+          "grammarId": "g3a_u1_g1",
+          "prompt": "问新同学的名字，说什么？",
+          "options": [
+            "What's your name?",
+            "How old are you?",
+            "Goodbye!"
+          ],
+          "answer": "What's your name?",
+          "explanation": "问名字用 What's your name?。"
+        },
+        {
+          "id": "g3a_u1_q3",
+          "type": "choice",
+          "grammarId": "g3a_u1_g1",
+          "prompt": "My name is Sam. 的意思是？",
+          "options": [
+            "我叫萨姆。",
+            "他叫萨姆。",
+            "你叫萨姆吗？"
+          ],
+          "answer": "我叫萨姆。",
+          "explanation": "My name is ... 表示“我叫……”。"
+        },
+        {
+          "id": "g3a_u1_q4",
+          "type": "choice",
+          "grammarId": "g3a_u1_g2",
+          "prompt": "How are you? 应该怎样回答？",
+          "options": [
+            "I'm fine, thank you.",
+            "I'm Lily.",
+            "Bye!"
+          ],
+          "answer": "I'm fine, thank you.",
+          "explanation": "问“你好吗”，回答“我很好，谢谢”。"
+        },
+        {
+          "id": "g3a_u1_q5",
+          "type": "choice",
+          "grammarId": "g3a_u1_g2",
+          "prompt": "I'm fine. 的意思是？",
+          "options": [
+            "我很好。",
+            "我九岁。",
+            "我是学生。"
+          ],
+          "answer": "我很好。",
+          "explanation": "fine 表示“很好”。"
+        },
+        {
+          "id": "g3a_u1_q6",
+          "type": "choice",
+          "grammarId": "g3a_u1_g3",
+          "prompt": "第一次认识新朋友，说什么？",
+          "options": [
+            "Nice to meet you.",
+            "Good night.",
+            "I'm sorry."
+          ],
+          "answer": "Nice to meet you.",
+          "explanation": "初次见面说“很高兴认识你”。"
+        },
+        {
+          "id": "g3a_u1_q7",
+          "type": "choice",
+          "grammarId": "g3a_u1_g3",
+          "prompt": "friend 的意思是？",
+          "options": [
+            "朋友",
+            "老师",
+            "家人"
+          ],
+          "answer": "朋友",
+          "explanation": "friend 是“朋友”。"
+        },
+        {
+          "id": "g3a_u1_q8",
+          "type": "choice",
+          "grammarId": "g3a_u1_g4",
+          "prompt": "I ___ my friends.（我帮助我的朋友。）",
+          "options": [
+            "help",
+            "helps",
+            "helping"
+          ],
+          "answer": "help",
+          "explanation": "I 后面直接加动作词 help。"
+        },
+        {
+          "id": "g3a_u1_q9",
+          "type": "choice",
+          "grammarId": "g3a_u1_g4",
+          "prompt": "I smile. 的意思是？",
+          "options": [
+            "我微笑。",
+            "我跑步。",
+            "我唱歌。"
+          ],
+          "answer": "我微笑。",
+          "explanation": "smile 是“微笑”。"
+        },
+        {
+          "id": "g3a_u1_q10",
+          "type": "choice",
+          "grammarId": "g3a_u1_g4",
+          "prompt": "hand 的意思是？",
+          "options": [
+            "手",
+            "眼睛",
+            "耳朵"
+          ],
+          "answer": "手",
+          "explanation": "hand 是“手”，挥手打招呼。"
+        },
+        {
+          "id": "g3a_u1_q11",
+          "type": "choice",
+          "grammarId": "g3a_u1_g2",
+          "prompt": "早上见到老师，说什么？",
+          "options": [
+            "Good morning!",
+            "Good night!",
+            "Goodbye!"
+          ],
+          "answer": "Good morning!",
+          "explanation": "早上打招呼说 Good morning!。"
+        },
+        {
+          "id": "g3a_u1_q12",
+          "type": "choice",
+          "grammarId": "g3a_u1_g3",
+          "prompt": "Let's be friends. 的意思是？",
+          "options": [
+            "我们做朋友吧。",
+            "我们回家吧。",
+            "我们吃饭吧。"
+          ],
+          "answer": "我们做朋友吧。",
+          "explanation": "Let's be friends 是交朋友的邀请。"
+        },
+        {
+          "id": "g3a_u1_q13",
+          "type": "fill",
+          "grammarId": "g3a_u1_g1",
+          "prompt": "___ your name?（你叫什么名字？）",
+          "options": [],
+          "answer": "What's",
+          "explanation": "问名字用 What's your name?。"
+        },
+        {
+          "id": "g3a_u1_q14",
+          "type": "fill",
+          "grammarId": "g3a_u1_g1",
+          "prompt": "My ___ is Lily.（我叫莉莉。）",
+          "options": [],
+          "answer": "name",
+          "explanation": "My name is ... 表示“我叫……”。"
+        },
+        {
+          "id": "g3a_u1_q15",
+          "type": "fill",
+          "grammarId": "g3a_u1_g2",
+          "prompt": "How ___ you?（你好吗？）",
+          "options": [],
+          "answer": "are",
+          "explanation": "固定问候语 How are you?。"
+        },
+        {
+          "id": "g3a_u1_q16",
+          "type": "fill",
+          "grammarId": "g3a_u1_g3",
+          "prompt": "Nice to ___ you.（很高兴认识你。）",
+          "options": [],
+          "answer": "meet",
+          "explanation": "固定说法 Nice to meet you.。"
+        },
+        {
+          "id": "g3a_u1_q17",
+          "type": "fill",
+          "grammarId": "g3a_u1_g4",
+          "prompt": "I ___ and help my friends.（我微笑，也帮助朋友。）",
+          "options": [],
+          "answer": "smile",
+          "explanation": "smile 是“微笑”，I 后面加动作词。"
+        }
+      ]
+    },
+    {
+      "id": "g3a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#EC4899",
+      "title": "Unit 2 Different families 不同的家庭",
+      "summary": "介绍家人，认识不同的家庭",
+      "sentences": [
+        {
+          "id": "g3a_u2_s1",
+          "en": "Look! This is my mother. She is kind.",
+          "zh": "看！这是我的妈妈。她很和蔼。",
+          "segments": [
+            {
+              "text": "Look! This is my mother.",
+              "grammarId": "g3a_u2_g1"
+            },
+            {
+              "text": " She is kind.",
+              "grammarId": "g3a_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u2_s2",
+          "en": "Is this your father? Yes, it is. He is tall.",
+          "zh": "这是你的爸爸吗？是的。他很高。",
+          "segments": [
+            {
+              "text": "Is this your father? Yes, it is.",
+              "grammarId": "g3a_u2_g2"
+            },
+            {
+              "text": " He is tall.",
+              "grammarId": "g3a_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u2_s3",
+          "en": "Is that your sister? No, it isn't. That is my cousin.",
+          "zh": "那是你的姐姐吗？不，不是。那是我的表姐。",
+          "segments": [
+            {
+              "text": "Is that your sister? No, it isn't.",
+              "grammarId": "g3a_u2_g3"
+            },
+            {
+              "text": " That is my cousin.",
+              "grammarId": "g3a_u2_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_u2_g1",
+          "title": "This is my ... 这是我的……",
+          "tag": "句型精讲",
+          "explanation": "介绍身边的人用 This is my 加家人称呼，如 This is my mother.（这是我的妈妈。）",
+          "exampleEn": "This is my father.",
+          "exampleZh": "这是我的爸爸。"
+        },
+        {
+          "id": "g3a_u2_g2",
+          "title": "Is this your ...? 这是你的……吗？",
+          "tag": "句型精讲",
+          "explanation": "不确定时可以问 Is this your ...? 回答 Yes, it is.（是的）或 No, it isn't.（不，不是）。",
+          "exampleEn": "Is this your sister? Yes, it is.",
+          "exampleZh": "这是你的姐姐吗？是的。"
+        },
+        {
+          "id": "g3a_u2_g3",
+          "title": "this 和 that 近与远",
+          "tag": "语法感知",
+          "explanation": "离自己近的人或东西用 this（这个），离得远的用 that（那个）：This is my book. That is your book.",
+          "exampleEn": "That is my brother.",
+          "exampleZh": "那是我的哥哥。"
+        },
+        {
+          "id": "g3a_u2_g4",
+          "title": "He is ... / She is ... 他/她是……",
+          "tag": "语法感知",
+          "explanation": "介绍男生用 He is ...，介绍女生用 She is ...，后面可以加 tall（高）、kind（和蔼）等词。",
+          "exampleEn": "She is my teacher. She is kind.",
+          "exampleZh": "她是我的老师。她很和蔼。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_u2_p1",
+          "en": "I love my family.",
+          "zh": "我爱我的家人。",
+          "note": "表达对家人的爱"
+        },
+        {
+          "id": "g3a_u2_p2",
+          "en": "This is my grandma.",
+          "zh": "这是我的奶奶。",
+          "note": "介绍奶奶时说"
+        },
+        {
+          "id": "g3a_u2_p3",
+          "en": "We are a happy family.",
+          "zh": "我们是一个幸福的家庭。",
+          "note": "介绍全家时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_u2_q1",
+          "type": "choice",
+          "grammarId": "g3a_u2_g1",
+          "prompt": "介绍妈妈：This is my ___.",
+          "options": [
+            "mother",
+            "father",
+            "brother"
+          ],
+          "answer": "mother",
+          "explanation": "mother 是“妈妈”。"
+        },
+        {
+          "id": "g3a_u2_q2",
+          "type": "choice",
+          "grammarId": "g3a_u2_g1",
+          "prompt": "This is my father. 的意思是？",
+          "options": [
+            "这是我的爸爸。",
+            "那是我的爸爸。",
+            "这是你的爸爸。"
+          ],
+          "answer": "这是我的爸爸。",
+          "explanation": "This is my ... 表示“这是我的……”。"
+        },
+        {
+          "id": "g3a_u2_q3",
+          "type": "choice",
+          "grammarId": "g3a_u2_g2",
+          "prompt": "Is this your sister? 肯定回答是？",
+          "options": [
+            "Yes, it is.",
+            "No, it isn't.",
+            "I'm fine."
+          ],
+          "answer": "Yes, it is.",
+          "explanation": "肯定回答用 Yes, it is.。"
+        },
+        {
+          "id": "g3a_u2_q4",
+          "type": "choice",
+          "grammarId": "g3a_u2_g2",
+          "prompt": "Is this your brother? 否定回答是？",
+          "options": [
+            "No, it isn't.",
+            "Yes, it is.",
+            "Thank you."
+          ],
+          "answer": "No, it isn't.",
+          "explanation": "否定回答用 No, it isn't.。"
+        },
+        {
+          "id": "g3a_u2_q5",
+          "type": "choice",
+          "grammarId": "g3a_u2_g3",
+          "prompt": "指远处的人：___ is my cousin.",
+          "options": [
+            "That",
+            "This",
+            "My"
+          ],
+          "answer": "That",
+          "explanation": "离得远用 that。"
+        },
+        {
+          "id": "g3a_u2_q6",
+          "type": "choice",
+          "grammarId": "g3a_u2_g3",
+          "prompt": "Is that your grandpa? 的意思是？",
+          "options": [
+            "那是你的爷爷吗？",
+            "这是你的爷爷吗？",
+            "他是你的爷爷。"
+          ],
+          "answer": "那是你的爷爷吗？",
+          "explanation": "that 表示“那个”，grandpa 是“爷爷”。"
+        },
+        {
+          "id": "g3a_u2_q7",
+          "type": "choice",
+          "grammarId": "g3a_u2_g4",
+          "prompt": "介绍爸爸：___ is tall.",
+          "options": [
+            "He",
+            "She",
+            "It"
+          ],
+          "answer": "He",
+          "explanation": "男生用 He。"
+        },
+        {
+          "id": "g3a_u2_q8",
+          "type": "choice",
+          "grammarId": "g3a_u2_g4",
+          "prompt": "介绍妈妈：___ is kind.",
+          "options": [
+            "She",
+            "He",
+            "I"
+          ],
+          "answer": "She",
+          "explanation": "女生用 She。"
+        },
+        {
+          "id": "g3a_u2_q9",
+          "type": "choice",
+          "grammarId": "g3a_u2_g1",
+          "prompt": "family 的意思是？",
+          "options": [
+            "家庭；家人",
+            "朋友",
+            "学校"
+          ],
+          "answer": "家庭；家人",
+          "explanation": "family 是“家庭、家人”。"
+        },
+        {
+          "id": "g3a_u2_q10",
+          "type": "choice",
+          "grammarId": "g3a_u2_g1",
+          "prompt": "sister 的意思是？",
+          "options": [
+            "姐姐；妹妹",
+            "哥哥；弟弟",
+            "妈妈"
+          ],
+          "answer": "姐姐；妹妹",
+          "explanation": "sister 是“姐姐或妹妹”。"
+        },
+        {
+          "id": "g3a_u2_q11",
+          "type": "choice",
+          "grammarId": "g3a_u2_g2",
+          "prompt": "my 的意思是？",
+          "options": [
+            "我的",
+            "你的",
+            "他的"
+          ],
+          "answer": "我的",
+          "explanation": "my 表示“我的”。"
+        },
+        {
+          "id": "g3a_u2_q12",
+          "type": "choice",
+          "grammarId": "g3a_u2_g2",
+          "prompt": "your 的意思是？",
+          "options": [
+            "你的",
+            "我的",
+            "她的"
+          ],
+          "answer": "你的",
+          "explanation": "your 表示“你的”。"
+        },
+        {
+          "id": "g3a_u2_q13",
+          "type": "fill",
+          "grammarId": "g3a_u2_g1",
+          "prompt": "This ___ my mother.（这是我的妈妈。）",
+          "options": [],
+          "answer": "is",
+          "explanation": "This is ... 是固定句型。"
+        },
+        {
+          "id": "g3a_u2_q14",
+          "type": "fill",
+          "grammarId": "g3a_u2_g2",
+          "prompt": "___ this your father?（这是你的爸爸吗？）",
+          "options": [],
+          "answer": "Is",
+          "explanation": "提问用 Is this your ...?。"
+        },
+        {
+          "id": "g3a_u2_q15",
+          "type": "fill",
+          "grammarId": "g3a_u2_g2",
+          "prompt": "No, it ___.（不，不是。）",
+          "options": [],
+          "answer": "isn't",
+          "explanation": "否定回答 No, it isn't.。"
+        },
+        {
+          "id": "g3a_u2_q16",
+          "type": "fill",
+          "grammarId": "g3a_u2_g3",
+          "prompt": "___ is my brother.（那是我的哥哥，指远处。）",
+          "options": [],
+          "answer": "That",
+          "explanation": "离得远用 That。"
+        },
+        {
+          "id": "g3a_u2_q17",
+          "type": "fill",
+          "grammarId": "g3a_u2_g4",
+          "prompt": "She ___ kind.（她很和蔼。）",
+          "options": [],
+          "answer": "is",
+          "explanation": "She 后面用 is。"
+        }
+      ]
+    },
+    {
+      "id": "g3a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#10B981",
+      "title": "Unit 3 Amazing animals 神奇的动物",
+      "summary": "认识宠物和野生动物，说说喜欢的动物",
+      "sentences": [
+        {
+          "id": "g3a_u3_s1",
+          "en": "What's this? It's a cat. I like cats.",
+          "zh": "这是什么？它是一只猫。我喜欢猫。",
+          "segments": [
+            {
+              "text": "What's this? It's a cat.",
+              "grammarId": "g3a_u3_g1"
+            },
+            {
+              "text": " I like cats.",
+              "grammarId": "g3a_u3_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u3_s2",
+          "en": "What's that? It's an elephant. It's big!",
+          "zh": "那是什么？它是一头大象。它真大！",
+          "segments": [
+            {
+              "text": "What's that? It's an elephant.",
+              "grammarId": "g3a_u3_g1"
+            },
+            {
+              "text": " It's big!",
+              "grammarId": "g3a_u3_g4"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u3_s3",
+          "en": "Do you have a pet? Yes, I do. I have a small dog.",
+          "zh": "你有宠物吗？是的，我有。我有一只小狗。",
+          "segments": [
+            {
+              "text": "Do you have a pet? Yes, I do.",
+              "grammarId": "g3a_u3_g2"
+            },
+            {
+              "text": " I have a small dog.",
+              "grammarId": "g3a_u3_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_u3_g1",
+          "title": "What's this/that? It's a ... 这/那是什么？",
+          "tag": "句型精讲",
+          "explanation": "问近处的东西用 What's this?，问远处的用 What's that?，回答 It's a 加动物名。",
+          "exampleEn": "What's this? It's a bird.",
+          "exampleZh": "这是什么？它是一只鸟。"
+        },
+        {
+          "id": "g3a_u3_g2",
+          "title": "Do you have a pet? 你有宠物吗？",
+          "tag": "句型精讲",
+          "explanation": "问别人有没有宠物用 Do you have a pet? 回答 Yes, I do. 或 No, I don't.。",
+          "exampleEn": "Do you have a pet? No, I don't.",
+          "exampleZh": "你有宠物吗？不，我没有。"
+        },
+        {
+          "id": "g3a_u3_g3",
+          "title": "I like ... 我喜欢……",
+          "tag": "句型精讲",
+          "explanation": "说喜欢什么用 I like ...，喜欢一类动物时动物名常加 s：I like dogs.（我喜欢狗。）",
+          "exampleEn": "I like pandas.",
+          "exampleZh": "我喜欢熊猫。"
+        },
+        {
+          "id": "g3a_u3_g4",
+          "title": "a 和 an 一只/一个",
+          "tag": "语法感知",
+          "explanation": "动物名前用 a 或 an：a cat、a dog；以元音声音开头的词前用 an：an elephant、an ant。",
+          "exampleEn": "It's an elephant.",
+          "exampleZh": "它是一头大象。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_u3_p1",
+          "en": "I love animals.",
+          "zh": "我爱动物。",
+          "note": "表达对动物的喜爱"
+        },
+        {
+          "id": "g3a_u3_p2",
+          "en": "Look at the panda!",
+          "zh": "看那只熊猫！",
+          "note": "请别人看动物时说"
+        },
+        {
+          "id": "g3a_u3_p3",
+          "en": "It's so cute!",
+          "zh": "它真可爱！",
+          "note": "夸小动物可爱"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_u3_q1",
+          "type": "choice",
+          "grammarId": "g3a_u3_g1",
+          "prompt": "What's this? ___ a cat.",
+          "options": [
+            "It's",
+            "I'm",
+            "You're"
+          ],
+          "answer": "It's",
+          "explanation": "回答“它是什么”用 It's a ...。"
+        },
+        {
+          "id": "g3a_u3_q2",
+          "type": "choice",
+          "grammarId": "g3a_u3_g1",
+          "prompt": "What's that? 的意思是？",
+          "options": [
+            "那是什么？",
+            "这是什么？",
+            "它在哪里？"
+          ],
+          "answer": "那是什么？",
+          "explanation": "that 指远处，问“那是什么”。"
+        },
+        {
+          "id": "g3a_u3_q3",
+          "type": "choice",
+          "grammarId": "g3a_u3_g2",
+          "prompt": "Do you have a pet? 肯定回答是？",
+          "options": [
+            "Yes, I do.",
+            "Yes, it is.",
+            "I'm fine."
+          ],
+          "answer": "Yes, I do.",
+          "explanation": "Do you ...? 用 Yes, I do. 回答。"
+        },
+        {
+          "id": "g3a_u3_q4",
+          "type": "choice",
+          "grammarId": "g3a_u3_g2",
+          "prompt": "Do you have a dog? 否定回答是？",
+          "options": [
+            "No, I don't.",
+            "No, it isn't.",
+            "No, thank you."
+          ],
+          "answer": "No, I don't.",
+          "explanation": "否定回答用 No, I don't.。"
+        },
+        {
+          "id": "g3a_u3_q5",
+          "type": "choice",
+          "grammarId": "g3a_u3_g3",
+          "prompt": "I like ___.（我喜欢熊猫。）",
+          "options": [
+            "pandas",
+            "panda",
+            "a pandas"
+          ],
+          "answer": "pandas",
+          "explanation": "喜欢一类动物，动物名加 s。"
+        },
+        {
+          "id": "g3a_u3_q6",
+          "type": "choice",
+          "grammarId": "g3a_u3_g3",
+          "prompt": "I like birds. 的意思是？",
+          "options": [
+            "我喜欢鸟。",
+            "我有一只鸟。",
+            "那是一只鸟。"
+          ],
+          "answer": "我喜欢鸟。",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g3a_u3_q7",
+          "type": "choice",
+          "grammarId": "g3a_u3_g4",
+          "prompt": "It's ___ elephant.",
+          "options": [
+            "an",
+            "a",
+            "the cat"
+          ],
+          "answer": "an",
+          "explanation": "elephant 以元音声音开头，用 an。"
+        },
+        {
+          "id": "g3a_u3_q8",
+          "type": "choice",
+          "grammarId": "g3a_u3_g4",
+          "prompt": "It's ___ dog.",
+          "options": [
+            "a",
+            "an",
+            "two"
+          ],
+          "answer": "a",
+          "explanation": "dog 前用 a。"
+        },
+        {
+          "id": "g3a_u3_q9",
+          "type": "choice",
+          "grammarId": "g3a_u3_g2",
+          "prompt": "pet 的意思是？",
+          "options": [
+            "宠物",
+            "野生动物",
+            "植物"
+          ],
+          "answer": "宠物",
+          "explanation": "pet 是“宠物”。"
+        },
+        {
+          "id": "g3a_u3_q10",
+          "type": "choice",
+          "grammarId": "g3a_u3_g1",
+          "prompt": "tiger 的意思是？",
+          "options": [
+            "老虎",
+            "兔子",
+            "鱼"
+          ],
+          "answer": "老虎",
+          "explanation": "tiger 是“老虎”。"
+        },
+        {
+          "id": "g3a_u3_q11",
+          "type": "choice",
+          "grammarId": "g3a_u3_g4",
+          "prompt": "It's big! 的意思是？",
+          "options": [
+            "它真大！",
+            "它真小！",
+            "它真可爱！"
+          ],
+          "answer": "它真大！",
+          "explanation": "big 是“大的”。"
+        },
+        {
+          "id": "g3a_u3_q12",
+          "type": "choice",
+          "grammarId": "g3a_u3_g3",
+          "prompt": "Look at the panda! 的意思是？",
+          "options": [
+            "看那只熊猫！",
+            "我喜欢熊猫。",
+            "熊猫在哪里？"
+          ],
+          "answer": "看那只熊猫！",
+          "explanation": "Look at ... 表示“看……”。"
+        },
+        {
+          "id": "g3a_u3_q13",
+          "type": "fill",
+          "grammarId": "g3a_u3_g1",
+          "prompt": "What's ___? It's a cat.（这是什么？它是一只猫。）",
+          "options": [],
+          "answer": "this",
+          "explanation": "近处用 this。"
+        },
+        {
+          "id": "g3a_u3_q14",
+          "type": "fill",
+          "grammarId": "g3a_u3_g4",
+          "prompt": "It's ___ bird.（它是一只鸟。）",
+          "options": [],
+          "answer": "a",
+          "explanation": "bird 前用 a。"
+        },
+        {
+          "id": "g3a_u3_q15",
+          "type": "fill",
+          "grammarId": "g3a_u3_g2",
+          "prompt": "___ you have a pet?（你有宠物吗？）",
+          "options": [],
+          "answer": "Do",
+          "explanation": "提问用 Do you have ...?。"
+        },
+        {
+          "id": "g3a_u3_q16",
+          "type": "fill",
+          "grammarId": "g3a_u3_g2",
+          "prompt": "Yes, I ___.（是的，我有。）",
+          "options": [],
+          "answer": "do",
+          "explanation": "肯定回答 Yes, I do.。"
+        },
+        {
+          "id": "g3a_u3_q17",
+          "type": "fill",
+          "grammarId": "g3a_u3_g3",
+          "prompt": "I ___ cats.（我喜欢猫。）",
+          "options": [],
+          "answer": "like",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        }
+      ]
+    },
+    {
+      "id": "g3a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#22C55E",
+      "title": "Unit 4 Plants around us 身边的植物",
+      "summary": "认识水果和植物，学会照料植物",
+      "sentences": [
+        {
+          "id": "g3a_u4_s1",
+          "en": "Do you like apples? Yes, I do. I like bananas too.",
+          "zh": "你喜欢苹果吗？是的。我也喜欢香蕉。",
+          "segments": [
+            {
+              "text": "Do you like apples? Yes, I do.",
+              "grammarId": "g3a_u4_g2"
+            },
+            {
+              "text": " I like bananas too.",
+              "grammarId": "g3a_u4_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u4_s2",
+          "en": "Look at the tree. We can water it.",
+          "zh": "看这棵树。我们可以给它浇水。",
+          "segments": [
+            {
+              "text": "Look at the tree.",
+              "grammarId": "g3a_u4_g4"
+            },
+            {
+              "text": " We can water it.",
+              "grammarId": "g3a_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u4_s3",
+          "en": "Let's plant a flower. It can grow and grow.",
+          "zh": "我们种一朵花吧。它会慢慢长大。",
+          "segments": [
+            {
+              "text": "Let's plant a flower.",
+              "grammarId": "g3a_u4_g4"
+            },
+            {
+              "text": " It can grow and grow.",
+              "grammarId": "g3a_u4_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_u4_g1",
+          "title": "We can ... 我们能……",
+          "tag": "语法感知",
+          "explanation": "can 表示“能、可以”，后面直接加动作词：We can water it.（我们可以给它浇水。）can 后面的词不变形。",
+          "exampleEn": "We can help the tree.",
+          "exampleZh": "我们可以帮助这棵树。"
+        },
+        {
+          "id": "g3a_u4_g2",
+          "title": "Do you like ...? 你喜欢……吗？",
+          "tag": "句型精讲",
+          "explanation": "问别人喜不喜欢某样东西用 Do you like ...? 回答 Yes, I do. 或 No, I don't.。",
+          "exampleEn": "Do you like pears? Yes, I do.",
+          "exampleZh": "你喜欢梨吗？是的。"
+        },
+        {
+          "id": "g3a_u4_g3",
+          "title": "I like apples. 喜欢的水果加 s",
+          "tag": "语法感知",
+          "explanation": "说喜欢一类水果，水果名加 s：I like apples. I like oranges. 表示喜欢这类水果。",
+          "exampleEn": "I like bananas.",
+          "exampleZh": "我喜欢香蕉。"
+        },
+        {
+          "id": "g3a_u4_g4",
+          "title": "Let's ... 我们一起……吧",
+          "tag": "句型精讲",
+          "explanation": "提议一起做事用 Let's 加动作词：Let's plant a flower.（我们种一朵花吧。）",
+          "exampleEn": "Let's water the flowers.",
+          "exampleZh": "我们给花浇水吧。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_u4_p1",
+          "en": "Water the plant, please.",
+          "zh": "请给植物浇水。",
+          "note": "照料植物时说"
+        },
+        {
+          "id": "g3a_u4_p2",
+          "en": "The tree is green.",
+          "zh": "这棵树是绿色的。",
+          "note": "描述植物"
+        },
+        {
+          "id": "g3a_u4_p3",
+          "en": "Eat more fruit.",
+          "zh": "多吃水果。",
+          "note": "健康饮食提醒"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_u4_q1",
+          "type": "choice",
+          "grammarId": "g3a_u4_g1",
+          "prompt": "We ___ water the tree.（我们可以给树浇水。）",
+          "options": [
+            "can",
+            "are",
+            "is"
+          ],
+          "answer": "can",
+          "explanation": "can 表示“可以”，后面加动作词。"
+        },
+        {
+          "id": "g3a_u4_q2",
+          "type": "choice",
+          "grammarId": "g3a_u4_g1",
+          "prompt": "We can help. 的意思是？",
+          "options": [
+            "我们能帮忙。",
+            "我们喜欢帮忙。",
+            "我们是朋友。"
+          ],
+          "answer": "我们能帮忙。",
+          "explanation": "can 表示“能、可以”。"
+        },
+        {
+          "id": "g3a_u4_q3",
+          "type": "choice",
+          "grammarId": "g3a_u4_g2",
+          "prompt": "Do you like oranges? 肯定回答是？",
+          "options": [
+            "Yes, I do.",
+            "Yes, it is.",
+            "Yes, I am."
+          ],
+          "answer": "Yes, I do.",
+          "explanation": "Do you ...? 用 Yes, I do. 回答。"
+        },
+        {
+          "id": "g3a_u4_q4",
+          "type": "choice",
+          "grammarId": "g3a_u4_g2",
+          "prompt": "Do you like pears? 的意思是？",
+          "options": [
+            "你喜欢梨吗？",
+            "你有梨吗？",
+            "梨在哪里？"
+          ],
+          "answer": "你喜欢梨吗？",
+          "explanation": "Do you like ...? 问喜好。"
+        },
+        {
+          "id": "g3a_u4_q5",
+          "type": "choice",
+          "grammarId": "g3a_u4_g3",
+          "prompt": "I like ___.（我喜欢苹果。）",
+          "options": [
+            "apples",
+            "apple",
+            "an apples"
+          ],
+          "answer": "apples",
+          "explanation": "喜欢一类水果，水果名加 s。"
+        },
+        {
+          "id": "g3a_u4_q6",
+          "type": "choice",
+          "grammarId": "g3a_u4_g3",
+          "prompt": "banana 的意思是？",
+          "options": [
+            "香蕉",
+            "苹果",
+            "橙子"
+          ],
+          "answer": "香蕉",
+          "explanation": "banana 是“香蕉”。"
+        },
+        {
+          "id": "g3a_u4_q7",
+          "type": "choice",
+          "grammarId": "g3a_u4_g4",
+          "prompt": "Let's ___ a flower.（我们种一朵花吧。）",
+          "options": [
+            "plant",
+            "plants",
+            "planting"
+          ],
+          "answer": "plant",
+          "explanation": "Let's 后面直接加动作词。"
+        },
+        {
+          "id": "g3a_u4_q8",
+          "type": "choice",
+          "grammarId": "g3a_u4_g4",
+          "prompt": "Let's water the flowers. 的意思是？",
+          "options": [
+            "我们给花浇水吧。",
+            "花需要水。",
+            "我喜欢花。"
+          ],
+          "answer": "我们给花浇水吧。",
+          "explanation": "Let's ... 表示提议一起做。"
+        },
+        {
+          "id": "g3a_u4_q9",
+          "type": "choice",
+          "grammarId": "g3a_u4_g4",
+          "prompt": "tree 的意思是？",
+          "options": [
+            "树",
+            "花",
+            "草"
+          ],
+          "answer": "树",
+          "explanation": "tree 是“树”。"
+        },
+        {
+          "id": "g3a_u4_q10",
+          "type": "choice",
+          "grammarId": "g3a_u4_g4",
+          "prompt": "flower 的意思是？",
+          "options": [
+            "花",
+            "水果",
+            "叶子"
+          ],
+          "answer": "花",
+          "explanation": "flower 是“花”。"
+        },
+        {
+          "id": "g3a_u4_q11",
+          "type": "choice",
+          "grammarId": "g3a_u4_g1",
+          "prompt": "It can grow. 的意思是？",
+          "options": [
+            "它能长大。",
+            "它能跑。",
+            "它能唱歌。"
+          ],
+          "answer": "它能长大。",
+          "explanation": "grow 是“生长、长大”。"
+        },
+        {
+          "id": "g3a_u4_q12",
+          "type": "choice",
+          "grammarId": "g3a_u4_g3",
+          "prompt": "fruit 的意思是？",
+          "options": [
+            "水果",
+            "蔬菜",
+            "植物"
+          ],
+          "answer": "水果",
+          "explanation": "fruit 是“水果”。"
+        },
+        {
+          "id": "g3a_u4_q13",
+          "type": "fill",
+          "grammarId": "g3a_u4_g1",
+          "prompt": "We ___ water it.（我们可以给它浇水。）",
+          "options": [],
+          "answer": "can",
+          "explanation": "can 表示“可以”。"
+        },
+        {
+          "id": "g3a_u4_q14",
+          "type": "fill",
+          "grammarId": "g3a_u4_g2",
+          "prompt": "___ you like apples?（你喜欢苹果吗？）",
+          "options": [],
+          "answer": "Do",
+          "explanation": "问喜好用 Do you like ...?。"
+        },
+        {
+          "id": "g3a_u4_q15",
+          "type": "fill",
+          "grammarId": "g3a_u4_g2",
+          "prompt": "No, I ___.（不，我不喜欢。）",
+          "options": [],
+          "answer": "don't",
+          "explanation": "否定回答 No, I don't.。"
+        },
+        {
+          "id": "g3a_u4_q16",
+          "type": "fill",
+          "grammarId": "g3a_u4_g3",
+          "prompt": "I like ___.（我喜欢橙子，orange 加 s）",
+          "options": [],
+          "answer": "oranges",
+          "explanation": "喜欢一类水果，水果名加 s。"
+        },
+        {
+          "id": "g3a_u4_q17",
+          "type": "fill",
+          "grammarId": "g3a_u4_g4",
+          "prompt": "___ plant a tree.（我们种一棵树吧。）",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "提议一起做事用 Let's ...。"
+        }
+      ]
+    },
+    {
+      "id": "g3a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 5 The colourful world 多彩的世界",
+      "summary": "认识颜色，说说喜欢的颜色",
+      "sentences": [
+        {
+          "id": "g3a_u5_s1",
+          "en": "What colour is it? It's red. I like red.",
+          "zh": "它是什么颜色？它是红色的。我喜欢红色。",
+          "segments": [
+            {
+              "text": "What colour is it? It's red.",
+              "grammarId": "g3a_u5_g1"
+            },
+            {
+              "text": " I like red.",
+              "grammarId": "g3a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u5_s2",
+          "en": "Look! The sky is blue and the grass is green.",
+          "zh": "看！天空是蓝色的，草地是绿色的。",
+          "segments": [
+            {
+              "text": "Look! The sky is blue",
+              "grammarId": "g3a_u5_g3"
+            },
+            {
+              "text": " and the grass is green.",
+              "grammarId": "g3a_u5_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u5_s3",
+          "en": "What colours do you like? I like yellow and pink.",
+          "zh": "你喜欢什么颜色？我喜欢黄色和粉色。",
+          "segments": [
+            {
+              "text": "What colours do you like?",
+              "grammarId": "g3a_u5_g2"
+            },
+            {
+              "text": " I like yellow and pink.",
+              "grammarId": "g3a_u5_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_u5_g1",
+          "title": "What colour is it? 它是什么颜色？",
+          "tag": "句型精讲",
+          "explanation": "问颜色用 What colour is it? 回答 It's 加颜色：It's red.（它是红色的。）",
+          "exampleEn": "What colour is it? It's blue.",
+          "exampleZh": "它是什么颜色？它是蓝色的。"
+        },
+        {
+          "id": "g3a_u5_g2",
+          "title": "What colours do you like? 你喜欢什么颜色？",
+          "tag": "句型精讲",
+          "explanation": "问喜欢的颜色用 What colours do you like? 回答 I like 加颜色，可以说两种：I like red and blue.",
+          "exampleEn": "What colours do you like? I like green.",
+          "exampleZh": "你喜欢什么颜色？我喜欢绿色。"
+        },
+        {
+          "id": "g3a_u5_g3",
+          "title": "The sky is blue. 描述颜色",
+          "tag": "语法感知",
+          "explanation": "描述东西的颜色，用“东西 + is + 颜色”：The grass is green.（草地是绿色的。）",
+          "exampleEn": "The flower is pink.",
+          "exampleZh": "这朵花是粉色的。"
+        },
+        {
+          "id": "g3a_u5_g4",
+          "title": "red, blue, yellow 颜色词",
+          "tag": "词汇精讲",
+          "explanation": "常见颜色：red 红、blue 蓝、yellow 黄、green 绿、orange 橙、pink 粉、black 黑、white 白。",
+          "exampleEn": "I see a white cat.",
+          "exampleZh": "我看见一只白猫。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_u5_p1",
+          "en": "What a colourful world!",
+          "zh": "多么多彩的世界！",
+          "note": "感叹颜色丰富"
+        },
+        {
+          "id": "g3a_u5_p2",
+          "en": "I like blue best.",
+          "zh": "我最喜欢蓝色。",
+          "note": "说最喜欢的颜色"
+        },
+        {
+          "id": "g3a_u5_p3",
+          "en": "Colour it red, please.",
+          "zh": "请把它涂成红色。",
+          "note": "美术课上说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_u5_q1",
+          "type": "choice",
+          "grammarId": "g3a_u5_g1",
+          "prompt": "What colour is it? ___ red.",
+          "options": [
+            "It's",
+            "I'm",
+            "You're"
+          ],
+          "answer": "It's",
+          "explanation": "回答颜色用 It's 加颜色。"
+        },
+        {
+          "id": "g3a_u5_q2",
+          "type": "choice",
+          "grammarId": "g3a_u5_g1",
+          "prompt": "What colour is it? 的意思是？",
+          "options": [
+            "它是什么颜色？",
+            "它在哪里？",
+            "你喜欢什么颜色？"
+          ],
+          "answer": "它是什么颜色？",
+          "explanation": "What colour ...? 问颜色。"
+        },
+        {
+          "id": "g3a_u5_q3",
+          "type": "choice",
+          "grammarId": "g3a_u5_g2",
+          "prompt": "What colours do you like? 回答是？",
+          "options": [
+            "I like blue.",
+            "It's blue.",
+            "Yes, I do."
+          ],
+          "answer": "I like blue.",
+          "explanation": "问喜欢的颜色，用 I like ... 回答。"
+        },
+        {
+          "id": "g3a_u5_q4",
+          "type": "choice",
+          "grammarId": "g3a_u5_g2",
+          "prompt": "I like yellow and pink. 的意思是？",
+          "options": [
+            "我喜欢黄色和粉色。",
+            "黄色和粉色很美。",
+            "这是什么颜色？"
+          ],
+          "answer": "我喜欢黄色和粉色。",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g3a_u5_q5",
+          "type": "choice",
+          "grammarId": "g3a_u5_g3",
+          "prompt": "The grass is ___.（草地是绿色的。）",
+          "options": [
+            "green",
+            "red",
+            "black"
+          ],
+          "answer": "green",
+          "explanation": "草地是绿色的，green 是“绿色”。"
+        },
+        {
+          "id": "g3a_u5_q6",
+          "type": "choice",
+          "grammarId": "g3a_u5_g3",
+          "prompt": "The sky is blue. 的意思是？",
+          "options": [
+            "天空是蓝色的。",
+            "天空很大。",
+            "我喜欢蓝色。"
+          ],
+          "answer": "天空是蓝色的。",
+          "explanation": "sky 是“天空”，blue 是“蓝色”。"
+        },
+        {
+          "id": "g3a_u5_q7",
+          "type": "choice",
+          "grammarId": "g3a_u5_g4",
+          "prompt": "red 的意思是？",
+          "options": [
+            "红色",
+            "黄色",
+            "白色"
+          ],
+          "answer": "红色",
+          "explanation": "red 是“红色”。"
+        },
+        {
+          "id": "g3a_u5_q8",
+          "type": "choice",
+          "grammarId": "g3a_u5_g4",
+          "prompt": "black 的意思是？",
+          "options": [
+            "黑色",
+            "白色",
+            "粉色"
+          ],
+          "answer": "黑色",
+          "explanation": "black 是“黑色”。"
+        },
+        {
+          "id": "g3a_u5_q9",
+          "type": "choice",
+          "grammarId": "g3a_u5_g4",
+          "prompt": "white 的意思是？",
+          "options": [
+            "白色",
+            "黑色",
+            "橙色"
+          ],
+          "answer": "白色",
+          "explanation": "white 是“白色”。"
+        },
+        {
+          "id": "g3a_u5_q10",
+          "type": "choice",
+          "grammarId": "g3a_u5_g4",
+          "prompt": "orange 可以表示？",
+          "options": [
+            "橙色；橙子",
+            "红色；苹果",
+            "绿色；梨"
+          ],
+          "answer": "橙色；橙子",
+          "explanation": "orange 既是“橙色”也是“橙子”。"
+        },
+        {
+          "id": "g3a_u5_q11",
+          "type": "choice",
+          "grammarId": "g3a_u5_g1",
+          "prompt": "colour 的意思是？",
+          "options": [
+            "颜色",
+            "世界",
+            "图画"
+          ],
+          "answer": "颜色",
+          "explanation": "colour 是“颜色”。"
+        },
+        {
+          "id": "g3a_u5_q12",
+          "type": "choice",
+          "grammarId": "g3a_u5_g2",
+          "prompt": "I like blue best. 的意思是？",
+          "options": [
+            "我最喜欢蓝色。",
+            "蓝色最好看。",
+            "我喜欢蓝色吗？"
+          ],
+          "answer": "我最喜欢蓝色。",
+          "explanation": "best 表示“最”。"
+        },
+        {
+          "id": "g3a_u5_q13",
+          "type": "fill",
+          "grammarId": "g3a_u5_g1",
+          "prompt": "What ___ is it?（它是什么颜色？）",
+          "options": [],
+          "answer": "colour",
+          "explanation": "问颜色用 What colour ...?。"
+        },
+        {
+          "id": "g3a_u5_q14",
+          "type": "fill",
+          "grammarId": "g3a_u5_g1",
+          "prompt": "It's ___.（它是蓝色的。）",
+          "options": [],
+          "answer": "blue",
+          "explanation": "blue 是“蓝色”。"
+        },
+        {
+          "id": "g3a_u5_q15",
+          "type": "fill",
+          "grammarId": "g3a_u5_g2",
+          "prompt": "What colours do you ___?（你喜欢什么颜色？）",
+          "options": [],
+          "answer": "like",
+          "explanation": "问喜好用 do you like。"
+        },
+        {
+          "id": "g3a_u5_q16",
+          "type": "fill",
+          "grammarId": "g3a_u5_g3",
+          "prompt": "The flower is ___.（这朵花是粉色的。）",
+          "options": [],
+          "answer": "pink",
+          "explanation": "pink 是“粉色”。"
+        },
+        {
+          "id": "g3a_u5_q17",
+          "type": "fill",
+          "grammarId": "g3a_u5_g2",
+          "prompt": "I like red and ___.（我喜欢红色和黄色。）",
+          "options": [],
+          "answer": "yellow",
+          "explanation": "yellow 是“黄色”。"
+        }
+      ]
+    },
+    {
+      "id": "g3a_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 6 Useful numbers 数字真有用",
+      "summary": "用数字说年龄、数数量",
+      "sentences": [
+        {
+          "id": "g3a_u6_s1",
+          "en": "How old are you? I'm nine years old.",
+          "zh": "你几岁了？我九岁了。",
+          "segments": [
+            {
+              "text": "How old are you?",
+              "grammarId": "g3a_u6_g2"
+            },
+            {
+              "text": " I'm nine years old.",
+              "grammarId": "g3a_u6_g2"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u6_s2",
+          "en": "How many books do you have? I have five books.",
+          "zh": "你有几本书？我有五本书。",
+          "segments": [
+            {
+              "text": "How many books do you have?",
+              "grammarId": "g3a_u6_g3"
+            },
+            {
+              "text": " I have five books.",
+              "grammarId": "g3a_u6_g4"
+            }
+          ]
+        },
+        {
+          "id": "g3a_u6_s3",
+          "en": "One, two, three! I see ten birds in the tree.",
+          "zh": "一、二、三！我看见树上有十只鸟。",
+          "segments": [
+            {
+              "text": "One, two, three!",
+              "grammarId": "g3a_u6_g1"
+            },
+            {
+              "text": " I see ten birds in the tree.",
+              "grammarId": "g3a_u6_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_u6_g1",
+          "title": "one 到 ten 数字 1-10",
+          "tag": "词汇精讲",
+          "explanation": "数字这样读：one 1、two 2、three 3、four 4、five 5、six 6、seven 7、eight 8、nine 9、ten 10。",
+          "exampleEn": "I have three pencils.",
+          "exampleZh": "我有三支铅笔。"
+        },
+        {
+          "id": "g3a_u6_g2",
+          "title": "How old are you? 你几岁了？",
+          "tag": "句型精讲",
+          "explanation": "问年龄用 How old are you? 回答 I'm 加数字：I'm nine. 也可以说 I'm nine years old.",
+          "exampleEn": "How old are you? I'm eight.",
+          "exampleZh": "你几岁了？我八岁。"
+        },
+        {
+          "id": "g3a_u6_g3",
+          "title": "How many ...? 有多少……？",
+          "tag": "句型精讲",
+          "explanation": "数数量用 How many 加东西（加 s）：How many books?（几本书？）回答用数字。",
+          "exampleEn": "How many pens? Six.",
+          "exampleZh": "几支钢笔？六支。"
+        },
+        {
+          "id": "g3a_u6_g4",
+          "title": "five books 数字后面加 s",
+          "tag": "语法感知",
+          "explanation": "数量比 1 多时，东西的名字要加 s：one book（一本书），five books（五本书）。",
+          "exampleEn": "I see ten birds.",
+          "exampleZh": "我看见十只鸟。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_u6_p1",
+          "en": "Count with me.",
+          "zh": "跟我一起数。",
+          "note": "邀请别人一起数数"
+        },
+        {
+          "id": "g3a_u6_p2",
+          "en": "Happy birthday!",
+          "zh": "生日快乐！",
+          "note": "生日时祝福"
+        },
+        {
+          "id": "g3a_u6_p3",
+          "en": "I'm ten years old.",
+          "zh": "我十岁了。",
+          "note": "介绍自己的年龄"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_u6_q1",
+          "type": "choice",
+          "grammarId": "g3a_u6_g2",
+          "prompt": "How old are you? 回答是？",
+          "options": [
+            "I'm nine.",
+            "I'm Lily.",
+            "I'm fine."
+          ],
+          "answer": "I'm nine.",
+          "explanation": "问年龄，用 I'm 加数字回答。"
+        },
+        {
+          "id": "g3a_u6_q2",
+          "type": "choice",
+          "grammarId": "g3a_u6_g2",
+          "prompt": "How old are you? 的意思是？",
+          "options": [
+            "你几岁了？",
+            "你叫什么名字？",
+            "你好吗？"
+          ],
+          "answer": "你几岁了？",
+          "explanation": "How old ...? 问年龄。"
+        },
+        {
+          "id": "g3a_u6_q3",
+          "type": "choice",
+          "grammarId": "g3a_u6_g3",
+          "prompt": "How many books? 的意思是？",
+          "options": [
+            "几本书？",
+            "书在哪里？",
+            "你喜欢书吗？"
+          ],
+          "answer": "几本书？",
+          "explanation": "How many ...? 问数量。"
+        },
+        {
+          "id": "g3a_u6_q4",
+          "type": "choice",
+          "grammarId": "g3a_u6_g3",
+          "prompt": "How many pens do you have? 回答是？",
+          "options": [
+            "I have six pens.",
+            "I'm six.",
+            "It's six."
+          ],
+          "answer": "I have six pens.",
+          "explanation": "问数量，回答有几支。"
+        },
+        {
+          "id": "g3a_u6_q5",
+          "type": "choice",
+          "grammarId": "g3a_u6_g1",
+          "prompt": "five 的意思是？",
+          "options": [
+            "五",
+            "四",
+            "六"
+          ],
+          "answer": "五",
+          "explanation": "five 是“五”。"
+        },
+        {
+          "id": "g3a_u6_q6",
+          "type": "choice",
+          "grammarId": "g3a_u6_g1",
+          "prompt": "eight 的意思是？",
+          "options": [
+            "八",
+            "七",
+            "九"
+          ],
+          "answer": "八",
+          "explanation": "eight 是“八”。"
+        },
+        {
+          "id": "g3a_u6_q7",
+          "type": "choice",
+          "grammarId": "g3a_u6_g1",
+          "prompt": "ten 的意思是？",
+          "options": [
+            "十",
+            "一",
+            "二"
+          ],
+          "answer": "十",
+          "explanation": "ten 是“十”。"
+        },
+        {
+          "id": "g3a_u6_q8",
+          "type": "choice",
+          "grammarId": "g3a_u6_g4",
+          "prompt": "I have five ___.（我有五本书。）",
+          "options": [
+            "books",
+            "book",
+            "a book"
+          ],
+          "answer": "books",
+          "explanation": "数量多于 1，book 要加 s。"
+        },
+        {
+          "id": "g3a_u6_q9",
+          "type": "choice",
+          "grammarId": "g3a_u6_g4",
+          "prompt": "I see ten ___.（我看见十只鸟。）",
+          "options": [
+            "birds",
+            "bird",
+            "a bird"
+          ],
+          "answer": "birds",
+          "explanation": "ten 后面 bird 加 s。"
+        },
+        {
+          "id": "g3a_u6_q10",
+          "type": "choice",
+          "grammarId": "g3a_u6_g4",
+          "prompt": "one book, two ___",
+          "options": [
+            "books",
+            "book",
+            "bookes"
+          ],
+          "answer": "books",
+          "explanation": "两个以上加 s：two books。"
+        },
+        {
+          "id": "g3a_u6_q11",
+          "type": "choice",
+          "grammarId": "g3a_u6_g2",
+          "prompt": "birthday 的意思是？",
+          "options": [
+            "生日",
+            "节日",
+            "年龄"
+          ],
+          "answer": "生日",
+          "explanation": "birthday 是“生日”。"
+        },
+        {
+          "id": "g3a_u6_q12",
+          "type": "choice",
+          "grammarId": "g3a_u6_g1",
+          "prompt": "Count with me. 的意思是？",
+          "options": [
+            "跟我一起数。",
+            "跟我一起唱。",
+            "跟我一起玩。"
+          ],
+          "answer": "跟我一起数。",
+          "explanation": "count 是“数数”。"
+        },
+        {
+          "id": "g3a_u6_q13",
+          "type": "fill",
+          "grammarId": "g3a_u6_g2",
+          "prompt": "How ___ are you?（你几岁了？）",
+          "options": [],
+          "answer": "old",
+          "explanation": "问年龄用 How old ...?。"
+        },
+        {
+          "id": "g3a_u6_q14",
+          "type": "fill",
+          "grammarId": "g3a_u6_g2",
+          "prompt": "I'm ___ years old.（我九岁了。）",
+          "options": [],
+          "answer": "nine",
+          "explanation": "nine 是“九”。"
+        },
+        {
+          "id": "g3a_u6_q15",
+          "type": "fill",
+          "grammarId": "g3a_u6_g3",
+          "prompt": "How ___ books?（几本书？）",
+          "options": [],
+          "answer": "many",
+          "explanation": "问数量用 How many ...?。"
+        },
+        {
+          "id": "g3a_u6_q16",
+          "type": "fill",
+          "grammarId": "g3a_u6_g1",
+          "prompt": "I have ___ pencils.（我有三支铅笔。）",
+          "options": [],
+          "answer": "three",
+          "explanation": "three 是“三”。"
+        },
+        {
+          "id": "g3a_u6_q17",
+          "type": "fill",
+          "grammarId": "g3a_u6_g4",
+          "prompt": "I see six ___.（我看见六只猫，cat 加 s）",
+          "options": [],
+          "answer": "cats",
+          "explanation": "数量多于 1，cat 加 s。"
+        }
+      ]
+    },
+    {
+      "id": "g3a_r1",
+      "badgeTop": "R",
+      "badgeBottom": "R",
+      "accentHex": "#F97316",
+      "title": "Revision Being a good guest 做个好客人",
+      "summary": "复习全册：礼貌做客、介绍家人、说喜好和数量",
+      "sentences": [
+        {
+          "id": "g3a_r1_s1",
+          "en": "Hello, Mrs Green. Nice to meet you. This is my sister.",
+          "zh": "您好，格林夫人。很高兴认识您。这是我的姐姐。",
+          "segments": [
+            {
+              "text": "Hello, Mrs Green. Nice to meet you.",
+              "grammarId": "g3a_r1_g1"
+            },
+            {
+              "text": " This is my sister.",
+              "grammarId": "g3a_r1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g3a_r1_s2",
+          "en": "Can I have an apple, please? Here you are. Thank you!",
+          "zh": "我可以吃一个苹果吗？给你。谢谢！",
+          "segments": [
+            {
+              "text": "Can I have an apple, please?",
+              "grammarId": "g3a_r1_g2"
+            },
+            {
+              "text": " Here you are. Thank you!",
+              "grammarId": "g3a_r1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3a_r1_s3",
+          "en": "I like your cat. What colour is it? It's white. How cute!",
+          "zh": "我喜欢你的猫。它是什么颜色？它是白色的。真可爱！",
+          "segments": [
+            {
+              "text": "I like your cat.",
+              "grammarId": "g3a_r1_g4"
+            },
+            {
+              "text": " What colour is it? It's white. How cute!",
+              "grammarId": "g3a_r1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3a_r1_g1",
+          "title": "Please 和 Thank you 礼貌用语",
+          "tag": "句型精讲",
+          "explanation": "请别人帮忙加 please（请），得到帮助说 Thank you.（谢谢），对方回答 You're welcome.（不客气）。",
+          "exampleEn": "Thank you. You're welcome.",
+          "exampleZh": "谢谢。不客气。"
+        },
+        {
+          "id": "g3a_r1_g2",
+          "title": "Can I have ...? 我可以要……吗？",
+          "tag": "句型精讲",
+          "explanation": "想要某样东西，礼貌地问 Can I have ...?，句尾加 please 更有礼貌。",
+          "exampleEn": "Can I have some water, please?",
+          "exampleZh": "我可以喝点水吗？"
+        },
+        {
+          "id": "g3a_r1_g3",
+          "title": "Here you are. 给你",
+          "tag": "句型精讲",
+          "explanation": "把东西递给别人时说 Here you are.，意思是“给你”。",
+          "exampleEn": "Here you are. Thank you!",
+          "exampleZh": "给你。谢谢！"
+        },
+        {
+          "id": "g3a_r1_g4",
+          "title": "全册句型回顾",
+          "tag": "语法感知",
+          "explanation": "介绍人用 This is my ...，说喜欢用 I like ...，问颜色用 What colour is it?，问数量用 How many ...?。",
+          "exampleEn": "How many apples? Three.",
+          "exampleZh": "几个苹果？三个。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3a_r1_p1",
+          "en": "You're welcome.",
+          "zh": "不客气。",
+          "note": "回答别人的感谢"
+        },
+        {
+          "id": "g3a_r1_p2",
+          "en": "Come in, please.",
+          "zh": "请进。",
+          "note": "邀请客人进门"
+        },
+        {
+          "id": "g3a_r1_p3",
+          "en": "Goodbye! See you soon.",
+          "zh": "再见！回头见。",
+          "note": "告别时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3a_r1_q1",
+          "type": "choice",
+          "grammarId": "g3a_r1_g1",
+          "prompt": "得到帮助后说什么？",
+          "options": [
+            "Thank you.",
+            "Hello.",
+            "Goodbye."
+          ],
+          "answer": "Thank you.",
+          "explanation": "得到帮助要说“谢谢”。"
+        },
+        {
+          "id": "g3a_r1_q2",
+          "type": "choice",
+          "grammarId": "g3a_r1_g1",
+          "prompt": "Thank you. 的回答是？",
+          "options": [
+            "You're welcome.",
+            "I'm fine.",
+            "Nice to meet you."
+          ],
+          "answer": "You're welcome.",
+          "explanation": "回答感谢用 You're welcome.。"
+        },
+        {
+          "id": "g3a_r1_q3",
+          "type": "choice",
+          "grammarId": "g3a_r1_g2",
+          "prompt": "想喝水，礼貌地说？",
+          "options": [
+            "Can I have some water, please?",
+            "Water!",
+            "I water."
+          ],
+          "answer": "Can I have some water, please?",
+          "explanation": "礼貌请求用 Can I have ...?。"
+        },
+        {
+          "id": "g3a_r1_q4",
+          "type": "choice",
+          "grammarId": "g3a_r1_g2",
+          "prompt": "Can I have an apple? 的意思是？",
+          "options": [
+            "我可以吃一个苹果吗？",
+            "你喜欢苹果吗？",
+            "苹果在哪里？"
+          ],
+          "answer": "我可以吃一个苹果吗？",
+          "explanation": "Can I have ...? 表示请求。"
+        },
+        {
+          "id": "g3a_r1_q5",
+          "type": "choice",
+          "grammarId": "g3a_r1_g3",
+          "prompt": "把东西递给别人时说？",
+          "options": [
+            "Here you are.",
+            "How are you?",
+            "What's this?"
+          ],
+          "answer": "Here you are.",
+          "explanation": "递东西说 Here you are.。"
+        },
+        {
+          "id": "g3a_r1_q6",
+          "type": "choice",
+          "grammarId": "g3a_r1_g3",
+          "prompt": "Here you are. 的意思是？",
+          "options": [
+            "给你。",
+            "你在这里。",
+            "请进。"
+          ],
+          "answer": "给你。",
+          "explanation": "Here you are 是“给你”。"
+        },
+        {
+          "id": "g3a_r1_q7",
+          "type": "choice",
+          "grammarId": "g3a_r1_g4",
+          "prompt": "介绍姐姐：___ is my sister.",
+          "options": [
+            "This",
+            "That cat",
+            "How"
+          ],
+          "answer": "This",
+          "explanation": "介绍身边的人用 This is ...。"
+        },
+        {
+          "id": "g3a_r1_q8",
+          "type": "choice",
+          "grammarId": "g3a_r1_g4",
+          "prompt": "问颜色：What ___ is it?",
+          "options": [
+            "colour",
+            "many",
+            "old"
+          ],
+          "answer": "colour",
+          "explanation": "问颜色用 What colour ...?。"
+        },
+        {
+          "id": "g3a_r1_q9",
+          "type": "choice",
+          "grammarId": "g3a_r1_g4",
+          "prompt": "问数量：How ___ apples?",
+          "options": [
+            "many",
+            "colour",
+            "old"
+          ],
+          "answer": "many",
+          "explanation": "问数量用 How many ...?。"
+        },
+        {
+          "id": "g3a_r1_q10",
+          "type": "choice",
+          "grammarId": "g3a_r1_g4",
+          "prompt": "I like your cat. 的意思是？",
+          "options": [
+            "我喜欢你的猫。",
+            "这是你的猫。",
+            "你有猫吗？"
+          ],
+          "answer": "我喜欢你的猫。",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g3a_r1_q11",
+          "type": "choice",
+          "grammarId": "g3a_r1_g1",
+          "prompt": "Come in, please. 的意思是？",
+          "options": [
+            "请进。",
+            "请坐。",
+            "请喝水。"
+          ],
+          "answer": "请进。",
+          "explanation": "Come in 是“进来”。"
+        },
+        {
+          "id": "g3a_r1_q12",
+          "type": "choice",
+          "grammarId": "g3a_r1_g1",
+          "prompt": "做客离开时说什么？",
+          "options": [
+            "Goodbye! See you soon.",
+            "Hello!",
+            "How old are you?"
+          ],
+          "answer": "Goodbye! See you soon.",
+          "explanation": "告别说 Goodbye!。"
+        },
+        {
+          "id": "g3a_r1_q13",
+          "type": "fill",
+          "grammarId": "g3a_r1_g2",
+          "prompt": "Can I ___ an apple, please?（我可以吃一个苹果吗？）",
+          "options": [],
+          "answer": "have",
+          "explanation": "请求用 Can I have ...?。"
+        },
+        {
+          "id": "g3a_r1_q14",
+          "type": "fill",
+          "grammarId": "g3a_r1_g3",
+          "prompt": "Here you ___.（给你。）",
+          "options": [],
+          "answer": "are",
+          "explanation": "固定说法 Here you are.。"
+        },
+        {
+          "id": "g3a_r1_q15",
+          "type": "fill",
+          "grammarId": "g3a_r1_g1",
+          "prompt": "Thank ___.（谢谢你。）",
+          "options": [],
+          "answer": "you",
+          "explanation": "固定说法 Thank you.。"
+        },
+        {
+          "id": "g3a_r1_q16",
+          "type": "fill",
+          "grammarId": "g3a_r1_g1",
+          "prompt": "You're ___.（不客气。）",
+          "options": [],
+          "answer": "welcome",
+          "explanation": "固定说法 You're welcome.。"
+        },
+        {
+          "id": "g3a_r1_q17",
+          "type": "fill",
+          "grammarId": "g3a_r1_g4",
+          "prompt": "This is ___ mother.（这是我的妈妈。）",
+          "options": [],
+          "answer": "my",
+          "explanation": "my 表示“我的”。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2193 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g3b-2024",
+  "title": "三年级下册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：认识新朋友、健康食物与生活中的数字",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "g3b_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F59E0B",
+      "title": "Unit 1 Meeting new people 认识新朋友",
+      "summary": "介绍自己来自哪里，认识新同学，礼貌待人",
+      "sentences": [
+        {
+          "id": "g3b_u1_s1",
+          "en": "Hi, I'm Leo. I'm from Canada.",
+          "zh": "嗨，我是利奥。我来自加拿大。",
+          "segments": [
+            {
+              "text": "Hi, I'm Leo.",
+              "grammarId": "g3b_u1_g3"
+            },
+            {
+              "text": " I'm from Canada.",
+              "grammarId": "g3b_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u1_s2",
+          "en": "Where are you from, Amy? I'm from China.",
+          "zh": "艾米，你来自哪里？我来自中国。",
+          "segments": [
+            {
+              "text": "Where are you from, Amy?",
+              "grammarId": "g3b_u1_g1"
+            },
+            {
+              "text": " I'm from China.",
+              "grammarId": "g3b_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u1_s3",
+          "en": "Who is she? She is my new friend, Lily.",
+          "zh": "她是谁？她是我的新朋友莉莉。",
+          "segments": [
+            {
+              "text": "Who is she?",
+              "grammarId": "g3b_u1_g2"
+            },
+            {
+              "text": " She is my new friend, Lily.",
+              "grammarId": "g3b_u1_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_u1_g1",
+          "title": "Where are you from? 你来自哪里",
+          "tag": "句型精讲",
+          "explanation": "问别人来自哪个国家或地方，用 Where are you from?；回答用 I'm from + 国家/城市，如 I'm from China.（我来自中国）。from 后面直接跟地名，不用加 the。",
+          "exampleEn": "Where are you from? I'm from the UK.",
+          "exampleZh": "你来自哪里？我来自英国。"
+        },
+        {
+          "id": "g3b_u1_g2",
+          "title": "Who is he/she? 他/她是谁",
+          "tag": "句型精讲",
+          "explanation": "想知道一个人是谁，用 Who is he?（他是谁）或 Who is she?（她是谁）；回答用 He is... / She is...，后面跟名字或身份，如 She is my teacher.",
+          "exampleEn": "Who is he? He is my brother, Sam.",
+          "exampleZh": "他是谁？他是我的弟弟萨姆。"
+        },
+        {
+          "id": "g3b_u1_g3",
+          "title": "am / is / are 找朋友",
+          "tag": "语法感知",
+          "explanation": "be 动词有三个小伙伴：I 后面用 am，he/she/it 后面用 is，you/we/they 后面用 are。记口诀：我用 am，你用 are，is 跟着他她它。",
+          "exampleEn": "I am ten. She is my friend. We are happy.",
+          "exampleZh": "我十岁。她是我的朋友。我们很开心。"
+        },
+        {
+          "id": "g3b_u1_g4",
+          "title": "Nice to meet you. 很高兴认识你",
+          "tag": "礼貌表达",
+          "explanation": "第一次认识新朋友时说 Nice to meet you.，对方通常回答 Nice to meet you, too.（我也很高兴认识你）。too 放在句末表示“也”。",
+          "exampleEn": "Nice to meet you, Tom. — Nice to meet you, too.",
+          "exampleZh": "很高兴认识你，汤姆。——我也很高兴认识你。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_u1_p1",
+          "en": "Nice to meet you.",
+          "zh": "很高兴认识你。",
+          "note": "初次见面时说"
+        },
+        {
+          "id": "g3b_u1_p2",
+          "en": "Welcome to our school!",
+          "zh": "欢迎来到我们学校！",
+          "note": "迎接新同学时说"
+        },
+        {
+          "id": "g3b_u1_p3",
+          "en": "This is my new friend.",
+          "zh": "这是我的新朋友。",
+          "note": "向别人介绍朋友"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_u1_q1",
+          "type": "choice",
+          "grammarId": "g3b_u1_g1",
+          "prompt": "— Where are you from? — I'm ___ China.",
+          "options": [
+            "from",
+            "for",
+            "at"
+          ],
+          "answer": "from",
+          "explanation": "I'm from + 地名，表示来自哪里。"
+        },
+        {
+          "id": "g3b_u1_q2",
+          "type": "choice",
+          "grammarId": "g3b_u1_g1",
+          "prompt": "问新同学来自哪个国家，应该说：",
+          "options": [
+            "Where are you from?",
+            "How old are you?",
+            "What's your name?"
+          ],
+          "answer": "Where are you from?",
+          "explanation": "问来自哪里用 Where are you from?。"
+        },
+        {
+          "id": "g3b_u1_q3",
+          "type": "choice",
+          "grammarId": "g3b_u1_g2",
+          "prompt": "— Who is she? — ___ is my sister.",
+          "options": [
+            "He",
+            "She",
+            "It"
+          ],
+          "answer": "She",
+          "explanation": "问 she，回答也用 She。"
+        },
+        {
+          "id": "g3b_u1_q4",
+          "type": "choice",
+          "grammarId": "g3b_u1_g2",
+          "prompt": "— Who is he? — He ___ my teacher.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "is",
+          "explanation": "he 后面 be 动词用 is。"
+        },
+        {
+          "id": "g3b_u1_q5",
+          "type": "choice",
+          "grammarId": "g3b_u1_g3",
+          "prompt": "I ___ a student.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "am",
+          "explanation": "I 后面用 am。"
+        },
+        {
+          "id": "g3b_u1_q6",
+          "type": "choice",
+          "grammarId": "g3b_u1_g3",
+          "prompt": "They ___ my friends.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "explanation": "they 后面用 are。"
+        },
+        {
+          "id": "g3b_u1_q7",
+          "type": "choice",
+          "grammarId": "g3b_u1_g3",
+          "prompt": "She ___ from Canada.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "is",
+          "explanation": "she 后面用 is。"
+        },
+        {
+          "id": "g3b_u1_q8",
+          "type": "choice",
+          "grammarId": "g3b_u1_g4",
+          "prompt": "— Nice to meet you. — ___",
+          "options": [
+            "Nice to meet you, too.",
+            "Thank you.",
+            "Goodbye!"
+          ],
+          "answer": "Nice to meet you, too.",
+          "explanation": "回应初次见面的问候，加上 too 表示“我也一样”。"
+        },
+        {
+          "id": "g3b_u1_q9",
+          "type": "choice",
+          "grammarId": "g3b_u1_g1",
+          "prompt": "I'm from ___. (中国)",
+          "options": [
+            "China",
+            "Chinese",
+            "china"
+          ],
+          "answer": "China",
+          "explanation": "国家名首字母大写，中国是 China。"
+        },
+        {
+          "id": "g3b_u1_q10",
+          "type": "choice",
+          "grammarId": "g3b_u1_g2",
+          "prompt": "指着一位男生问“他是谁”，应该说：",
+          "options": [
+            "Who is he?",
+            "Who is she?",
+            "Where is he?"
+          ],
+          "answer": "Who is he?",
+          "explanation": "男生用 he，问是谁用 Who。"
+        },
+        {
+          "id": "g3b_u1_q11",
+          "type": "choice",
+          "grammarId": "g3b_u1_g3",
+          "prompt": "You ___ welcome.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "explanation": "you 后面用 are，You're welcome 是“不客气”。"
+        },
+        {
+          "id": "g3b_u1_q12",
+          "type": "choice",
+          "grammarId": "g3b_u1_g4",
+          "prompt": "新同学来到学校，你可以说：",
+          "options": [
+            "Welcome to our school!",
+            "Go away!",
+            "See you!"
+          ],
+          "answer": "Welcome to our school!",
+          "explanation": "Welcome to... 表示欢迎来到某地。"
+        },
+        {
+          "id": "g3b_u1_q13",
+          "type": "fill",
+          "grammarId": "g3b_u1_g1",
+          "prompt": "Where are you ___? (来自)",
+          "options": [],
+          "answer": "from",
+          "explanation": "Where are you from? 是固定问句。"
+        },
+        {
+          "id": "g3b_u1_q14",
+          "type": "fill",
+          "grammarId": "g3b_u1_g3",
+          "prompt": "We ___ good friends. (be 动词)",
+          "options": [],
+          "answer": "are",
+          "explanation": "we 后面用 are。"
+        },
+        {
+          "id": "g3b_u1_q15",
+          "type": "fill",
+          "grammarId": "g3b_u1_g2",
+          "prompt": "Who ___ he? He is Sam. (be 动词)",
+          "options": [],
+          "answer": "is",
+          "explanation": "he 后面用 is。"
+        },
+        {
+          "id": "g3b_u1_q16",
+          "type": "fill",
+          "grammarId": "g3b_u1_g1",
+          "prompt": "I'm ___ the USA. (来自)",
+          "options": [],
+          "answer": "from",
+          "explanation": "I'm from + 地名。"
+        },
+        {
+          "id": "g3b_u1_q17",
+          "type": "fill",
+          "grammarId": "g3b_u1_g4",
+          "prompt": "Nice to ___ you. (认识)",
+          "options": [],
+          "answer": "meet",
+          "explanation": "Nice to meet you. 是固定表达。"
+        }
+      ]
+    },
+    {
+      "id": "g3b_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 2 My words and actions 我的言行",
+      "summary": "用 have/has 描述外貌，说出感受，做有礼貌的好孩子",
+      "sentences": [
+        {
+          "id": "g3b_u2_s1",
+          "en": "She has long hair and big eyes.",
+          "zh": "她有长长的头发和大大的眼睛。",
+          "segments": [
+            {
+              "text": "She has long hair",
+              "grammarId": "g3b_u2_g1"
+            },
+            {
+              "text": " and big eyes.",
+              "grammarId": "g3b_u2_g2"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u2_s2",
+          "en": "I am happy today. I help my friends.",
+          "zh": "我今天很开心。我帮助我的朋友们。",
+          "segments": [
+            {
+              "text": "I am happy today.",
+              "grammarId": "g3b_u2_g3"
+            },
+            {
+              "text": " I help my friends.",
+              "grammarId": "g3b_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u2_s3",
+          "en": "Please say thank you. Be kind to others.",
+          "zh": "请说谢谢。要对别人友善。",
+          "segments": [
+            {
+              "text": "Please say thank you.",
+              "grammarId": "g3b_u2_g4"
+            },
+            {
+              "text": " Be kind to others.",
+              "grammarId": "g3b_u2_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_u2_g1",
+          "title": "have 和 has 的分工",
+          "tag": "语法感知",
+          "explanation": "表示“有”时，I/you/we/they 后面用 have，he/she/it 后面用 has。如 I have a book.（我有一本书）He has a ball.（他有一个球）。",
+          "exampleEn": "I have two pencils. She has a red bag.",
+          "exampleZh": "我有两支铅笔。她有一个红书包。"
+        },
+        {
+          "id": "g3b_u2_g2",
+          "title": "用 has 描述外貌",
+          "tag": "句型精讲",
+          "explanation": "描述一个人的外貌可以用 He/She has + 特征，如 She has long hair.（她有长头发）He has small eyes.（他有小眼睛）。long/short、big/small 放在名词前面。",
+          "exampleEn": "He has short hair. She has big eyes.",
+          "exampleZh": "他有短头发。她有大眼睛。"
+        },
+        {
+          "id": "g3b_u2_g3",
+          "title": "I am + 感受词",
+          "tag": "句型精讲",
+          "explanation": "说自己的感受用 I am + 感受词：I am happy.（我开心）I am tired.（我累了）I am hungry.（我饿了）。问别人感受可以说 Are you happy?",
+          "exampleEn": "I am sad today. Are you OK?",
+          "exampleZh": "我今天难过。你还好吗？"
+        },
+        {
+          "id": "g3b_u2_g4",
+          "title": "有礼貌的话和行动",
+          "tag": "礼貌表达",
+          "explanation": "请别人帮忙先说 Please，得到帮助说 Thank you.，做错事说 Sorry.。好言行还包括 help（帮助）、share（分享）、listen（倾听）。",
+          "exampleEn": "Please help me. Thank you so much!",
+          "exampleZh": "请帮帮我。太感谢你了！"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_u2_p1",
+          "en": "Be kind.",
+          "zh": "要友善。",
+          "note": "提醒自己对人友善"
+        },
+        {
+          "id": "g3b_u2_p2",
+          "en": "I can help you.",
+          "zh": "我能帮助你。",
+          "note": "主动帮忙时说"
+        },
+        {
+          "id": "g3b_u2_p3",
+          "en": "I'm sorry.",
+          "zh": "对不起。",
+          "note": "做错事时道歉"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_u2_q1",
+          "type": "choice",
+          "grammarId": "g3b_u2_g1",
+          "prompt": "I ___ a new book.",
+          "options": [
+            "have",
+            "has",
+            "is"
+          ],
+          "answer": "have",
+          "explanation": "I 后面用 have。"
+        },
+        {
+          "id": "g3b_u2_q2",
+          "type": "choice",
+          "grammarId": "g3b_u2_g1",
+          "prompt": "He ___ a big ball.",
+          "options": [
+            "have",
+            "has",
+            "are"
+          ],
+          "answer": "has",
+          "explanation": "he 后面用 has。"
+        },
+        {
+          "id": "g3b_u2_q3",
+          "type": "choice",
+          "grammarId": "g3b_u2_g1",
+          "prompt": "They ___ two cats.",
+          "options": [
+            "have",
+            "has",
+            "is"
+          ],
+          "answer": "have",
+          "explanation": "they 后面用 have。"
+        },
+        {
+          "id": "g3b_u2_q4",
+          "type": "choice",
+          "grammarId": "g3b_u2_g2",
+          "prompt": "She has ___ hair. (长长的)",
+          "options": [
+            "long",
+            "big",
+            "tall"
+          ],
+          "answer": "long",
+          "explanation": "长头发是 long hair。"
+        },
+        {
+          "id": "g3b_u2_q5",
+          "type": "choice",
+          "grammarId": "g3b_u2_g2",
+          "prompt": "He has small ___. (眼睛)",
+          "options": [
+            "ears",
+            "eyes",
+            "nose"
+          ],
+          "answer": "eyes",
+          "explanation": "small eyes 是小眼睛。"
+        },
+        {
+          "id": "g3b_u2_q6",
+          "type": "choice",
+          "grammarId": "g3b_u2_g3",
+          "prompt": "I am ___. I want to eat. (饿了)",
+          "options": [
+            "happy",
+            "hungry",
+            "tired"
+          ],
+          "answer": "hungry",
+          "explanation": "想吃东西是 hungry（饿）。"
+        },
+        {
+          "id": "g3b_u2_q7",
+          "type": "choice",
+          "grammarId": "g3b_u2_g3",
+          "prompt": "— Are you tired? — Yes, I ___.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "am",
+          "explanation": "I 后面用 am。"
+        },
+        {
+          "id": "g3b_u2_q8",
+          "type": "choice",
+          "grammarId": "g3b_u2_g4",
+          "prompt": "别人帮了你，应该说：",
+          "options": [
+            "Thank you.",
+            "Sorry.",
+            "Please."
+          ],
+          "answer": "Thank you.",
+          "explanation": "得到帮助要说谢谢。"
+        },
+        {
+          "id": "g3b_u2_q9",
+          "type": "choice",
+          "grammarId": "g3b_u2_g4",
+          "prompt": "不小心撞到同学，应该说：",
+          "options": [
+            "Thank you.",
+            "I'm sorry.",
+            "Good job!"
+          ],
+          "answer": "I'm sorry.",
+          "explanation": "做错事要道歉说 I'm sorry.。"
+        },
+        {
+          "id": "g3b_u2_q10",
+          "type": "choice",
+          "grammarId": "g3b_u2_g1",
+          "prompt": "She ___ long hair.",
+          "options": [
+            "have",
+            "has",
+            "am"
+          ],
+          "answer": "has",
+          "explanation": "she 后面用 has。"
+        },
+        {
+          "id": "g3b_u2_q11",
+          "type": "choice",
+          "grammarId": "g3b_u2_g3",
+          "prompt": "I am ___. (开心)",
+          "options": [
+            "happy",
+            "sad",
+            "angry"
+          ],
+          "answer": "happy",
+          "explanation": "happy 是开心。"
+        },
+        {
+          "id": "g3b_u2_q12",
+          "type": "choice",
+          "grammarId": "g3b_u2_g4",
+          "prompt": "请别人帮忙，礼貌的说法是：",
+          "options": [
+            "Please help me.",
+            "Help me now!",
+            "Go away."
+          ],
+          "answer": "Please help me.",
+          "explanation": "句首加 Please 更礼貌。"
+        },
+        {
+          "id": "g3b_u2_q13",
+          "type": "fill",
+          "grammarId": "g3b_u2_g1",
+          "prompt": "We ___ a big classroom. (有)",
+          "options": [],
+          "answer": "have",
+          "explanation": "we 后面用 have。"
+        },
+        {
+          "id": "g3b_u2_q14",
+          "type": "fill",
+          "grammarId": "g3b_u2_g1",
+          "prompt": "It ___ two big ears. (有)",
+          "options": [],
+          "answer": "has",
+          "explanation": "it 后面用 has。"
+        },
+        {
+          "id": "g3b_u2_q15",
+          "type": "fill",
+          "grammarId": "g3b_u2_g2",
+          "prompt": "She has ___ hair. (短的)",
+          "options": [],
+          "answer": "short",
+          "explanation": "short hair 是短头发。"
+        },
+        {
+          "id": "g3b_u2_q16",
+          "type": "fill",
+          "grammarId": "g3b_u2_g3",
+          "prompt": "I am ___. I want to sleep. (累了)",
+          "options": [],
+          "answer": "tired",
+          "explanation": "想睡觉是 tired（累）。"
+        },
+        {
+          "id": "g3b_u2_q17",
+          "type": "fill",
+          "grammarId": "g3b_u2_g4",
+          "prompt": "___ you very much! (谢谢)",
+          "options": [],
+          "answer": "Thank",
+          "explanation": "Thank you very much! 表示非常感谢。"
+        }
+      ]
+    },
+    {
+      "id": "g3b_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#10B981",
+      "title": "Unit 3 Tools and senses for learning 学习工具与感官",
+      "summary": "借用学习用品，用眼睛耳朵鼻子去感知世界",
+      "sentences": [
+        {
+          "id": "g3b_u3_s1",
+          "en": "Can I use your ruler? Sure. Here you are.",
+          "zh": "我能用一下你的尺子吗？当然。给你。",
+          "segments": [
+            {
+              "text": "Can I use your ruler?",
+              "grammarId": "g3b_u3_g1"
+            },
+            {
+              "text": " Sure. Here you are.",
+              "grammarId": "g3b_u3_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u3_s2",
+          "en": "This is my pencil. These are my books.",
+          "zh": "这是我的铅笔。这些是我的书。",
+          "segments": [
+            {
+              "text": "This is my pencil.",
+              "grammarId": "g3b_u3_g2"
+            },
+            {
+              "text": " These are my books.",
+              "grammarId": "g3b_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u3_s3",
+          "en": "I see with my eyes. I hear with my ears.",
+          "zh": "我用眼睛看。我用耳朵听。",
+          "segments": [
+            {
+              "text": "I see with my eyes.",
+              "grammarId": "g3b_u3_g4"
+            },
+            {
+              "text": " I hear with my ears.",
+              "grammarId": "g3b_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_u3_g1",
+          "title": "Can I use...? 借东西",
+          "tag": "句型精讲",
+          "explanation": "想借用别人的东西，礼貌地问 Can I use your...?（我能用一下你的……吗？）同意说 Sure. Here you are.（当然，给你。）不同意可以说 Sorry, I'm using it.",
+          "exampleEn": "Can I use your pen? — Sure. Here you are.",
+          "exampleZh": "我能用一下你的钢笔吗？——当然，给你。"
+        },
+        {
+          "id": "g3b_u3_g2",
+          "title": "this 和 these",
+          "tag": "语法感知",
+          "explanation": "指近处一个东西用 This is...，指近处多个东西用 These are...，后面名词要加 s。如 This is a ruler. These are rulers.",
+          "exampleEn": "This is my bag. These are my pencils.",
+          "exampleZh": "这是我的书包。这些是我的铅笔。"
+        },
+        {
+          "id": "g3b_u3_g3",
+          "title": "课堂指令：Look! Listen!",
+          "tag": "句型精讲",
+          "explanation": "老师发指令常用动词原形开头：Look at the board.（看黑板）Listen to me.（听我说）Read after me.（跟我读）Open your book.（打开书）。",
+          "exampleEn": "Look! Listen and say.",
+          "exampleZh": "看！听一听，再说一说。"
+        },
+        {
+          "id": "g3b_u3_g4",
+          "title": "五种感官",
+          "tag": "句型精讲",
+          "explanation": "我们用感官认识世界：see with eyes（用眼睛看）、hear with ears（用耳朵听）、smell with nose（用鼻子闻）、taste with mouth（用嘴巴尝）、feel with hands（用手摸）。",
+          "exampleEn": "I smell with my nose. I taste with my mouth.",
+          "exampleZh": "我用鼻子闻。我用嘴巴尝。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_u3_p1",
+          "en": "Here you are.",
+          "zh": "给你。",
+          "note": "递东西给别人时说"
+        },
+        {
+          "id": "g3b_u3_p2",
+          "en": "Can I use your eraser?",
+          "zh": "我能用一下你的橡皮吗？",
+          "note": "借东西时礼貌询问"
+        },
+        {
+          "id": "g3b_u3_p3",
+          "en": "Look and listen.",
+          "zh": "看一看，听一听。",
+          "note": "课堂活动指令"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_u3_q1",
+          "type": "choice",
+          "grammarId": "g3b_u3_g1",
+          "prompt": "— Can I use your ruler? — ___",
+          "options": [
+            "Sure. Here you are.",
+            "Thank you.",
+            "Goodbye."
+          ],
+          "answer": "Sure. Here you are.",
+          "explanation": "同意借东西说 Sure. Here you are.。"
+        },
+        {
+          "id": "g3b_u3_q2",
+          "type": "choice",
+          "grammarId": "g3b_u3_g1",
+          "prompt": "想借同学的橡皮，应该说：",
+          "options": [
+            "Can I use your eraser?",
+            "Where is your eraser?",
+            "I like your eraser."
+          ],
+          "answer": "Can I use your eraser?",
+          "explanation": "借东西用 Can I use...?。"
+        },
+        {
+          "id": "g3b_u3_q3",
+          "type": "choice",
+          "grammarId": "g3b_u3_g2",
+          "prompt": "___ is my pencil. (这支)",
+          "options": [
+            "This",
+            "These",
+            "They"
+          ],
+          "answer": "This",
+          "explanation": "一个东西用 This is。"
+        },
+        {
+          "id": "g3b_u3_q4",
+          "type": "choice",
+          "grammarId": "g3b_u3_g2",
+          "prompt": "These ___ my books.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "are",
+          "explanation": "these 后面用 are。"
+        },
+        {
+          "id": "g3b_u3_q5",
+          "type": "choice",
+          "grammarId": "g3b_u3_g2",
+          "prompt": "These are my ___. (铅笔，复数)",
+          "options": [
+            "pencil",
+            "pencils",
+            "a pencil"
+          ],
+          "answer": "pencils",
+          "explanation": "these 后面名词用复数加 s。"
+        },
+        {
+          "id": "g3b_u3_q6",
+          "type": "choice",
+          "grammarId": "g3b_u3_g3",
+          "prompt": "老师说“看黑板”，是：",
+          "options": [
+            "Look at the board.",
+            "Listen to me.",
+            "Open your book."
+          ],
+          "answer": "Look at the board.",
+          "explanation": "look at 表示看向。"
+        },
+        {
+          "id": "g3b_u3_q7",
+          "type": "choice",
+          "grammarId": "g3b_u3_g3",
+          "prompt": "“跟我读”是：",
+          "options": [
+            "Read after me.",
+            "Close your book.",
+            "Stand up."
+          ],
+          "answer": "Read after me.",
+          "explanation": "read after me 是跟读。"
+        },
+        {
+          "id": "g3b_u3_q8",
+          "type": "choice",
+          "grammarId": "g3b_u3_g4",
+          "prompt": "I see with my ___.",
+          "options": [
+            "ears",
+            "eyes",
+            "nose"
+          ],
+          "answer": "eyes",
+          "explanation": "用眼睛看，eyes 是眼睛。"
+        },
+        {
+          "id": "g3b_u3_q9",
+          "type": "choice",
+          "grammarId": "g3b_u3_g4",
+          "prompt": "I hear with my ___.",
+          "options": [
+            "ears",
+            "hands",
+            "mouth"
+          ],
+          "answer": "ears",
+          "explanation": "用耳朵听，ears 是耳朵。"
+        },
+        {
+          "id": "g3b_u3_q10",
+          "type": "choice",
+          "grammarId": "g3b_u3_g4",
+          "prompt": "用鼻子闻是：",
+          "options": [
+            "smell",
+            "taste",
+            "feel"
+          ],
+          "answer": "smell",
+          "explanation": "smell 是闻。"
+        },
+        {
+          "id": "g3b_u3_q11",
+          "type": "choice",
+          "grammarId": "g3b_u3_g1",
+          "prompt": "递东西给别人时说：",
+          "options": [
+            "Here you are.",
+            "Here I am.",
+            "Thank you."
+          ],
+          "answer": "Here you are.",
+          "explanation": "Here you are. 表示“给你”。"
+        },
+        {
+          "id": "g3b_u3_q12",
+          "type": "choice",
+          "grammarId": "g3b_u3_g4",
+          "prompt": "I taste with my ___.",
+          "options": [
+            "nose",
+            "mouth",
+            "eyes"
+          ],
+          "answer": "mouth",
+          "explanation": "用嘴巴尝，mouth 是嘴巴。"
+        },
+        {
+          "id": "g3b_u3_q13",
+          "type": "fill",
+          "grammarId": "g3b_u3_g1",
+          "prompt": "Can I ___ your pen? (用)",
+          "options": [],
+          "answer": "use",
+          "explanation": "Can I use...? 借东西句型。"
+        },
+        {
+          "id": "g3b_u3_q14",
+          "type": "fill",
+          "grammarId": "g3b_u3_g2",
+          "prompt": "___ are my rulers. (这些)",
+          "options": [],
+          "answer": "These",
+          "explanation": "多个东西用 These are。"
+        },
+        {
+          "id": "g3b_u3_q15",
+          "type": "fill",
+          "grammarId": "g3b_u3_g3",
+          "prompt": "___ to me, please. (听)",
+          "options": [],
+          "answer": "Listen",
+          "explanation": "Listen to me. 是听我说。"
+        },
+        {
+          "id": "g3b_u3_q16",
+          "type": "fill",
+          "grammarId": "g3b_u3_g4",
+          "prompt": "I feel with my ___. (手)",
+          "options": [],
+          "answer": "hands",
+          "explanation": "用手摸，hands 是手。"
+        },
+        {
+          "id": "g3b_u3_q17",
+          "type": "fill",
+          "grammarId": "g3b_u3_g4",
+          "prompt": "I ___ with my nose. (闻)",
+          "options": [],
+          "answer": "smell",
+          "explanation": "smell 是闻。"
+        }
+      ]
+    },
+    {
+      "id": "g3b_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 4 Healthy food 健康食物",
+      "summary": "点餐、请人吃东西，学会选择健康食物",
+      "sentences": [
+        {
+          "id": "g3b_u4_s1",
+          "en": "I'd like some rice and vegetables.",
+          "zh": "我想要一些米饭和蔬菜。",
+          "segments": [
+            {
+              "text": "I'd like",
+              "grammarId": "g3b_u4_g1"
+            },
+            {
+              "text": " some rice and vegetables.",
+              "grammarId": "g3b_u4_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u4_s2",
+          "en": "Would you like some milk? Yes, please.",
+          "zh": "你想要一些牛奶吗？好的，请给我一些。",
+          "segments": [
+            {
+              "text": "Would you like some milk?",
+              "grammarId": "g3b_u4_g2"
+            },
+            {
+              "text": " Yes, please.",
+              "grammarId": "g3b_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u4_s3",
+          "en": "Eat fruit every day. Don't eat too much candy.",
+          "zh": "每天吃水果。不要吃太多糖果。",
+          "segments": [
+            {
+              "text": "Eat fruit every day.",
+              "grammarId": "g3b_u4_g4"
+            },
+            {
+              "text": " Don't eat too much candy.",
+              "grammarId": "g3b_u4_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_u4_g1",
+          "title": "I'd like... 我想要",
+          "tag": "句型精讲",
+          "explanation": "点餐或表达想要某样食物，用 I'd like...（我想要……），比 I want 更礼貌。如 I'd like some bread.（我想要一些面包）I'd like an apple.（我想要一个苹果）。",
+          "exampleEn": "I'd like some noodles, please.",
+          "exampleZh": "我想要一些面条，谢谢。"
+        },
+        {
+          "id": "g3b_u4_g2",
+          "title": "Would you like...? 你想要吗",
+          "tag": "句型精讲",
+          "explanation": "请别人吃东西或询问需求，用 Would you like...?；想要就回答 Yes, please.，不想要就说 No, thank you.，都很有礼貌。",
+          "exampleEn": "Would you like some juice? — No, thank you.",
+          "exampleZh": "你想要一些果汁吗？——不用了，谢谢。"
+        },
+        {
+          "id": "g3b_u4_g3",
+          "title": "I like / I don't like",
+          "tag": "语法感知",
+          "explanation": "表达喜欢用 I like...，不喜欢用 I don't like...，后面跟食物名称。如 I like apples. I don't like onions.（我喜欢苹果。我不喜欢洋葱。）",
+          "exampleEn": "I like milk. I don't like coffee.",
+          "exampleZh": "我喜欢牛奶。我不喜欢咖啡。"
+        },
+        {
+          "id": "g3b_u4_g4",
+          "title": "健康饮食小建议",
+          "tag": "句型精讲",
+          "explanation": "给建议可以用动词原形开头：Eat vegetables.（吃蔬菜）Drink water.（喝水）；劝阻用 Don't...：Don't eat too much candy.（不要吃太多糖果）。",
+          "exampleEn": "Drink milk every day. Don't drink too much cola.",
+          "exampleZh": "每天喝牛奶。不要喝太多可乐。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_u4_p1",
+          "en": "Yes, please.",
+          "zh": "好的，请给我一些。",
+          "note": "接受食物时说"
+        },
+        {
+          "id": "g3b_u4_p2",
+          "en": "No, thank you.",
+          "zh": "不用了，谢谢。",
+          "note": "婉拒食物时说"
+        },
+        {
+          "id": "g3b_u4_p3",
+          "en": "Eat well, be healthy.",
+          "zh": "吃得好，身体棒。",
+          "note": "健康饮食小口号"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_u4_q1",
+          "type": "choice",
+          "grammarId": "g3b_u4_g1",
+          "prompt": "— What would you like? — ___ some rice.",
+          "options": [
+            "I'd like",
+            "I like",
+            "I am"
+          ],
+          "answer": "I'd like",
+          "explanation": "点餐回答用 I'd like...。"
+        },
+        {
+          "id": "g3b_u4_q2",
+          "type": "choice",
+          "grammarId": "g3b_u4_g1",
+          "prompt": "I'd like ___ apple.",
+          "options": [
+            "a",
+            "an",
+            "some"
+          ],
+          "answer": "an",
+          "explanation": "apple 以元音音素开头，用 an。"
+        },
+        {
+          "id": "g3b_u4_q3",
+          "type": "choice",
+          "grammarId": "g3b_u4_g2",
+          "prompt": "— Would you like some milk? — ___",
+          "options": [
+            "Yes, please.",
+            "Yes, I do.",
+            "Here you are."
+          ],
+          "answer": "Yes, please.",
+          "explanation": "接受食物说 Yes, please.。"
+        },
+        {
+          "id": "g3b_u4_q4",
+          "type": "choice",
+          "grammarId": "g3b_u4_g2",
+          "prompt": "— Would you like some candy? — ___ (不想要)",
+          "options": [
+            "Yes, please.",
+            "No, thank you.",
+            "Sure."
+          ],
+          "answer": "No, thank you.",
+          "explanation": "婉拒用 No, thank you.。"
+        },
+        {
+          "id": "g3b_u4_q5",
+          "type": "choice",
+          "grammarId": "g3b_u4_g3",
+          "prompt": "I ___ apples. They are yummy.",
+          "options": [
+            "like",
+            "likes",
+            "am like"
+          ],
+          "answer": "like",
+          "explanation": "I 后面动词用原形 like。"
+        },
+        {
+          "id": "g3b_u4_q6",
+          "type": "choice",
+          "grammarId": "g3b_u4_g3",
+          "prompt": "I don't ___ onions.",
+          "options": [
+            "like",
+            "likes",
+            "liking"
+          ],
+          "answer": "like",
+          "explanation": "don't 后面动词用原形。"
+        },
+        {
+          "id": "g3b_u4_q7",
+          "type": "choice",
+          "grammarId": "g3b_u4_g4",
+          "prompt": "健康的选择是：",
+          "options": [
+            "Eat vegetables every day.",
+            "Eat candy every day.",
+            "Drink cola every day."
+          ],
+          "answer": "Eat vegetables every day.",
+          "explanation": "蔬菜是健康食物。"
+        },
+        {
+          "id": "g3b_u4_q8",
+          "type": "choice",
+          "grammarId": "g3b_u4_g4",
+          "prompt": "___ eat too much candy.",
+          "options": [
+            "Don't",
+            "Do",
+            "Does"
+          ],
+          "answer": "Don't",
+          "explanation": "劝阻用 Don't + 动词原形。"
+        },
+        {
+          "id": "g3b_u4_q9",
+          "type": "choice",
+          "grammarId": "g3b_u4_g1",
+          "prompt": "I'd like some ___. (面包)",
+          "options": [
+            "bread",
+            "breads",
+            "a bread"
+          ],
+          "answer": "bread",
+          "explanation": "bread 不可数，用 some bread。"
+        },
+        {
+          "id": "g3b_u4_q10",
+          "type": "choice",
+          "grammarId": "g3b_u4_g2",
+          "prompt": "请客人吃水果，应该说：",
+          "options": [
+            "Would you like some fruit?",
+            "Do you like fruit?",
+            "Where is the fruit?"
+          ],
+          "answer": "Would you like some fruit?",
+          "explanation": "请人吃东西用 Would you like...?。"
+        },
+        {
+          "id": "g3b_u4_q11",
+          "type": "choice",
+          "grammarId": "g3b_u4_g3",
+          "prompt": "She ___ milk. (喜欢)",
+          "options": [
+            "like",
+            "likes",
+            "liking"
+          ],
+          "answer": "likes",
+          "explanation": "she 后面动词加 s，用 likes。"
+        },
+        {
+          "id": "g3b_u4_q12",
+          "type": "choice",
+          "grammarId": "g3b_u4_g4",
+          "prompt": "多喝水对身体好：",
+          "options": [
+            "Drink water every day.",
+            "Drink cola every day.",
+            "Don't drink water."
+          ],
+          "answer": "Drink water every day.",
+          "explanation": "water 是健康饮品。"
+        },
+        {
+          "id": "g3b_u4_q13",
+          "type": "fill",
+          "grammarId": "g3b_u4_g1",
+          "prompt": "I'd ___ some soup. (想要)",
+          "options": [],
+          "answer": "like",
+          "explanation": "I'd like 是固定搭配。"
+        },
+        {
+          "id": "g3b_u4_q14",
+          "type": "fill",
+          "grammarId": "g3b_u4_g2",
+          "prompt": "Would you ___ some tea? (想要)",
+          "options": [],
+          "answer": "like",
+          "explanation": "Would you like...? 请人吃东西。"
+        },
+        {
+          "id": "g3b_u4_q15",
+          "type": "fill",
+          "grammarId": "g3b_u4_g2",
+          "prompt": "— Would you like some cake? — No, ___ you. (谢谢)",
+          "options": [],
+          "answer": "thank",
+          "explanation": "No, thank you. 婉拒表达。"
+        },
+        {
+          "id": "g3b_u4_q16",
+          "type": "fill",
+          "grammarId": "g3b_u4_g3",
+          "prompt": "I ___ like fish. (不，缩写)",
+          "options": [],
+          "answer": "don't",
+          "explanation": "不喜欢用 I don't like...。"
+        },
+        {
+          "id": "g3b_u4_q17",
+          "type": "fill",
+          "grammarId": "g3b_u4_g4",
+          "prompt": "___ eat too much ice cream. (不要)",
+          "options": [],
+          "answer": "Don't",
+          "explanation": "Don't + 动词原形表示劝阻。"
+        }
+      ]
+    },
+    {
+      "id": "g3b_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#EC4899",
+      "title": "Unit 5 Old things 旧物",
+      "summary": "寻找旧玩具和旧物品，说清东西在哪里",
+      "sentences": [
+        {
+          "id": "g3b_u5_s1",
+          "en": "Where is my old toy car? It's under the bed.",
+          "zh": "我的旧玩具车在哪里？它在床下面。",
+          "segments": [
+            {
+              "text": "Where is my old toy car?",
+              "grammarId": "g3b_u5_g1"
+            },
+            {
+              "text": " It's under the bed.",
+              "grammarId": "g3b_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u5_s2",
+          "en": "Is this your kite? Yes, it is. It's my old kite.",
+          "zh": "这是你的风筝吗？是的，它是。它是我的旧风筝。",
+          "segments": [
+            {
+              "text": "Is this your kite?",
+              "grammarId": "g3b_u5_g4"
+            },
+            {
+              "text": " Yes, it is. It's my old kite.",
+              "grammarId": "g3b_u5_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u5_s3",
+          "en": "Look! My ball is in the box.",
+          "zh": "看！我的球在盒子里。",
+          "segments": [
+            {
+              "text": "Look!"
+            },
+            {
+              "text": " My ball is in the box.",
+              "grammarId": "g3b_u5_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_u5_g1",
+          "title": "Where is...? 在哪里",
+          "tag": "句型精讲",
+          "explanation": "找东西时问 Where is...?（……在哪里？），回答 It's + 位置。如 Where is my book? It's on the desk.（我的书在哪里？它在桌子上。）",
+          "exampleEn": "Where is my cap? It's on the chair.",
+          "exampleZh": "我的帽子在哪里？它在椅子上。"
+        },
+        {
+          "id": "g3b_u5_g2",
+          "title": "in / on / under 位置词",
+          "tag": "语法感知",
+          "explanation": "in 是“在……里面”，on 是“在……上面”，under 是“在……下面”。如 in the box（在盒子里）、on the table（在桌子上）、under the bed（在床下面）。",
+          "exampleEn": "The cat is under the table.",
+          "exampleZh": "猫在桌子下面。"
+        },
+        {
+          "id": "g3b_u5_g3",
+          "title": "my / your / his / her",
+          "tag": "语法感知",
+          "explanation": "表示“谁的”：my（我的）、your（你的）、his（他的）、her（她的），后面直接跟东西。如 my toy（我的玩具）、her bag（她的书包）。",
+          "exampleEn": "This is his ball. That is her doll.",
+          "exampleZh": "这是他的球。那是她的娃娃。"
+        },
+        {
+          "id": "g3b_u5_g4",
+          "title": "Is this...? 这是……吗",
+          "tag": "句型精讲",
+          "explanation": "确认东西是不是某人的，用 Is this your...?；是就回答 Yes, it is.，不是就回答 No, it isn't.。it 指代那件东西。",
+          "exampleEn": "Is this your pen? — No, it isn't.",
+          "exampleZh": "这是你的钢笔吗？——不，它不是。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_u5_p1",
+          "en": "Where is my toy?",
+          "zh": "我的玩具在哪里？",
+          "note": "找东西时问"
+        },
+        {
+          "id": "g3b_u5_p2",
+          "en": "It's under the chair.",
+          "zh": "它在椅子下面。",
+          "note": "说明物品位置"
+        },
+        {
+          "id": "g3b_u5_p3",
+          "en": "This is my old friend.",
+          "zh": "这是我的老朋友。",
+          "note": "old 也可以表示“老朋友”"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_u5_q1",
+          "type": "choice",
+          "grammarId": "g3b_u5_g1",
+          "prompt": "— Where is my book? — ___ on the desk.",
+          "options": [
+            "It's",
+            "It",
+            "Is"
+          ],
+          "answer": "It's",
+          "explanation": "回答位置用 It's + 位置。"
+        },
+        {
+          "id": "g3b_u5_q2",
+          "type": "choice",
+          "grammarId": "g3b_u5_g1",
+          "prompt": "找帽子时应该问：",
+          "options": [
+            "Where is my cap?",
+            "What is my cap?",
+            "Who is my cap?"
+          ],
+          "answer": "Where is my cap?",
+          "explanation": "问位置用 Where。"
+        },
+        {
+          "id": "g3b_u5_q3",
+          "type": "choice",
+          "grammarId": "g3b_u5_g2",
+          "prompt": "The ball is ___ the box. (在里面)",
+          "options": [
+            "in",
+            "on",
+            "under"
+          ],
+          "answer": "in",
+          "explanation": "in 表示在里面。"
+        },
+        {
+          "id": "g3b_u5_q4",
+          "type": "choice",
+          "grammarId": "g3b_u5_g2",
+          "prompt": "The book is ___ the desk. (在上面)",
+          "options": [
+            "in",
+            "on",
+            "under"
+          ],
+          "answer": "on",
+          "explanation": "on 表示在上面。"
+        },
+        {
+          "id": "g3b_u5_q5",
+          "type": "choice",
+          "grammarId": "g3b_u5_g2",
+          "prompt": "The cat is ___ the bed. (在下面)",
+          "options": [
+            "in",
+            "on",
+            "under"
+          ],
+          "answer": "under",
+          "explanation": "under 表示在下面。"
+        },
+        {
+          "id": "g3b_u5_q6",
+          "type": "choice",
+          "grammarId": "g3b_u5_g3",
+          "prompt": "This is ___ toy. (我的)",
+          "options": [
+            "my",
+            "I",
+            "me"
+          ],
+          "answer": "my",
+          "explanation": "“我的”用 my。"
+        },
+        {
+          "id": "g3b_u5_q7",
+          "type": "choice",
+          "grammarId": "g3b_u5_g3",
+          "prompt": "That is ___ bag. (她的)",
+          "options": [
+            "his",
+            "her",
+            "your"
+          ],
+          "answer": "her",
+          "explanation": "“她的”用 her。"
+        },
+        {
+          "id": "g3b_u5_q8",
+          "type": "choice",
+          "grammarId": "g3b_u5_g4",
+          "prompt": "— Is this your kite? — Yes, ___.",
+          "options": [
+            "it is",
+            "it isn't",
+            "I am"
+          ],
+          "answer": "it is",
+          "explanation": "肯定回答 Yes, it is.。"
+        },
+        {
+          "id": "g3b_u5_q9",
+          "type": "choice",
+          "grammarId": "g3b_u5_g4",
+          "prompt": "— Is this his ball? — No, ___.",
+          "options": [
+            "it is",
+            "it isn't",
+            "he is"
+          ],
+          "answer": "it isn't",
+          "explanation": "否定回答 No, it isn't.。"
+        },
+        {
+          "id": "g3b_u5_q10",
+          "type": "choice",
+          "grammarId": "g3b_u5_g3",
+          "prompt": "___ old toy car is red. (他的)",
+          "options": [
+            "His",
+            "He",
+            "Him"
+          ],
+          "answer": "His",
+          "explanation": "句首“他的”用 His。"
+        },
+        {
+          "id": "g3b_u5_q11",
+          "type": "choice",
+          "grammarId": "g3b_u5_g1",
+          "prompt": "Where ___ my shoes? (be 动词)",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "are",
+          "explanation": "shoes 是复数，用 are。"
+        },
+        {
+          "id": "g3b_u5_q12",
+          "type": "choice",
+          "grammarId": "g3b_u5_g2",
+          "prompt": "My pen is ___ my pencil case. (在里面)",
+          "options": [
+            "in",
+            "on",
+            "under"
+          ],
+          "answer": "in",
+          "explanation": "在铅笔盒里面用 in。"
+        },
+        {
+          "id": "g3b_u5_q13",
+          "type": "fill",
+          "grammarId": "g3b_u5_g1",
+          "prompt": "___ is my old doll? (哪里)",
+          "options": [],
+          "answer": "Where",
+          "explanation": "问位置用 Where。"
+        },
+        {
+          "id": "g3b_u5_q14",
+          "type": "fill",
+          "grammarId": "g3b_u5_g2",
+          "prompt": "It's ___ the table. (在下面)",
+          "options": [],
+          "answer": "under",
+          "explanation": "under 表示在下面。"
+        },
+        {
+          "id": "g3b_u5_q15",
+          "type": "fill",
+          "grammarId": "g3b_u5_g3",
+          "prompt": "This is ___ book. (你的)",
+          "options": [],
+          "answer": "your",
+          "explanation": "“你的”用 your。"
+        },
+        {
+          "id": "g3b_u5_q16",
+          "type": "fill",
+          "grammarId": "g3b_u5_g4",
+          "prompt": "Is ___ your bag? (这)",
+          "options": [],
+          "answer": "this",
+          "explanation": "Is this...? 确认物品。"
+        },
+        {
+          "id": "g3b_u5_q17",
+          "type": "fill",
+          "grammarId": "g3b_u5_g2",
+          "prompt": "The apple is ___ the desk. (在上面)",
+          "options": [],
+          "answer": "on",
+          "explanation": "on 表示在上面。"
+        }
+      ]
+    },
+    {
+      "id": "g3b_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#06B6D4",
+      "title": "Unit 6 Numbers in life 生活中的数字",
+      "summary": "认识 11 到 20，数一数、问价格，数字帮大忙",
+      "sentences": [
+        {
+          "id": "g3b_u6_s1",
+          "en": "How many pencils do you have? I have fifteen.",
+          "zh": "你有多少支铅笔？我有十五支。",
+          "segments": [
+            {
+              "text": "How many pencils do you have?",
+              "grammarId": "g3b_u6_g2"
+            },
+            {
+              "text": " I have fifteen.",
+              "grammarId": "g3b_u6_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3b_u6_s2",
+          "en": "There are twelve students in our group.",
+          "zh": "我们小组有十二名学生。",
+          "segments": [
+            {
+              "text": "There are twelve students",
+              "grammarId": "g3b_u6_g3"
+            },
+            {
+              "text": " in our group."
+            }
+          ]
+        },
+        {
+          "id": "g3b_u6_s3",
+          "en": "How much is this toy? It's twenty yuan.",
+          "zh": "这个玩具多少钱？二十元。",
+          "segments": [
+            {
+              "text": "How much is this toy?",
+              "grammarId": "g3b_u6_g4"
+            },
+            {
+              "text": " It's twenty yuan.",
+              "grammarId": "g3b_u6_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_u6_g1",
+          "title": "数字 11 到 20",
+          "tag": "句型精讲",
+          "explanation": "11 eleven、12 twelve、13 thirteen、14 fourteen、15 fifteen、16 sixteen、17 seventeen、18 eighteen、19 nineteen、20 twenty。13 到 19 大多以 -teen 结尾，读的时候重音在后面。",
+          "exampleEn": "I have sixteen stickers.",
+          "exampleZh": "我有十六张贴纸。"
+        },
+        {
+          "id": "g3b_u6_g2",
+          "title": "How many...? 有多少",
+          "tag": "句型精讲",
+          "explanation": "问数量用 How many + 复数名词，如 How many books do you have?（你有多少本书？）回答直接说数字：I have thirteen.",
+          "exampleEn": "How many apples? — Fourteen.",
+          "exampleZh": "多少个苹果？——十四个。"
+        },
+        {
+          "id": "g3b_u6_g3",
+          "title": "There is / There are",
+          "tag": "语法感知",
+          "explanation": "表示“有”：一个东西用 There is，多个东西用 There are。如 There is a cat.（有一只猫）There are eleven birds.（有十一只鸟）。",
+          "exampleEn": "There are twenty desks in the classroom.",
+          "exampleZh": "教室里有二十张课桌。"
+        },
+        {
+          "id": "g3b_u6_g4",
+          "title": "How much...? 多少钱",
+          "tag": "句型精讲",
+          "explanation": "买东西问价格用 How much is it?（它多少钱？），回答 It's + 数字 + yuan。如 It's eighteen yuan.（十八元。）",
+          "exampleEn": "How much is this book? It's fifteen yuan.",
+          "exampleZh": "这本书多少钱？十五元。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_u6_p1",
+          "en": "How many?",
+          "zh": "有多少？",
+          "note": "问数量时说"
+        },
+        {
+          "id": "g3b_u6_p2",
+          "en": "How much is it?",
+          "zh": "它多少钱？",
+          "note": "购物问价时说"
+        },
+        {
+          "id": "g3b_u6_p3",
+          "en": "Numbers help us.",
+          "zh": "数字帮助我们。",
+          "note": "生活离不开数字"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_u6_q1",
+          "type": "choice",
+          "grammarId": "g3b_u6_g1",
+          "prompt": "数字 12 是：",
+          "options": [
+            "eleven",
+            "twelve",
+            "twenty"
+          ],
+          "answer": "twelve",
+          "explanation": "12 读作 twelve。"
+        },
+        {
+          "id": "g3b_u6_q2",
+          "type": "choice",
+          "grammarId": "g3b_u6_g1",
+          "prompt": "数字 15 是：",
+          "options": [
+            "fifty",
+            "fifteen",
+            "five"
+          ],
+          "answer": "fifteen",
+          "explanation": "15 读作 fifteen。"
+        },
+        {
+          "id": "g3b_u6_q3",
+          "type": "choice",
+          "grammarId": "g3b_u6_g1",
+          "prompt": "thirteen 是数字几？",
+          "options": [
+            "13",
+            "30",
+            "3"
+          ],
+          "answer": "13",
+          "explanation": "thirteen 是 13。"
+        },
+        {
+          "id": "g3b_u6_q4",
+          "type": "choice",
+          "grammarId": "g3b_u6_g2",
+          "prompt": "— How many books do you have? — I have ___.",
+          "options": [
+            "thirteen",
+            "thirteenth",
+            "book"
+          ],
+          "answer": "thirteen",
+          "explanation": "回答数量说数字 thirteen。"
+        },
+        {
+          "id": "g3b_u6_q5",
+          "type": "choice",
+          "grammarId": "g3b_u6_g2",
+          "prompt": "问“你有多少支钢笔”，应该说：",
+          "options": [
+            "How many pens do you have?",
+            "How much pens do you have?",
+            "How old are you?"
+          ],
+          "answer": "How many pens do you have?",
+          "explanation": "问可数物品数量用 How many。"
+        },
+        {
+          "id": "g3b_u6_q6",
+          "type": "choice",
+          "grammarId": "g3b_u6_g3",
+          "prompt": "There ___ eleven birds in the tree.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "are",
+          "explanation": "birds 是复数，用 There are。"
+        },
+        {
+          "id": "g3b_u6_q7",
+          "type": "choice",
+          "grammarId": "g3b_u6_g3",
+          "prompt": "There ___ a big tree in our school.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "is",
+          "explanation": "一个东西用 There is。"
+        },
+        {
+          "id": "g3b_u6_q8",
+          "type": "choice",
+          "grammarId": "g3b_u6_g4",
+          "prompt": "— How much is this toy? — ___ twenty yuan.",
+          "options": [
+            "It's",
+            "It",
+            "Is"
+          ],
+          "answer": "It's",
+          "explanation": "回答价格用 It's + 数字 + yuan。"
+        },
+        {
+          "id": "g3b_u6_q9",
+          "type": "choice",
+          "grammarId": "g3b_u6_g4",
+          "prompt": "买东西问价格，应该说：",
+          "options": [
+            "How much is it?",
+            "How many is it?",
+            "Where is it?"
+          ],
+          "answer": "How much is it?",
+          "explanation": "问价格用 How much。"
+        },
+        {
+          "id": "g3b_u6_q10",
+          "type": "choice",
+          "grammarId": "g3b_u6_g1",
+          "prompt": "数字 20 是：",
+          "options": [
+            "twelve",
+            "twenty",
+            "two"
+          ],
+          "answer": "twenty",
+          "explanation": "20 读作 twenty。"
+        },
+        {
+          "id": "g3b_u6_q11",
+          "type": "choice",
+          "grammarId": "g3b_u6_g2",
+          "prompt": "How many ___ are there? (学生，复数)",
+          "options": [
+            "student",
+            "students",
+            "a student"
+          ],
+          "answer": "students",
+          "explanation": "How many 后面名词用复数。"
+        },
+        {
+          "id": "g3b_u6_q12",
+          "type": "choice",
+          "grammarId": "g3b_u6_g3",
+          "prompt": "There are ___ days in two weeks. (十四)",
+          "options": [
+            "fourteen",
+            "forty",
+            "four"
+          ],
+          "answer": "fourteen",
+          "explanation": "两周十四天，fourteen。"
+        },
+        {
+          "id": "g3b_u6_q13",
+          "type": "fill",
+          "grammarId": "g3b_u6_g1",
+          "prompt": "数字 11 是 ___。",
+          "options": [],
+          "answer": "eleven",
+          "explanation": "11 读作 eleven。"
+        },
+        {
+          "id": "g3b_u6_q14",
+          "type": "fill",
+          "grammarId": "g3b_u6_g1",
+          "prompt": "数字 18 是 ___。",
+          "options": [],
+          "answer": "eighteen",
+          "explanation": "18 读作 eighteen。"
+        },
+        {
+          "id": "g3b_u6_q15",
+          "type": "fill",
+          "grammarId": "g3b_u6_g2",
+          "prompt": "How ___ pencils do you have? (多少)",
+          "options": [],
+          "answer": "many",
+          "explanation": "问数量用 How many。"
+        },
+        {
+          "id": "g3b_u6_q16",
+          "type": "fill",
+          "grammarId": "g3b_u6_g3",
+          "prompt": "There ___ sixteen chairs. (be 动词)",
+          "options": [],
+          "answer": "are",
+          "explanation": "复数用 There are。"
+        },
+        {
+          "id": "g3b_u6_q17",
+          "type": "fill",
+          "grammarId": "g3b_u6_g4",
+          "prompt": "How ___ is this bag? (多少钱)",
+          "options": [],
+          "answer": "much",
+          "explanation": "问价格用 How much。"
+        }
+      ]
+    },
+    {
+      "id": "g3b_r1",
+      "badgeTop": "R",
+      "badgeBottom": "★",
+      "accentHex": "#F97316",
+      "title": "Revision Going to a school fair 去学校义卖会（复习）",
+      "summary": "在义卖会上综合运用本册句型：认识朋友、借东西、选食物、问价格",
+      "sentences": [
+        {
+          "id": "g3b_r1_s1",
+          "en": "Hi, I'm Mia. I'm from China. Nice to meet you!",
+          "zh": "嗨，我是米娅。我来自中国。很高兴认识你！",
+          "segments": [
+            {
+              "text": "Hi, I'm Mia. I'm from China.",
+              "grammarId": "g3b_r1_g1"
+            },
+            {
+              "text": " Nice to meet you!",
+              "grammarId": "g3b_r1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g3b_r1_s2",
+          "en": "Can I use your bag? I'd like some apples.",
+          "zh": "我能用一下你的袋子吗？我想要一些苹果。",
+          "segments": [
+            {
+              "text": "Can I use your bag?",
+              "grammarId": "g3b_r1_g2"
+            },
+            {
+              "text": " I'd like some apples.",
+              "grammarId": "g3b_r1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g3b_r1_s3",
+          "en": "How much is this old toy? It's twelve yuan.",
+          "zh": "这个旧玩具多少钱？十二元。",
+          "segments": [
+            {
+              "text": "How much is this old toy?",
+              "grammarId": "g3b_r1_g4"
+            },
+            {
+              "text": " It's twelve yuan.",
+              "grammarId": "g3b_r1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g3b_r1_g1",
+          "title": "复习：介绍自己",
+          "tag": "复习精讲",
+          "explanation": "认识新朋友三句话：I'm + 名字. I'm from + 地名. Nice to meet you! 记住 be 动词搭配：I am、she/he is、we/they are。",
+          "exampleEn": "I'm Ben. I'm from the UK. Nice to meet you!",
+          "exampleZh": "我是本。我来自英国。很高兴认识你！"
+        },
+        {
+          "id": "g3b_r1_g2",
+          "title": "复习：礼貌借东西",
+          "tag": "复习精讲",
+          "explanation": "借东西问 Can I use your...?，同意说 Sure. Here you are.；指一个东西用 This is，指多个用 These are。",
+          "exampleEn": "Can I use your ruler? — Sure. Here you are.",
+          "exampleZh": "我能用一下你的尺子吗？——当然，给你。"
+        },
+        {
+          "id": "g3b_r1_g3",
+          "title": "复习：食物与喜好",
+          "tag": "复习精讲",
+          "explanation": "想要食物说 I'd like...，请人吃说 Would you like...?，接受说 Yes, please.，婉拒说 No, thank you.。健康食物多吃蔬菜水果。",
+          "exampleEn": "Would you like some milk? — Yes, please.",
+          "exampleZh": "你想要一些牛奶吗？——好的，请给我一些。"
+        },
+        {
+          "id": "g3b_r1_g4",
+          "title": "复习：位置与数字",
+          "tag": "复习精讲",
+          "explanation": "找东西问 Where is...?，用 in/on/under 回答位置；问数量用 How many，问价格用 How much，数字 11–20 要读准写对。",
+          "exampleEn": "Where is my toy? It's under the chair. It's eleven yuan.",
+          "exampleZh": "我的玩具在哪里？它在椅子下面。它十一元。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g3b_r1_p1",
+          "en": "Welcome to the school fair!",
+          "zh": "欢迎来到学校义卖会！",
+          "note": "义卖会迎宾语"
+        },
+        {
+          "id": "g3b_r1_p2",
+          "en": "I'd like this one, please.",
+          "zh": "我想要这个，谢谢。",
+          "note": "购物时说"
+        },
+        {
+          "id": "g3b_r1_p3",
+          "en": "Thank you very much!",
+          "zh": "非常感谢！",
+          "note": "得到帮助后说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g3b_r1_q1",
+          "type": "choice",
+          "grammarId": "g3b_r1_g1",
+          "prompt": "— Where are you from? — I'm ___ Canada.",
+          "options": [
+            "from",
+            "for",
+            "at"
+          ],
+          "answer": "from",
+          "explanation": "I'm from + 地名。"
+        },
+        {
+          "id": "g3b_r1_q2",
+          "type": "choice",
+          "grammarId": "g3b_r1_g1",
+          "prompt": "She ___ my new friend.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "is",
+          "explanation": "she 后面用 is。"
+        },
+        {
+          "id": "g3b_r1_q3",
+          "type": "choice",
+          "grammarId": "g3b_r1_g2",
+          "prompt": "— Can I use your pen? — ___",
+          "options": [
+            "Sure. Here you are.",
+            "Yes, please.",
+            "No, thank you."
+          ],
+          "answer": "Sure. Here you are.",
+          "explanation": "同意借东西的回答。"
+        },
+        {
+          "id": "g3b_r1_q4",
+          "type": "choice",
+          "grammarId": "g3b_r1_g2",
+          "prompt": "___ are my books. (这些)",
+          "options": [
+            "This",
+            "These",
+            "It"
+          ],
+          "answer": "These",
+          "explanation": "多个东西用 These are。"
+        },
+        {
+          "id": "g3b_r1_q5",
+          "type": "choice",
+          "grammarId": "g3b_r1_g3",
+          "prompt": "— Would you like some juice? — ___",
+          "options": [
+            "Yes, please.",
+            "Here you are.",
+            "Nice to meet you."
+          ],
+          "answer": "Yes, please.",
+          "explanation": "接受食物说 Yes, please.。"
+        },
+        {
+          "id": "g3b_r1_q6",
+          "type": "choice",
+          "grammarId": "g3b_r1_g3",
+          "prompt": "I'd like some ___. (蔬菜)",
+          "options": [
+            "vegetables",
+            "vegetable",
+            "a vegetable"
+          ],
+          "answer": "vegetables",
+          "explanation": "some 后面可数名词用复数。"
+        },
+        {
+          "id": "g3b_r1_q7",
+          "type": "choice",
+          "grammarId": "g3b_r1_g4",
+          "prompt": "— Where is my bag? — It's ___ the desk. (在下面)",
+          "options": [
+            "in",
+            "on",
+            "under"
+          ],
+          "answer": "under",
+          "explanation": "under 表示在下面。"
+        },
+        {
+          "id": "g3b_r1_q8",
+          "type": "choice",
+          "grammarId": "g3b_r1_g4",
+          "prompt": "— How much is this kite? — ___ eighteen yuan.",
+          "options": [
+            "It's",
+            "It",
+            "Is"
+          ],
+          "answer": "It's",
+          "explanation": "回答价格用 It's。"
+        },
+        {
+          "id": "g3b_r1_q9",
+          "type": "choice",
+          "grammarId": "g3b_r1_g4",
+          "prompt": "数字 16 是：",
+          "options": [
+            "sixteen",
+            "sixty",
+            "six"
+          ],
+          "answer": "sixteen",
+          "explanation": "16 读作 sixteen。"
+        },
+        {
+          "id": "g3b_r1_q10",
+          "type": "choice",
+          "grammarId": "g3b_r1_g1",
+          "prompt": "— Who is he? — ___ is my brother.",
+          "options": [
+            "She",
+            "He",
+            "It"
+          ],
+          "answer": "He",
+          "explanation": "问 he 回答用 He。"
+        },
+        {
+          "id": "g3b_r1_q11",
+          "type": "choice",
+          "grammarId": "g3b_r1_g3",
+          "prompt": "I ___ like candy. It's not healthy. (不)",
+          "options": [
+            "don't",
+            "doesn't",
+            "am not"
+          ],
+          "answer": "don't",
+          "explanation": "I 后面否定用 don't。"
+        },
+        {
+          "id": "g3b_r1_q12",
+          "type": "choice",
+          "grammarId": "g3b_r1_g2",
+          "prompt": "I see with my ___.",
+          "options": [
+            "ears",
+            "eyes",
+            "nose"
+          ],
+          "answer": "eyes",
+          "explanation": "用眼睛看。"
+        },
+        {
+          "id": "g3b_r1_q13",
+          "type": "fill",
+          "grammarId": "g3b_r1_g1",
+          "prompt": "Nice to ___ you! (认识)",
+          "options": [],
+          "answer": "meet",
+          "explanation": "Nice to meet you! 初次见面用语。"
+        },
+        {
+          "id": "g3b_r1_q14",
+          "type": "fill",
+          "grammarId": "g3b_r1_g2",
+          "prompt": "Can I ___ your eraser? (用)",
+          "options": [],
+          "answer": "use",
+          "explanation": "Can I use...? 借东西句型。"
+        },
+        {
+          "id": "g3b_r1_q15",
+          "type": "fill",
+          "grammarId": "g3b_r1_g3",
+          "prompt": "I'd ___ some bread. (想要)",
+          "options": [],
+          "answer": "like",
+          "explanation": "I'd like... 表达想要。"
+        },
+        {
+          "id": "g3b_r1_q16",
+          "type": "fill",
+          "grammarId": "g3b_r1_g4",
+          "prompt": "How ___ is this toy car? (多少钱)",
+          "options": [],
+          "answer": "much",
+          "explanation": "问价格用 How much。"
+        },
+        {
+          "id": "g3b_r1_q17",
+          "type": "fill",
+          "grammarId": "g3b_r1_g4",
+          "prompt": "There ___ twelve students. (be 动词)",
+          "options": [],
+          "answer": "are",
+          "explanation": "复数用 There are。"
+        }
+      ]
+    }
+  ]
+}

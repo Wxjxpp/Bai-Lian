@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "id": "renai-g8a-2024",
+  "title": "八年级上册 · 仁爱版",
+  "subtitle": "2024新版同步课程：梦想职业、艺术、健康、成长、神奇之地与太空",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "g8a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F97316",
+      "title": "Unit 1 My Dream Job 我的梦想职业",
+      "summary": "谈论职业与梦想，学会用一般将来时规划未来",
+      "sentences": [
+        {
+          "id": "g8a_u1_s1",
+          "en": "I want to be a doctor when I grow up. I will help sick people.",
+          "zh": "我想长大后当一名医生。我会帮助生病的人。",
+          "segments": [
+            {
+              "text": "I want to be a doctor when I grow up.",
+              "grammarId": "g8a_u1_g1"
+            },
+            {
+              "text": " I will help sick people.",
+              "grammarId": "g8a_u1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u1_s2",
+          "en": "My sister is going to be a musician. She practises the piano every day.",
+          "zh": "我姐姐打算成为一名音乐家。她每天练钢琴。",
+          "segments": [
+            {
+              "text": "My sister is going to be a musician.",
+              "grammarId": "g8a_u1_g2"
+            },
+            {
+              "text": " She practises the piano every day.",
+              "grammarId": "g8a_u1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u1_s3",
+          "en": "Why do you want to be a teacher? Because I love working with children.",
+          "zh": "你为什么想当老师？因为我喜欢和孩子们一起工作。",
+          "segments": [
+            {
+              "text": "Why do you want to be a teacher?",
+              "grammarId": "g8a_u1_g4"
+            },
+            {
+              "text": " Because I love working with children.",
+              "grammarId": "g8a_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g8a_u1_g1",
+          "title": "后缀 -er / -or / -ian / -ist：职业名词",
+          "tag": "构词精讲",
+          "explanation": "很多职业名词由动词或名词加后缀构成：-er 如 teach→teacher、work→worker；-or 如 act→actor、invent→inventor；-ian 如 music→musician、library→librarian；-ist 如 science→scientist、art→artist。注意个别拼写变化：write→writer。",
+          "exampleEn": "My uncle is an inventor, and my aunt is a scientist.",
+          "exampleZh": "我叔叔是发明家，我阿姨是科学家。"
+        },
+        {
+          "id": "g8a_u1_g2",
+          "title": "一般将来时：will 与 be going to",
+          "tag": "语法精讲",
+          "explanation": "表示将来要发生的事：will + 动词原形，多用于临时决定、承诺和预测；be going to + 动词原形，多用于事先计划或有迹象的事。否定：will not (won't) / be not going to；疑问把 will 或 be 提前。常与 tomorrow、next year、in the future 连用。",
+          "exampleEn": "I will study hard. We are going to visit a hospital next week.",
+          "exampleZh": "我会努力学习。我们下周打算去参观一家医院。"
+        },
+        {
+          "id": "g8a_u1_g3",
+          "title": "谈梦想职业：want to be / would like to be",
+          "tag": "句型精讲",
+          "explanation": "表达将来想从事的职业：I want to be a/an + 职业；更委婉用 I'd like to be ...。when I grow up 表示“当我长大时”。问对方：What do you want to be when you grow up?",
+          "exampleEn": "What would you like to be? I'd like to be an engineer.",
+          "exampleZh": "你想成为什么？我想成为一名工程师。"
+        },
+        {
+          "id": "g8a_u1_g4",
+          "title": "说明理由：Why ...? Because ...",
+          "tag": "句型精讲",
+          "explanation": "问原因用 Why 开头，回答用 Because + 完整句子。注意 Because 引导的是从句，不能单独和 so 连用。谈职业时常用 because 说明喜欢这份工作的原因。",
+          "exampleEn": "Why do you like this job? Because it is interesting and helpful.",
+          "exampleZh": "你为什么喜欢这份工作？因为它有趣又有意义。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g8a_u1_p1",
+          "en": "grow up",
+          "zh": "长大",
+          "note": "when I grow up 当我长大时"
+        },
+        {
+          "id": "g8a_u1_p2",
+          "en": "in the future",
+          "zh": "在将来",
+          "note": "常与一般将来时连用"
+        },
+        {
+          "id": "g8a_u1_p3",
+          "en": "be good at",
+          "zh": "擅长",
+          "note": "be good at + 名词/动名词，如 be good at drawing"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g8a_u1_q1",
+          "type": "choice",
+          "grammarId": "g8a_u1_g1",
+          "prompt": "A person who teaches students is a ___.",
+          "options": [
+            "teacher",
+            "teachist",
+            "teachian"
+          ],
+          "answer": "teacher",
+          "explanation": "teach 加 -er 构成 teacher。"
+        },
+        {
+          "id": "g8a_u1_q2",
+          "type": "choice",
+          "grammarId": "g8a_u1_g1",
+          "prompt": "My brother loves music. He wants to be a ___.",
+          "options": [
+            "musicer",
+            "musician",
+            "musicist"
+          ],
+          "answer": "musician",
+          "explanation": "music 加 -ian 构成 musician。"
+        },
+        {
+          "id": "g8a_u1_q3",
+          "type": "choice",
+          "grammarId": "g8a_u1_g1",
+          "prompt": "“科学家”正确的拼写是？",
+          "options": [
+            "scientist",
+            "sciencer",
+            "scientian"
+          ],
+          "answer": "scientist",
+          "explanation": "science 加 -ist 构成 scientist。"
+        },
+        {
+          "id": "g8a_u1_q4",
+          "type": "fill",
+          "grammarId": "g8a_u1_g1",
+          "prompt": "An ___ is a person who acts in films.（演员）",
+          "options": [],
+          "answer": "actor",
+          "explanation": "act 加 -or 构成 actor，前面用 an。"
+        },
+        {
+          "id": "g8a_u1_q5",
+          "type": "choice",
+          "grammarId": "g8a_u1_g2",
+          "prompt": "I ___ a doctor when I grow up. I have decided.",
+          "options": [
+            "will be",
+            "am",
+            "was"
+          ],
+          "answer": "will be",
+          "explanation": "表示将来，用 will be。"
+        },
+        {
+          "id": "g8a_u1_q6",
+          "type": "choice",
+          "grammarId": "g8a_u1_g2",
+          "prompt": "Look at the clouds! It ___ rain soon.",
+          "options": [
+            "is going to",
+            "goes",
+            "went"
+          ],
+          "answer": "is going to",
+          "explanation": "有迹象将要发生，用 be going to。"
+        },
+        {
+          "id": "g8a_u1_q7",
+          "type": "choice",
+          "grammarId": "g8a_u1_g2",
+          "prompt": "We ___ visit the science museum tomorrow.",
+          "options": [
+            "are going to",
+            "goes to",
+            "went to"
+          ],
+          "answer": "are going to",
+          "explanation": "事先计划用 be going to，we 用 are。"
+        },
+        {
+          "id": "g8a_u1_q8",
+          "type": "fill",
+          "grammarId": "g8a_u1_g2",
+          "prompt": "I promise I ___ help you with your English.（填 will 的否定缩写 won't 的肯定形式）",
+          "options": [],
+          "answer": "will",
+          "explanation": "承诺用 will + 动词原形。"
+        },
+        {
+          "id": "g8a_u1_q9",
+          "type": "fill",
+          "grammarId": "g8a_u1_g2",
+          "prompt": "She ___ going to be a nurse next year.（填 be 动词）",
+          "options": [],
+          "answer": "is",
+          "explanation": "she 用 is，be going to 表示计划。"
+        },
+        {
+          "id": "g8a_u1_q10",
+          "type": "choice",
+          "grammarId": "g8a_u1_g3",
+          "prompt": "— What do you want to be when you grow up? — ___",
+          "options": [
+            "I want to be a pilot.",
+            "I am fine.",
+            "I like planes."
+          ],
+          "answer": "I want to be a pilot.",
+          "explanation": "问梦想职业，回答 I want to be ...。"
+        },
+        {
+          "id": "g8a_u1_q11",
+          "type": "choice",
+          "grammarId": "g8a_u1_g3",
+          "prompt": "I'd like ___ an artist in the future.",
+          "options": [
+            "be",
+            "to be",
+            "being"
+          ],
+          "answer": "to be",
+          "explanation": "would like to be 表示想成为。"
+        },
+        {
+          "id": "g8a_u1_q12",
+          "type": "choice",
+          "grammarId": "g8a_u1_g3",
+          "prompt": "He wants to be ___ engineer.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "an",
+          "explanation": "engineer 以元音音素开头，用 an。"
+        },
+        {
+          "id": "g8a_u1_q13",
+          "type": "fill",
+          "grammarId": "g8a_u1_g3",
+          "prompt": "I want to ___ a teacher when I grow up.（填 be 的适当形式）",
+          "options": [],
+          "answer": "be",
+          "explanation": "want to be + 职业。"
+        },
+        {
+          "id": "g8a_u1_q14",
+          "type": "choice",
+          "grammarId": "g8a_u1_g4",
+          "prompt": "— Why do you want to be a doctor? — ___",
+          "options": [
+            "Because I want to help people.",
+            "So I help people.",
+            "I am a doctor."
+          ],
+          "answer": "Because I want to help people.",
+          "explanation": "Why 提问用 Because 回答。"
+        },
+        {
+          "id": "g8a_u1_q15",
+          "type": "choice",
+          "grammarId": "g8a_u1_g4",
+          "prompt": "She studies hard ___ she wants to be a scientist.",
+          "options": [
+            "because",
+            "so",
+            "but"
+          ],
+          "answer": "because",
+          "explanation": "后半句是原因，用 because。"
+        },
+        {
+          "id": "g8a_u1_q16",
+          "type": "choice",
+          "grammarId": "g8a_u1_g4",
+          "prompt": "___ do you like this job? — Because it is fun.",
+          "options": [
+            "What",
+            "Why",
+            "Where"
+          ],
+          "answer": "Why",
+          "explanation": "问原因用 Why。"
+        },
+        {
+          "id": "g8a_u1_q17",
+          "type": "fill",
+          "grammarId": "g8a_u1_g4",
+          "prompt": "— Why are you happy? — ___ I passed the exam.",
+          "options": [],
+          "answer": "Because",
+          "explanation": "回答 Why 用 Because 开头。"
+        }
+      ]
+    },
+    {
+      "id": "g8a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 2 The World of Art 艺术的世界",
+      "summary": "认识艺术形式与中国民间艺术，学会用感叹句表达感受",
+      "sentences": [
+        {
+          "id": "g8a_u2_s1",
+          "en": "What a beautiful painting it is! The colours are bright and warm.",
+          "zh": "这幅画多美啊！色彩明亮又温暖。",
+          "segments": [
+            {
+              "text": "What a beautiful painting it is!",
+              "grammarId": "g8a_u2_g2"
+            },
+            {
+              "text": " The colours are bright and warm.",
+              "grammarId": "g8a_u2_g3"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u2_s2",
+          "en": "I can't find my brush anywhere. Maybe it is somewhere in the art room.",
+          "zh": "我到处都找不到我的画笔。也许它在美术教室的某个地方。",
+          "segments": [
+            {
+              "text": "I can't find my brush anywhere.",
+              "grammarId": "g8a_u2_g1"
+            },
+            {
+              "text": " Maybe it is somewhere in the art room.",
+              "grammarId": "g8a_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u2_s3",
+          "en": "How well she sings! We are going to watch a paper-cutting show this weekend.",
+          "zh": "她唱得多好啊！我们这周末打算去看一场剪纸表演。",
+          "segments": [
+            {
+              "text": "How well she sings!",
+              "grammarId": "g8a_u2_g2"
+            },
+            {
+              "text": " We are going to watch a paper-cutting show this weekend.",
+              "grammarId": "g8a_u2_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g8a_u2_g1",
+          "title": "不定代词与副词：somewhere / anywhere / nothing 等",
+          "tag": "语法精讲",
+          "explanation": "some- 类用于肯定句：someone、something、somewhere；any- 类用于否定句和疑问句：anyone、anything、anywhere；no- 类本身含否定：nobody、nothing、nowhere。形容词修饰不定代词要后置：something interesting。",
+          "exampleEn": "Is there anything interesting in the museum? No, there is nothing new.",
+          "exampleZh": "博物馆里有什么有趣的东西吗？没有，没有新东西。"
+        },
+        {
+          "id": "g8a_u2_g2",
+          "title": "感叹句：What ...! 与 How ...!",
+          "tag": "语法精讲",
+          "explanation": "What + a/an + 形容词 + 可数名词单数 + 主语 + 谓语：What a nice song it is! What + 形容词 + 复数/不可数名词：What beautiful pictures they are! How + 形容词/副词 + 主语 + 谓语：How well he draws!",
+          "exampleEn": "What a great artist he is! How carefully she paints!",
+          "exampleZh": "他真是一位了不起的艺术家！她画得多仔细啊！"
+        },
+        {
+          "id": "g8a_u2_g3",
+          "title": "谈论艺术形式：be interested in / be good at",
+          "tag": "句型精讲",
+          "explanation": "艺术形式词汇：painting 绘画、music 音乐、dance 舞蹈、drama 戏剧、paper cutting 剪纸、calligraphy 书法。表达喜好：be interested in + 名词/动名词；擅长：be good at + 动名词。",
+          "exampleEn": "I am interested in calligraphy, and my sister is good at dancing.",
+          "exampleZh": "我对书法感兴趣，我姐姐擅长跳舞。"
+        },
+        {
+          "id": "g8a_u2_g4",
+          "title": "周末计划：be going to 与时间表达",
+          "tag": "句型精讲",
+          "explanation": "谈计划用 be going to + 动词原形，时间放句末：this weekend、on Saturday afternoon、tomorrow morning。问计划：What are you going to do this weekend?",
+          "exampleEn": "What are you going to do on Sunday? I'm going to visit an art show.",
+          "exampleZh": "你周日打算做什么？我打算去看一个艺术展。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g8a_u2_p1",
+          "en": "paper cutting",
+          "zh": "剪纸",
+          "note": "中国传统民间艺术"
+        },
+        {
+          "id": "g8a_u2_p2",
+          "en": "be interested in",
+          "zh": "对……感兴趣",
+          "note": "后接名词或动名词"
+        },
+        {
+          "id": "g8a_u2_p3",
+          "en": "this weekend",
+          "zh": "这个周末",
+          "note": "常与 be going to 连用"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g8a_u2_q1",
+          "type": "choice",
+          "grammarId": "g8a_u2_g1",
+          "prompt": "I looked for my keys everywhere, but I found ___ .",
+          "options": [
+            "nothing",
+            "something",
+            "anything"
+          ],
+          "answer": "nothing",
+          "explanation": "否定含义用 nothing。"
+        },
+        {
+          "id": "g8a_u2_q2",
+          "type": "choice",
+          "grammarId": "g8a_u2_g1",
+          "prompt": "Is there ___ in the classroom?",
+          "options": [
+            "someone",
+            "anyone",
+            "no one"
+          ],
+          "answer": "anyone",
+          "explanation": "疑问句用 anyone。"
+        },
+        {
+          "id": "g8a_u2_q3",
+          "type": "choice",
+          "grammarId": "g8a_u2_g1",
+          "prompt": "There is ___ interesting in today's art class.",
+          "options": [
+            "something",
+            "anything",
+            "nothing"
+          ],
+          "answer": "something",
+          "explanation": "肯定句用 something，形容词后置。"
+        },
+        {
+          "id": "g8a_u2_q4",
+          "type": "fill",
+          "grammarId": "g8a_u2_g1",
+          "prompt": "I can't find my eraser ___.（任何地方，填 anywhere/somewhere）",
+          "options": [],
+          "answer": "anywhere",
+          "explanation": "否定句用 anywhere。"
+        },
+        {
+          "id": "g8a_u2_q5",
+          "type": "fill",
+          "grammarId": "g8a_u2_g1",
+          "prompt": "Maybe your book is ___ in the library.（某个地方）",
+          "options": [],
+          "answer": "somewhere",
+          "explanation": "肯定句用 somewhere。"
+        },
+        {
+          "id": "g8a_u2_q6",
+          "type": "choice",
+          "grammarId": "g8a_u2_g2",
+          "prompt": "___ a beautiful song it is!",
+          "options": [
+            "What",
+            "How",
+            "What a"
+          ],
+          "answer": "What",
+          "explanation": "What a + 形容词 + 名词构成感叹句，此处 a 已给出。"
+        },
+        {
+          "id": "g8a_u2_q7",
+          "type": "choice",
+          "grammarId": "g8a_u2_g2",
+          "prompt": "___ well she dances!",
+          "options": [
+            "What",
+            "How",
+            "What a"
+          ],
+          "answer": "How",
+          "explanation": "How + 副词 well 构成感叹句。"
+        },
+        {
+          "id": "g8a_u2_q8",
+          "type": "choice",
+          "grammarId": "g8a_u2_g2",
+          "prompt": "What ___ pictures they are!",
+          "options": [
+            "beautiful",
+            "beautifully",
+            "beauty"
+          ],
+          "answer": "beautiful",
+          "explanation": "What + 形容词 + 复数名词。"
+        },
+        {
+          "id": "g8a_u2_q9",
+          "type": "fill",
+          "grammarId": "g8a_u2_g2",
+          "prompt": "___ interesting the story is!（填 What/How）",
+          "options": [],
+          "answer": "How",
+          "explanation": "How + 形容词 + 主语 + 谓语。"
+        },
+        {
+          "id": "g8a_u2_q10",
+          "type": "choice",
+          "grammarId": "g8a_u2_g3",
+          "prompt": "I am interested in ___.",
+          "options": [
+            "painting",
+            "paint",
+            "paints"
+          ],
+          "answer": "painting",
+          "explanation": "be interested in 后接动名词。"
+        },
+        {
+          "id": "g8a_u2_q11",
+          "type": "choice",
+          "grammarId": "g8a_u2_g3",
+          "prompt": "She is good at ___ paper.",
+          "options": [
+            "cut",
+            "cutting",
+            "cuts"
+          ],
+          "answer": "cutting",
+          "explanation": "be good at 后接动名词。"
+        },
+        {
+          "id": "g8a_u2_q12",
+          "type": "choice",
+          "grammarId": "g8a_u2_g3",
+          "prompt": "“书法”用英语说是？",
+          "options": [
+            "calligraphy",
+            "painting",
+            "drama"
+          ],
+          "answer": "calligraphy",
+          "explanation": "calligraphy 是书法。"
+        },
+        {
+          "id": "g8a_u2_q13",
+          "type": "fill",
+          "grammarId": "g8a_u2_g3",
+          "prompt": "My hobby is ___（跳舞）.",
+          "options": [],
+          "answer": "dancing",
+          "explanation": "be 动词后用动名词作表语。"
+        },
+        {
+          "id": "g8a_u2_q14",
+          "type": "choice",
+          "grammarId": "g8a_u2_g4",
+          "prompt": "We ___ watch a film this weekend.",
+          "options": [
+            "are going to",
+            "goes to",
+            "went"
+          ],
+          "answer": "are going to",
+          "explanation": "计划用 be going to。"
+        },
+        {
+          "id": "g8a_u2_q15",
+          "type": "choice",
+          "grammarId": "g8a_u2_g4",
+          "prompt": "— What are you going to do on Saturday? — ___",
+          "options": [
+            "I'm going to draw pictures.",
+            "I drew pictures.",
+            "I draw yesterday."
+          ],
+          "answer": "I'm going to draw pictures.",
+          "explanation": "问计划用 be going to 回答。"
+        },
+        {
+          "id": "g8a_u2_q16",
+          "type": "choice",
+          "grammarId": "g8a_u2_g4",
+          "prompt": "She is going to visit her grandparents ___.",
+          "options": [
+            "tomorrow",
+            "yesterday",
+            "last week"
+          ],
+          "answer": "tomorrow",
+          "explanation": "be going to 与将来时间连用。"
+        },
+        {
+          "id": "g8a_u2_q17",
+          "type": "fill",
+          "grammarId": "g8a_u2_g4",
+          "prompt": "They ___ going to have an art show next Friday.（填 be 动词）",
+          "options": [],
+          "answer": "are",
+          "explanation": "they 用 are。"
+        }
+      ]
+    },
+    {
+      "id": "g8a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#22C55E",
+      "title": "Unit 3 Sound Body, Sound Mind 健康的身体，健康的心灵",
+      "summary": "谈论疾病与健康习惯，学会看医生和给出健康建议",
+      "sentences": [
+        {
+          "id": "g8a_u3_s1",
+          "en": "I have a headache and a fever. You need to see a doctor and rest.",
+          "zh": "我头疼还发烧。你需要去看医生并休息。",
+          "segments": [
+            {
+              "text": "I have a headache and a fever.",
+              "grammarId": "g8a_u3_g3"
+            },
+            {
+              "text": " You need to see a doctor and rest.",
+              "grammarId": "g8a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u3_s2",
+          "en": "It is unhealthy to stay up late. You don't need to worry, but you should sleep early.",
+          "zh": "熬夜是不健康的。你不用担心，但应该早点睡觉。",
+          "segments": [
+            {
+              "text": "It is unhealthy to stay up late.",
+              "grammarId": "g8a_u3_g1"
+            },
+            {
+              "text": " You don't need to worry, but you should sleep early.",
+              "grammarId": "g8a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u3_s3",
+          "en": "He exercises three times a week to keep fit. A sound body helps us study better.",
+          "zh": "他每周锻炼三次来保持健康。健康的身体帮助我们更好地学习。",
+          "segments": [
+            {
+              "text": "He exercises three times a week to keep fit.",
+              "grammarId": "g8a_u3_g4"
+            },
+            {
+              "text": " A sound body helps us study better.",
+              "grammarId": "g8a_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g8a_u3_g1",
+          "title": "前缀 non- / dis- / un- / mis- / in- / im-：构成反义词",
+          "tag": "构词精讲",
+          "explanation": "这些前缀多表示否定或相反：unhealthy 不健康的、unhappy 不快乐的、dislike 不喜欢、disagree 不同意、non-stop 直达的、misunderstand 误解、incorrect 不正确的、impossible 不可能的。im- 多用在以 m、p 开头的词前。",
+          "exampleEn": "It is impossible to learn well without enough sleep.",
+          "exampleZh": "没有充足的睡眠，不可能学得好。"
+        },
+        {
+          "id": "g8a_u3_g2",
+          "title": "need to do / don't need to do / needn't do",
+          "tag": "语法精讲",
+          "explanation": "need 作实义动词：need to do 需要做；否定 don't/doesn't need to do 表示“不必”。need 作情态动词多用于否定和疑问：You needn't worry. = You don't need to worry. 注意 needn't 后直接跟动词原形，不加 to。",
+          "exampleEn": "You need to drink more water. You needn't take medicine now.",
+          "exampleZh": "你需要多喝水。你现在不必吃药。"
+        },
+        {
+          "id": "g8a_u3_g3",
+          "title": "谈论疾病：have a + 疾病，see a doctor",
+          "tag": "句型精讲",
+          "explanation": "常见表达：have a cold 感冒、have a fever 发烧、have a headache 头疼、have a toothache 牙疼、have a cough 咳嗽。看医生：see a doctor；吃药：take medicine；量体温：take one's temperature。",
+          "exampleEn": "What's wrong with you? I have a cough and a sore throat.",
+          "exampleZh": "你怎么了？我咳嗽，喉咙疼。"
+        },
+        {
+          "id": "g8a_u3_g4",
+          "title": "健康习惯与频率：keep fit, three times a week",
+          "tag": "句型精讲",
+          "explanation": "保持健康：keep fit / keep healthy；锻炼：do exercise。频率表达：once a week 每周一次、twice a day 每天两次、three times a week 每周三次。建议句型：You should ... / You shouldn't ...。",
+          "exampleEn": "You should eat more vegetables and shouldn't eat too much junk food.",
+          "exampleZh": "你应该多吃蔬菜，不应该吃太多垃圾食品。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g8a_u3_p1",
+          "en": "see a doctor",
+          "zh": "看医生",
+          "note": "What's wrong? I need to see a doctor."
+        },
+        {
+          "id": "g8a_u3_p2",
+          "en": "keep fit",
+          "zh": "保持健康",
+          "note": "Exercise helps us keep fit."
+        },
+        {
+          "id": "g8a_u3_p3",
+          "en": "stay up late",
+          "zh": "熬夜",
+          "note": "Don't stay up late. 不要熬夜。"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g8a_u3_q1",
+          "type": "choice",
+          "grammarId": "g8a_u3_g1",
+          "prompt": "The opposite of “healthy” is ___.",
+          "options": [
+            "unhealthy",
+            "dishealthy",
+            "mishealthy"
+          ],
+          "answer": "unhealthy",
+          "explanation": "healthy 的反义词加前缀 un-。"
+        },
+        {
+          "id": "g8a_u3_q2",
+          "type": "choice",
+          "grammarId": "g8a_u3_g1",
+          "prompt": "It is ___ to finish the work in one minute.",
+          "options": [
+            "impossible",
+            "unpossible",
+            "dispossible"
+          ],
+          "answer": "impossible",
+          "explanation": "possible 前加 im-。"
+        },
+        {
+          "id": "g8a_u3_q3",
+          "type": "choice",
+          "grammarId": "g8a_u3_g1",
+          "prompt": "I ___ with you. I think you are wrong.",
+          "options": [
+            "disagree",
+            "unagree",
+            "misagree"
+          ],
+          "answer": "disagree",
+          "explanation": "agree 的反义词是 disagree。"
+        },
+        {
+          "id": "g8a_u3_q4",
+          "type": "fill",
+          "grammarId": "g8a_u3_g1",
+          "prompt": "Don't be ___（不高兴的）. Everything will be fine.",
+          "options": [],
+          "answer": "unhappy",
+          "explanation": "happy 加 un- 构成 unhappy。"
+        },
+        {
+          "id": "g8a_u3_q5",
+          "type": "fill",
+          "grammarId": "g8a_u3_g1",
+          "prompt": "Your answer is ___（不正确的）. Try again.",
+          "options": [],
+          "answer": "incorrect",
+          "explanation": "correct 加 in- 构成 incorrect。"
+        },
+        {
+          "id": "g8a_u3_q6",
+          "type": "choice",
+          "grammarId": "g8a_u3_g2",
+          "prompt": "You ___ worry about the test. You are ready.",
+          "options": [
+            "needn't",
+            "needn't to",
+            "don't need"
+          ],
+          "answer": "needn't",
+          "explanation": "needn't 后直接跟动词原形。"
+        },
+        {
+          "id": "g8a_u3_q7",
+          "type": "choice",
+          "grammarId": "g8a_u3_g2",
+          "prompt": "She ___ see a doctor. She has a high fever.",
+          "options": [
+            "needs to",
+            "need to",
+            "needn't"
+          ],
+          "answer": "needs to",
+          "explanation": "she 用 needs to。"
+        },
+        {
+          "id": "g8a_u3_q8",
+          "type": "choice",
+          "grammarId": "g8a_u3_g2",
+          "prompt": "You don't need ___ early tomorrow. It's Sunday.",
+          "options": [
+            "get up",
+            "to get up",
+            "getting up"
+          ],
+          "answer": "to get up",
+          "explanation": "don't need to do 表示不必做。"
+        },
+        {
+          "id": "g8a_u3_q9",
+          "type": "fill",
+          "grammarId": "g8a_u3_g2",
+          "prompt": "He ___ to rest for two days.（need 的适当形式）",
+          "options": [],
+          "answer": "needs",
+          "explanation": "主语 he，need 用第三人称单数 needs。"
+        },
+        {
+          "id": "g8a_u3_q10",
+          "type": "choice",
+          "grammarId": "g8a_u3_g3",
+          "prompt": "— What's wrong with you? — ___",
+          "options": [
+            "I have a headache.",
+            "I am a student.",
+            "I like apples."
+          ],
+          "answer": "I have a headache.",
+          "explanation": "问病情，回答 have a headache。"
+        },
+        {
+          "id": "g8a_u3_q11",
+          "type": "choice",
+          "grammarId": "g8a_u3_g3",
+          "prompt": "“牙疼”用英语说是？",
+          "options": [
+            "toothache",
+            "headache",
+            "stomachache"
+          ],
+          "answer": "toothache",
+          "explanation": "toothache 是牙疼。"
+        },
+        {
+          "id": "g8a_u3_q12",
+          "type": "choice",
+          "grammarId": "g8a_u3_g3",
+          "prompt": "You should ___ some medicine and rest.",
+          "options": [
+            "take",
+            "eat",
+            "drink"
+          ],
+          "answer": "take",
+          "explanation": "吃药用 take medicine。"
+        },
+        {
+          "id": "g8a_u3_q13",
+          "type": "fill",
+          "grammarId": "g8a_u3_g3",
+          "prompt": "He has a ___（发烧）, so he stays at home.",
+          "options": [],
+          "answer": "fever",
+          "explanation": "have a fever 表示发烧。"
+        },
+        {
+          "id": "g8a_u3_q14",
+          "type": "choice",
+          "grammarId": "g8a_u3_g4",
+          "prompt": "He runs ___ to keep fit.",
+          "options": [
+            "three times a week",
+            "three time a week",
+            "three times week"
+          ],
+          "answer": "three times a week",
+          "explanation": "频率表达 three times a week。"
+        },
+        {
+          "id": "g8a_u3_q15",
+          "type": "choice",
+          "grammarId": "g8a_u3_g4",
+          "prompt": "You ___ eat too much junk food.",
+          "options": [
+            "shouldn't",
+            "should",
+            "must"
+          ],
+          "answer": "shouldn't",
+          "explanation": "建议不要吃太多垃圾食品。"
+        },
+        {
+          "id": "g8a_u3_q16",
+          "type": "choice",
+          "grammarId": "g8a_u3_g4",
+          "prompt": "Exercise every day helps us ___.",
+          "options": [
+            "keep fit",
+            "keep fat",
+            "keep ill"
+          ],
+          "answer": "keep fit",
+          "explanation": "keep fit 保持健康。"
+        },
+        {
+          "id": "g8a_u3_q17",
+          "type": "fill",
+          "grammarId": "g8a_u3_g4",
+          "prompt": "Don't ___ up late. Go to bed early.（熬夜）",
+          "options": [],
+          "answer": "stay",
+          "explanation": "stay up late 熬夜。"
+        }
+      ]
+    },
+    {
+      "id": "g8a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#EAB308",
+      "title": "Unit 4 Changing and Growing 变化与成长",
+      "summary": "谈论成长烦恼与压力，学会用过去进行时描述过去某时的活动",
+      "sentences": [
+        {
+          "id": "g8a_u4_s1",
+          "en": "At eight last night, I was doing my homework while my brother was playing games.",
+          "zh": "昨晚八点，我在做作业，而我弟弟在玩游戏。",
+          "segments": [
+            {
+              "text": "At eight last night, I was doing my homework",
+              "grammarId": "g8a_u4_g2"
+            },
+            {
+              "text": " while my brother was playing games.",
+              "grammarId": "g8a_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u4_s2",
+          "en": "The news sounds wonderful, but I feel a little nervous about the exam.",
+          "zh": "这个消息听起来很棒，但我对考试有点紧张。",
+          "segments": [
+            {
+              "text": "The news sounds wonderful,",
+              "grammarId": "g8a_u4_g4"
+            },
+            {
+              "text": " but I feel a little nervous about the exam.",
+              "grammarId": "g8a_u4_g3"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u4_s3",
+          "en": "Don't be careless with your feelings. Talking with friends is a helpful way to relax.",
+          "zh": "不要对自己的感受漫不经心。和朋友聊天是放松的有益方式。",
+          "segments": [
+            {
+              "text": "Don't be careless with your feelings.",
+              "grammarId": "g8a_u4_g1"
+            },
+            {
+              "text": " Talking with friends is a helpful way to relax.",
+              "grammarId": "g8a_u4_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g8a_u4_g1",
+          "title": "后缀 -less / -ful：构成形容词",
+          "tag": "构词精讲",
+          "explanation": "-ful 表示“充满……的”：helpful 有帮助的、careful 小心的、useful 有用的、hopeful 有希望的；-less 表示“没有……的”：careless 粗心的、useless 无用的、hopeless 无望的、homeless 无家可归的。注意 careful 与 careless 意思相反。",
+          "exampleEn": "Be careful with your words. A careless word may hurt others.",
+          "exampleZh": "说话要小心。无心之言可能伤害别人。"
+        },
+        {
+          "id": "g8a_u4_g2",
+          "title": "过去进行时：was / were + 动词-ing",
+          "tag": "语法精讲",
+          "explanation": "表示过去某个时刻正在进行的动作：I/he/she was doing，you/we/they were doing。常与 at this time yesterday、at eight last night 连用，也常与 when/while 引导的从句搭配。否定 was/were not doing，疑问把 was/were 提前。",
+          "exampleEn": "What were you doing at nine last night? I was reading a book.",
+          "exampleZh": "你昨晚九点在做什么？我在看书。"
+        },
+        {
+          "id": "g8a_u4_g3",
+          "title": "感受形容词：-ed 与 -ing 的区别",
+          "tag": "语法精讲",
+          "explanation": "-ed 形容词描述人的感受：excited 兴奋的、tired 累的、interested 感兴趣的、worried 担心的；-ing 形容词描述事物本身的特点：exciting 令人兴奋的、tiring 累人的、interesting 有趣的。主语是人多用 -ed，主语是事物多用 -ing。",
+          "exampleEn": "The film is exciting, and we are all excited.",
+          "exampleZh": "这部电影令人兴奋，我们都很兴奋。"
+        },
+        {
+          "id": "g8a_u4_g4",
+          "title": "感官动词：look / sound / feel / smell / taste + 形容词",
+          "tag": "句型精讲",
+          "explanation": "感官动词后接形容词作表语：look tired 看起来累、sound great 听起来不错、feel nervous 感到紧张、smell nice 闻起来香、taste delicious 尝起来美味。注意不能接副词。",
+          "exampleEn": "You look tired. The soup tastes delicious.",
+          "exampleZh": "你看起来很累。这汤尝起来很美味。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g8a_u4_p1",
+          "en": "deal with",
+          "zh": "处理，应对",
+          "note": "How do you deal with stress? 你如何应对压力？"
+        },
+        {
+          "id": "g8a_u4_p2",
+          "en": "talk with",
+          "zh": "和……交谈",
+          "note": "Talk with your parents when you feel sad."
+        },
+        {
+          "id": "g8a_u4_p3",
+          "en": "grow up",
+          "zh": "长大，成长",
+          "note": "We all change as we grow up."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g8a_u4_q1",
+          "type": "choice",
+          "grammarId": "g8a_u4_g1",
+          "prompt": "Be ___ when you cross the road.",
+          "options": [
+            "careful",
+            "careless",
+            "care"
+          ],
+          "answer": "careful",
+          "explanation": "过马路要小心，careful。"
+        },
+        {
+          "id": "g8a_u4_q2",
+          "type": "choice",
+          "grammarId": "g8a_u4_g1",
+          "prompt": "This dictionary is very ___ for English learning.",
+          "options": [
+            "useful",
+            "useless",
+            "use"
+          ],
+          "answer": "useful",
+          "explanation": "useful 有用的。"
+        },
+        {
+          "id": "g8a_u4_q3",
+          "type": "choice",
+          "grammarId": "g8a_u4_g1",
+          "prompt": "He made a ___ mistake and lost marks.",
+          "options": [
+            "careless",
+            "careful",
+            "carefully"
+          ],
+          "answer": "careless",
+          "explanation": "粗心的错误用 careless。"
+        },
+        {
+          "id": "g8a_u4_q4",
+          "type": "fill",
+          "grammarId": "g8a_u4_g1",
+          "prompt": "Thank you. Your advice is very ___（有帮助的）.",
+          "options": [],
+          "answer": "helpful",
+          "explanation": "help 加 -ful 构成 helpful。"
+        },
+        {
+          "id": "g8a_u4_q5",
+          "type": "fill",
+          "grammarId": "g8a_u4_g1",
+          "prompt": "It is ___（无用的）to worry about it now.",
+          "options": [],
+          "answer": "useless",
+          "explanation": "use 加 -less 构成 useless。"
+        },
+        {
+          "id": "g8a_u4_q6",
+          "type": "choice",
+          "grammarId": "g8a_u4_g2",
+          "prompt": "At this time yesterday, we ___ a football match.",
+          "options": [
+            "were watching",
+            "watch",
+            "watches"
+          ],
+          "answer": "were watching",
+          "explanation": "过去某时正在进行，we 用 were watching。"
+        },
+        {
+          "id": "g8a_u4_q7",
+          "type": "choice",
+          "grammarId": "g8a_u4_g2",
+          "prompt": "She ___ her homework at eight last night.",
+          "options": [
+            "was doing",
+            "does",
+            "do"
+          ],
+          "answer": "was doing",
+          "explanation": "she 用 was doing。"
+        },
+        {
+          "id": "g8a_u4_q8",
+          "type": "choice",
+          "grammarId": "g8a_u4_g2",
+          "prompt": "What ___ you doing when I called you?",
+          "options": [
+            "were",
+            "was",
+            "are"
+          ],
+          "answer": "were",
+          "explanation": "you 用 were。"
+        },
+        {
+          "id": "g8a_u4_q9",
+          "type": "fill",
+          "grammarId": "g8a_u4_g2",
+          "prompt": "They ___ playing basketball at four yesterday afternoon.（填 be 动词过去式）",
+          "options": [],
+          "answer": "were",
+          "explanation": "they 用 were。"
+        },
+        {
+          "id": "g8a_u4_q10",
+          "type": "fill",
+          "grammarId": "g8a_u4_g2",
+          "prompt": "I was ___（read）a story at nine last night.",
+          "options": [],
+          "answer": "reading",
+          "explanation": "过去进行时 was + 动词-ing。"
+        },
+        {
+          "id": "g8a_u4_q11",
+          "type": "choice",
+          "grammarId": "g8a_u4_g3",
+          "prompt": "The story is very ___. I like it.",
+          "options": [
+            "interesting",
+            "interested",
+            "interest"
+          ],
+          "answer": "interesting",
+          "explanation": "事物本身有趣用 interesting。"
+        },
+        {
+          "id": "g8a_u4_q12",
+          "type": "choice",
+          "grammarId": "g8a_u4_g3",
+          "prompt": "I am ___ in science.",
+          "options": [
+            "interested",
+            "interesting",
+            "interest"
+          ],
+          "answer": "interested",
+          "explanation": "人的感受用 interested。"
+        },
+        {
+          "id": "g8a_u4_q13",
+          "type": "choice",
+          "grammarId": "g8a_u4_g3",
+          "prompt": "We felt ___ after the long walk.",
+          "options": [
+            "tired",
+            "tiring",
+            "tire"
+          ],
+          "answer": "tired",
+          "explanation": "人感到累用 tired。"
+        },
+        {
+          "id": "g8a_u4_q14",
+          "type": "fill",
+          "grammarId": "g8a_u4_g3",
+          "prompt": "The news is ___（令人兴奋的）. We all feel happy.",
+          "options": [],
+          "answer": "exciting",
+          "explanation": "事物令人兴奋用 exciting。"
+        },
+        {
+          "id": "g8a_u4_q15",
+          "type": "choice",
+          "grammarId": "g8a_u4_g4",
+          "prompt": "You look ___ today. Did you sleep well?",
+          "options": [
+            "tired",
+            "tiredly",
+            "tire"
+          ],
+          "answer": "tired",
+          "explanation": "look 后接形容词 tired。"
+        },
+        {
+          "id": "g8a_u4_q16",
+          "type": "choice",
+          "grammarId": "g8a_u4_g4",
+          "prompt": "The music sounds ___.",
+          "options": [
+            "beautiful",
+            "beautifully",
+            "beauty"
+          ],
+          "answer": "beautiful",
+          "explanation": "sound 后接形容词。"
+        },
+        {
+          "id": "g8a_u4_q17",
+          "type": "choice",
+          "grammarId": "g8a_u4_g4",
+          "prompt": "I feel ___ before the exam.（紧张的）",
+          "options": [
+            "nervous",
+            "nervously",
+            "nerve"
+          ],
+          "answer": "nervous",
+          "explanation": "feel nervous 感到紧张。"
+        }
+      ]
+    },
+    {
+      "id": "g8a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 5 Amazing Places 神奇的地方",
+      "summary": "认识世界地标与旅行，学会用不定式表达目的和计划",
+      "sentences": [
+        {
+          "id": "g8a_u5_s1",
+          "en": "The Great Wall is famous for its long history. Many people travel there to learn about China.",
+          "zh": "长城以其悠久的历史而闻名。许多人去那里旅行，了解中国。",
+          "segments": [
+            {
+              "text": "The Great Wall is famous for its long history.",
+              "grammarId": "g8a_u5_g3"
+            },
+            {
+              "text": " Many people travel there to learn about China.",
+              "grammarId": "g8a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u5_s2",
+          "en": "It is a sunny and windy day. We decided to visit the old town by the river.",
+          "zh": "今天阳光明媚，微风习习。我们决定去参观河边的古镇。",
+          "segments": [
+            {
+              "text": "It is a sunny and windy day.",
+              "grammarId": "g8a_u5_g1"
+            },
+            {
+              "text": " We decided to visit the old town by the river.",
+              "grammarId": "g8a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u5_s3",
+          "en": "I hope to see the pyramids one day. It is important to protect these amazing places.",
+          "zh": "我希望有一天能看到金字塔。保护这些神奇的地方很重要。",
+          "segments": [
+            {
+              "text": "I hope to see the pyramids one day.",
+              "grammarId": "g8a_u5_g2"
+            },
+            {
+              "text": " It is important to protect these amazing places.",
+              "grammarId": "g8a_u5_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g8a_u5_g1",
+          "title": "后缀 -y：名词变形容词",
+          "tag": "构词精讲",
+          "explanation": "名词加 -y 构成形容词，多表示天气或特征：sun→sunny 晴朗的、wind→windy 有风的、rain→rainy 多雨的、snow→snowy 多雪的、cloud→cloudy 多云的、health→healthy 健康的。注意双写和去 e：sun 双写 n，noise→noisy。",
+          "exampleEn": "It is rainy and windy today, so we stay at home.",
+          "exampleZh": "今天下雨又刮风，所以我们待在家里。"
+        },
+        {
+          "id": "g8a_u5_g2",
+          "title": "不定式 to do：作宾语、目的状语和主语",
+          "tag": "语法精讲",
+          "explanation": "动词不定式 to + 动词原形：作宾语 want/hope/decide/plan to do；作目的状语表示“为了”：He went there to take photos. 作主语常用 It is + 形容词 + to do：It is important to protect nature. 否定形式 not to do。",
+          "exampleEn": "We plan to visit Beijing. It is easy to get there by train.",
+          "exampleZh": "我们计划去北京。坐火车去那里很容易。"
+        },
+        {
+          "id": "g8a_u5_g3",
+          "title": "介绍地点：be famous for / be located in",
+          "tag": "句型精讲",
+          "explanation": "介绍名胜：be famous for 因……而闻名，be known as 被称为，be located in 位于。例：The city is famous for its old buildings. 注意 famous for 后接名词或动名词。",
+          "exampleEn": "Hangzhou is famous for the West Lake.",
+          "exampleZh": "杭州以西湖而闻名。"
+        },
+        {
+          "id": "g8a_u5_g4",
+          "title": "谈旅行：How long ...? 与交通方式",
+          "tag": "句型精讲",
+          "explanation": "问旅行时长：How long will you stay there? 问距离：How far is it? 交通方式：by train/bus/plane，on foot 步行。注意 by 后交通工具不加冠词。",
+          "exampleEn": "How far is the museum? We can go there by bus.",
+          "exampleZh": "博物馆有多远？我们可以坐公交去。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g8a_u5_p1",
+          "en": "be famous for",
+          "zh": "因……而闻名",
+          "note": "后接名词或动名词"
+        },
+        {
+          "id": "g8a_u5_p2",
+          "en": "one day",
+          "zh": "有一天（将来）",
+          "note": "I hope to visit it one day."
+        },
+        {
+          "id": "g8a_u5_p3",
+          "en": "by train",
+          "zh": "坐火车",
+          "note": "by + 交通工具，不加冠词"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g8a_u5_q1",
+          "type": "choice",
+          "grammarId": "g8a_u5_g1",
+          "prompt": "It is ___ today. Let's go for a walk.",
+          "options": [
+            "sunny",
+            "sun",
+            "suns"
+          ],
+          "answer": "sunny",
+          "explanation": "sun 加 -y 并双写 n，sunny。"
+        },
+        {
+          "id": "g8a_u5_q2",
+          "type": "choice",
+          "grammarId": "g8a_u5_g1",
+          "prompt": "Take an umbrella. It is ___ outside.",
+          "options": [
+            "rainy",
+            "rain",
+            "rains"
+          ],
+          "answer": "rainy",
+          "explanation": "rain 加 -y 构成 rainy。"
+        },
+        {
+          "id": "g8a_u5_q3",
+          "type": "choice",
+          "grammarId": "g8a_u5_g1",
+          "prompt": "Eating vegetables is good for us. It keeps us ___.",
+          "options": [
+            "healthy",
+            "health",
+            "healthily"
+          ],
+          "answer": "healthy",
+          "explanation": "health 加 -y 构成 healthy。"
+        },
+        {
+          "id": "g8a_u5_q4",
+          "type": "fill",
+          "grammarId": "g8a_u5_g1",
+          "prompt": "It is ___（多风的）today. Hold your hat!",
+          "options": [],
+          "answer": "windy",
+          "explanation": "wind 加 -y 构成 windy。"
+        },
+        {
+          "id": "g8a_u5_q5",
+          "type": "fill",
+          "grammarId": "g8a_u5_g1",
+          "prompt": "The sky is ___（多云的）. It may rain.",
+          "options": [],
+          "answer": "cloudy",
+          "explanation": "cloud 加 -y 构成 cloudy。"
+        },
+        {
+          "id": "g8a_u5_q6",
+          "type": "choice",
+          "grammarId": "g8a_u5_g2",
+          "prompt": "We decided ___ the Great Wall this summer.",
+          "options": [
+            "visit",
+            "to visit",
+            "visiting"
+          ],
+          "answer": "to visit",
+          "explanation": "decide to do 决定做某事。"
+        },
+        {
+          "id": "g8a_u5_q7",
+          "type": "choice",
+          "grammarId": "g8a_u5_g2",
+          "prompt": "He went to the library ___ books.",
+          "options": [
+            "borrow",
+            "to borrow",
+            "borrowed"
+          ],
+          "answer": "to borrow",
+          "explanation": "不定式作目的状语。"
+        },
+        {
+          "id": "g8a_u5_q8",
+          "type": "choice",
+          "grammarId": "g8a_u5_g2",
+          "prompt": "It is important ___ the environment.",
+          "options": [
+            "protect",
+            "to protect",
+            "protects"
+          ],
+          "answer": "to protect",
+          "explanation": "It is + 形容词 + to do。"
+        },
+        {
+          "id": "g8a_u5_q9",
+          "type": "fill",
+          "grammarId": "g8a_u5_g2",
+          "prompt": "I hope ___（see）the sea one day.",
+          "options": [],
+          "answer": "to see",
+          "explanation": "hope to do 希望做某事。"
+        },
+        {
+          "id": "g8a_u5_q10",
+          "type": "fill",
+          "grammarId": "g8a_u5_g2",
+          "prompt": "She plans ___（visit）her friend tomorrow.",
+          "options": [],
+          "answer": "to visit",
+          "explanation": "plan to do 计划做某事。"
+        },
+        {
+          "id": "g8a_u5_q11",
+          "type": "choice",
+          "grammarId": "g8a_u5_g3",
+          "prompt": "Beijing is famous ___ the Great Wall.",
+          "options": [
+            "for",
+            "as",
+            "with"
+          ],
+          "answer": "for",
+          "explanation": "be famous for 因……闻名。"
+        },
+        {
+          "id": "g8a_u5_q12",
+          "type": "choice",
+          "grammarId": "g8a_u5_g3",
+          "prompt": "The town is located ___ the river.",
+          "options": [
+            "by",
+            "for",
+            "to"
+          ],
+          "answer": "by",
+          "explanation": "located by the river 位于河边。"
+        },
+        {
+          "id": "g8a_u5_q13",
+          "type": "choice",
+          "grammarId": "g8a_u5_g3",
+          "prompt": "“因……而闻名”用英语说是？",
+          "options": [
+            "be famous for",
+            "be good at",
+            "be interested in"
+          ],
+          "answer": "be famous for",
+          "explanation": "be famous for 表示因……闻名。"
+        },
+        {
+          "id": "g8a_u5_q14",
+          "type": "choice",
+          "grammarId": "g8a_u5_g3",
+          "prompt": "Xi'an is famous ___ its long history.",
+          "options": [
+            "for",
+            "as",
+            "with"
+          ],
+          "answer": "for",
+          "explanation": "be famous for + 名词。"
+        },
+        {
+          "id": "g8a_u5_q15",
+          "type": "choice",
+          "grammarId": "g8a_u5_g4",
+          "prompt": "— How long will you stay in Beijing? — ___",
+          "options": [
+            "For three days.",
+            "By train.",
+            "Very far."
+          ],
+          "answer": "For three days.",
+          "explanation": "How long 问时长。"
+        },
+        {
+          "id": "g8a_u5_q16",
+          "type": "choice",
+          "grammarId": "g8a_u5_g4",
+          "prompt": "We will go to Shanghai ___ train.",
+          "options": [
+            "by",
+            "on",
+            "in"
+          ],
+          "answer": "by",
+          "explanation": "by train 坐火车。"
+        },
+        {
+          "id": "g8a_u5_q17",
+          "type": "fill",
+          "grammarId": "g8a_u5_g4",
+          "prompt": "— ___ far is it from here to the park? — About two kilometres.",
+          "options": [],
+          "answer": "How",
+          "explanation": "How far 问距离。"
+        }
+      ]
+    },
+    {
+      "id": "g8a_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#6D28D9",
+      "title": "Unit 6 Earth and Beyond 地球与太空",
+      "summary": "探索太阳系与太空，学会用比较级和最高级比较事物",
+      "sentences": [
+        {
+          "id": "g8a_u6_s1",
+          "en": "Jupiter is the largest planet in the solar system. It is much bigger than the Earth.",
+          "zh": "木星是太阳系中最大的行星。它比地球大得多。",
+          "segments": [
+            {
+              "text": "Jupiter is the largest planet in the solar system.",
+              "grammarId": "g8a_u6_g2"
+            },
+            {
+              "text": " It is much bigger than the Earth.",
+              "grammarId": "g8a_u6_g2"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u6_s2",
+          "en": "The Moon is closer to us than the Sun, so it looks bright at night.",
+          "zh": "月球比太阳离我们更近，所以它在夜里看起来很明亮。",
+          "segments": [
+            {
+              "text": "The Moon is closer to us than the Sun,",
+              "grammarId": "g8a_u6_g2"
+            },
+            {
+              "text": " so it looks bright at night.",
+              "grammarId": "g8a_u6_g3"
+            }
+          ]
+        },
+        {
+          "id": "g8a_u6_s3",
+          "en": "The kindness of scientists helps us learn about space. One day, more people will travel beyond the Earth.",
+          "zh": "科学家们的善意帮助我们了解太空。有一天，更多人将飞向地球之外。",
+          "segments": [
+            {
+              "text": "The kindness of scientists helps us learn about space.",
+              "grammarId": "g8a_u6_g1"
+            },
+            {
+              "text": " One day, more people will travel beyond the Earth.",
+              "grammarId": "g8a_u6_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g8a_u6_g1",
+          "title": "后缀 -ness：形容词变名词",
+          "tag": "构词精讲",
+          "explanation": "形容词加 -ness 构成名词：kind→kindness 善意、happy→happiness 幸福（y 变 i）、dark→darkness 黑暗、ill→illness 疾病、weak→weakness 弱点。注意以辅音字母 + y 结尾的词要把 y 改为 i 再加 -ness。",
+          "exampleEn": "Her kindness makes everyone feel warm.",
+          "exampleZh": "她的善意让每个人都感到温暖。"
+        },
+        {
+          "id": "g8a_u6_g2",
+          "title": "形容词比较级与最高级",
+          "tag": "语法精讲",
+          "explanation": "比较级用于两者比较：形容词 + -er + than，如 bigger than、closer than；多音节词用 more，如 more beautiful。最高级用于三者及以上：the + 形容词 + -est / the most ...，常与 in/of 范围连用。不规则：good→better→best，far→farther→farthest。",
+          "exampleEn": "Mercury is smaller than Venus, but Jupiter is the biggest of all.",
+          "exampleZh": "水星比金星小，但木星是所有行星中最大的。"
+        },
+        {
+          "id": "g8a_u6_g3",
+          "title": "谈太阳系：planet, star 与距离表达",
+          "tag": "句型精讲",
+          "explanation": "太阳系词汇：the Sun 太阳、the Moon 月球、planet 行星、star 恒星、Earth 地球、space 太空。表达距离和大小常用比较级：closer/farther、bigger/smaller。注意 Earth、Sun、Moon 前常加 the。",
+          "exampleEn": "The Earth goes around the Sun, and the Moon goes around the Earth.",
+          "exampleZh": "地球绕太阳转，月球绕地球转。"
+        },
+        {
+          "id": "g8a_u6_g4",
+          "title": "展望未来：will 与 one day",
+          "tag": "句型精讲",
+          "explanation": "预测未来用 will + 动词原形，常与 one day、in the future、soon 连用。否定 won't，疑问 Will ...? 回答 Yes, ... will. / No, ... won't。",
+          "exampleEn": "Will people live on Mars one day? Maybe they will.",
+          "exampleZh": "有一天人们会住在火星上吗？也许会。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g8a_u6_p1",
+          "en": "solar system",
+          "zh": "太阳系",
+          "note": "the largest planet in the solar system"
+        },
+        {
+          "id": "g8a_u6_p2",
+          "en": "go around",
+          "zh": "围绕……转",
+          "note": "The Earth goes around the Sun."
+        },
+        {
+          "id": "g8a_u6_p3",
+          "en": "beyond the Earth",
+          "zh": "地球之外",
+          "note": "travel beyond the Earth 飞向太空"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g8a_u6_q1",
+          "type": "choice",
+          "grammarId": "g8a_u6_g1",
+          "prompt": "Thank you for your ___. You are so kind.",
+          "options": [
+            "kindness",
+            "kindly",
+            "kind"
+          ],
+          "answer": "kindness",
+          "explanation": "kind 加 -ness 构成 kindness。"
+        },
+        {
+          "id": "g8a_u6_q2",
+          "type": "choice",
+          "grammarId": "g8a_u6_g1",
+          "prompt": "Money can't buy ___.",
+          "options": [
+            "happiness",
+            "happy",
+            "happily"
+          ],
+          "answer": "happiness",
+          "explanation": "happy 变 y 为 i 加 -ness。"
+        },
+        {
+          "id": "g8a_u6_q3",
+          "type": "choice",
+          "grammarId": "g8a_u6_g1",
+          "prompt": "He stayed at home because of his ___.",
+          "options": [
+            "illness",
+            "ill",
+            "illly"
+          ],
+          "answer": "illness",
+          "explanation": "ill 加 -ness 构成 illness。"
+        },
+        {
+          "id": "g8a_u6_q4",
+          "type": "fill",
+          "grammarId": "g8a_u6_g1",
+          "prompt": "The ___（黑暗）of space is full of stars.",
+          "options": [],
+          "answer": "darkness",
+          "explanation": "dark 加 -ness 构成 darkness。"
+        },
+        {
+          "id": "g8a_u6_q5",
+          "type": "fill",
+          "grammarId": "g8a_u6_g1",
+          "prompt": "Everyone has a ___（弱点）. Don't laugh at others.",
+          "options": [],
+          "answer": "weakness",
+          "explanation": "weak 加 -ness 构成 weakness。"
+        },
+        {
+          "id": "g8a_u6_q6",
+          "type": "choice",
+          "grammarId": "g8a_u6_g2",
+          "prompt": "Jupiter is ___ than the Earth.",
+          "options": [
+            "bigger",
+            "big",
+            "biggest"
+          ],
+          "answer": "bigger",
+          "explanation": "两者比较用比较级 bigger + than。"
+        },
+        {
+          "id": "g8a_u6_q7",
+          "type": "choice",
+          "grammarId": "g8a_u6_g2",
+          "prompt": "The Moon is the ___ object to the Earth in space.",
+          "options": [
+            "closest",
+            "closer",
+            "close"
+          ],
+          "answer": "closest",
+          "explanation": "最高级 the closest。"
+        },
+        {
+          "id": "g8a_u6_q8",
+          "type": "choice",
+          "grammarId": "g8a_u6_g2",
+          "prompt": "This star is ___ than that one.",
+          "options": [
+            "brighter",
+            "bright",
+            "brightest"
+          ],
+          "answer": "brighter",
+          "explanation": "比较级 brighter than。"
+        },
+        {
+          "id": "g8a_u6_q9",
+          "type": "choice",
+          "grammarId": "g8a_u6_g2",
+          "prompt": "Venus is one of the ___ planets in the solar system.",
+          "options": [
+            "hottest",
+            "hotter",
+            "hot"
+          ],
+          "answer": "hottest",
+          "explanation": "one of the + 最高级 + 复数名词。"
+        },
+        {
+          "id": "g8a_u6_q10",
+          "type": "fill",
+          "grammarId": "g8a_u6_g2",
+          "prompt": "Mars is ___（small）than the Earth.",
+          "options": [],
+          "answer": "smaller",
+          "explanation": "比较级 smaller than。"
+        },
+        {
+          "id": "g8a_u6_q11",
+          "type": "fill",
+          "grammarId": "g8a_u6_g2",
+          "prompt": "The Sun is the ___（big）star in our solar system.",
+          "options": [],
+          "answer": "biggest",
+          "explanation": "最高级 the biggest，双写 g。"
+        },
+        {
+          "id": "g8a_u6_q12",
+          "type": "choice",
+          "grammarId": "g8a_u6_g3",
+          "prompt": "The Earth goes ___ the Sun.",
+          "options": [
+            "around",
+            "round of",
+            "to"
+          ],
+          "answer": "around",
+          "explanation": "go around 围绕……转。"
+        },
+        {
+          "id": "g8a_u6_q13",
+          "type": "choice",
+          "grammarId": "g8a_u6_g3",
+          "prompt": "“行星”用英语说是？",
+          "options": [
+            "planet",
+            "star",
+            "moon"
+          ],
+          "answer": "planet",
+          "explanation": "planet 是行星。"
+        },
+        {
+          "id": "g8a_u6_q14",
+          "type": "choice",
+          "grammarId": "g8a_u6_g3",
+          "prompt": "There are eight planets in the ___ system.",
+          "options": [
+            "solar",
+            "sunny",
+            "space"
+          ],
+          "answer": "solar",
+          "explanation": "solar system 太阳系。"
+        },
+        {
+          "id": "g8a_u6_q15",
+          "type": "choice",
+          "grammarId": "g8a_u6_g3",
+          "prompt": "The ___ goes around the Earth.（月球）",
+          "options": [
+            "Moon",
+            "Sun",
+            "Mars"
+          ],
+          "answer": "Moon",
+          "explanation": "the Moon 月球绕地球转。"
+        },
+        {
+          "id": "g8a_u6_q16",
+          "type": "choice",
+          "grammarId": "g8a_u6_g4",
+          "prompt": "One day, people ___ travel to Mars.",
+          "options": [
+            "will",
+            "would yesterday",
+            "did"
+          ],
+          "answer": "will",
+          "explanation": "预测未来用 will。"
+        },
+        {
+          "id": "g8a_u6_q17",
+          "type": "fill",
+          "grammarId": "g8a_u6_g4",
+          "prompt": "— Will robots work in space? — Yes, they ___.",
+          "options": [],
+          "answer": "will",
+          "explanation": "Will 提问用 will 回答。"
+        }
+      ]
+    }
+  ]
+}

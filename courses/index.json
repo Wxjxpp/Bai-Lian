@@ -1,3 +1,21 @@
 [
-  "english-progressive-core.json"
+  "english-progressive-core.json",
+  "pep-g1a-2024.json",
+  "pep-g1b-2024.json",
+  "pep-g2a-2024.json",
+  "pep-g2b-2024.json",
+  "pep-g3a-2024.json",
+  "pep-g3b-2024.json",
+  "pep-g4a-2024.json",
+  "pep-g4b-2024.json",
+  "pep-g5a-2024.json",
+  "pep-g5b-2024.json",
+  "pep-g6a-2024.json",
+  "pep-g6b-2024.json",
+  "renai-g7a-2024.json",
+  "renai-g7b-2024.json",
+  "renai-g8a-2024.json",
+  "renai-g8b-2024.json",
+  "renai-g9a-2024.json",
+  "renai-g9b-2024.json"
 ]

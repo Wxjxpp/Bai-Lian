@@ -1,0 +1,2195 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g4b-2024",
+  "title": "四年级下册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：规则、时间、购物、农场与餐桌",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "g4b_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 1 Class rules 班级规则",
+      "summary": "学会用祈使句和 must 说清班级规则",
+      "sentences": [
+        {
+          "id": "g4b_u1_s1",
+          "en": "Listen to the teacher and raise your hand.",
+          "zh": "听老师讲，并举手。",
+          "segments": [
+            {
+              "text": "Listen to the teacher",
+              "grammarId": "g4b_u1_g1"
+            },
+            {
+              "text": " and raise your hand.",
+              "grammarId": "g4b_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u1_s2",
+          "en": "Don't run in the classroom. Walk slowly, please.",
+          "zh": "不要在教室里跑。请慢慢走。",
+          "segments": [
+            {
+              "text": "Don't run in the classroom.",
+              "grammarId": "g4b_u1_g2"
+            },
+            {
+              "text": " Walk slowly, please.",
+              "grammarId": "g4b_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u1_s3",
+          "en": "We must keep our classroom clean and quiet.",
+          "zh": "我们必须保持教室干净、安静。",
+          "segments": [
+            {
+              "text": "We must keep our classroom",
+              "grammarId": "g4b_u1_g3"
+            },
+            {
+              "text": " clean and quiet.",
+              "grammarId": "g4b_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_u1_g1",
+          "title": "祈使句：动词原形开头提要求",
+          "tag": "语法精讲",
+          "explanation": "对别人提要求、给指令时，句子直接用动词原形开头，不用主语，如 Listen carefully.（认真听。）Sit down, please.（请坐下。）句尾加 please 会更礼貌。",
+          "exampleEn": "Open your book, please.",
+          "exampleZh": "请打开你的书。"
+        },
+        {
+          "id": "g4b_u1_g2",
+          "title": "Don't + 动词原形 表示“不要……”",
+          "tag": "语法精讲",
+          "explanation": "禁止做某事用 Don't + 动词原形：Don't talk in class.（不要在课堂上说话。）注意 Don't 后面一定是动词原形，不能加 -s 或 -ing。",
+          "exampleEn": "Don't draw on the desk.",
+          "exampleZh": "不要在课桌上画画。"
+        },
+        {
+          "id": "g4b_u1_g3",
+          "title": "must / mustn't 表示必须与禁止",
+          "tag": "语法精讲",
+          "explanation": "must 表示“必须”，mustn't 表示“禁止、不准”，后面都跟动词原形。We must be on time.（我们必须准时。）You mustn't play with fire.（你不准玩火。）",
+          "exampleEn": "We must listen to the teacher.",
+          "exampleZh": "我们必须听老师的话。"
+        },
+        {
+          "id": "g4b_u1_g4",
+          "title": "keep + 地方 + 形容词 保持……",
+          "tag": "句型精讲",
+          "explanation": "keep our classroom clean 是“保持教室干净”，结构是 keep + 地方/东西 + 形容词。还可以说 keep the desk tidy（保持课桌整洁）、keep quiet（保持安静）。",
+          "exampleEn": "Keep your desk tidy.",
+          "exampleZh": "保持你的课桌整洁。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_u1_p1",
+          "en": "raise your hand",
+          "zh": "举手",
+          "note": "想回答问题时先举手"
+        },
+        {
+          "id": "g4b_u1_p2",
+          "en": "be on time",
+          "zh": "准时",
+          "note": "上课不要迟到"
+        },
+        {
+          "id": "g4b_u1_p3",
+          "en": "keep quiet",
+          "zh": "保持安静",
+          "note": "图书馆和课堂常用"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_u1_q1",
+          "type": "choice",
+          "grammarId": "g4b_u1_g1",
+          "prompt": "“请坐下”正确的说法是？",
+          "options": [
+            "Sits down, please.",
+            "Sit down, please.",
+            "You sit down please is."
+          ],
+          "answer": "Sit down, please.",
+          "explanation": "祈使句用动词原形开头：Sit down, please."
+        },
+        {
+          "id": "g4b_u1_q2",
+          "type": "choice",
+          "grammarId": "g4b_u1_g1",
+          "prompt": "___ your book and read page ten.",
+          "options": [
+            "Opens",
+            "Opening",
+            "Open"
+          ],
+          "answer": "Open",
+          "explanation": "祈使句开头用动词原形 Open。"
+        },
+        {
+          "id": "g4b_u1_q3",
+          "type": "choice",
+          "grammarId": "g4b_u1_g1",
+          "prompt": "想回答问题时，老师会说：___",
+          "options": [
+            "Raise your hand.",
+            "Raises your hand.",
+            "Hand raise your."
+          ],
+          "answer": "Raise your hand.",
+          "explanation": "提要求用动词原形：Raise your hand."
+        },
+        {
+          "id": "g4b_u1_q4",
+          "type": "choice",
+          "grammarId": "g4b_u1_g2",
+          "prompt": "___ run in the hallway.",
+          "options": [
+            "Doesn't",
+            "Don't",
+            "Isn't"
+          ],
+          "answer": "Don't",
+          "explanation": "禁止做某事用 Don't + 动词原形。"
+        },
+        {
+          "id": "g4b_u1_q5",
+          "type": "choice",
+          "grammarId": "g4b_u1_g2",
+          "prompt": "Don't ___ on the wall.",
+          "options": [
+            "draws",
+            "drawing",
+            "draw"
+          ],
+          "answer": "draw",
+          "explanation": "Don't 后面跟动词原形 draw。"
+        },
+        {
+          "id": "g4b_u1_q6",
+          "type": "choice",
+          "grammarId": "g4b_u1_g2",
+          "prompt": "“不要在课堂上吃东西”是？",
+          "options": [
+            "Don't eat in class.",
+            "Don't eats in class.",
+            "Not eat in class."
+          ],
+          "answer": "Don't eat in class.",
+          "explanation": "否定祈使句：Don't + 动词原形。"
+        },
+        {
+          "id": "g4b_u1_q7",
+          "type": "choice",
+          "grammarId": "g4b_u1_g3",
+          "prompt": "We ___ be on time for school.",
+          "options": [
+            "mustn't",
+            "must",
+            "are must"
+          ],
+          "answer": "must",
+          "explanation": "表示“必须”用 must。"
+        },
+        {
+          "id": "g4b_u1_q8",
+          "type": "choice",
+          "grammarId": "g4b_u1_g3",
+          "prompt": "You ___ play with fire. It's dangerous.",
+          "options": [
+            "must",
+            "can",
+            "mustn't"
+          ],
+          "answer": "mustn't",
+          "explanation": "禁止玩火，用 mustn't。"
+        },
+        {
+          "id": "g4b_u1_q9",
+          "type": "choice",
+          "grammarId": "g4b_u1_g3",
+          "prompt": "We must ___ to the teacher.",
+          "options": [
+            "listen",
+            "listens",
+            "listening"
+          ],
+          "answer": "listen",
+          "explanation": "must 后面跟动词原形 listen。"
+        },
+        {
+          "id": "g4b_u1_q10",
+          "type": "choice",
+          "grammarId": "g4b_u1_g4",
+          "prompt": "Keep our classroom ___.",
+          "options": [
+            "cleaning",
+            "clean",
+            "cleans"
+          ],
+          "answer": "clean",
+          "explanation": "keep + 地方 + 形容词 clean。"
+        },
+        {
+          "id": "g4b_u1_q11",
+          "type": "choice",
+          "grammarId": "g4b_u1_g4",
+          "prompt": "“保持安静”的英文是？",
+          "options": [
+            "keep quietly",
+            "quiet keep",
+            "keep quiet"
+          ],
+          "answer": "keep quiet",
+          "explanation": "保持安静是 keep quiet。"
+        },
+        {
+          "id": "g4b_u1_q12",
+          "type": "choice",
+          "grammarId": "g4b_u1_g4",
+          "prompt": "Please keep your desk ___.",
+          "options": [
+            "tidy",
+            "tidies",
+            "tidying"
+          ],
+          "answer": "tidy",
+          "explanation": "keep 后用形容词 tidy（整洁的）。"
+        },
+        {
+          "id": "g4b_u1_q13",
+          "type": "fill",
+          "grammarId": "g4b_u1_g1",
+          "prompt": "补全句子：___ carefully, please.（认真听）",
+          "options": [],
+          "answer": "Listen",
+          "explanation": "祈使句用动词原形 Listen 开头。"
+        },
+        {
+          "id": "g4b_u1_q14",
+          "type": "fill",
+          "grammarId": "g4b_u1_g2",
+          "prompt": "补全句子：Don't ___ in the classroom.（跑）",
+          "options": [],
+          "answer": "run",
+          "explanation": "Don't 后跟动词原形 run。"
+        },
+        {
+          "id": "g4b_u1_q15",
+          "type": "fill",
+          "grammarId": "g4b_u1_g3",
+          "prompt": "补全句子：We ___ keep the classroom clean.（必须）",
+          "options": [],
+          "answer": "must",
+          "explanation": "表示必须用 must。"
+        },
+        {
+          "id": "g4b_u1_q16",
+          "type": "fill",
+          "grammarId": "g4b_u1_g3",
+          "prompt": "补全句子：You ___ shout in the library.（禁止）",
+          "options": [],
+          "answer": "mustn't",
+          "explanation": "禁止做某事用 mustn't。"
+        },
+        {
+          "id": "g4b_u1_q17",
+          "type": "fill",
+          "grammarId": "g4b_u1_g4",
+          "prompt": "补全句子：Keep your room ___.（干净的）",
+          "options": [],
+          "answer": "clean",
+          "explanation": "keep + 地方 + 形容词 clean。"
+        }
+      ]
+    },
+    {
+      "id": "g4b_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#F59E0B",
+      "title": "Unit 2 Family rules 家庭规则",
+      "summary": "用 have to 和 can't 说家庭规则，认识家里的房间",
+      "sentences": [
+        {
+          "id": "g4b_u2_s1",
+          "en": "I have to do my homework before dinner.",
+          "zh": "我必须在晚饭前做完作业。",
+          "segments": [
+            {
+              "text": "I have to do my homework",
+              "grammarId": "g4b_u2_g1"
+            },
+            {
+              "text": " before dinner.",
+              "grammarId": "g4b_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u2_s2",
+          "en": "You can't watch TV late at night.",
+          "zh": "你不能深夜看电视。",
+          "segments": [
+            {
+              "text": "You can't watch TV",
+              "grammarId": "g4b_u2_g2"
+            },
+            {
+              "text": " late at night.",
+              "grammarId": "g4b_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u2_s3",
+          "en": "Where is Mum? She's in the kitchen.",
+          "zh": "妈妈在哪里？她在厨房。",
+          "segments": [
+            {
+              "text": "Where is Mum?",
+              "grammarId": "g4b_u2_g3"
+            },
+            {
+              "text": " She's in the kitchen.",
+              "grammarId": "g4b_u2_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_u2_g1",
+          "title": "have to + 动词原形 表示“不得不、必须”",
+          "tag": "语法精讲",
+          "explanation": "have to 表示因为规则或安排“必须做”，后面跟动词原形：I have to get up early.（我必须早起。）它和 must 意思接近，have to 更强调外在要求。",
+          "exampleEn": "We have to wash our hands before meals.",
+          "exampleZh": "我们吃饭前必须洗手。"
+        },
+        {
+          "id": "g4b_u2_g2",
+          "title": "can't 表示“不能、不可以”",
+          "tag": "语法精讲",
+          "explanation": "家里规定不许做的事可以用 can't：You can't play games all day.（你不能整天玩游戏。）can't 后面跟动词原形。",
+          "exampleEn": "You can't eat in bed.",
+          "exampleZh": "你不能在床上吃东西。"
+        },
+        {
+          "id": "g4b_u2_g3",
+          "title": "Where is ...? 询问某人在哪里",
+          "tag": "语法精讲",
+          "explanation": "问某人在哪里用 Where is + 人? 回答 She's/He's in the + 房间。家里房间：kitchen 厨房、bedroom 卧室、bathroom 卫生间、living room 客厅。",
+          "exampleEn": "Where is Dad? He's in the living room.",
+          "exampleZh": "爸爸在哪里？他在客厅。"
+        },
+        {
+          "id": "g4b_u2_g4",
+          "title": "before / after + 名词 表示先后",
+          "tag": "句型精讲",
+          "explanation": "before 是“在……之前”，after 是“在……之后”，后面跟名词：before dinner 晚饭前、after school 放学后。说清做事的先后顺序很有用。",
+          "exampleEn": "I read a story after dinner.",
+          "exampleZh": "我晚饭后读一个故事。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_u2_p1",
+          "en": "do my homework",
+          "zh": "做作业",
+          "note": "have to do my homework"
+        },
+        {
+          "id": "g4b_u2_p2",
+          "en": "go to bed early",
+          "zh": "早点睡觉",
+          "note": "家庭规则常见要求"
+        },
+        {
+          "id": "g4b_u2_p3",
+          "en": "wash my hands",
+          "zh": "洗手",
+          "note": "吃饭前要洗手"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_u2_q1",
+          "type": "choice",
+          "grammarId": "g4b_u2_g1",
+          "prompt": "I ___ finish my homework first.",
+          "options": [
+            "has to",
+            "have to",
+            "have"
+          ],
+          "answer": "have to",
+          "explanation": "主语 I 用 have to + 动词原形。"
+        },
+        {
+          "id": "g4b_u2_q2",
+          "type": "choice",
+          "grammarId": "g4b_u2_g1",
+          "prompt": "We have to ___ up early on school days.",
+          "options": [
+            "gets",
+            "getting",
+            "get"
+          ],
+          "answer": "get",
+          "explanation": "have to 后面跟动词原形 get。"
+        },
+        {
+          "id": "g4b_u2_q3",
+          "type": "choice",
+          "grammarId": "g4b_u2_g1",
+          "prompt": "“我必须早点睡觉”是？",
+          "options": [
+            "I have to go to bed early.",
+            "I have go to bed early.",
+            "I has to go to bed early."
+          ],
+          "answer": "I have to go to bed early.",
+          "explanation": "have to + 动词原形 go。"
+        },
+        {
+          "id": "g4b_u2_q4",
+          "type": "choice",
+          "grammarId": "g4b_u2_g2",
+          "prompt": "You ___ play computer games all day.",
+          "options": [
+            "don't can",
+            "can't",
+            "isn't"
+          ],
+          "answer": "can't",
+          "explanation": "表示不可以、禁止用 can't。"
+        },
+        {
+          "id": "g4b_u2_q5",
+          "type": "choice",
+          "grammarId": "g4b_u2_g2",
+          "prompt": "You can't ___ in bed.",
+          "options": [
+            "eats",
+            "eating",
+            "eat"
+          ],
+          "answer": "eat",
+          "explanation": "can't 后面跟动词原形 eat。"
+        },
+        {
+          "id": "g4b_u2_q6",
+          "type": "choice",
+          "grammarId": "g4b_u2_g2",
+          "prompt": "“你不能深夜看电视”是？",
+          "options": [
+            "You can't watch TV late at night.",
+            "You can't watches TV late at night.",
+            "You not can watch TV late at night."
+          ],
+          "answer": "You can't watch TV late at night.",
+          "explanation": "can't + 动词原形 watch。"
+        },
+        {
+          "id": "g4b_u2_q7",
+          "type": "choice",
+          "grammarId": "g4b_u2_g3",
+          "prompt": "— Where is Mum? — ___",
+          "options": [
+            "She is a cook.",
+            "She's in the kitchen.",
+            "She can cook."
+          ],
+          "answer": "She's in the kitchen.",
+          "explanation": "问在哪里，回答 She's in the + 房间。"
+        },
+        {
+          "id": "g4b_u2_q8",
+          "type": "choice",
+          "grammarId": "g4b_u2_g3",
+          "prompt": "kitchen 的意思是？",
+          "options": [
+            "卧室",
+            "客厅",
+            "厨房"
+          ],
+          "answer": "厨房",
+          "explanation": "kitchen 是厨房。"
+        },
+        {
+          "id": "g4b_u2_q9",
+          "type": "choice",
+          "grammarId": "g4b_u2_g3",
+          "prompt": "— Where is your brother? — He's in the ___.",
+          "options": [
+            "bedroom",
+            "bed",
+            "sleep"
+          ],
+          "answer": "bedroom",
+          "explanation": "in the bedroom 表示在卧室里。"
+        },
+        {
+          "id": "g4b_u2_q10",
+          "type": "choice",
+          "grammarId": "g4b_u2_g4",
+          "prompt": "I do my homework ___ dinner.（晚饭前）",
+          "options": [
+            "after",
+            "before",
+            "under"
+          ],
+          "answer": "before",
+          "explanation": "before 表示在……之前。"
+        },
+        {
+          "id": "g4b_u2_q11",
+          "type": "choice",
+          "grammarId": "g4b_u2_g4",
+          "prompt": "We play in the park ___ school.（放学后）",
+          "options": [
+            "before",
+            "between",
+            "after"
+          ],
+          "answer": "after",
+          "explanation": "after school 是放学后。"
+        },
+        {
+          "id": "g4b_u2_q12",
+          "type": "choice",
+          "grammarId": "g4b_u2_g4",
+          "prompt": "“吃饭前洗手”是？",
+          "options": [
+            "Wash your hands before meals.",
+            "Wash your hands after meals is.",
+            "Before wash hands meals."
+          ],
+          "answer": "Wash your hands before meals.",
+          "explanation": "before meals 表示吃饭前。"
+        },
+        {
+          "id": "g4b_u2_q13",
+          "type": "fill",
+          "grammarId": "g4b_u2_g1",
+          "prompt": "补全句子：I have to ___ my homework.（做）",
+          "options": [],
+          "answer": "do",
+          "explanation": "have to 后跟动词原形 do。"
+        },
+        {
+          "id": "g4b_u2_q14",
+          "type": "fill",
+          "grammarId": "g4b_u2_g2",
+          "prompt": "补全句子：You ___ jump on the sofa.（不能）",
+          "options": [],
+          "answer": "can't",
+          "explanation": "禁止做某事用 can't。"
+        },
+        {
+          "id": "g4b_u2_q15",
+          "type": "fill",
+          "grammarId": "g4b_u2_g3",
+          "prompt": "补全句子：Where is Dad? He's in the living ___.（客厅）",
+          "options": [],
+          "answer": "room",
+          "explanation": "living room 是客厅。"
+        },
+        {
+          "id": "g4b_u2_q16",
+          "type": "fill",
+          "grammarId": "g4b_u2_g3",
+          "prompt": "补全句子：She's in the ___.（厨房）",
+          "options": [],
+          "answer": "kitchen",
+          "explanation": "kitchen 是厨房。"
+        },
+        {
+          "id": "g4b_u2_q17",
+          "type": "fill",
+          "grammarId": "g4b_u2_g4",
+          "prompt": "补全句子：I brush my teeth ___ bed.（睡觉前）",
+          "options": [],
+          "answer": "before",
+          "explanation": "before bed 表示睡觉前。"
+        }
+      ]
+    },
+    {
+      "id": "g4b_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#10B981",
+      "title": "Unit 3 Time for school 上学时间",
+      "summary": "学会问时间和说作息、课程安排",
+      "sentences": [
+        {
+          "id": "g4b_u3_s1",
+          "en": "What time is it? It's seven thirty.",
+          "zh": "现在几点？七点半。",
+          "segments": [
+            {
+              "text": "What time is it?",
+              "grammarId": "g4b_u3_g1"
+            },
+            {
+              "text": " It's seven thirty.",
+              "grammarId": "g4b_u3_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u3_s2",
+          "en": "It's time for English class. Let's go!",
+          "zh": "到英语课时间了。我们走吧！",
+          "segments": [
+            {
+              "text": "It's time for English class.",
+              "grammarId": "g4b_u3_g2"
+            },
+            {
+              "text": " Let's go!",
+              "grammarId": "g4b_u3_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u3_s3",
+          "en": "It's time to get up and have breakfast.",
+          "zh": "该起床吃早饭了。",
+          "segments": [
+            {
+              "text": "It's time to get up",
+              "grammarId": "g4b_u3_g3"
+            },
+            {
+              "text": " and have breakfast.",
+              "grammarId": "g4b_u3_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_u3_g1",
+          "title": "What time is it? 询问时间",
+          "tag": "语法精讲",
+          "explanation": "问几点用 What time is it? 回答 It's + 时间。整点说 It's seven o'clock.（七点整。）七点半说 It's seven thirty. 先说小时，再说分钟。",
+          "exampleEn": "What time is it? It's eight ten.",
+          "exampleZh": "现在几点？八点十分。"
+        },
+        {
+          "id": "g4b_u3_g2",
+          "title": "It's time for + 名词",
+          "tag": "语法精讲",
+          "explanation": "It's time for + 名词表示“到……的时间了”：It's time for lunch.（到午饭时间了。）It's time for maths.（到数学课时间了。）后面跟的是名词。",
+          "exampleEn": "It's time for PE class.",
+          "exampleZh": "到体育课时间了。"
+        },
+        {
+          "id": "g4b_u3_g3",
+          "title": "It's time to + 动词原形",
+          "tag": "语法精讲",
+          "explanation": "It's time to + 动词原形表示“该做某事了”：It's time to go home.（该回家了。）注意和 time for 的区别：for 后跟名词，to 后跟动词。",
+          "exampleEn": "It's time to brush your teeth.",
+          "exampleZh": "该刷牙了。"
+        },
+        {
+          "id": "g4b_u3_g4",
+          "title": "at + 时间 在几点",
+          "tag": "句型精讲",
+          "explanation": "说在几点做某事用 at + 时间：I get up at six thirty.（我六点半起床。）School starts at eight.（学校八点开始上课。）",
+          "exampleEn": "We have lunch at twelve.",
+          "exampleZh": "我们十二点吃午饭。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_u3_p1",
+          "en": "get up",
+          "zh": "起床",
+          "note": "早上起床"
+        },
+        {
+          "id": "g4b_u3_p2",
+          "en": "have breakfast",
+          "zh": "吃早饭",
+          "note": "have + 三餐"
+        },
+        {
+          "id": "g4b_u3_p3",
+          "en": "go to school",
+          "zh": "去上学",
+          "note": "每天早上去学校"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_u3_q1",
+          "type": "choice",
+          "grammarId": "g4b_u3_g1",
+          "prompt": "— What time is it? — ___",
+          "options": [
+            "It's Monday.",
+            "It's seven o'clock.",
+            "I'm seven."
+          ],
+          "answer": "It's seven o'clock.",
+          "explanation": "问时间回答 It's + 时间。"
+        },
+        {
+          "id": "g4b_u3_q2",
+          "type": "choice",
+          "grammarId": "g4b_u3_g1",
+          "prompt": "“八点半”正确的说法是？",
+          "options": [
+            "thirty eight",
+            "eight o'clock thirty",
+            "eight thirty"
+          ],
+          "answer": "eight thirty",
+          "explanation": "先说小时再说分钟：eight thirty。"
+        },
+        {
+          "id": "g4b_u3_q3",
+          "type": "choice",
+          "grammarId": "g4b_u3_g1",
+          "prompt": "— ___ is it? — It's nine fifteen.",
+          "options": [
+            "What time",
+            "What day",
+            "How many"
+          ],
+          "answer": "What time",
+          "explanation": "问几点用 What time is it?"
+        },
+        {
+          "id": "g4b_u3_q4",
+          "type": "choice",
+          "grammarId": "g4b_u3_g2",
+          "prompt": "It's time ___ lunch.",
+          "options": [
+            "to",
+            "for",
+            "at"
+          ],
+          "answer": "for",
+          "explanation": "time for + 名词 lunch。"
+        },
+        {
+          "id": "g4b_u3_q5",
+          "type": "choice",
+          "grammarId": "g4b_u3_g2",
+          "prompt": "It's time for ___ class.",
+          "options": [
+            "read",
+            "go",
+            "English"
+          ],
+          "answer": "English",
+          "explanation": "time for 后面跟名词，English class 是英语课。"
+        },
+        {
+          "id": "g4b_u3_q6",
+          "type": "choice",
+          "grammarId": "g4b_u3_g2",
+          "prompt": "“到数学课时间了”是？",
+          "options": [
+            "It's time for maths.",
+            "It's time to maths.",
+            "It's maths time to."
+          ],
+          "answer": "It's time for maths.",
+          "explanation": "time for + 名词 maths。"
+        },
+        {
+          "id": "g4b_u3_q7",
+          "type": "choice",
+          "grammarId": "g4b_u3_g3",
+          "prompt": "It's time ___ go to school.",
+          "options": [
+            "for",
+            "to",
+            "at"
+          ],
+          "answer": "to",
+          "explanation": "time to + 动词原形 go。"
+        },
+        {
+          "id": "g4b_u3_q8",
+          "type": "choice",
+          "grammarId": "g4b_u3_g3",
+          "prompt": "It's time to ___ your teeth.",
+          "options": [
+            "brushing",
+            "brushes",
+            "brush"
+          ],
+          "answer": "brush",
+          "explanation": "time to 后跟动词原形 brush。"
+        },
+        {
+          "id": "g4b_u3_q9",
+          "type": "choice",
+          "grammarId": "g4b_u3_g3",
+          "prompt": "“该回家了”是？",
+          "options": [
+            "It's time to go home.",
+            "It's time for go home.",
+            "It's go home time to."
+          ],
+          "answer": "It's time to go home.",
+          "explanation": "该做某事用 It's time to + 动词。"
+        },
+        {
+          "id": "g4b_u3_q10",
+          "type": "choice",
+          "grammarId": "g4b_u3_g4",
+          "prompt": "I get up ___ six thirty.",
+          "options": [
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": "at",
+          "explanation": "在几点用 at + 时间。"
+        },
+        {
+          "id": "g4b_u3_q11",
+          "type": "choice",
+          "grammarId": "g4b_u3_g4",
+          "prompt": "School starts ___ eight o'clock.",
+          "options": [
+            "for",
+            "to",
+            "at"
+          ],
+          "answer": "at",
+          "explanation": "at eight o'clock 是在八点。"
+        },
+        {
+          "id": "g4b_u3_q12",
+          "type": "choice",
+          "grammarId": "g4b_u3_g4",
+          "prompt": "We have dinner ___ seven in the evening.",
+          "options": [
+            "at",
+            "in",
+            "on"
+          ],
+          "answer": "at",
+          "explanation": "具体时刻前用 at。"
+        },
+        {
+          "id": "g4b_u3_q13",
+          "type": "fill",
+          "grammarId": "g4b_u3_g1",
+          "prompt": "补全句子：What ___ is it?（几点）",
+          "options": [],
+          "answer": "time",
+          "explanation": "问时间用 What time is it?"
+        },
+        {
+          "id": "g4b_u3_q14",
+          "type": "fill",
+          "grammarId": "g4b_u3_g2",
+          "prompt": "补全句子：It's time ___ PE class.（到……时间）",
+          "options": [],
+          "answer": "for",
+          "explanation": "time for + 名词。"
+        },
+        {
+          "id": "g4b_u3_q15",
+          "type": "fill",
+          "grammarId": "g4b_u3_g3",
+          "prompt": "补全句子：It's time ___ get up.（该……了）",
+          "options": [],
+          "answer": "to",
+          "explanation": "time to + 动词原形。"
+        },
+        {
+          "id": "g4b_u3_q16",
+          "type": "fill",
+          "grammarId": "g4b_u3_g4",
+          "prompt": "补全句子：I go to school ___ seven forty.（在）",
+          "options": [],
+          "answer": "at",
+          "explanation": "在几点用 at。"
+        },
+        {
+          "id": "g4b_u3_q17",
+          "type": "fill",
+          "grammarId": "g4b_u3_g1",
+          "prompt": "补全句子：It's six ___.（六点整）",
+          "options": [],
+          "answer": "o'clock",
+          "explanation": "整点用 o'clock。"
+        }
+      ]
+    },
+    {
+      "id": "g4b_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#EC4899",
+      "title": "Unit 4 Going shopping 去购物",
+      "summary": "学会购物问价、试穿衣物和表达想买",
+      "sentences": [
+        {
+          "id": "g4b_u4_s1",
+          "en": "How much is this T-shirt? It's fifty yuan.",
+          "zh": "这件T恤多少钱？五十元。",
+          "segments": [
+            {
+              "text": "How much is this T-shirt?",
+              "grammarId": "g4b_u4_g1"
+            },
+            {
+              "text": " It's fifty yuan.",
+              "grammarId": "g4b_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u4_s2",
+          "en": "How much are these shoes? I'll take them.",
+          "zh": "这双鞋多少钱？我买了。",
+          "segments": [
+            {
+              "text": "How much are these shoes?",
+              "grammarId": "g4b_u4_g1"
+            },
+            {
+              "text": " I'll take them.",
+              "grammarId": "g4b_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u4_s3",
+          "en": "Can I try on this dress? It's just right.",
+          "zh": "我可以试穿这条裙子吗？它正合适。",
+          "segments": [
+            {
+              "text": "Can I try on this dress?",
+              "grammarId": "g4b_u4_g3"
+            },
+            {
+              "text": " It's just right.",
+              "grammarId": "g4b_u4_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_u4_g1",
+          "title": "How much is/are ...? 询问价格",
+          "tag": "语法精讲",
+          "explanation": "问价格用 How much。单数物品用 is：How much is this hat? 复数物品用 are：How much are these socks? 回答 It's/They're + 金额 + yuan。",
+          "exampleEn": "How much are these gloves? They're thirty yuan.",
+          "exampleZh": "这副手套多少钱？三十元。"
+        },
+        {
+          "id": "g4b_u4_g2",
+          "title": "I'll take it/them. 我买了",
+          "tag": "语法精讲",
+          "explanation": "决定买下时说 I'll take it.（单数）或 I'll take them.（复数）。it 指单数物品，them 指复数物品，不要混用。",
+          "exampleEn": "The coat is nice. I'll take it.",
+          "exampleZh": "这件外套不错，我买了。"
+        },
+        {
+          "id": "g4b_u4_g3",
+          "title": "Can I try on ...? 请求试穿",
+          "tag": "语法精讲",
+          "explanation": "买衣服想试穿，说 Can I try on this ...? try on 是“试穿”，代词 it 要放在中间：try it on。店员常说 Sure.（当然可以。）",
+          "exampleEn": "Can I try on these shoes?",
+          "exampleZh": "我可以试穿这双鞋吗？"
+        },
+        {
+          "id": "g4b_u4_g4",
+          "title": "too big / too small / just right 尺码评价",
+          "tag": "句型精讲",
+          "explanation": "试穿后评价大小：too big 太大了，too small 太小了，just right 正合适。too 是“太”，放在形容词前面。",
+          "exampleEn": "These shoes are too small.",
+          "exampleZh": "这双鞋太小了。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_u4_p1",
+          "en": "try on",
+          "zh": "试穿",
+          "note": "买衣服时试穿"
+        },
+        {
+          "id": "g4b_u4_p2",
+          "en": "how much",
+          "zh": "多少钱",
+          "note": "购物问价"
+        },
+        {
+          "id": "g4b_u4_p3",
+          "en": "just right",
+          "zh": "正合适",
+          "note": "大小刚刚好"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_u4_q1",
+          "type": "choice",
+          "grammarId": "g4b_u4_g1",
+          "prompt": "— How much ___ this skirt? — It's sixty yuan.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": "is",
+          "explanation": "skirt 是单数，用 is。"
+        },
+        {
+          "id": "g4b_u4_q2",
+          "type": "choice",
+          "grammarId": "g4b_u4_g1",
+          "prompt": "— How much ___ these socks? — They're twenty yuan.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": "are",
+          "explanation": "socks 是复数，用 are。"
+        },
+        {
+          "id": "g4b_u4_q3",
+          "type": "choice",
+          "grammarId": "g4b_u4_g1",
+          "prompt": "“这顶帽子多少钱”是？",
+          "options": [
+            "How much is this hat?",
+            "How many is this hat?",
+            "How much are this hat?"
+          ],
+          "answer": "How much is this hat?",
+          "explanation": "单数物品问价用 How much is ...?"
+        },
+        {
+          "id": "g4b_u4_q4",
+          "type": "choice",
+          "grammarId": "g4b_u4_g2",
+          "prompt": "These shoes are nice. I'll take ___.",
+          "options": [
+            "it",
+            "them",
+            "they"
+          ],
+          "answer": "them",
+          "explanation": "shoes 是复数，用 them。"
+        },
+        {
+          "id": "g4b_u4_q5",
+          "type": "choice",
+          "grammarId": "g4b_u4_g2",
+          "prompt": "I like this dress. I'll take ___.",
+          "options": [
+            "them",
+            "they",
+            "it"
+          ],
+          "answer": "it",
+          "explanation": "dress 是单数，用 it。"
+        },
+        {
+          "id": "g4b_u4_q6",
+          "type": "choice",
+          "grammarId": "g4b_u4_g2",
+          "prompt": "“我买了（指这件外套）”是？",
+          "options": [
+            "I'll take it.",
+            "I'll take them.",
+            "I take it yesterday."
+          ],
+          "answer": "I'll take it.",
+          "explanation": "单数物品用 I'll take it."
+        },
+        {
+          "id": "g4b_u4_q7",
+          "type": "choice",
+          "grammarId": "g4b_u4_g3",
+          "prompt": "Can I ___ this coat?",
+          "options": [
+            "trying on",
+            "try on",
+            "tries on"
+          ],
+          "answer": "try on",
+          "explanation": "Can I 后跟动词原形 try on。"
+        },
+        {
+          "id": "g4b_u4_q8",
+          "type": "choice",
+          "grammarId": "g4b_u4_g3",
+          "prompt": "“我可以试穿吗”是？",
+          "options": [
+            "Can I try on it is?",
+            "I can try on?",
+            "Can I try it on?"
+          ],
+          "answer": "Can I try it on?",
+          "explanation": "代词 it 放在 try 和 on 中间。"
+        },
+        {
+          "id": "g4b_u4_q9",
+          "type": "choice",
+          "grammarId": "g4b_u4_g3",
+          "prompt": "— Can I try on these shoes? — ___",
+          "options": [
+            "Sure.",
+            "No, I can't.",
+            "It's fifty yuan."
+          ],
+          "answer": "Sure.",
+          "explanation": "店员同意试穿常说 Sure."
+        },
+        {
+          "id": "g4b_u4_q10",
+          "type": "choice",
+          "grammarId": "g4b_u4_g4",
+          "prompt": "These gloves are ___. I need bigger ones.",
+          "options": [
+            "too big",
+            "too small",
+            "just right"
+          ],
+          "answer": "too small",
+          "explanation": "需要更大的，说明现在太小了 too small。"
+        },
+        {
+          "id": "g4b_u4_q11",
+          "type": "choice",
+          "grammarId": "g4b_u4_g4",
+          "prompt": "The dress fits me well. It's ___.",
+          "options": [
+            "too big",
+            "too small",
+            "just right"
+          ],
+          "answer": "just right",
+          "explanation": "合身就是 just right 正合适。"
+        },
+        {
+          "id": "g4b_u4_q12",
+          "type": "choice",
+          "grammarId": "g4b_u4_g4",
+          "prompt": "too big 的意思是？",
+          "options": [
+            "太大了",
+            "太小了",
+            "正合适"
+          ],
+          "answer": "太大了",
+          "explanation": "too big 是太大了。"
+        },
+        {
+          "id": "g4b_u4_q13",
+          "type": "fill",
+          "grammarId": "g4b_u4_g1",
+          "prompt": "补全句子：How ___ is this bag?（多少钱）",
+          "options": [],
+          "answer": "much",
+          "explanation": "问价用 How much。"
+        },
+        {
+          "id": "g4b_u4_q14",
+          "type": "fill",
+          "grammarId": "g4b_u4_g1",
+          "prompt": "补全句子：How much ___ these pants?（是）",
+          "options": [],
+          "answer": "are",
+          "explanation": "pants 是复数，用 are。"
+        },
+        {
+          "id": "g4b_u4_q15",
+          "type": "fill",
+          "grammarId": "g4b_u4_g2",
+          "prompt": "补全句子：I'll take ___.（它们，指鞋子）",
+          "options": [],
+          "answer": "them",
+          "explanation": "复数物品用 them。"
+        },
+        {
+          "id": "g4b_u4_q16",
+          "type": "fill",
+          "grammarId": "g4b_u4_g3",
+          "prompt": "补全句子：Can I ___ on this shirt?（试穿）",
+          "options": [],
+          "answer": "try",
+          "explanation": "try on 是试穿。"
+        },
+        {
+          "id": "g4b_u4_q17",
+          "type": "fill",
+          "grammarId": "g4b_u4_g4",
+          "prompt": "补全句子：It's just ___.（正合适）",
+          "options": [],
+          "answer": "right",
+          "explanation": "just right 是正合适。"
+        }
+      ]
+    },
+    {
+      "id": "g4b_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#84CC16",
+      "title": "Unit 5 Farms and us 农场与我们",
+      "summary": "认识农场动物和蔬菜，学会说复数",
+      "sentences": [
+        {
+          "id": "g4b_u5_s1",
+          "en": "What are these? They're tomatoes.",
+          "zh": "这些是什么？它们是西红柿。",
+          "segments": [
+            {
+              "text": "What are these?",
+              "grammarId": "g4b_u5_g1"
+            },
+            {
+              "text": " They're tomatoes.",
+              "grammarId": "g4b_u5_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u5_s2",
+          "en": "What are those? They're sheep.",
+          "zh": "那些是什么？它们是绵羊。",
+          "segments": [
+            {
+              "text": "What are those?",
+              "grammarId": "g4b_u5_g1"
+            },
+            {
+              "text": " They're sheep.",
+              "grammarId": "g4b_u5_g3"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u5_s3",
+          "en": "There are many cows and horses on the farm.",
+          "zh": "农场里有许多奶牛和马。",
+          "segments": [
+            {
+              "text": "There are many cows and horses",
+              "grammarId": "g4b_u5_g4"
+            },
+            {
+              "text": " on the farm.",
+              "grammarId": "g4b_u5_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_u5_g1",
+          "title": "What are these/those? 询问复数物品",
+          "tag": "语法精讲",
+          "explanation": "问“这些/那些是什么”用 What are these/those? 回答 They're + 复数名词。these 指近处的，those 指远处的。",
+          "exampleEn": "What are those? They're carrots.",
+          "exampleZh": "那些是什么？它们是胡萝卜。"
+        },
+        {
+          "id": "g4b_u5_g2",
+          "title": "名词复数：加 -s / -es",
+          "tag": "语法精讲",
+          "explanation": "大多数名词变复数加 -s：cow→cows，horse→horses。以 s、x、ch、sh 结尾的加 -es。tomato、potato 这类词加 -es：tomatoes、potatoes。",
+          "exampleEn": "I see three pigs and two hens.",
+          "exampleZh": "我看见三头猪和两只母鸡。"
+        },
+        {
+          "id": "g4b_u5_g3",
+          "title": "不规则复数：sheep 等",
+          "tag": "语法精讲",
+          "explanation": "有些词单复数同形：sheep（绵羊）一只羊 a sheep，许多羊 many sheep，词形不变。deer（鹿）也一样。记住这类特殊词，不要加 -s。",
+          "exampleEn": "There are ten sheep on the hill.",
+          "exampleZh": "山上有十只绵羊。"
+        },
+        {
+          "id": "g4b_u5_g4",
+          "title": "There are ... on the farm 农场里有……",
+          "tag": "句型精讲",
+          "explanation": "说某处有许多东西用 There are + 复数名词 + 地点：There are ducks on the farm.（农场里有鸭子。）只有一个时用 There is。",
+          "exampleEn": "There are many vegetables in the garden.",
+          "exampleZh": "菜园里有许多蔬菜。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_u5_p1",
+          "en": "on the farm",
+          "zh": "在农场里",
+          "note": "农场场景常用"
+        },
+        {
+          "id": "g4b_u5_p2",
+          "en": "feed the hens",
+          "zh": "喂母鸡",
+          "note": "农场活动"
+        },
+        {
+          "id": "g4b_u5_p3",
+          "en": "fresh vegetables",
+          "zh": "新鲜的蔬菜",
+          "note": "fresh 是新鲜的"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_u5_q1",
+          "type": "choice",
+          "grammarId": "g4b_u5_g1",
+          "prompt": "— What are these? — ___",
+          "options": [
+            "It's a potato.",
+            "They're potatoes.",
+            "They is potatoes."
+          ],
+          "answer": "They're potatoes.",
+          "explanation": "these 是复数，回答 They're + 复数。"
+        },
+        {
+          "id": "g4b_u5_q2",
+          "type": "choice",
+          "grammarId": "g4b_u5_g1",
+          "prompt": "— What are ___? — They're cows.（远处）",
+          "options": [
+            "this",
+            "that",
+            "those"
+          ],
+          "answer": "those",
+          "explanation": "远处的复数用 those。"
+        },
+        {
+          "id": "g4b_u5_q3",
+          "type": "choice",
+          "grammarId": "g4b_u5_g1",
+          "prompt": "“这些是什么”是？",
+          "options": [
+            "What are these?",
+            "What is these?",
+            "What are this?"
+          ],
+          "answer": "What are these?",
+          "explanation": "复数用 are：What are these?"
+        },
+        {
+          "id": "g4b_u5_q4",
+          "type": "choice",
+          "grammarId": "g4b_u5_g2",
+          "prompt": "tomato 的复数是？",
+          "options": [
+            "tomatos",
+            "tomatoes",
+            "tomato"
+          ],
+          "answer": "tomatoes",
+          "explanation": "tomato 加 -es 变 tomatoes。"
+        },
+        {
+          "id": "g4b_u5_q5",
+          "type": "choice",
+          "grammarId": "g4b_u5_g2",
+          "prompt": "I see five ___ on the farm.",
+          "options": [
+            "horse",
+            "horsies",
+            "horses"
+          ],
+          "answer": "horses",
+          "explanation": "five 后面用复数 horses。"
+        },
+        {
+          "id": "g4b_u5_q6",
+          "type": "choice",
+          "grammarId": "g4b_u5_g2",
+          "prompt": "potato 的复数是？",
+          "options": [
+            "potatoes",
+            "potatos",
+            "potato"
+          ],
+          "answer": "potatoes",
+          "explanation": "potato 加 -es 变 potatoes。"
+        },
+        {
+          "id": "g4b_u5_q7",
+          "type": "choice",
+          "grammarId": "g4b_u5_g3",
+          "prompt": "There are many ___ on the grass.",
+          "options": [
+            "sheeps",
+            "sheep",
+            "sheepes"
+          ],
+          "answer": "sheep",
+          "explanation": "sheep 单复数同形，不加 -s。"
+        },
+        {
+          "id": "g4b_u5_q8",
+          "type": "choice",
+          "grammarId": "g4b_u5_g3",
+          "prompt": "One sheep, two ___.",
+          "options": [
+            "sheeps",
+            "sheepes",
+            "sheep"
+          ],
+          "answer": "sheep",
+          "explanation": "sheep 的复数还是 sheep。"
+        },
+        {
+          "id": "g4b_u5_q9",
+          "type": "choice",
+          "grammarId": "g4b_u5_g3",
+          "prompt": "deer 的复数形式是？",
+          "options": [
+            "deer",
+            "deers",
+            "deeres"
+          ],
+          "answer": "deer",
+          "explanation": "deer 单复数同形。"
+        },
+        {
+          "id": "g4b_u5_q10",
+          "type": "choice",
+          "grammarId": "g4b_u5_g4",
+          "prompt": "There ___ many ducks on the farm.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "are",
+          "explanation": "ducks 是复数，用 There are。"
+        },
+        {
+          "id": "g4b_u5_q11",
+          "type": "choice",
+          "grammarId": "g4b_u5_g4",
+          "prompt": "There ___ a horse near the tree.",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "is",
+          "explanation": "a horse 是单数，用 There is。"
+        },
+        {
+          "id": "g4b_u5_q12",
+          "type": "choice",
+          "grammarId": "g4b_u5_g4",
+          "prompt": "“菜园里有许多蔬菜”是？",
+          "options": [
+            "There are many vegetables in the garden.",
+            "There is many vegetables in the garden.",
+            "Many vegetables there are garden."
+          ],
+          "answer": "There are many vegetables in the garden.",
+          "explanation": "复数用 There are many ..."
+        },
+        {
+          "id": "g4b_u5_q13",
+          "type": "fill",
+          "grammarId": "g4b_u5_g1",
+          "prompt": "补全句子：What are ___? They're carrots.（这些）",
+          "options": [],
+          "answer": "these",
+          "explanation": "近处的复数用 these。"
+        },
+        {
+          "id": "g4b_u5_q14",
+          "type": "fill",
+          "grammarId": "g4b_u5_g2",
+          "prompt": "补全句子：I like ___.（西红柿，复数）",
+          "options": [],
+          "answer": "tomatoes",
+          "explanation": "tomato 的复数是 tomatoes。"
+        },
+        {
+          "id": "g4b_u5_q15",
+          "type": "fill",
+          "grammarId": "g4b_u5_g3",
+          "prompt": "补全句子：Look! Ten ___ are eating grass.（绵羊）",
+          "options": [],
+          "answer": "sheep",
+          "explanation": "sheep 单复数同形。"
+        },
+        {
+          "id": "g4b_u5_q16",
+          "type": "fill",
+          "grammarId": "g4b_u5_g4",
+          "prompt": "补全句子：There ___ many hens on the farm.（有）",
+          "options": [],
+          "answer": "are",
+          "explanation": "复数 hens 用 There are。"
+        },
+        {
+          "id": "g4b_u5_q17",
+          "type": "fill",
+          "grammarId": "g4b_u5_g2",
+          "prompt": "补全句子：We grow ___ on the farm.（土豆，复数）",
+          "options": [],
+          "answer": "potatoes",
+          "explanation": "potato 的复数是 potatoes。"
+        }
+      ]
+    },
+    {
+      "id": "g4b_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#F97316",
+      "title": "Unit 6 From farm to table 从农场到餐桌",
+      "summary": "认识餐具，学会餐桌礼貌用语",
+      "sentences": [
+        {
+          "id": "g4b_u6_s1",
+          "en": "Pass me the bowl, please. Here you are.",
+          "zh": "请把碗递给我。给你。",
+          "segments": [
+            {
+              "text": "Pass me the bowl, please.",
+              "grammarId": "g4b_u6_g1"
+            },
+            {
+              "text": " Here you are.",
+              "grammarId": "g4b_u6_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u6_s2",
+          "en": "Can you please pass the spoon to me?",
+          "zh": "你能把勺子递给我吗？",
+          "segments": [
+            {
+              "text": "Can you please pass the spoon",
+              "grammarId": "g4b_u6_g2"
+            },
+            {
+              "text": " to me?",
+              "grammarId": "g4b_u6_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4b_u6_s3",
+          "en": "Would you like some soup? Yes, please.",
+          "zh": "你想喝点汤吗？好的，谢谢。",
+          "segments": [
+            {
+              "text": "Would you like some soup?",
+              "grammarId": "g4b_u6_g3"
+            },
+            {
+              "text": " Yes, please.",
+              "grammarId": "g4b_u6_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_u6_g1",
+          "title": "Pass me the ... / Pass the ... to me 递东西",
+          "tag": "语法精讲",
+          "explanation": "请别人递东西有两种说法：Pass me the bowl.（把碗递给我。）Pass the bowl to me. 意思相同。me 是“我”的宾格，放在动词或介词后面。",
+          "exampleEn": "Pass the plate to me, please.",
+          "exampleZh": "请把盘子递给我。"
+        },
+        {
+          "id": "g4b_u6_g2",
+          "title": "Can you please ...? 礼貌请求",
+          "tag": "语法精讲",
+          "explanation": "Can you please + 动词原形是很有礼貌的请求：Can you please help me?（你能帮我吗？）please 放在 can you 后面或句尾都可以。",
+          "exampleEn": "Can you please open the window?",
+          "exampleZh": "你能打开窗户吗？"
+        },
+        {
+          "id": "g4b_u6_g3",
+          "title": "Would you like ...? 询问意愿",
+          "tag": "语法精讲",
+          "explanation": "招待客人时用 Would you like + 食物/饮料? 想要就回答 Yes, please. 不想要说 No, thanks. 这是餐桌上最礼貌的问法。",
+          "exampleEn": "Would you like some rice? No, thanks.",
+          "exampleZh": "你想吃点米饭吗？不用了，谢谢。"
+        },
+        {
+          "id": "g4b_u6_g4",
+          "title": "餐具词与 knife→knives",
+          "tag": "句型精讲",
+          "explanation": "餐具：bowl 碗、plate 盘子、spoon 勺子、fork 叉子、knife 刀、chopsticks 筷子。knife 变复数把 f 改成 v 再加 -es：knives。用刀叉要小心。",
+          "exampleEn": "We eat noodles with chopsticks.",
+          "exampleZh": "我们用筷子吃面条。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_u6_p1",
+          "en": "pass me the bowl",
+          "zh": "把碗递给我",
+          "note": "餐桌请求"
+        },
+        {
+          "id": "g4b_u6_p2",
+          "en": "here you are",
+          "zh": "给你",
+          "note": "递东西时说"
+        },
+        {
+          "id": "g4b_u6_p3",
+          "en": "help yourself",
+          "zh": "请自便",
+          "note": "招待客人时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_u6_q1",
+          "type": "choice",
+          "grammarId": "g4b_u6_g1",
+          "prompt": "Pass ___ the plate, please.",
+          "options": [
+            "I",
+            "me",
+            "my"
+          ],
+          "answer": "me",
+          "explanation": "pass 后面用宾格 me。"
+        },
+        {
+          "id": "g4b_u6_q2",
+          "type": "choice",
+          "grammarId": "g4b_u6_g1",
+          "prompt": "Pass the spoon ___ me, please.",
+          "options": [
+            "for to",
+            "at",
+            "to"
+          ],
+          "answer": "to",
+          "explanation": "Pass ... to me 是把……递给我。"
+        },
+        {
+          "id": "g4b_u6_q3",
+          "type": "choice",
+          "grammarId": "g4b_u6_g1",
+          "prompt": "“把碗递给我”是？",
+          "options": [
+            "Pass me the bowl.",
+            "Pass I the bowl.",
+            "Bowl pass me is."
+          ],
+          "answer": "Pass me the bowl.",
+          "explanation": "Pass me the + 物品。"
+        },
+        {
+          "id": "g4b_u6_q4",
+          "type": "choice",
+          "grammarId": "g4b_u6_g2",
+          "prompt": "Can you please ___ the door?",
+          "options": [
+            "opens",
+            "open",
+            "opening"
+          ],
+          "answer": "open",
+          "explanation": "Can you please 后跟动词原形 open。"
+        },
+        {
+          "id": "g4b_u6_q5",
+          "type": "choice",
+          "grammarId": "g4b_u6_g2",
+          "prompt": "“你能帮我吗”礼貌的说法是？",
+          "options": [
+            "Help me now!",
+            "You help me please is?",
+            "Can you please help me?"
+          ],
+          "answer": "Can you please help me?",
+          "explanation": "Can you please ...? 是礼貌请求。"
+        },
+        {
+          "id": "g4b_u6_q6",
+          "type": "choice",
+          "grammarId": "g4b_u6_g2",
+          "prompt": "Can you please pass ___ the fork?",
+          "options": [
+            "me",
+            "I",
+            "my"
+          ],
+          "answer": "me",
+          "explanation": "pass me 是递给我。"
+        },
+        {
+          "id": "g4b_u6_q7",
+          "type": "choice",
+          "grammarId": "g4b_u6_g3",
+          "prompt": "— Would you like some soup? — ___",
+          "options": [
+            "Yes, I am.",
+            "Yes, please.",
+            "Yes, it is."
+          ],
+          "answer": "Yes, please.",
+          "explanation": "接受招待回答 Yes, please."
+        },
+        {
+          "id": "g4b_u6_q8",
+          "type": "choice",
+          "grammarId": "g4b_u6_g3",
+          "prompt": "— Would you like some tea? — ___",
+          "options": [
+            "No, I'm not.",
+            "No, it isn't.",
+            "No, thanks."
+          ],
+          "answer": "No, thanks.",
+          "explanation": "婉拒招待说 No, thanks."
+        },
+        {
+          "id": "g4b_u6_q9",
+          "type": "choice",
+          "grammarId": "g4b_u6_g3",
+          "prompt": "招待客人喝果汁，你会说：___",
+          "options": [
+            "Would you like some juice?",
+            "Do you juice?",
+            "You like juice is?"
+          ],
+          "answer": "Would you like some juice?",
+          "explanation": "Would you like ...? 用于招待询问。"
+        },
+        {
+          "id": "g4b_u6_q10",
+          "type": "choice",
+          "grammarId": "g4b_u6_g4",
+          "prompt": "knife 的复数是？",
+          "options": [
+            "knifes",
+            "knives",
+            "knife"
+          ],
+          "answer": "knives",
+          "explanation": "knife 把 f 改 v 加 -es：knives。"
+        },
+        {
+          "id": "g4b_u6_q11",
+          "type": "choice",
+          "grammarId": "g4b_u6_g4",
+          "prompt": "We eat rice with a ___.",
+          "options": [
+            "fork is",
+            "knife are",
+            "bowl"
+          ],
+          "answer": "bowl",
+          "explanation": "吃米饭用碗 bowl。"
+        },
+        {
+          "id": "g4b_u6_q12",
+          "type": "choice",
+          "grammarId": "g4b_u6_g4",
+          "prompt": "chopsticks 的意思是？",
+          "options": [
+            "筷子",
+            "勺子",
+            "叉子"
+          ],
+          "answer": "筷子",
+          "explanation": "chopsticks 是筷子。"
+        },
+        {
+          "id": "g4b_u6_q13",
+          "type": "fill",
+          "grammarId": "g4b_u6_g1",
+          "prompt": "补全句子：Pass ___ the bowl, please.（给我）",
+          "options": [],
+          "answer": "me",
+          "explanation": "pass me 是递给我。"
+        },
+        {
+          "id": "g4b_u6_q14",
+          "type": "fill",
+          "grammarId": "g4b_u6_g2",
+          "prompt": "补全句子：Can you ___ help me?（请）",
+          "options": [],
+          "answer": "please",
+          "explanation": "Can you please ...? 礼貌请求。"
+        },
+        {
+          "id": "g4b_u6_q15",
+          "type": "fill",
+          "grammarId": "g4b_u6_g3",
+          "prompt": "补全句子：Would you ___ some soup?（想要）",
+          "options": [],
+          "answer": "like",
+          "explanation": "Would you like ...? 询问意愿。"
+        },
+        {
+          "id": "g4b_u6_q16",
+          "type": "fill",
+          "grammarId": "g4b_u6_g3",
+          "prompt": "补全句子：— Would you like some rice? — Yes, ___.",
+          "options": [],
+          "answer": "please",
+          "explanation": "接受招待回答 Yes, please."
+        },
+        {
+          "id": "g4b_u6_q17",
+          "type": "fill",
+          "grammarId": "g4b_u6_g4",
+          "prompt": "补全句子：Two ___ are on the table.（刀，复数）",
+          "options": [],
+          "answer": "knives",
+          "explanation": "knife 的复数是 knives。"
+        }
+      ]
+    },
+    {
+      "id": "g4b_r1",
+      "badgeTop": "R",
+      "badgeBottom": "★",
+      "accentHex": "#6366F1",
+      "title": "Revision A great weekend plan 复习：精彩的周末计划",
+      "summary": "综合复习全册：规则、时间、购物、农场与餐桌",
+      "sentences": [
+        {
+          "id": "g4b_r1_s1",
+          "en": "On Saturday, we have to get up at seven.",
+          "zh": "星期六，我们必须七点起床。",
+          "segments": [
+            {
+              "text": "On Saturday, we have to get up",
+              "grammarId": "g4b_r1_g1"
+            },
+            {
+              "text": " at seven.",
+              "grammarId": "g4b_r1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4b_r1_s2",
+          "en": "Let's buy some fresh vegetables at the market.",
+          "zh": "我们去市场买些新鲜蔬菜吧。",
+          "segments": [
+            {
+              "text": "Let's buy some fresh vegetables",
+              "grammarId": "g4b_r1_g3"
+            },
+            {
+              "text": " at the market.",
+              "grammarId": "g4b_r1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g4b_r1_s3",
+          "en": "Would you like to visit the farm with me?",
+          "zh": "你想和我一起去参观农场吗？",
+          "segments": [
+            {
+              "text": "Would you like to visit the farm",
+              "grammarId": "g4b_r1_g4"
+            },
+            {
+              "text": " with me?",
+              "grammarId": "g4b_r1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4b_r1_g1",
+          "title": "复习：must / have to / can't 表规则",
+          "tag": "语法精讲",
+          "explanation": "must 和 have to 表示“必须”，mustn't 和 can't 表示“禁止、不可以”，后面都跟动词原形。周末计划里也要守规则：We must be on time.",
+          "exampleEn": "We have to finish homework first.",
+          "exampleZh": "我们必须先做完作业。"
+        },
+        {
+          "id": "g4b_r1_g2",
+          "title": "复习：时间表达 at + 时刻",
+          "tag": "语法精讲",
+          "explanation": "问时间 What time is it? 说在几点做事用 at + 时刻。It's time for + 名词，It's time to + 动词。计划周末时把时间说清楚。",
+          "exampleEn": "We leave home at eight thirty.",
+          "exampleZh": "我们八点半离开家。"
+        },
+        {
+          "id": "g4b_r1_g3",
+          "title": "复习：Let's + 动词原形 提建议",
+          "tag": "语法精讲",
+          "explanation": "提建议用 Let's + 动词原形：Let's go shopping.（我们去购物吧。）买东西问价 How much is/are ...? 决定买说 I'll take it/them.",
+          "exampleEn": "Let's visit the farm on Sunday.",
+          "exampleZh": "我们星期天去参观农场吧。"
+        },
+        {
+          "id": "g4b_r1_g4",
+          "title": "复习：Would you like ...? 邀请与招待",
+          "tag": "语法精讲",
+          "explanation": "邀请别人用 Would you like to + 动词? 招待吃喝用 Would you like + 食物? 回答 Yes, please. 或 No, thanks. 餐桌上递东西说 Pass me the ...",
+          "exampleEn": "Would you like to play with us?",
+          "exampleZh": "你想和我们一起玩吗？"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4b_r1_p1",
+          "en": "weekend plan",
+          "zh": "周末计划",
+          "note": "计划周末活动"
+        },
+        {
+          "id": "g4b_r1_p2",
+          "en": "go shopping",
+          "zh": "去购物",
+          "note": "周末活动之一"
+        },
+        {
+          "id": "g4b_r1_p3",
+          "en": "visit the farm",
+          "zh": "参观农场",
+          "note": "visit 是参观"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4b_r1_q1",
+          "type": "choice",
+          "grammarId": "g4b_r1_g1",
+          "prompt": "We ___ finish our homework before we play.",
+          "options": [
+            "has to",
+            "have to",
+            "have"
+          ],
+          "answer": "have to",
+          "explanation": "主语 we 用 have to。"
+        },
+        {
+          "id": "g4b_r1_q2",
+          "type": "choice",
+          "grammarId": "g4b_r1_g1",
+          "prompt": "You ___ run in the museum.",
+          "options": [
+            "must",
+            "can",
+            "mustn't"
+          ],
+          "answer": "mustn't",
+          "explanation": "博物馆里禁止跑，用 mustn't。"
+        },
+        {
+          "id": "g4b_r1_q3",
+          "type": "choice",
+          "grammarId": "g4b_r1_g1",
+          "prompt": "Don't ___ late for the trip.",
+          "options": [
+            "be",
+            "is",
+            "are"
+          ],
+          "answer": "be",
+          "explanation": "Don't 后跟动词原形 be。"
+        },
+        {
+          "id": "g4b_r1_q4",
+          "type": "choice",
+          "grammarId": "g4b_r1_g2",
+          "prompt": "We get up ___ seven on Saturday.",
+          "options": [
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": "at",
+          "explanation": "在几点用 at。"
+        },
+        {
+          "id": "g4b_r1_q5",
+          "type": "choice",
+          "grammarId": "g4b_r1_g2",
+          "prompt": "It's time ___ lunch. Let's eat.",
+          "options": [
+            "to",
+            "at",
+            "for"
+          ],
+          "answer": "for",
+          "explanation": "time for + 名词 lunch。"
+        },
+        {
+          "id": "g4b_r1_q6",
+          "type": "choice",
+          "grammarId": "g4b_r1_g2",
+          "prompt": "It's time ___ go home now.",
+          "options": [
+            "to",
+            "for",
+            "at"
+          ],
+          "answer": "to",
+          "explanation": "time to + 动词原形 go。"
+        },
+        {
+          "id": "g4b_r1_q7",
+          "type": "choice",
+          "grammarId": "g4b_r1_g3",
+          "prompt": "Let's ___ shopping this afternoon.",
+          "options": [
+            "goes",
+            "go",
+            "going"
+          ],
+          "answer": "go",
+          "explanation": "Let's 后跟动词原形 go。"
+        },
+        {
+          "id": "g4b_r1_q8",
+          "type": "choice",
+          "grammarId": "g4b_r1_g3",
+          "prompt": "— How much ___ these apples? — Ten yuan.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": "are",
+          "explanation": "apples 是复数，用 are。"
+        },
+        {
+          "id": "g4b_r1_q9",
+          "type": "choice",
+          "grammarId": "g4b_r1_g3",
+          "prompt": "I like these shoes. I'll take ___.",
+          "options": [
+            "them",
+            "it",
+            "they"
+          ],
+          "answer": "them",
+          "explanation": "shoes 是复数，用 them。"
+        },
+        {
+          "id": "g4b_r1_q10",
+          "type": "choice",
+          "grammarId": "g4b_r1_g4",
+          "prompt": "— Would you like some juice? — ___",
+          "options": [
+            "Yes, I am.",
+            "Yes, please.",
+            "Yes, it is."
+          ],
+          "answer": "Yes, please.",
+          "explanation": "接受招待回答 Yes, please."
+        },
+        {
+          "id": "g4b_r1_q11",
+          "type": "choice",
+          "grammarId": "g4b_r1_g4",
+          "prompt": "Pass ___ the bowl, please.",
+          "options": [
+            "I",
+            "my",
+            "me"
+          ],
+          "answer": "me",
+          "explanation": "pass me 是递给我。"
+        },
+        {
+          "id": "g4b_r1_q12",
+          "type": "choice",
+          "grammarId": "g4b_r1_g4",
+          "prompt": "— What are those? — They're ___.",
+          "options": [
+            "sheep",
+            "sheeps",
+            "sheepes"
+          ],
+          "answer": "sheep",
+          "explanation": "sheep 单复数同形。"
+        },
+        {
+          "id": "g4b_r1_q13",
+          "type": "fill",
+          "grammarId": "g4b_r1_g1",
+          "prompt": "补全句子：We ___ keep the park clean.（必须）",
+          "options": [],
+          "answer": "must",
+          "explanation": "表示必须用 must。"
+        },
+        {
+          "id": "g4b_r1_q14",
+          "type": "fill",
+          "grammarId": "g4b_r1_g2",
+          "prompt": "补全句子：What ___ is it?（几点）",
+          "options": [],
+          "answer": "time",
+          "explanation": "问时间用 What time is it?"
+        },
+        {
+          "id": "g4b_r1_q15",
+          "type": "fill",
+          "grammarId": "g4b_r1_g3",
+          "prompt": "补全句子：Let's ___ the farm on Sunday.（参观）",
+          "options": [],
+          "answer": "visit",
+          "explanation": "Let's 后跟动词原形 visit。"
+        },
+        {
+          "id": "g4b_r1_q16",
+          "type": "fill",
+          "grammarId": "g4b_r1_g4",
+          "prompt": "补全句子：Would you ___ some soup?（想要）",
+          "options": [],
+          "answer": "like",
+          "explanation": "Would you like ...? 询问意愿。"
+        },
+        {
+          "id": "g4b_r1_q17",
+          "type": "fill",
+          "grammarId": "g4b_r1_g4",
+          "prompt": "补全句子：There ___ many cows on the farm.（有）",
+          "options": [],
+          "answer": "are",
+          "explanation": "复数 cows 用 There are。"
+        }
+      ]
+    }
+  ]
+}
