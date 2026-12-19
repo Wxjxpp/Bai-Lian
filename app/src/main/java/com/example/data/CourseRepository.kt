@@ -40,7 +40,7 @@ class CourseRepository(
 
     private val httpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(12, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(25, TimeUnit.SECONDS)
         .followRedirects(true)
         .build()
 
@@ -263,41 +263,62 @@ class CourseRepository(
         base: String,
         source: CourseSource = CourseSource.URL
     ): Int = withContext(Dispatchers.IO) {
-        val indexRaw = fetchRaw(catalogUrl) ?: return@withContext 0
+        // Fetch index.json from GitHub Raw first so newly pushed courses appear immediately
+        // instead of waiting up to 12h for jsDelivr's @main cache to expire; fall back to CDN.
+        val rawCatalog = fetchRaw(CourseSubscription.RAW_CATALOG_URL, noCache = true)
+            ?.takeIf { parseCatalogList(it).isNotEmpty() }
+        val indexRaw = rawCatalog
+            ?: fetchRaw(catalogUrl, noCache = true)
+            ?: return@withContext 0
 
-        // index.json 是一个 JSON 字符串数组：["u1-greetings.json", "u2-grammar.json", ...]
-        val courseFiles: List<String> = runCatching {
-            val listType = com.squareup.moshi.Types.newParameterizedType(
-                List::class.java, String::class.java
-            )
-            val adapter: com.squareup.moshi.JsonAdapter<List<String>> =
-                CourseJsonParser.moshi.adapter(listType)
-            adapter.fromJson(indexRaw) ?: emptyList()
-        }.getOrElse { emptyList() }
+        val courseFiles = parseCatalogList(indexRaw)
+        if (courseFiles.isEmpty()) return@withContext 0
 
         var count = 0
         for (name in courseFiles) {
             val cleanName = name.trim().replace('\\', '/')
             if (cleanName.isBlank()) continue
-            val url = if (cleanName.startsWith("http")) cleanName else base + cleanName
-            val raw = fetchRaw(url) ?: continue
-            when (val parsed = CourseJsonParser.parseAndValidate(raw)) {
-                is ParseCourseResult.Success -> {
-                    val folderLang = inferLanguageFolder(cleanName)
-                    val course = if (folderLang != null) {
-                        parsed.course.copy(language = folderLang)
+            val isAbsolute = cleanName.startsWith("http://") || cleanName.startsWith("https://")
+            val primaryUrl = if (isAbsolute) cleanName else base + cleanName
+            val fallbackUrl = if (isAbsolute) null else CourseSubscription.RAW_COURSES_BASE_URL + cleanName
+
+            val parsedPrimary = fetchRaw(primaryUrl)?.let { CourseJsonParser.parseAndValidate(it) }
+            val resolved = when {
+                parsedPrimary is ParseCourseResult.Success -> primaryUrl to parsedPrimary.course
+                fallbackUrl != null -> {
+                    val parsedFallback = fetchRaw(fallbackUrl, noCache = true)
+                        ?.let { CourseJsonParser.parseAndValidate(it) }
+                    if (parsedFallback is ParseCourseResult.Success) {
+                        fallbackUrl to parsedFallback.course
                     } else {
-                        parsed.course
+                        null
                     }
-                    importCourseJson(course, source, url)
-                    cleanupLegacyMergedIds(course.id)
-                    count++
                 }
-                is ParseCourseResult.Error -> { }
+                else -> null
+            } ?: continue
+
+            val (resolvedUrl, parsedCourse) = resolved
+            val folderLang = inferLanguageFolder(cleanName)
+            val course = if (folderLang != null) {
+                parsedCourse.copy(language = folderLang)
+            } else {
+                parsedCourse
             }
+            importCourseJson(course, source, resolvedUrl)
+            cleanupLegacyMergedIds(course.id)
+            count++
         }
         count
     }
+
+    private fun parseCatalogList(raw: String): List<String> = runCatching {
+        val listType = com.squareup.moshi.Types.newParameterizedType(
+            List::class.java, String::class.java
+        )
+        val adapter: com.squareup.moshi.JsonAdapter<List<String>> =
+            CourseJsonParser.moshi.adapter(listType)
+        adapter.fromJson(raw.trim().removePrefix("\uFEFF")) ?: emptyList()
+    }.getOrElse { emptyList() }
 
     private fun inferLanguageFolder(path: String): String? {
         val clean = path.replace('\\', '/').trimStart('/')
@@ -332,12 +353,14 @@ class CourseRepository(
         )
     }
 
-    private fun fetchRaw(url: String): String? = runCatching {
-        val request = Request.Builder()
+    private fun fetchRaw(url: String, noCache: Boolean = false): String? = runCatching {
+        val builder = Request.Builder()
             .url(url)
             .header("Accept", "application/json, text/plain, */*")
-            .build()
-        httpClient.newCall(request).execute().use { resp ->
+        if (noCache) {
+            builder.header("Cache-Control", "no-cache")
+        }
+        httpClient.newCall(builder.build()).execute().use { resp ->
             if (resp.isSuccessful) resp.body?.string().orEmpty() else null
         }
     }.getOrElse { null }
