@@ -53,6 +53,7 @@ import com.example.ui.ActiveRoute
 import com.example.ui.BailianViewModel
 import com.example.ui.components.CourseLibrarySheet
 import com.example.ui.components.ImportAndTemplateSheet
+import com.example.ui.components.SettingsSheet
 import com.example.ui.screens.CourseDeckScreen
 import com.example.ui.screens.LessonDetailScreen
 import com.example.ui.screens.SavedAndNotesScreen
@@ -120,7 +121,6 @@ private fun BailianApp(
         }
     }
 
-    // Stop TTS when navigating back to the deck
     LaunchedEffect(state.route) {
         if (state.route != ActiveRoute.DETAIL) {
             ttsController.stop()
@@ -133,7 +133,6 @@ private fun BailianApp(
         }
     }
 
-    // Zero-permission Android Storage Access Framework JSON file picker
     val openJsonLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -149,7 +148,6 @@ private fun BailianApp(
         }
     }
 
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -161,7 +159,6 @@ private fun BailianApp(
                 modifier = Modifier.align(Alignment.Center)
             )
         } else {
-            // Base layer: Tilted swipeable card deck
             CourseDeckScreen(
                 activeCourse = state.activeCourse,
                 units = state.activeCourseUnits,
@@ -170,15 +167,23 @@ private fun BailianApp(
                 onUnitIndexChanged = viewModel::selectUnitIndex,
                 onOpenCourseSheet = { viewModel.setCourseSheetVisible(true) },
                 onOpenSavedScreen = viewModel::openSavedAndNotes,
-                onOpenLessonDetail = viewModel::openLessonDetail,
-                onOpenImportFile = {
-                    openJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
-                },
-                onOpenTemplate = { viewModel.setImportSheetVisible(true, initialTab = 1) },
-                onOpenImportDrawer = { viewModel.setImportSheetVisible(true, initialTab = 0) }
+                onOpenSettingsSheet = { viewModel.setSettingsSheetVisible(true) },
+                onOpenLessonDetail = { unit -> viewModel.openLessonDetail(unit) },
+                onLockedUnitClick = { _, prev ->
+                    coroutineScope.launch {
+                        val prevLabel = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
+                        val res = snackbarHostState.showSnackbar(
+                            message = "请先完成 $prevLabel 后解锁本单元",
+                            actionLabel = "前往",
+                            duration = SnackbarDuration.Short
+                        )
+                        if (res == SnackbarResult.ActionPerformed) {
+                            viewModel.jumpToNextUncompletedUnit()
+                        }
+                    }
+                }
             )
 
-            // Animated card-to-fullscreen expansion layer
             AnimatedVisibility(
                 visible = state.route == ActiveRoute.DETAIL && state.expandedUnit != null,
                 enter = scaleIn(
@@ -201,6 +206,7 @@ private fun BailianApp(
                 state.expandedUnit?.let { unit ->
                     LessonDetailScreen(
                         unit = unit,
+                        isReviewMode = state.isReviewMode,
                         ttsState = ttsState,
                         onBack = viewModel::closeLessonDetail,
                         onToggleBookmark = { viewModel.toggleUnitBookmarked(unit) },
@@ -218,7 +224,6 @@ private fun BailianApp(
                 }
             }
 
-            // Saved & Notes summary layer
             AnimatedVisibility(
                 visible = state.route == ActiveRoute.SAVED,
                 enter = slideInHorizontally(initialOffsetX = { it / 2 }) + fadeIn(),
@@ -228,12 +233,38 @@ private fun BailianApp(
                     bookmarkedUnits = state.bookmarkedUnits,
                     notedUnits = state.notedUnits,
                     onBack = viewModel::navigateBackToDeck,
-                    onOpenUnit = viewModel::openLessonDetail
+                    onOpenUnit = { unit -> viewModel.openLessonDetail(unit) }
                 )
             }
         }
 
-        // Bottom sheets
+        if (state.showSettingsSheet) {
+            SettingsSheet(
+                isSyncing = state.isSyncingCatalog,
+                onImportLocalJson = {
+                    viewModel.setSettingsSheetVisible(false)
+                    openJsonLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                },
+                onSyncCatalog = { viewModel.syncOnlineCatalog() },
+                onOpenTemplate = {
+                    viewModel.setSettingsSheetVisible(false)
+                    viewModel.setImportSheetVisible(true, initialTab = 1)
+                },
+                onOpenCourseLibrary = {
+                    viewModel.setSettingsSheetVisible(false)
+                    viewModel.setCourseSheetVisible(true)
+                },
+                onTestTts = {
+                    val ok = ttsController.speak("Hello! Welcome to Bai Lian English.", false, "tts_test")
+                    if (!ok) showTtsSettingsSnackbar()
+                },
+                onOpenTtsSettings = {
+                    EnglishTtsController.openTtsSettings(context)
+                },
+                onDismiss = { viewModel.setSettingsSheetVisible(false) }
+            )
+        }
+
         if (state.showCourseSheet) {
             CourseLibrarySheet(
                 courses = state.courses,

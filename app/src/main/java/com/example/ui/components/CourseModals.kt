@@ -22,15 +22,22 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SettingsVoice
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +79,191 @@ import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.InkTertiary
 import com.example.ui.theme.SuccessGreen
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsSheet(
+    isSyncing: Boolean,
+    onImportLocalJson: () -> Unit,
+    onSyncCatalog: () -> Unit,
+    onOpenTemplate: () -> Unit,
+    onOpenCourseLibrary: () -> Unit,
+    onTestTts: () -> Unit,
+    onOpenTtsSettings: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = CardWhite,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                text = "设置与课程管理",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
+
+            Text(
+                text = "课程与社区",
+                style = MaterialTheme.typography.labelSmall,
+                color = InkTertiary,
+                modifier = Modifier.padding(horizontal = 4.dp)
+            )
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = CardSubtleSurface,
+                border = BorderStroke(1.dp, HairlineDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column {
+                    SettingsRowItem(
+                        icon = Icons.Default.FileOpen,
+                        title = "从本地导入 JSON 课程",
+                        subtitle = "零权限选择 UTF-8 单文件课程包，自动保留已有进度",
+                        onClick = onImportLocalJson,
+                        testTag = "settings_import_local"
+                    )
+                    HorizontalDivider(color = HairlineDivider, modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsRowItem(
+                        icon = Icons.Default.Sync,
+                        title = if (isSyncing) "正在同步在线课程库…" else "同步社区在线课程",
+                        subtitle = "从 Wxjxpp/Bai-Lian 仓库自动更新最新课程",
+                        trailing = {
+                            if (isSyncing) {
+                                CircularProgressIndicator(
+                                    color = ActionBlue,
+                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = InkTertiary
+                                )
+                            }
+                        },
+                        onClick = { if (!isSyncing) onSyncCatalog() },
+                        testTag = "settings_sync_catalog"
+                    )
+                    HorizontalDivider(color = HairlineDivider, modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsRowItem(
+                        icon = Icons.Default.Code,
+                        title = "查看 / 复制 JSON 模板",
+                        subtitle = "用于自行制作或贡献社区课程",
+                        onClick = onOpenTemplate,
+                        testTag = "settings_open_template"
+                    )
+                    HorizontalDivider(color = HairlineDivider, modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsRowItem(
+                        icon = Icons.Default.FolderOpen,
+                        title = "管理已导入课程",
+                        subtitle = "切换课程、查看完成度或移除非内置课程",
+                        onClick = onOpenCourseLibrary,
+                        testTag = "settings_manage_courses"
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = "语音朗读 (TTS)",
+                style = MaterialTheme.typography.labelSmall,
+                color = InkTertiary,
+                modifier = Modifier.padding(horizontal = 4.dp)
+            )
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = CardSubtleSurface,
+                border = BorderStroke(1.dp, HairlineDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column {
+                    SettingsRowItem(
+                        icon = Icons.AutoMirrored.Filled.VolumeUp,
+                        title = "测试英语朗读发音",
+                        subtitle = "播报示例英文句子，检查当前设备语音引擎",
+                        onClick = onTestTts,
+                        testTag = "settings_test_tts"
+                    )
+                    HorizontalDivider(color = HairlineDivider, modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsRowItem(
+                        icon = Icons.Default.SettingsVoice,
+                        title = "系统文字转语音设置",
+                        subtitle = "切换默认引擎（如 Google 语音服务 / OPPO 语音）",
+                        onClick = onOpenTtsSettings,
+                        testTag = "settings_system_tts"
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsRowItem(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    testTag: String,
+    trailing: @Composable () -> Unit = {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = InkTertiary
+        )
+    }
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .testTag(testTag),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(ActionBlueSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = ActionBlue,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = InkPrimary
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = InkSecondary
+            )
+        }
+        trailing()
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -131,7 +324,7 @@ fun CourseLibrarySheet(
                     OutlinedButton(onClick = onRestoreBundled) {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("恢复内置英文示例课程")
+                        Text("恢复内置英文主课")
                     }
                 }
             } else {
@@ -293,7 +486,6 @@ fun ImportAndTemplateSheet(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                     modifier = Modifier.verticalScroll(rememberScrollState())
                 ) {
-                    // Local file picker (URL 拉取入口已隐藏，改为自动订阅仓库 courses/ 目录)
                     Surface(
                         shape = RoundedCornerShape(18.dp),
                         color = CardSubtleSurface,
@@ -333,7 +525,6 @@ fun ImportAndTemplateSheet(
                         }
                     }
 
-                    // 自动订阅提示（不可修改）
                     Surface(
                         shape = RoundedCornerShape(18.dp),
                         color = CardSubtleSurface,
@@ -358,10 +549,9 @@ fun ImportAndTemplateSheet(
                     }
                 }
             } else {
-                // JSON Template viewer + Copy/Share buttons
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "复制下方标准模板，编辑为 .json 文件即可在「百练」中导入或发布到 GitHub / Gist 分享给社区。",
+                        text = "复制下方标准模板，编辑为 .json 文件即可在「百练」中导入或发布到 GitHub 分享给社区。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )

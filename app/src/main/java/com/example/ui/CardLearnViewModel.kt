@@ -48,8 +48,11 @@ data class BailianUiState(
     val selectedUnitIndex: Int = 0,
     val route: ActiveRoute = ActiveRoute.DECK,
     val expandedUnitKey: String? = null, // "$courseId::$unitId"
+    val isReviewMode: Boolean = false,
     val showCourseSheet: Boolean = false,
+    val showSettingsSheet: Boolean = false,
     val showImportSheet: Boolean = false,
+    val isSyncingCatalog: Boolean = false,
     val importTabIndex: Int = 0, // 0=导入, 1=模板
     val urlInput: String = "",
     val urlImportState: ImportPreviewState = ImportPreviewState.Idle,
@@ -75,6 +78,23 @@ data class BailianUiState(
 
     val notedUnits: List<UnitItem>
         get() = allUnits.filter { it.userNote.isNotBlank() }
+
+    /** Index of the first uncompleted unit in the active course, or the last index when all completed. */
+    val nextRecommendedUnitIndex: Int
+        get() {
+            val list = activeCourseUnits
+            if (list.isEmpty()) return 0
+            return list.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 } ?: list.lastIndex
+        }
+}
+
+/**
+ * Returns true if the unit at [index] in [orderedUnits] is unlocked (Unit 1 always unlocked;
+ * subsequent units unlock only after the immediately preceding unit is completed).
+ */
+fun isUnitUnlocked(orderedUnits: List<UnitItem>, index: Int): Boolean {
+    if (index <= 0) return true
+    return orderedUnits.getOrNull(index - 1)?.isCompleted == true
 }
 
 class BailianViewModel(application: Application) : AndroidViewModel(application) {
@@ -106,6 +126,8 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                     val resolvedCourseId = when {
                         state.selectedCourseId != null &&
                             courses.any { it.entity.id == state.selectedCourseId } -> state.selectedCourseId
+                        courses.any { it.entity.id == CourseTemplateAndSeed.BUNDLED_COURSE_ID } ->
+                            CourseTemplateAndSeed.BUNDLED_COURSE_ID
                         else -> courses.firstOrNull()?.entity?.id
                     }
                     val activeUnits = if (resolvedCourseId != null) {
@@ -113,12 +135,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                     } else {
                         emptyList()
                     }
+                    // Default position = first uncompleted unit (the one right after completed units)
                     val resolvedUnitIndex = if (!hasInitializedDefaultUnit && activeUnits.isNotEmpty()) {
                         hasInitializedDefaultUnit = true
-                        val defaultIdx = activeUnits.indexOfFirst {
-                            it.id == CourseTemplateAndSeed.DEFAULT_START_UNIT_ID
-                        }
-                        if (defaultIdx >= 0) defaultIdx else 0
+                        activeUnits.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
+                            ?: activeUnits.lastIndex
                     } else {
                         state.selectedUnitIndex.coerceIn(0, (activeUnits.size - 1).coerceAtLeast(0))
                     }
@@ -141,14 +162,17 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun jumpToNextUncompletedUnit() {
+        _uiState.update { state ->
+            state.copy(selectedUnitIndex = state.nextRecommendedUnitIndex)
+        }
+    }
+
     fun selectCourse(courseId: String) {
         _uiState.update { state ->
             val units = state.allUnits.filter { it.courseId == courseId }.sortedBy { it.orderIndex }
-            val startIdx = if (courseId == CourseTemplateAndSeed.BUNDLED_COURSE_ID) {
-                units.indexOfFirst { it.id == CourseTemplateAndSeed.DEFAULT_START_UNIT_ID }.coerceAtLeast(0)
-            } else {
-                units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 } ?: 0
-            }
+            val startIdx = units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
+                ?: (units.size - 1).coerceAtLeast(0)
             state.copy(
                 selectedCourseId = courseId,
                 selectedUnitIndex = startIdx,
@@ -158,24 +182,42 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun openLessonDetail(unit: UnitItem) {
+    /**
+     * Opens a unit in Learning mode (hints allowed) when uncompleted, or Hint-Free Review mode
+     * when already completed. Locked units are blocked with a friendly toast guiding to previous unit.
+     */
+    fun openLessonDetail(unit: UnitItem, forceReview: Boolean = false) {
         val unitsInCourse = _uiState.value.allUnits
             .filter { it.courseId == unit.courseId }
             .sortedBy { it.orderIndex }
         val idx = unitsInCourse.indexOfFirst { it.id == unit.id }.coerceAtLeast(0)
+
+        if (!isUnitUnlocked(unitsInCourse, idx)) {
+            val prev = unitsInCourse.getOrNull(idx - 1)
+            val prevTitle = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
+            _messages.tryEmit("请先完成 $prevTitle 后再解锁本单元")
+            return
+        }
+
+        val reviewMode = forceReview || unit.isCompleted
         _uiState.update {
             it.copy(
                 selectedCourseId = unit.courseId,
                 selectedUnitIndex = idx,
                 expandedUnitKey = "${unit.courseId}::${unit.id}",
+                isReviewMode = reviewMode,
                 route = ActiveRoute.DETAIL
             )
         }
     }
 
     fun closeLessonDetail() {
-        _uiState.update {
-            it.copy(route = ActiveRoute.DECK)
+        _uiState.update { state ->
+            val nextIdx = state.nextRecommendedUnitIndex
+            state.copy(
+                route = ActiveRoute.DECK,
+                selectedUnitIndex = nextIdx
+            )
         }
     }
 
@@ -189,6 +231,10 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
 
     fun setCourseSheetVisible(visible: Boolean) {
         _uiState.update { it.copy(showCourseSheet = visible) }
+    }
+
+    fun setSettingsSheetVisible(visible: Boolean) {
+        _uiState.update { it.copy(showSettingsSheet = visible) }
     }
 
     fun setImportSheetVisible(visible: Boolean, initialTab: Int = 0) {
@@ -206,15 +252,17 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(importTabIndex = index) }
     }
 
-    fun updateUrlInput(url: String) {
-        _uiState.update {
-            it.copy(
-                urlInput = url,
-                urlImportState = if (it.urlImportState is ImportPreviewState.Error) {
-                    ImportPreviewState.Idle
-                } else {
-                    it.urlImportState
-                }
+    fun syncOnlineCatalog() {
+        if (_uiState.value.isSyncingCatalog) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSyncingCatalog = true) }
+            val count = repository.syncFromCatalog(
+                catalogUrl = CourseSubscription.CATALOG_URL,
+                base = CourseSubscription.COURSES_BASE_URL
+            )
+            _uiState.update { it.copy(isSyncingCatalog = false) }
+            _messages.tryEmit(
+                if (count > 0) "已同步 $count 套最新社区课程" else "暂未检测到更新或网络不可用"
             )
         }
     }
@@ -231,7 +279,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         if (unit.isCompleted) return
         viewModelScope.launch {
             repository.setUnitCompleted(unit.courseId, unit.id, true)
-            _messages.tryEmit("打卡成功！继续加油")
+            _messages.tryEmit("打卡成功！已解锁下一单元")
         }
     }
 
@@ -264,6 +312,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                             selectedCourseId = result.course.id,
                             selectedUnitIndex = 0,
                             showImportSheet = false,
+                            showSettingsSheet = false,
                             localImportError = null,
                             route = ActiveRoute.DECK
                         )
@@ -274,53 +323,6 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                     _uiState.update { it.copy(localImportError = result.message) }
                 }
             }
-        }
-    }
-
-    fun fetchUrlPreview() {
-        val url = _uiState.value.urlInput.trim()
-        if (url.isEmpty()) {
-            _uiState.update {
-                it.copy(urlImportState = ImportPreviewState.Error("请先粘贴 JSON 课程文件的 HTTPS 链接。"))
-            }
-            return
-        }
-        viewModelScope.launch {
-            _uiState.update { it.copy(urlImportState = ImportPreviewState.Loading) }
-            when (val result = repository.fetchCoursePreviewFromUrl(url)) {
-                is FetchResult.Success -> {
-                    _uiState.update {
-                        it.copy(
-                            urlImportState = ImportPreviewState.PreviewReady(
-                                url = url,
-                                rawJson = result.rawJson,
-                                course = result.course
-                            )
-                        )
-                    }
-                }
-                is FetchResult.Error -> {
-                    _uiState.update { it.copy(urlImportState = ImportPreviewState.Error(result.message)) }
-                }
-            }
-        }
-    }
-
-    fun confirmUrlImport() {
-        val preview = _uiState.value.urlImportState as? ImportPreviewState.PreviewReady ?: return
-        viewModelScope.launch {
-            repository.importCourseJson(preview.course, CourseSource.URL, preview.url)
-            _uiState.update {
-                it.copy(
-                    selectedCourseId = preview.course.id,
-                    selectedUnitIndex = 0,
-                    showImportSheet = false,
-                    urlImportState = ImportPreviewState.Idle,
-                    urlInput = "",
-                    route = ActiveRoute.DECK
-                )
-            }
-            _messages.tryEmit("已拉取「${preview.course.title}」（${preview.course.units.size} 个单元）")
         }
     }
 
@@ -337,10 +339,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
             _uiState.update {
                 it.copy(
                     selectedCourseId = CourseTemplateAndSeed.BUNDLED_COURSE_ID,
+                    selectedUnitIndex = 0,
                     showCourseSheet = false
                 )
             }
-            _messages.tryEmit("已恢复内置示例课程")
+            _messages.tryEmit("已恢复内置英文主课")
         }
     }
 

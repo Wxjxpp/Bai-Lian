@@ -21,7 +21,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -56,6 +55,7 @@ import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -128,17 +128,23 @@ private sealed interface LessonPhase {
 }
 
 /**
- * Duolingo-style sequential lesson experience:
- * - Zero redundant tabs or duplicate buttons.
- * - Walks smoothly from one sentence/grammar study card per screen -> one quiz question per screen.
- * - Each quiz surfaces its linked grammar point (via explicit `grammarId` or smart keyword match).
- * - Wrong answers automatically loop into a dedicated Wrong-Answer Retry round until 100% mastered.
- * - Phrases and personal Notes live cleanly in top-bar bottom sheets.
+ * Immutable feedback snapshot passed to AnimatedContent so an exiting green "Correct" panel
+ * NEVER mutates into a red "Wrong" panel mid-animation.
  */
+private sealed interface QuizFeedbackState {
+    data object Unchecked : QuizFeedbackState
+    data class Checked(
+        val isCorrect: Boolean,
+        val answer: String,
+        val explanation: String
+    ) : QuizFeedbackState
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LessonDetailScreen(
     unit: UnitItem,
+    isReviewMode: Boolean,
     ttsState: TtsUiState,
     onBack: () -> Unit,
     onToggleBookmark: () -> Unit,
@@ -167,41 +173,38 @@ fun LessonDetailScreen(
     }
     BackHandler(onBack = safeBack)
 
-    // Bottom sheets for auxiliary Phrases & Notes without cluttering the lesson path
     var showNotesSheet by remember { mutableStateOf(false) }
     var showPhrasesSheet by remember { mutableStateOf(false) }
 
     // Sequential lesson state machine
-    val totalSentences = unit.sentences.size
+    val totalSentences = if (isReviewMode) 0 else unit.sentences.size
     val totalQuizzes = unit.quizzes.size
     val totalCoreSteps = (totalSentences + totalQuizzes).coerceAtLeast(1)
 
-    var studyCursor by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
-    val quizQueue = remember(unit.courseId, unit.id) {
+    var studyCursor by remember(unit.courseId, unit.id, isReviewMode) { mutableIntStateOf(0) }
+    val quizQueue = remember(unit.courseId, unit.id, isReviewMode) {
         mutableStateListOf<QuizJson>().apply { addAll(unit.quizzes) }
     }
-    val retryQueue = remember(unit.courseId, unit.id) { mutableStateListOf<QuizJson>() }
-    val attemptedFirstRoundIds = remember(unit.courseId, unit.id) { mutableStateSetOf<String>() }
-    val firstRoundCorrectIds = remember(unit.courseId, unit.id) { mutableStateSetOf<String>() }
+    val retryQueue = remember(unit.courseId, unit.id, isReviewMode) { mutableStateListOf<QuizJson>() }
+    val attemptedFirstRoundIds = remember(unit.courseId, unit.id, isReviewMode) { mutableStateSetOf<String>() }
+    val firstRoundCorrectIds = remember(unit.courseId, unit.id, isReviewMode) { mutableStateSetOf<String>() }
 
-    var inRetryRound by remember(unit.courseId, unit.id) { mutableStateOf(false) }
-    var showingRetryIntro by remember(unit.courseId, unit.id) { mutableStateOf(false) }
-    var totalRetryAttempts by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
-    var masteredCount by remember(unit.courseId, unit.id) { mutableIntStateOf(0) }
-    var scoreRecorded by remember(unit.courseId, unit.id) { mutableStateOf(false) }
+    var inRetryRound by remember(unit.courseId, unit.id, isReviewMode) { mutableStateOf(false) }
+    var showingRetryIntro by remember(unit.courseId, unit.id, isReviewMode) { mutableStateOf(false) }
+    var totalRetryAttempts by remember(unit.courseId, unit.id, isReviewMode) { mutableIntStateOf(0) }
+    var masteredCount by remember(unit.courseId, unit.id, isReviewMode) { mutableIntStateOf(0) }
+    var scoreRecorded by remember(unit.courseId, unit.id, isReviewMode) { mutableStateOf(false) }
 
-    // Current quiz interaction state
+    // Current quiz interaction state using immutable QuizFeedbackState
     var selectedOption by remember { mutableStateOf<String?>(null) }
     var fillText by remember { mutableStateOf("") }
-    var isChecked by remember { mutableStateOf(false) }
-    var lastAnswerCorrect by remember { mutableStateOf(false) }
+    var feedbackState by remember { mutableStateOf<QuizFeedbackState>(QuizFeedbackState.Unchecked) }
     var showGrammarHint by remember { mutableStateOf(false) }
 
     fun resetQuestionInput() {
         selectedOption = null
         fillText = ""
-        isChecked = false
-        lastAnswerCorrect = false
+        feedbackState = QuizFeedbackState.Unchecked
         showGrammarHint = false
     }
 
@@ -264,7 +267,7 @@ fun LessonDetailScreen(
                 .imePadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Minimal Duolingo-style Top Bar with Progress Meter + Utility Icons
+            // Minimal Top Bar with Progress Meter + Mode Indicator
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -303,18 +306,46 @@ fun LessonDetailScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "${unit.badgeTop}${unit.badgeBottom} · ${unit.title}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = InkSecondary,
-                            maxLines = 1
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "${unit.badgeTop}${unit.badgeBottom} · ${unit.title}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = InkSecondary,
+                                maxLines = 1
+                            )
+                            if (isReviewMode) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(Color(0xFFEDE9FE))
+                                        .padding(horizontal = 6.dp, vertical = 1.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.VisibilityOff,
+                                        contentDescription = null,
+                                        tint = Color(0xFF6D28D9),
+                                        modifier = Modifier.size(11.dp)
+                                    )
+                                    Text(
+                                        text = "复习·无注释",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color(0xFF6D28D9),
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
                         val counterText = when (phase) {
                             is LessonPhase.Study -> "精讲 ${studyCursor + 1}/$totalSentences"
                             is LessonPhase.Quiz -> if (inRetryRound) {
-                                "错题重练 · 剩 ${quizQueue.size + retryQueue.size}"
+                                "重练·剩 ${quizQueue.size + retryQueue.size}"
                             } else {
-                                "测验 ${masteredCount + 1}/$totalQuizzes"
+                                "${if (isReviewMode) "复习" else "测验"} ${masteredCount + 1}/$totalQuizzes"
                             }
                             is LessonPhase.RetryIntro -> "错题待重练"
                             is LessonPhase.Summary -> "全部通关"
@@ -328,7 +359,8 @@ fun LessonDetailScreen(
                     }
                 }
 
-                if (unit.phrases.isNotEmpty()) {
+                // Hide phrase lookup sheet in Review Mode (no hints allowed during review)
+                if (!isReviewMode && unit.phrases.isNotEmpty()) {
                     IconButton(
                         onClick = { showPhrasesSheet = true },
                         modifier = Modifier.testTag("open_phrases_sheet_button")
@@ -376,7 +408,7 @@ fun LessonDetailScreen(
                 }
             }
 
-            // Main Step Canvas — strictly ONE card or ONE question per screen
+            // Main Step Canvas
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -419,8 +451,12 @@ fun LessonDetailScreen(
 
                         is LessonPhase.Quiz -> {
                             val quiz = currentPhase.quiz
-                            val matchedGrammar = remember(quiz, unit.grammarPoints) {
-                                resolveGrammarForQuiz(quiz, unit.grammarPoints)
+                            val matchedGrammar = if (isReviewMode) {
+                                null // Review mode strictly disables word/grammar annotations!
+                            } else {
+                                remember(quiz, unit.grammarPoints) {
+                                    resolveGrammarForQuiz(quiz, unit.grammarPoints)
+                                }
                             }
                             val canCheck = if (quiz.type == "fill") {
                                 fillText.isNotBlank()
@@ -431,18 +467,24 @@ fun LessonDetailScreen(
                             QuizStepView(
                                 quiz = quiz,
                                 isRetry = currentPhase.isRetry,
+                                isReviewMode = isReviewMode,
                                 matchedGrammar = matchedGrammar,
-                                showGrammarHint = showGrammarHint,
+                                showGrammarHint = showGrammarHint && !isReviewMode,
                                 selectedOption = selectedOption,
                                 fillText = fillText,
-                                isChecked = isChecked,
-                                lastAnswerCorrect = lastAnswerCorrect,
+                                feedbackState = feedbackState,
                                 canCheck = canCheck,
                                 accent = accent,
                                 ttsState = ttsState,
-                                onToggleGrammarHint = { showGrammarHint = !showGrammarHint },
-                                onSelectOption = { if (!isChecked) selectedOption = it },
-                                onFillChange = { if (!isChecked) fillText = it },
+                                onToggleGrammarHint = {
+                                    if (!isReviewMode) showGrammarHint = !showGrammarHint
+                                },
+                                onSelectOption = {
+                                    if (feedbackState is QuizFeedbackState.Unchecked) selectedOption = it
+                                },
+                                onFillChange = {
+                                    if (feedbackState is QuizFeedbackState.Unchecked) fillText = it
+                                },
                                 onSpeak = onSpeak,
                                 onCheck = {
                                     keyboardController?.hide()
@@ -452,8 +494,11 @@ fun LessonDetailScreen(
                                         selectedOption.orEmpty().trim()
                                     }
                                     val correct = userVal.equals(quiz.answer.trim(), ignoreCase = true)
-                                    lastAnswerCorrect = correct
-                                    isChecked = true
+                                    feedbackState = QuizFeedbackState.Checked(
+                                        isCorrect = correct,
+                                        answer = quiz.answer,
+                                        explanation = quiz.explanation
+                                    )
                                     if (!inRetryRound && attemptedFirstRoundIds.add(quiz.id)) {
                                         if (correct) firstRoundCorrectIds.add(quiz.id)
                                     } else if (inRetryRound) {
@@ -461,12 +506,13 @@ fun LessonDetailScreen(
                                     }
                                 },
                                 onNextAfterFeedback = {
+                                    val checked = feedbackState as? QuizFeedbackState.Checked
+                                    val wasCorrect = checked?.isCorrect == true
                                     if (quizQueue.isNotEmpty()) {
                                         val finished = quizQueue.removeAt(0)
-                                        if (lastAnswerCorrect) {
+                                        if (wasCorrect) {
                                             masteredCount += 1
                                         } else {
-                                            // Wrong answer strictly goes to retry queue until mastered!
                                             retryQueue.add(finished)
                                         }
                                     }
@@ -494,6 +540,7 @@ fun LessonDetailScreen(
                         is LessonPhase.Summary -> {
                             LessonSummaryView(
                                 unit = unit,
+                                isReviewMode = isReviewMode,
                                 accent = accent,
                                 firstRoundCorrect = firstRoundCorrectIds.size,
                                 totalQuizzes = totalQuizzes,
@@ -642,7 +689,6 @@ private fun StudyStepView(
                 )
             }
 
-            // Focused Editorial Sentence Card
             Surface(
                 shape = RoundedCornerShape(24.dp),
                 color = CardWhite,
@@ -758,7 +804,6 @@ private fun StudyStepView(
             }
         }
 
-        // Single clean pinned primary action at bottom — NO duplicate buttons!
         Surface(
             color = CardWhite,
             shadowElevation = 6.dp,
@@ -771,7 +816,7 @@ private fun StudyStepView(
             ) {
                 Button(
                     onClick = onContinue,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(containerColor = accent),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -798,12 +843,12 @@ private fun StudyStepView(
 private fun QuizStepView(
     quiz: QuizJson,
     isRetry: Boolean,
+    isReviewMode: Boolean,
     matchedGrammar: GrammarPointJson?,
     showGrammarHint: Boolean,
     selectedOption: String?,
     fillText: String,
-    isChecked: Boolean,
-    lastAnswerCorrect: Boolean,
+    feedbackState: QuizFeedbackState,
     canCheck: Boolean,
     accent: Color,
     ttsState: TtsUiState,
@@ -814,6 +859,10 @@ private fun QuizStepView(
     onCheck: () -> Unit,
     onNextAfterFeedback: () -> Unit
 ) {
+    val checkedSnapshot = feedbackState as? QuizFeedbackState.Checked
+    val isChecked = checkedSnapshot != null
+    val isCorrectNow = checkedSnapshot?.isCorrect == true
+
     Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -822,7 +871,6 @@ private fun QuizStepView(
                 .padding(horizontal = 18.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Badges row: question type + retry indicator + clickable grammar point cue
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -868,7 +916,8 @@ private fun QuizStepView(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                if (matchedGrammar != null) {
+                // Learning mode shows grammar hint chip; Review mode strictly hides all annotations
+                if (!isReviewMode && matchedGrammar != null) {
                     Surface(
                         onClick = onToggleGrammarHint,
                         shape = RoundedCornerShape(50),
@@ -888,19 +937,24 @@ private fun QuizStepView(
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
-                                text = "语法：${matchedGrammar.tag}",
+                                text = "注释：${matchedGrammar.tag}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (showGrammarHint) Color.White else accent,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
+                } else if (isReviewMode) {
+                    Text(
+                        text = "无注释挑战",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = InkTertiary
+                    )
                 }
             }
 
-            // Expandable grammar cue right inside the question screen
             AnimatedVisibility(
-                visible = showGrammarHint && matchedGrammar != null,
+                visible = !isReviewMode && showGrammarHint && matchedGrammar != null,
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
             ) {
@@ -914,7 +968,6 @@ private fun QuizStepView(
                 }
             }
 
-            // Focused Question Prompt Card
             Text(
                 text = quiz.prompt,
                 style = MaterialTheme.typography.headlineSmall,
@@ -923,7 +976,6 @@ private fun QuizStepView(
                 modifier = Modifier.padding(vertical = 4.dp)
             )
 
-            // Answer Input Area
             if (quiz.type == "fill") {
                 OutlinedTextField(
                     value = fillText,
@@ -941,8 +993,8 @@ private fun QuizStepView(
                         unfocusedBorderColor = HairlineDivider,
                         focusedContainerColor = CardWhite,
                         unfocusedContainerColor = CardWhite,
-                        disabledContainerColor = if (lastAnswerCorrect) SuccessGreenSoft else ErrorRedSoft,
-                        disabledBorderColor = if (lastAnswerCorrect) SuccessGreen else ErrorRed,
+                        disabledContainerColor = if (isCorrectNow) SuccessGreenSoft else ErrorRedSoft,
+                        disabledBorderColor = if (isCorrectNow) SuccessGreen else ErrorRed,
                         disabledTextColor = InkPrimary
                     ),
                     modifier = Modifier
@@ -956,13 +1008,13 @@ private fun QuizStepView(
                         val isCorrectOption = option.equals(quiz.answer.trim(), ignoreCase = true)
                         val bg = when {
                             isChecked && isCorrectOption -> SuccessGreenSoft
-                            isChecked && picked && !lastAnswerCorrect -> ErrorRedSoft
+                            isChecked && picked && !isCorrectNow -> ErrorRedSoft
                             picked -> accent.copy(alpha = 0.1f)
                             else -> CardWhite
                         }
                         val border = when {
                             isChecked && isCorrectOption -> SuccessGreen
-                            isChecked && picked && !lastAnswerCorrect -> ErrorRed
+                            isChecked && picked && !isCorrectNow -> ErrorRed
                             picked -> accent
                             else -> HairlineDivider
                         }
@@ -971,7 +1023,10 @@ private fun QuizStepView(
                         Surface(
                             shape = RoundedCornerShape(18.dp),
                             color = bg,
-                            border = BorderStroke(if (picked || (isChecked && isCorrectOption)) 2.dp else 1.2.dp, border),
+                            border = BorderStroke(
+                                if (picked || (isChecked && isCorrectOption)) 2.dp else 1.2.dp,
+                                border
+                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(18.dp))
@@ -990,7 +1045,7 @@ private fun QuizStepView(
                                         .background(
                                             when {
                                                 isChecked && isCorrectOption -> SuccessGreen
-                                                isChecked && picked && !lastAnswerCorrect -> ErrorRed
+                                                isChecked && picked && !isCorrectNow -> ErrorRed
                                                 picked -> accent
                                                 else -> CardSubtleSurface
                                             }
@@ -1016,7 +1071,7 @@ private fun QuizStepView(
                                         tint = SuccessGreen,
                                         modifier = Modifier.size(20.dp)
                                     )
-                                } else if (isChecked && picked && !lastAnswerCorrect) {
+                                } else if (isChecked && picked && !isCorrectNow) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "选择错误",
@@ -1031,113 +1086,117 @@ private fun QuizStepView(
             }
         }
 
-        // Duolingo-style bottom action bar or animated feedback banner
+        // Animated using immutable QuizFeedbackState so exiting green panel NEVER flashes red!
         AnimatedContent(
-            targetState = isChecked,
+            targetState = feedbackState,
             transitionSpec = {
                 (slideInVertically { it / 2 } + fadeIn()) togetherWith
                     (slideOutVertically { it / 2 } + fadeOut())
             },
-            label = "quiz_bottom_bar"
-        ) { checked ->
-            if (!checked) {
-                Surface(
-                    color = CardWhite,
-                    shadowElevation = 6.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 18.dp, vertical = 14.dp)
+            label = "quiz_bottom_feedback"
+        ) { snap ->
+            when (snap) {
+                is QuizFeedbackState.Unchecked -> {
+                    Surface(
+                        color = CardWhite,
+                        shadowElevation = 6.dp,
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Button(
-                            onClick = onCheck,
-                            enabled = canCheck,
-                            shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = accent,
-                                disabledContainerColor = HairlineDivider
-                            ),
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(54.dp)
-                                .testTag("quiz_check_button")
+                                .padding(horizontal = 18.dp, vertical = 14.dp)
                         ) {
-                            Text(
-                                text = "检查",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (canCheck) Color.White else InkTertiary,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Button(
+                                onClick = onCheck,
+                                enabled = canCheck,
+                                shape = RoundedCornerShape(50),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = accent,
+                                    disabledContainerColor = HairlineDivider
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(54.dp)
+                                    .testTag("quiz_check_button")
+                            ) {
+                                Text(
+                                    text = "检查",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = if (canCheck) Color.White else InkTertiary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
-            } else {
-                val panelBg = if (lastAnswerCorrect) SuccessGreenSoft else ErrorRedSoft
-                val statusColor = if (lastAnswerCorrect) SuccessGreen else ErrorRed
-                Surface(
-                    color = panelBg,
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+
+                is QuizFeedbackState.Checked -> {
+                    val panelBg = if (snap.isCorrect) SuccessGreenSoft else ErrorRedSoft
+                    val statusColor = if (snap.isCorrect) SuccessGreen else ErrorRed
+                    Surface(
+                        color = panelBg,
+                        shadowElevation = 8.dp,
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (lastAnswerCorrect) Icons.Default.CheckCircle else Icons.Default.ErrorOutline,
-                                contentDescription = null,
-                                tint = statusColor,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Text(
-                                text = if (lastAnswerCorrect) {
-                                    "太棒了，回答正确！"
-                                } else {
-                                    "再想想 · 已记入错题重练"
-                                },
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = statusColor
-                            )
-                        }
-                        if (!lastAnswerCorrect) {
-                            Text(
-                                text = "参考答案：${quiz.answer}",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = InkPrimary
-                            )
-                        }
-                        if (quiz.explanation.isNotBlank()) {
-                            Text(
-                                text = quiz.explanation,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = InkPrimary
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Button(
-                            onClick = onNextAfterFeedback,
-                            shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = statusColor),
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(52.dp)
-                                .testTag("quiz_next_button")
+                                .padding(horizontal = 20.dp, vertical = 18.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Text(
-                                text = if (lastAnswerCorrect) "下一题" else "知道了，继续",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = Color.White,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = if (snap.isCorrect) Icons.Default.CheckCircle else Icons.Default.ErrorOutline,
+                                    contentDescription = null,
+                                    tint = statusColor,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                                Text(
+                                    text = if (snap.isCorrect) {
+                                        "太棒了，回答正确！"
+                                    } else {
+                                        "再想想 · 已记入错题重练"
+                                    },
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = statusColor
+                                )
+                            }
+                            if (!snap.isCorrect) {
+                                Text(
+                                    text = "参考答案：${snap.answer}",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = InkPrimary
+                                )
+                            }
+                            if (snap.explanation.isNotBlank()) {
+                                Text(
+                                    text = snap.explanation,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = InkPrimary
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Button(
+                                onClick = onNextAfterFeedback,
+                                shape = RoundedCornerShape(50),
+                                colors = ButtonDefaults.buttonColors(containerColor = statusColor),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(52.dp)
+                                    .testTag("quiz_next_button")
+                            ) {
+                                Text(
+                                    text = if (snap.isCorrect) "下一题" else "知道了，继续",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
@@ -1189,7 +1248,7 @@ private fun RetryIntroView(
         Spacer(modifier = Modifier.height(34.dp))
         Button(
             onClick = onStartRetry,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(50),
             colors = ButtonDefaults.buttonColors(containerColor = BookmarkGold),
             modifier = Modifier
                 .fillMaxWidth()
@@ -1209,6 +1268,7 @@ private fun RetryIntroView(
 @Composable
 private fun LessonSummaryView(
     unit: UnitItem,
+    isReviewMode: Boolean,
     accent: Color,
     firstRoundCorrect: Int,
     totalQuizzes: Int,
@@ -1240,7 +1300,7 @@ private fun LessonSummaryView(
         }
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = "太棒了，本单元已通关！",
+            text = if (isReviewMode) "复习完成，记忆更牢固！" else "太棒了，本单元已通关！",
             style = MaterialTheme.typography.headlineSmall,
             color = InkPrimary,
             textAlign = TextAlign.Center
@@ -1276,7 +1336,7 @@ private fun LessonSummaryView(
         Spacer(modifier = Modifier.height(30.dp))
         Button(
             onClick = onCompleteAndBack,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(50),
             colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
             modifier = Modifier
                 .fillMaxWidth()
@@ -1284,7 +1344,7 @@ private fun LessonSummaryView(
                 .testTag("summary_complete_button")
         ) {
             Text(
-                text = if (unit.isCompleted) "返回选课台" else "完成打卡并返回",
+                text = if (unit.isCompleted || isReviewMode) "返回选课台" else "完成打卡并解锁下一单元",
                 style = MaterialTheme.typography.labelLarge,
                 color = Color.White,
                 fontWeight = FontWeight.Bold
@@ -1297,7 +1357,7 @@ private fun LessonSummaryView(
         ) {
             OutlinedButton(
                 onClick = onRestart,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(50),
                 modifier = Modifier.weight(1f).height(48.dp)
             ) {
                 Text("再练一遍")
@@ -1518,10 +1578,6 @@ private fun TtsPillButton(
     }
 }
 
-/**
- * Links a quiz question to a unit grammar point via explicit `grammarId` first,
- * falling back to keyword overlap so legacy community JSON files still surface helpful grammar cues.
- */
 private fun resolveGrammarForQuiz(
     quiz: QuizJson,
     grammarPoints: List<GrammarPointJson>
@@ -1541,10 +1597,9 @@ private fun resolveGrammarForQuiz(
             .forEach { token -> if (haystack.contains(token)) score += 2 }
         score
     }?.takeIf { gp ->
-        val scoreCheck = "${quiz.prompt} ${quiz.answer} ${quiz.explanation}".lowercase()
-        scoreCheck.contains(gp.tag.lowercase()) ||
+        haystack.contains(gp.tag.lowercase()) ||
             gp.title.lowercase()
                 .split(Regex("[^a-z0-9\\u4e00-\\u9fa5]+"))
-                .any { it.length >= 2 && scoreCheck.contains(it) }
+                .any { it.length >= 2 && haystack.contains(it) }
     } ?: grammarPoints.firstOrNull()
 }

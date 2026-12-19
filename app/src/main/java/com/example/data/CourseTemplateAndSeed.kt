@@ -2,104 +2,111 @@ package com.example.data
 
 object CourseTemplateAndSeed {
 
-    /**
-     * Built-in English sample course featuring 5 progressive units.
-     * Unit 4 intentionally mirrors the user's screenshot ("I am Mike / How are you today?" + U/4 teal ribbon)
-     * and opens on Unit 4 by default so the first launch immediately feels faithful to their mockup.
-     */
-    const val BUNDLED_COURSE_ID = "english-daily-starter"
-    const val DEFAULT_START_UNIT_ID = "u4"
+    const val BUNDLED_COURSE_ID = "english-progressive-core"
 
+    /**
+     * Progressive 5-unit core English course bundled directly in the app and mirrored in courses/.
+     * Difficulty scales smoothly from Be verbs & greetings (U1) -> polite ordering (U2) ->
+     * present simple & directions (U3) -> past & future plans (U4) -> linked/reduced speech (U5).
+     */
     fun bundledCourse(): CourseJson = CourseJson(
         schemaVersion = 1,
         id = BUNDLED_COURSE_ID,
-        title = "日常英语核心入门",
-        subtitle = "从高频问候到地道生活表达",
-        author = "百练示例团队",
+        title = "百练英语核心入门",
+        subtitle = "从 Be 动词到自然连读，循序渐进掌握日常英语",
+        author = "百练社区",
         language = "en",
-        version = "1.0.0",
+        version = "2.0.0",
         units = listOf(
             UnitJson(
                 id = "u1",
                 badgeTop = "U",
                 badgeBottom = "1",
                 accentHex = "#009688",
-                title = "单元1 初次见面",
-                summary = "学会自然地打招呼与自我介绍",
+                title = "单元1 Be 动词与寒暄",
+                summary = "最基础：am / is / are 自我介绍与高频问候",
                 sentences = listOf(
                     SentenceJson(
                         id = "u1_s1",
-                        en = "Nice to meet you. Where are you from?",
-                        zh = "很高兴认识你。你来自哪里？",
+                        en = "I am Mike. How are you today?",
+                        zh = "我是迈克。你今天过得怎么样？",
                         segments = listOf(
-                            SegmentJson("Nice to meet you", "g_meet"),
-                            SegmentJson(".\n"),
-                            SegmentJson("Where are you from", "g_from"),
-                            SegmentJson("?")
+                            SegmentJson("I "),
+                            SegmentJson("am", "g_be"),
+                            SegmentJson(" Mike.\n"),
+                            SegmentJson("How are you", "g_how_are_you"),
+                            SegmentJson(" today?")
                         )
                     ),
                     SentenceJson(
                         id = "u1_s2",
-                        en = "I'm from Shanghai, and I work as a designer.",
-                        zh = "我来自上海，是一名设计师。",
+                        en = "Nice to meet you. She is my friend Anna.",
+                        zh = "很高兴认识你。她是我的朋友安娜。",
                         segments = listOf(
-                            SegmentJson("I'm from Shanghai,\nand I "),
-                            SegmentJson("work as", "g_work_as"),
-                            SegmentJson(" a designer.")
+                            SegmentJson("Nice to meet you", "g_meet"),
+                            SegmentJson(".\nShe "),
+                            SegmentJson("is", "g_be"),
+                            SegmentJson(" my friend Anna.")
                         )
                     )
                 ),
                 grammarPoints = listOf(
                     GrammarPointJson(
+                        id = "g_be",
+                        title = "am / is / are（be 动词）",
+                        tag = "核心语法",
+                        explanation = "第一人称单数 I 搭配 am，第三人称单数 he / she / it 搭配 is，you / we / they 搭配 are。口语中常缩写为 I'm / she's / you're。",
+                        exampleEn = "I am ready, and she is on her way.",
+                        exampleZh = "我准备好了，她也在路上了。"
+                    ),
+                    GrammarPointJson(
+                        id = "g_how_are_you",
+                        title = "How are you?",
+                        tag = "高频寒暄",
+                        explanation = "英语中最经典的问候句，常用来自然开启对话。常见地道回应有 Pretty good! / I'm doing great, thanks!",
+                        exampleEn = "Hey Mike! How are you today?",
+                        exampleZh = "嘿，迈克！你今天怎么样？"
+                    ),
+                    GrammarPointJson(
                         id = "g_meet",
                         title = "Nice to meet you",
-                        tag = "礼貌寒暄",
-                        explanation = "初次见面时的标准表达。如果是再次见面，改为 Nice to see you again。",
+                        tag = "礼貌表达",
+                        explanation = "初次见面时的标准礼貌用语。如果是再次见面，改为 Nice to see you again。",
                         exampleEn = "Hi Emma, nice to meet you at last!",
                         exampleZh = "嗨，艾玛，终于见到你很高兴！"
-                    ),
-                    GrammarPointJson(
-                        id = "g_from",
-                        title = "Where are you from?",
-                        tag = "特殊疑问句",
-                        explanation = "询问国籍或家乡的最常用句型，也可以说 Where do you come from?。",
-                        exampleEn = "Where are your parents from?",
-                        exampleZh = "你的父母来自哪里？"
-                    ),
-                    GrammarPointJson(
-                        id = "g_work_as",
-                        title = "work as + 职业",
-                        tag = "高频搭配",
-                        explanation = "表示“从事……工作 / 担任……职务”，后面接职业名词并通常加不定冠词 a/an。",
-                        exampleEn = "She works as a product manager.",
-                        exampleZh = "她是一名产品经理。"
                     )
                 ),
                 phrases = listOf(
-                    PhraseJson("u1_p1", "Pleasure meeting you.", "很荣幸见到你。", "比 Nice to meet you 略正式"),
-                    PhraseJson("u1_p2", "I grew up in Chengdu.", "我在成都长大。", "补充说明成长地点"),
-                    PhraseJson("u1_p3", "What do you do for a living?", "你是做什么工作的？", "比 What's your job 更自然")
+                    PhraseJson("u1_p1", "I'm doing great, thanks!", "我挺好的，谢谢！", "回应问候更自然"),
+                    PhraseJson("u1_p2", "How's it going?", "最近过得怎么样？", "朋友间更随意的寒暄"),
+                    PhraseJson("u1_p3", "Pleasure meeting you.", "很荣幸见到你。", "略微正式场合使用")
                 ),
                 quizzes = listOf(
                     QuizJson(
                         id = "u1_q1",
                         type = "choice",
-                        prompt = "初次见面时，最自然的英文表达是：",
-                        options = listOf(
-                            "Nice to meet you.",
-                            "How old are you?",
-                            "Where do you sleep?",
-                            "Give me your card."
-                        ),
-                        answer = "Nice to meet you.",
-                        explanation = "Nice to meet you. 用于初次相识时的礼貌问候。"
+                        prompt = "选择正确的 be 动词：I ___ Mike.",
+                        options = listOf("is", "am", "are", "be"),
+                        answer = "am",
+                        explanation = "主语是第一人称单数 I，必须搭配 am。",
+                        grammarId = "g_be"
                     ),
                     QuizJson(
                         id = "u1_q2",
+                        type = "choice",
+                        prompt = "选择正确的 be 动词：She ___ my friend Anna.",
+                        options = listOf("am", "are", "is", "be"),
+                        answer = "is",
+                        explanation = "第三人称单数 she 固定搭配 is。",
+                        grammarId = "g_be"
+                    ),
+                    QuizJson(
+                        id = "u1_q3",
                         type = "fill",
-                        prompt = "补全职业表达：He works ___ an engineer.",
-                        answer = "as",
-                        explanation = "固定搭配 work as + 职业，表示“担任/从事某职业”。"
+                        prompt = "填入合适的单词完成问候：___ are you today?",
+                        answer = "How",
+                        explanation = "How are you today? 表示“你今天过得怎么样？”。",
+                        grammarId = "g_how_are_you"
                     )
                 )
             ),
@@ -107,9 +114,9 @@ object CourseTemplateAndSeed {
                 id = "u2",
                 badgeTop = "U",
                 badgeBottom = "2",
-                accentHex = "#D97706",
-                title = "单元2 咖啡店点单",
-                summary = "轻松掌握礼貌点餐与偏好说明",
+                accentHex = "#008CB3",
+                title = "单元2 日常寒暄与点单",
+                summary = "入门：用礼貌请求表达需求与偏好",
                 sentences = listOf(
                     SentenceJson(
                         id = "u2_s1",
@@ -139,7 +146,7 @@ object CourseTemplateAndSeed {
                         id = "g_could_get",
                         title = "Could I get ...?",
                         tag = "礼貌请求",
-                        explanation = "国外咖啡馆最地道且礼貌的点单句式，比 I want... 柔和很多。也可用 Can I have...?。",
+                        explanation = "咖啡馆与餐厅最地道的点单句式，比 I want... 柔和礼貌很多。也可用 Can I have...?。",
                         exampleEn = "Could I get a medium Americano?",
                         exampleZh = "可以给我一杯中杯美式吗？"
                     ),
@@ -147,21 +154,21 @@ object CourseTemplateAndSeed {
                         id = "g_please",
                         title = "句尾加 please",
                         tag = "社交礼仪",
-                        explanation = "英文点餐时在句尾加上 please 非常加分，逗号隔开，语调轻柔上扬。",
+                        explanation = "英文提出请求时在句尾加 please 并用逗号隔开，显得礼貌友好。",
                         exampleEn = "Less ice, please.",
                         exampleZh = "请少冰。"
                     ),
                     GrammarPointJson(
                         id = "g_here_togo",
                         title = "For here or to go?",
-                        tag = "场景高频",
-                        explanation = "美式英语里堂食用 for here，打包用 to go（英式常说 eat in or take away）。",
+                        tag = "高频场景",
+                        explanation = "美式英语里堂食用 for here，打包带走用 to go（英式常说 eat in or take away）。",
                         exampleEn = "I'll take it to go, thank you.",
                         exampleZh = "我打包带走，谢谢。"
                     )
                 ),
                 phrases = listOf(
-                    PhraseJson("u2_p1", "Less ice, half sweet.", "少冰，半糖。", "调整饮品甜度冰量"),
+                    PhraseJson("u2_p1", "Less ice, half sweet.", "少冰，半糖。", "调整饮品偏好"),
                     PhraseJson("u2_p2", "Can I pay by card?", "可以刷卡吗？", "结账常用语"),
                     PhraseJson("u2_p3", "Keep the change.", "不用找零了。", "付小费场景")
                 ),
@@ -172,14 +179,16 @@ object CourseTemplateAndSeed {
                         prompt = "店员问 “For here or to go?”，你想打包带走，应该回答：",
                         options = listOf("To go, please.", "Go home.", "Yes, I am.", "Here go."),
                         answer = "To go, please.",
-                        explanation = "在北美点餐场景中，to go 表示外带/打包。"
+                        explanation = "在北美点餐场景中，to go 表示外带/打包。",
+                        grammarId = "g_here_togo"
                     ),
                     QuizJson(
                         id = "u2_q2",
                         type = "fill",
                         prompt = "填出更礼貌的点单情态动词：___ I get a cappuccino, please?",
                         answer = "Could",
-                        explanation = "Could I get...? 是最地道委婉的英文点单句型。"
+                        explanation = "Could I get...? 是最地道委婉的英文点单句型。",
+                        grammarId = "g_could_get"
                     )
                 )
             ),
@@ -187,37 +196,56 @@ object CourseTemplateAndSeed {
                 id = "u3",
                 badgeTop = "U",
                 badgeBottom = "3",
-                accentHex = "#6D28D9",
-                title = "单元3 问路与交通",
-                summary = "准确询问路线、地铁与步行时间",
+                accentHex = "#D97706",
+                title = "单元3 一般现在时与问路",
+                summary = "基础：日常习惯动词与实用指路句型",
                 sentences = listOf(
                     SentenceJson(
                         id = "u3_s1",
+                        en = "I work as a designer, and she lives nearby.",
+                        zh = "我是一名设计师，她住在附近。",
+                        segments = listOf(
+                            SegmentJson("I "),
+                            SegmentJson("work as", "g_present_simple"),
+                            SegmentJson(" a designer,\nand she "),
+                            SegmentJson("lives", "g_third_person_s"),
+                            SegmentJson(" nearby.")
+                        )
+                    ),
+                    SentenceJson(
+                        id = "u3_s2",
                         en = "Excuse me, how do I get to the subway?",
                         zh = "打扰一下，去地铁站怎么走？",
                         segments = listOf(
                             SegmentJson("Excuse me", "g_excuse"),
                             SegmentJson(",\n"),
                             SegmentJson("how do I get to", "g_get_to"),
-                            SegmentJson("\nthe subway?")
-                        )
-                    ),
-                    SentenceJson(
-                        id = "u3_s2",
-                        en = "Go straight and turn left at the corner.",
-                        zh = "直走，然后在拐角处左转。",
-                        segments = listOf(
-                            SegmentJson("Go straight", "g_straight"),
-                            SegmentJson(" and\nturn left at the corner.")
+                            SegmentJson(" the subway?")
                         )
                     )
                 ),
                 grammarPoints = listOf(
                     GrammarPointJson(
+                        id = "g_present_simple",
+                        title = "work as + 职业",
+                        tag = "一般现在时",
+                        explanation = "描述长期状态或职业习惯时使用一般现在时。固定搭配 work as + a/an + 职业。",
+                        exampleEn = "He works as a software engineer.",
+                        exampleZh = "他是一名软件工程师。"
+                    ),
+                    GrammarPointJson(
+                        id = "g_third_person_s",
+                        title = "第三人称单数加 -s",
+                        tag = "核心语法",
+                        explanation = "一般现在时中，主语是 he / she / it 等单数名词时，动词词尾通常要加 -s 或 -es（live → lives）。",
+                        exampleEn = "She goes straight to work every day.",
+                        exampleZh = "她每天直接去上班。"
+                    ),
+                    GrammarPointJson(
                         id = "g_excuse",
                         title = "Excuse me",
                         tag = "礼貌起手",
-                        explanation = "向陌生人搭话、问路或引起注意时必用 Excuse me，而犯错道歉才用 Sorry。",
+                        explanation = "向陌生人搭话或问路时先说 Excuse me，犯错道歉才用 Sorry。",
                         exampleEn = "Excuse me, is this seat taken?",
                         exampleZh = "请问这个座位有人吗？"
                     ),
@@ -225,39 +253,42 @@ object CourseTemplateAndSeed {
                         id = "g_get_to",
                         title = "how do I get to + 地点?",
                         tag = "实用句型",
-                        explanation = "询问到达某地的方法或路线。若接 home/here/there 等副词时需省略 to。",
-                        exampleEn = "How do I get to the airport?",
-                        exampleZh = "去机场怎么走？"
-                    ),
-                    GrammarPointJson(
-                        id = "g_straight",
-                        title = "go straight & turn left",
-                        tag = "方向指示",
-                        explanation = "常用指路祈使句：go straight（直走），turn left/right（左转/右转），at the corner（在转角处）。",
-                        exampleEn = "Walk two blocks and turn right.",
-                        exampleZh = "走两个街区然后右转。"
+                        explanation = "询问去某地的路线，借助助动词 do 构成一般现在时疑问句。",
+                        exampleEn = "Go straight and turn left at the corner.",
+                        exampleZh = "直走，在拐角处左转。"
                     )
                 ),
                 phrases = listOf(
-                    PhraseJson("u3_p1", "It's within walking distance.", "步行就能到。", "表示距离很近"),
-                    PhraseJson("u3_p2", "Take Line 2 and get off at Central.", "坐 2 号线在中央站下车。", "地铁换乘表达"),
-                    PhraseJson("u3_p3", "You can't miss it.", "就在那儿，你肯定找得到。", "安慰对方位置显眼")
+                    PhraseJson("u3_p1", "Go straight and turn left.", "直走然后左转。", "指路祈使句"),
+                    PhraseJson("u3_p2", "It's within walking distance.", "步行就能到。", "表示距离很近"),
+                    PhraseJson("u3_p3", "You can't miss it.", "位置很显眼，肯定找得到。", "常用补充")
                 ),
                 quizzes = listOf(
                     QuizJson(
                         id = "u3_q1",
                         type = "choice",
-                        prompt = "想礼貌拦住路人问路，开头应该说：",
-                        options = listOf("Excuse me", "Watch out", "Never mind", "No problem"),
-                        answer = "Excuse me",
-                        explanation = "打扰陌生人问路时使用 Excuse me 最礼貌得体。"
+                        prompt = "一般现在时中，填入正确的动词形式：She ___ near the park.",
+                        options = listOf("live", "lives", "living", "is live"),
+                        answer = "lives",
+                        explanation = "主语是第三人称单数 she，一般现在时动词需要加 -s。",
+                        grammarId = "g_third_person_s"
                     ),
                     QuizJson(
                         id = "u3_q2",
                         type = "fill",
-                        prompt = "补全指路表达：Go ___ and turn left at the lights.",
-                        answer = "straight",
-                        explanation = "go straight 意为“直行”。"
+                        prompt = "补全职业搭配：He works ___ an engineer.",
+                        answer = "as",
+                        explanation = "固定搭配 work as + 职业。",
+                        grammarId = "g_present_simple"
+                    ),
+                    QuizJson(
+                        id = "u3_q3",
+                        type = "choice",
+                        prompt = "想礼貌拦住路人问路，开头应该说：",
+                        options = listOf("Excuse me", "Watch out", "Never mind", "No problem"),
+                        answer = "Excuse me",
+                        explanation = "引起陌生人注意或问路时使用 Excuse me 最礼貌。",
+                        grammarId = "g_excuse"
                     )
                 )
             ),
@@ -265,101 +296,22 @@ object CourseTemplateAndSeed {
                 id = "u4",
                 badgeTop = "U",
                 badgeBottom = "4",
-                accentHex = "#008CB3",
-                title = "单元4 基础语法",
-                summary = "掌握 be 动词自我介绍与高频寒暄",
+                accentHex = "#0A56A6",
+                title = "单元4 过去表达与周末计划",
+                summary = "进阶：对比一般过去时 did 与将来打算 be going to",
                 sentences = listOf(
                     SentenceJson(
                         id = "u4_s1",
-                        en = "I am Mike. How are you today?",
-                        zh = "我是迈克。你今天过得怎么样？",
+                        en = "What did you do yesterday?",
+                        zh = "你昨天做了什么？",
                         segments = listOf(
-                            SegmentJson("I "),
-                            SegmentJson("am", "g_be"),
-                            SegmentJson(" Mike.\n"),
-                            SegmentJson("How are you", "g_how_are_you"),
-                            SegmentJson("\ntoday?")
+                            SegmentJson("What "),
+                            SegmentJson("did you do", "g_past_did"),
+                            SegmentJson("\nyesterday?")
                         )
                     ),
                     SentenceJson(
                         id = "u4_s2",
-                        en = "I'm doing great, thanks for asking!",
-                        zh = "我今天挺好的，谢谢关心！",
-                        segments = listOf(
-                            SegmentJson("I'm "),
-                            SegmentJson("doing great", "g_doing_great"),
-                            SegmentJson(",\nthanks for asking!")
-                        )
-                    )
-                ),
-                grammarPoints = listOf(
-                    GrammarPointJson(
-                        id = "g_be",
-                        title = "am / is / are（be 动词）",
-                        tag = "核心语法",
-                        explanation = "第一人称单数 I 固定搭配 am，he/she/it 搭配 is，you/we/they 搭配 are。日常口语中 I am 常缩写为 I'm。",
-                        exampleEn = "I am ready, and she is on her way.",
-                        exampleZh = "我准备好了，她也在路上了。"
-                    ),
-                    GrammarPointJson(
-                        id = "g_how_are_you",
-                        title = "How are you?",
-                        tag = "高频寒暄",
-                        explanation = "英语中最经典的问候句，通常用来开启对话，不一定是真正在打听健康细节。常见回应有 Pretty good! / I'm great, thanks!",
-                        exampleEn = "Hey Mike! How are you today?",
-                        exampleZh = "嘿，迈克！你今天怎么样？"
-                    ),
-                    GrammarPointJson(
-                        id = "g_doing_great",
-                        title = "be doing + 副词/形容词",
-                        tag = "地道口语",
-                        explanation = "回答近期状态时，I'm doing great / well / alright 比教科书式的 I'm fine, thank you, and you? 更加轻松自然。",
-                        exampleEn = "We're doing pretty well this week.",
-                        exampleZh = "我们这周状态很不错。"
-                    )
-                ),
-                phrases = listOf(
-                    PhraseJson("u4_p1", "How's it going?", "最近过得怎么样？", "朋友间更随意的寒暄"),
-                    PhraseJson("u4_p2", "Not bad, and you?", "还不错，你呢？", "地道回问方式"),
-                    PhraseJson("u4_p3", "Glad to hear that!", "听到这消息真高兴！", "回应对方好消息")
-                ),
-                quizzes = listOf(
-                    QuizJson(
-                        id = "u4_q1",
-                        type = "choice",
-                        prompt = "选择正确的 be 动词：I ___ Mike.",
-                        options = listOf("is", "am", "are", "be"),
-                        answer = "am",
-                        explanation = "主语是第一人称单数 I，必须搭配 am。"
-                    ),
-                    QuizJson(
-                        id = "u4_q2",
-                        type = "fill",
-                        prompt = "填入合适的单词完成问候：___ are you today?",
-                        answer = "How",
-                        explanation = "How are you today? 是“你今天过得怎么样？”的固定问法。"
-                    )
-                )
-            ),
-            UnitJson(
-                id = "u5",
-                badgeTop = "U",
-                badgeBottom = "5",
-                accentHex = "#0A56A6",
-                title = "单元5 周末计划",
-                summary = "用 be going to 自然聊聊安排与邀约",
-                sentences = listOf(
-                    SentenceJson(
-                        id = "u5_s1",
-                        en = "Are you free this Saturday evening?",
-                        zh = "你这周六晚上有空吗？",
-                        segments = listOf(
-                            SegmentJson("Are you free", "g_free"),
-                            SegmentJson("\nthis Saturday\nevening?")
-                        )
-                    ),
-                    SentenceJson(
-                        id = "u5_s2",
                         en = "I'm going to try a new bookshop downtown.",
                         zh = "我打算去市中心一家新开的书店逛逛。",
                         segments = listOf(
@@ -371,30 +323,38 @@ object CourseTemplateAndSeed {
                 ),
                 grammarPoints = listOf(
                     GrammarPointJson(
-                        id = "g_free",
-                        title = "Are you free + 时间?",
-                        tag = "邀约高频",
-                        explanation = "邀请朋友吃饭、看电影前先确认时间。注意星期和具体哪一天晚上通常搭配 this / next，前面不需要再加 on。",
-                        exampleEn = "Are you free tomorrow afternoon?",
-                        exampleZh = "你明天下午有空吗？"
+                        id = "g_past_did",
+                        title = "What did you + 动词原形?",
+                        tag = "一般过去时",
+                        explanation = "询问过去发生的事时，用助动词 did 提前，后面的实义动词必须保持原形（do 而不是 did）。",
+                        exampleEn = "Did you visit the museum last Sunday?",
+                        exampleZh = "你上周日去参观博物馆了吗？"
                     ),
                     GrammarPointJson(
                         id = "g_going_to",
                         title = "be going to + 动词原形",
                         tag = "将来打算",
-                        explanation = "表示“已经计划或打算做某事”。后面必须接动词原形（如 try / visit / watch）。",
-                        exampleEn = "We're going to hike this Sunday.",
-                        exampleZh = "我们打算这周日去徒步。"
+                        explanation = "表示“已经计划或打算做某事”。后面同样接动词原形（如 try / visit / swim）。",
+                        exampleEn = "We're going to hike this Saturday.",
+                        exampleZh = "我们打算这周六去徒步。"
                     )
                 ),
                 phrases = listOf(
-                    PhraseJson("u5_p1", "Sounds like a plan!", "听起来很棒，就这么定了！", "爽快答应邀约"),
-                    PhraseJson("u5_p2", "I'll let you know.", "到时候我告诉你。", "暂时不确定时使用"),
-                    PhraseJson("u5_p3", "Maybe next time.", "下次吧。", "委婉拒绝邀约")
+                    PhraseJson("u4_p1", "Are you free this weekend?", "你这周末有空吗？", "邀约前先确认时间"),
+                    PhraseJson("u4_p2", "Sounds like a plan!", "听起来很棒，就这么定了！", "爽快答应邀约"),
+                    PhraseJson("u4_p3", "Maybe next time.", "下次吧。", "委婉拒绝邀约")
                 ),
                 quizzes = listOf(
                     QuizJson(
-                        id = "u5_q1",
+                        id = "u4_q1",
+                        type = "fill",
+                        prompt = "补全过去时疑问句：What ___ you do yesterday?",
+                        answer = "did",
+                        explanation = "询问昨天发生的事情用过去时助动词 did。",
+                        grammarId = "g_past_did"
+                    ),
+                    QuizJson(
+                        id = "u4_q2",
                         type = "choice",
                         prompt = "表示“我打算明天去游泳”，最准确的表达是：",
                         options = listOf(
@@ -404,14 +364,90 @@ object CourseTemplateAndSeed {
                             "I am swim tomorrow."
                         ),
                         answer = "I'm going to swim tomorrow.",
-                        explanation = "be going to + 动词原形 表示计划好的将来动作。"
+                        explanation = "be going to + 动词原形 表示计划好的将来动作。",
+                        grammarId = "g_going_to"
+                    )
+                )
+            ),
+            UnitJson(
+                id = "u5",
+                badgeTop = "U",
+                badgeBottom = "5",
+                accentHex = "#6D28D9",
+                title = "单元5 连读与弱读",
+                summary = "提升：听懂母语者自然语速与节奏的关键",
+                sentences = listOf(
+                    SentenceJson(
+                        id = "u5_s1",
+                        en = "What did you do yesterday?",
+                        zh = "你昨天做了什么？（连读练习）",
+                        segments = listOf(
+                            SegmentJson("What did you", "g_linking"),
+                            SegmentJson(" do "),
+                            SegmentJson("yesterday?", "g_rhythm")
+                        )
+                    ),
+                    SentenceJson(
+                        id = "u5_s2",
+                        en = "Pick it up before we leave.",
+                        zh = "我们走之前把它捡起来。",
+                        segments = listOf(
+                            SegmentJson("Pick it up", "g_linking"),
+                            SegmentJson("\nbefore we leave.")
+                        )
+                    )
+                ),
+                grammarPoints = listOf(
+                    GrammarPointJson(
+                        id = "g_linking",
+                        title = "辅音 + 元音连读",
+                        tag = "连读技巧",
+                        explanation = "前一个词以辅音结尾、后一个词以元音开头时，两个词自然连在一起读。例如 Pick it up 听起来像 /pɪkɪtʌp/。",
+                        exampleEn = "Pick it up → /pɪkɪtʌp/",
+                        exampleZh = "连起来读像一个流畅的词"
+                    ),
+                    GrammarPointJson(
+                        id = "g_rhythm",
+                        title = "重读与弱读节奏",
+                        tag = "语音节奏",
+                        explanation = "英语是重音计时语言：实词（动词、名词）重读清晰，虚词（did, you, to, a）常弱读，这样听起来才自然地道。",
+                        exampleEn = "What are you going to do?",
+                        exampleZh = "实词重读，虚词轻读带过"
+                    )
+                ),
+                phrases = listOf(
+                    PhraseJson("u5_p1", "Check it out!", "快来看看！（连读 /tʃekɪtaʊt/）", "辅元连读高频口语"),
+                    PhraseJson("u5_p2", "I'll think about it.", "我考虑一下。", "介词与代词自然弱读"),
+                    PhraseJson("u5_p3", "Hold on a second.", "等一下。", "连续辅元连读练习")
+                ),
+                quizzes = listOf(
+                    QuizJson(
+                        id = "u5_q1",
+                        type = "choice",
+                        prompt = "下列哪一组短语最容易发生「辅音 + 元音」连读？",
+                        options = listOf(
+                            "Pick it up",
+                            "Big cat",
+                            "Go home",
+                            "My book"
+                        ),
+                        answer = "Pick it up",
+                        explanation = "pick(k) + it(ɪ) + up(ʌ) 都是辅音结尾接元音开头，连读最明显。",
+                        grammarId = "g_linking"
                     ),
                     QuizJson(
                         id = "u5_q2",
-                        type = "fill",
-                        prompt = "填词完成邀约句：Are you ___ this weekend?",
-                        answer = "free",
-                        explanation = "Are you free...? 用来询问对方是否有空。"
+                        type = "choice",
+                        prompt = "自然语流中，句子里通常需要「重读」的是：",
+                        options = listOf(
+                            "名词和实义动词",
+                            "介词和冠词",
+                            "人称代词",
+                            "所有单词一样响"
+                        ),
+                        answer = "名词和实义动词",
+                        explanation = "英语里承载核心信息的实词重读，功能虚词弱读。",
+                        grammarId = "g_rhythm"
                     )
                 )
             )
@@ -432,7 +468,7 @@ object CourseTemplateAndSeed {
       "id": "u1",
       "badgeTop": "U",
       "badgeBottom": "1",
-      "accentHex": "#008CB3",
+      "accentHex": "#009688",
       "title": "单元1 核心句型",
       "summary": "用一句话说明本单元学习目标",
       "sentences": [
@@ -479,6 +515,7 @@ object CourseTemplateAndSeed {
         {
           "id": "q1",
           "type": "choice",
+          "grammarId": "g_be",
           "prompt": "补全句子：I ___ Mike.",
           "options": ["is", "am", "are", "be"],
           "answer": "am",
@@ -487,6 +524,7 @@ object CourseTemplateAndSeed {
         {
           "id": "q2",
           "type": "fill",
+          "grammarId": "g_greet",
           "prompt": "填空完成问候：___ are you today?",
           "answer": "How",
           "explanation": "How are you today? 表示你今天怎么样？"

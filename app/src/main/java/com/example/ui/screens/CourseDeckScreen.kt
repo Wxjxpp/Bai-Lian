@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,32 +27,23 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.FileOpen
-import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.FileOpen
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.outlined.Bookmarks
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.BookmarkBorder
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,10 +68,12 @@ import com.example.data.CourseOverview
 import com.example.data.UnitItem
 import com.example.ui.components.AnnotatedSentenceText
 import com.example.ui.components.BookmarkRibbon
+import com.example.ui.isUnitUnlocked
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.ActionBlueSoft
 import com.example.ui.theme.BookmarkGold
 import com.example.ui.theme.CardWhite
+import com.example.ui.theme.HairlineDivider
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.InkTertiary
@@ -99,14 +93,11 @@ fun CourseDeckScreen(
     onUnitIndexChanged: (Int) -> Unit,
     onOpenCourseSheet: () -> Unit,
     onOpenSavedScreen: () -> Unit,
+    onOpenSettingsSheet: () -> Unit,
     onOpenLessonDetail: (UnitItem) -> Unit,
-    onOpenImportFile: () -> Unit,
-    onOpenTemplate: () -> Unit,
-    onOpenImportDrawer: () -> Unit,
+    onLockedUnitClick: (UnitItem, UnitItem?) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var overflowExpanded by remember { mutableStateOf(false) }
-
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -122,7 +113,7 @@ fun CourseDeckScreen(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Top floating circular chrome closely matching the user's screenshot
+            // Honest, purposeful top bar: Library | Course Pill | Bookmarks | Settings
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -136,16 +127,15 @@ fun CourseDeckScreen(
                     testTag = "course_library_button"
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Outlined.LibraryBooks,
                         contentDescription = null,
                         tint = InkPrimary,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(21.dp)
                     )
                 }
 
                 Spacer(modifier = Modifier.width(10.dp))
 
-                // Course switcher pill ("日常英语核心入门 / 单元4 ▾")
                 val activeUnit = units.getOrNull(selectedUnitIndex)
                 Surface(
                     onClick = onOpenCourseSheet,
@@ -192,7 +182,7 @@ fun CourseDeckScreen(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                // Saved & Notes bubble button
+                // Saved & Notes bookmark icon
                 Box {
                     FloatingCircleButton(
                         onClick = onOpenSavedScreen,
@@ -200,7 +190,7 @@ fun CourseDeckScreen(
                         testTag = "saved_notes_button"
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.ChatBubbleOutline,
+                            imageVector = Icons.Outlined.Bookmarks,
                             contentDescription = null,
                             tint = InkPrimary,
                             modifier = Modifier.size(21.dp)
@@ -220,66 +210,26 @@ fun CourseDeckScreen(
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Overflow menu button
-                Box {
-                    FloatingCircleButton(
-                        onClick = { overflowExpanded = true },
-                        contentDescription = stringResource(R.string.cd_more_menu),
-                        testTag = "more_menu_button"
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.MoreVert,
-                            contentDescription = null,
-                            tint = InkPrimary,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = overflowExpanded,
-                        onDismissRequest = { overflowExpanded = false },
-                        shape = RoundedCornerShape(16.dp),
-                        containerColor = CardWhite
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_import_file)) },
-                            leadingIcon = {
-                                Icon(Icons.Outlined.FileOpen, contentDescription = null)
-                            },
-                            onClick = {
-                                overflowExpanded = false
-                                onOpenImportFile()
-                            }
-                        )
-                        // URL 拉取入口已隐藏（社区课程由仓库 courses/ 目录自动订阅）
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_view_template)) },
-                            leadingIcon = {
-                                Icon(Icons.Default.Code, contentDescription = null)
-                            },
-                            onClick = {
-                                overflowExpanded = false
-                                onOpenTemplate()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_manage_courses)) },
-                            leadingIcon = {
-                                Icon(Icons.Default.FolderOpen, contentDescription = null)
-                            },
-                            onClick = {
-                                overflowExpanded = false
-                                onOpenCourseSheet()
-                            }
-                        )
-                    }
+                // Unified Settings button (houses local import, catalog sync, JSON template, TTS settings)
+                FloatingCircleButton(
+                    onClick = onOpenSettingsSheet,
+                    contentDescription = "设置",
+                    testTag = "settings_button"
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Settings,
+                        contentDescription = null,
+                        tint = InkPrimary,
+                        modifier = Modifier.size(22.dp)
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.weight(0.5f))
+            Spacer(modifier = Modifier.weight(0.6f))
 
             if (units.isEmpty()) {
                 EmptyDeckPlaceholder(
-                    onImportClick = onOpenImportDrawer,
+                    onOpenSettings = onOpenSettingsSheet,
                     modifier = Modifier.padding(horizontal = 28.dp)
                 )
             } else {
@@ -289,7 +239,6 @@ fun CourseDeckScreen(
                     pageCount = { units.size }
                 )
 
-                // Sync external course/unit changes (e.g. switching course or importing new JSON)
                 LaunchedEffect(units.firstOrNull()?.courseId, selectedUnitIndex) {
                     val target = selectedUnitIndex.coerceIn(0, (units.size - 1).coerceAtLeast(0))
                     if (pagerState.currentPage != target && !pagerState.isScrollInProgress) {
@@ -305,7 +254,6 @@ fun CourseDeckScreen(
                         }
                 }
 
-                // Fanned tilted card carousel inspired directly by the user's mockup
                 HorizontalPager(
                     state = pagerState,
                     contentPadding = PaddingValues(horizontal = 66.dp),
@@ -318,6 +266,8 @@ fun CourseDeckScreen(
                         .testTag("unit_card_pager")
                 ) { page ->
                     val unit = units[page]
+                    val unlocked = isUnitUnlocked(units, page)
+                    val prevUnit = units.getOrNull(page - 1)
                     val pageOffset = ((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction)
                     val absOffset = pageOffset.absoluteValue.coerceIn(0f, 1.5f)
                     val rotation = (-pageOffset * 8.5f).coerceIn(-13f, 13f)
@@ -327,10 +277,15 @@ fun CourseDeckScreen(
 
                     UnitDeckCard(
                         unit = unit,
+                        unlocked = unlocked,
                         contentAlpha = contentAlpha,
                         onCardClick = {
                             if (pagerState.currentPage == page) {
-                                onOpenLessonDetail(unit)
+                                if (unlocked) {
+                                    onOpenLessonDetail(unit)
+                                } else {
+                                    onLockedUnitClick(unit, prevUnit)
+                                }
                             }
                         },
                         modifier = Modifier
@@ -347,15 +302,19 @@ fun CourseDeckScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(26.dp))
 
-                // Active unit title & concise status below the card deck
-                val activeUnit = units.getOrNull(pagerState.currentPage) ?: units.first()
+                val currentIdx = pagerState.currentPage.coerceIn(0, units.lastIndex)
+                val activeUnit = units[currentIdx]
+                val activeUnlocked = isUnitUnlocked(units, currentIdx)
+                val prevUnit = units.getOrNull(currentIdx - 1)
+                val activeAccent = remember(activeUnit.accentHex) { parseAccentColor(activeUnit.accentHex) }
+
                 AnimatedContent(
-                    targetState = activeUnit,
+                    targetState = Triple(activeUnit, activeUnlocked, prevUnit?.badgeBottom),
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                     label = "unit_title_transition"
-                ) { unit ->
+                ) { (unit, unlocked, prevBadge) ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.padding(horizontal = 24.dp)
@@ -363,74 +322,152 @@ fun CourseDeckScreen(
                         Text(
                             text = unit.title,
                             style = MaterialTheme.typography.headlineSmall,
-                            color = InkPrimary,
+                            color = if (unlocked) InkPrimary else InkSecondary,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(6.dp))
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                        when {
+                            !unlocked -> StatusPill(
+                                text = "完成 U${prevBadge ?: currentIdx} 后解锁",
+                                color = InkSecondary,
+                                icon = Icons.Default.Lock
+                            )
+                            unit.isCompleted -> StatusPill(
+                                text = "已完成 · 点击可无注释复习",
+                                color = SuccessGreen,
+                                icon = Icons.Default.CheckCircle
+                            )
+                            else -> Text(
+                                text = unit.summary.ifBlank { "点击下方按钮开始学习" },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = InkSecondary,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Sleek editorial capsule primary CTA replacing the oversized blue checkmark
+                when {
+                    !activeUnlocked -> {
+                        Surface(
+                            onClick = { onLockedUnitClick(activeUnit, prevUnit) },
+                            shape = RoundedCornerShape(50),
+                            color = Color(0xFFE5EAF0),
+                            border = BorderStroke(1.dp, HairlineDivider),
+                            modifier = Modifier
+                                .height(54.dp)
+                                .testTag("confirm_expand_button")
                         ) {
-                            if (unit.isCompleted) {
-                                StatusPill(
-                                    text = "已打卡",
-                                    color = SuccessGreen,
-                                    icon = Icons.Default.CheckCircle
+                            Row(
+                                modifier = Modifier.padding(horizontal = 28.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Lock,
+                                    contentDescription = "未解锁",
+                                    tint = InkSecondary,
+                                    modifier = Modifier.size(18.dp)
                                 )
-                            } else {
                                 Text(
-                                    text = unit.summary.ifBlank { "点击下方对钩展开学习" },
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    text = "完成 ${prevUnit?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"} 解锁",
+                                    style = MaterialTheme.typography.labelLarge,
                                     color = InkSecondary,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
+                    }
+
+                    activeUnit.isCompleted -> {
+                        Surface(
+                            onClick = { onOpenLessonDetail(activeUnit) },
+                            shape = RoundedCornerShape(50),
+                            color = CardWhite,
+                            shadowElevation = 4.dp,
+                            border = BorderStroke(1.5.dp, activeAccent),
+                            modifier = Modifier
+                                .height(54.dp)
+                                .testTag("confirm_expand_button")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 32.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Replay,
+                                    contentDescription = "复习本单元",
+                                    tint = activeAccent,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Text(
+                                    text = "复习本单元",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = activeAccent,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+
+                    else -> {
+                        Surface(
+                            onClick = { onOpenLessonDetail(activeUnit) },
+                            shape = RoundedCornerShape(50),
+                            color = activeAccent,
+                            shadowElevation = 8.dp,
+                            modifier = Modifier
+                                .height(54.dp)
+                                .testTag("confirm_expand_button")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 36.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "开始学习",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                    contentDescription = stringResource(R.string.cd_open_lesson),
+                                    tint = Color.White,
+                                    modifier = Modifier.size(19.dp)
                                 )
                             }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
-                // Signature circular bright blue checkmark button
-                Surface(
-                    onClick = { onOpenLessonDetail(activeUnit) },
-                    shape = CircleShape,
-                    color = ActionBlue,
-                    shadowElevation = 10.dp,
-                    modifier = Modifier
-                        .size(72.dp)
-                        .testTag("confirm_expand_button")
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Default.Check,
-                            contentDescription = stringResource(R.string.cd_open_lesson),
-                            tint = Color.White,
-                            modifier = Modifier.size(34.dp)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // Minimal pagination dots reflecting position inside the deck
+                // Pagination dots reflecting locked / completed / current state
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     units.forEachIndexed { index, unit ->
                         val isCurrent = index == pagerState.currentPage
+                        val unlocked = isUnitUnlocked(units, index)
                         val dotColor = when {
-                            isCurrent -> ActionBlue
-                            unit.isCompleted -> SuccessGreen.copy(alpha = 0.7f)
-                            else -> InkTertiary.copy(alpha = 0.35f)
+                            isCurrent -> if (unlocked) parseAccentColor(unit.accentHex) else InkSecondary
+                            unit.isCompleted -> SuccessGreen.copy(alpha = 0.75f)
+                            unlocked -> ActionBlue.copy(alpha = 0.35f)
+                            else -> InkTertiary.copy(alpha = 0.25f)
                         }
                         Box(
                             modifier = Modifier
                                 .height(6.dp)
-                                .width(if (isCurrent) 20.dp else 6.dp)
+                                .width(if (isCurrent) 22.dp else 6.dp)
                                 .clip(CircleShape)
                                 .background(dotColor)
                         )
@@ -440,39 +477,19 @@ fun CourseDeckScreen(
 
             Spacer(modifier = Modifier.weight(1f))
         }
-
-        // Bottom-right subtle floating circular utility button (mirrors screenshot)
-        Surface(
-            onClick = onOpenImportDrawer,
-            shape = CircleShape,
-            color = CardWhite,
-            shadowElevation = 5.dp,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 20.dp, bottom = 22.dp)
-                .size(52.dp)
-                .testTag("import_template_fab")
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Default.FileOpen,
-                    contentDescription = stringResource(R.string.cd_import_or_template),
-                    tint = InkPrimary,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-        }
     }
 }
 
 @Composable
 private fun UnitDeckCard(
     unit: UnitItem,
+    unlocked: Boolean,
     contentAlpha: Float,
     onCardClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val accent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
+    val rawAccent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
+    val displayAccent = if (unlocked) rawAccent else Color(0xFF94A3B8)
     val firstSentence = unit.sentences.firstOrNull()
 
     Surface(
@@ -480,7 +497,7 @@ private fun UnitDeckCard(
         color = CardWhite,
         modifier = modifier
             .shadow(
-                elevation = 16.dp,
+                elevation = if (unlocked) 16.dp else 8.dp,
                 shape = RoundedCornerShape(24.dp),
                 ambientColor = Color(0x220F172A),
                 spotColor = Color(0x260F172A)
@@ -489,26 +506,25 @@ private fun UnitDeckCard(
             .clickable(onClick = onCardClick)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Corner bookmark ribbon ("U / 4", "U / 5")
             BookmarkRibbon(
                 topText = unit.badgeTop,
                 bottomText = unit.badgeBottom,
-                accentColor = accent,
+                accentColor = displayAccent,
                 modifier = Modifier.align(Alignment.TopEnd)
             )
 
-            // Main editorial sentence preview
+            // Main editorial sentence preview (slightly dimmed when locked, still previewable!)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(start = 24.dp, end = 24.dp, top = 74.dp, bottom = 24.dp)
-                    .alpha(contentAlpha),
+                    .alpha(if (unlocked) contentAlpha else contentAlpha * 0.52f),
                 verticalArrangement = Arrangement.Center
             ) {
                 if (firstSentence != null && firstSentence.segments.isNotEmpty()) {
                     AnnotatedSentenceText(
                         segments = firstSentence.segments,
-                        accentColor = accent,
+                        accentColor = displayAccent,
                         fontSize = 24.sp,
                         lineHeight = 35.sp,
                         interactive = false
@@ -522,7 +538,7 @@ private fun UnitDeckCard(
                 }
             }
 
-            // Subtle bottom status chips inside card
+            // Bottom status strip inside card
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
@@ -531,27 +547,54 @@ private fun UnitDeckCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (unit.isBookmarked) {
-                    Icon(
-                        imageVector = Icons.Default.Bookmark,
-                        contentDescription = "已收藏",
-                        tint = BookmarkGold,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-                if (unit.isCompleted) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "已打卡",
-                        tint = SuccessGreen,
-                        modifier = Modifier.size(18.dp)
-                    )
-                } else {
-                    Text(
-                        text = "${unit.grammarPoints.size} 语法 · ${unit.quizzes.size} 题",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = InkTertiary
-                    )
+                when {
+                    !unlocked -> {
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(Color(0xFFF1F5F9))
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Lock,
+                                contentDescription = "已锁定",
+                                tint = InkSecondary,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Text(
+                                text = "未解锁",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = InkSecondary,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                    else -> {
+                        if (unit.isBookmarked) {
+                            Icon(
+                                imageVector = Icons.Default.Bookmark,
+                                contentDescription = "已收藏",
+                                tint = BookmarkGold,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        if (unit.isCompleted) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = "已打卡",
+                                tint = SuccessGreen,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        } else {
+                            Text(
+                                text = "${unit.grammarPoints.size} 语法 · ${unit.quizzes.size} 题",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = InkTertiary
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -568,9 +611,9 @@ private fun StatusPill(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
             .background(color.copy(alpha = 0.12f))
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(horizontal = 12.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         Icon(
             imageVector = icon,
@@ -589,7 +632,7 @@ private fun StatusPill(
 
 @Composable
 private fun EmptyDeckPlaceholder(
-    onImportClick: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -622,19 +665,19 @@ private fun EmptyDeckPlaceholder(
                 style = MaterialTheme.typography.titleLarge
             )
             Text(
-                text = stringResource(R.string.empty_courses),
+                text = "前往设置中导入本地 JSON 课程或同步在线课程库。",
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(4.dp))
             Surface(
-                onClick = onImportClick,
+                onClick = onOpenSettings,
                 shape = RoundedCornerShape(50),
                 color = ActionBlue,
-                modifier = Modifier.testTag("empty_import_button")
+                modifier = Modifier.testTag("empty_settings_button")
             ) {
                 Text(
-                    text = "导入课程 / 查看模板",
+                    text = "打开设置",
                     color = Color.White,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
