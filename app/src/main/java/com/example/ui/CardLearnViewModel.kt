@@ -1,281 +1,182 @@
 package com.example.ui
 
 import android.app.Application
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.ai.AiJudgeConfig
-import com.example.ai.AiJudgeResult
-import com.example.ai.AiJudgeSettingsStore
-import com.example.ai.OpenAiJudgeClient
 import com.example.data.AppDatabase
-import com.example.data.CatalogCourseEntry
-import com.example.data.CatalogListResult
-import com.example.data.CourseJson
 import com.example.data.CourseOverview
 import com.example.data.CourseRepository
 import com.example.data.CourseSource
 import com.example.data.CourseSubscription
-import com.example.data.CourseTemplateAndSeed
 import com.example.data.LocalImportResult
-import com.example.data.ParseCourseResult
 import com.example.data.UnitItem
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-sealed interface ImportPreviewState {
-    data object Idle : ImportPreviewState
-    data object Loading : ImportPreviewState
-    data class PreviewReady(
-        val url: String,
-        val rawJson: String,
-        val course: CourseJson
-    ) : ImportPreviewState
-    data class Error(val message: String) : ImportPreviewState
-}
-
 enum class ActiveRoute {
     DECK,
-    UNIT_LIST,
-    DETAIL,
-    SAVED
+    SAVED,
+    IMPORT,
+    DETAIL
 }
 
-enum class ToastTone {
-    INFO,
-    SUCCESS,
-    ERROR
-}
-
-data class ToastMessage(
-    val text: String,
-    val tone: ToastTone = ToastTone.INFO,
-    val id: Long = System.nanoTime()
+data class ImportSummaryInfo(
+    val courseTitles: List<String>,
+    val totalUnitsImported: Int,
+    val skippedCount: Int,
+    val fromZip: Boolean,
+    val sourceFileName: String? = null
 )
 
 data class BailianUiState(
     val isLoading: Boolean = true,
-    val courses: List<CourseOverview> = emptyList(),
-    val allUnits: List<UnitItem> = emptyList(),
-    val selectedCourseId: String? = null,
-    val selectedUnitIndex: Int = 0,
     val route: ActiveRoute = ActiveRoute.DECK,
-    val previousRouteBeforeDetail: ActiveRoute = ActiveRoute.UNIT_LIST,
-    val expandedUnitKey: String? = null, // "$courseId::$unitId"
+    val previousTabRoute: ActiveRoute = ActiveRoute.DECK,
+    val courses: List<CourseOverview> = emptyList(),
+    val activeCourse: CourseOverview? = null,
+    val activeCourseUnits: List<UnitItem> = emptyList(),
+    val bookmarkedUnits: List<UnitItem> = emptyList(),
+    val notedUnits: List<UnitItem> = emptyList(),
+    val selectedUnitIndex: Int = 0,
+    val expandedUnit: UnitItem? = null,
     val isReviewMode: Boolean = false,
     val showCourseSheet: Boolean = false,
     val showSettingsSheet: Boolean = false,
-    val showAiSettingsSheet: Boolean = false,
     val showImportSheet: Boolean = false,
-    val showCatalogSheet: Boolean = false,
-    val isLoadingCatalog: Boolean = false,
-    val catalogEntries: List<CatalogCourseEntry> = emptyList(),
-    val catalogError: String? = null,
-    val selectedCatalogPaths: Set<String> = emptySet(),
-    val isDownloadingCatalog: Boolean = false,
-    val downloadProgressText: String? = null,
-    val importTabIndex: Int = 0, // 0=导入, 1=模板
-    val urlInput: String = "",
-    val urlImportState: ImportPreviewState = ImportPreviewState.Idle,
-    val localImportError: String? = null,
-    val aiConfig: AiJudgeConfig = AiJudgeConfig(),
-    val isTestingAi: Boolean = false,
-    val aiTestFeedback: Pair<Boolean, String>? = null
-) {
-    val activeCourse: CourseOverview?
-        get() = courses.firstOrNull { it.entity.id == selectedCourseId } ?: courses.firstOrNull()
+    val importTabIndex: Int = 0,
+    val isSyncingCatalog: Boolean = false
+)
 
-    val activeCourseUnits: List<UnitItem>
-        get() {
-            val cid = activeCourse?.entity?.id ?: return emptyList()
-            return allUnits.filter { it.courseId == cid }.sortedBy { it.orderIndex }
-        }
-
-    val expandedUnit: UnitItem?
-        get() {
-            val key = expandedUnitKey ?: return null
-            return allUnits.firstOrNull { "${it.courseId}::${it.id}" == key }
-        }
-
-    val bookmarkedUnits: List<UnitItem>
-        get() = allUnits.filter { it.isBookmarked }
-
-    val notedUnits: List<UnitItem>
-        get() = allUnits.filter { it.userNote.isNotBlank() }
-
-    /** Index of the first uncompleted unit in the active course, or the last index when all completed. */
-    val nextRecommendedUnitIndex: Int
-        get() {
-            val list = activeCourseUnits
-            if (list.isEmpty()) return 0
-            return list.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 } ?: list.lastIndex
-        }
-}
-
-/**
- * Returns true if the unit at [index] in [orderedUnits] is unlocked (Unit 1 always unlocked;
- * subsequent units unlock only after the immediately preceding unit is completed).
- */
-fun isUnitUnlocked(orderedUnits: List<UnitItem>, index: Int): Boolean {
+fun isUnitUnlocked(units: List<UnitItem>, index: Int): Boolean {
     if (index <= 0) return true
-    return orderedUnits.getOrNull(index - 1)?.isCompleted == true
+    return units.getOrNull(index - 1)?.isCompleted == true
 }
 
 class BailianViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository: CourseRepository =
-        CourseRepository(AppDatabase.getInstance(application).courseDao(), application)
-    private val aiStore: AiJudgeSettingsStore = AiJudgeSettingsStore(application)
-    val openAiJudgeClient: OpenAiJudgeClient = OpenAiJudgeClient()
 
-    private val _uiState = MutableStateFlow(BailianUiState(aiConfig = aiStore.load()))
+    private val prefs = application.getSharedPreferences("bailian_prefs", Context.MODE_PRIVATE)
+    private val repository = CourseRepository(
+        dao = AppDatabase.getInstance(application).courseDao(),
+        appContext = application
+    )
+
+    private val selectedCourseId = MutableStateFlow(prefs.getString(KEY_ACTIVE_COURSE_ID, null))
+
+    private val _uiState = MutableStateFlow(BailianUiState())
     val uiState: StateFlow<BailianUiState> = _uiState.asStateFlow()
 
-    private val _messages = MutableSharedFlow<ToastMessage>(extraBufferCapacity = 4)
-    val messages: SharedFlow<ToastMessage> = _messages.asSharedFlow()
-
-    private var hasInitializedDefaultUnit = false
-
     init {
+        // Auto-pull the online course catalog on every app start.
+        syncOnlineCatalog()
         viewModelScope.launch {
             repository.ensureSeeded()
-            // Do NOT auto-download online courses on launch to respect user mobile data.
-        }
-        viewModelScope.launch {
-            combine(repository.coursesOverview, repository.allUnits) { courses, units ->
-                courses to units
-            }.collect { (courses, units) ->
-                _uiState.update { state ->
-                    val resolvedCourseId = when {
-                        state.selectedCourseId != null &&
-                            courses.any { it.entity.id == state.selectedCourseId } -> state.selectedCourseId
-                        courses.any { it.entity.id == CourseTemplateAndSeed.BUNDLED_COURSE_ID } ->
-                            CourseTemplateAndSeed.BUNDLED_COURSE_ID
-                        else -> courses.firstOrNull()?.entity?.id
+            combine(
+                repository.coursesOverview,
+                repository.allUnits,
+                selectedCourseId
+            ) { courses, allUnits, preferredCourseId ->
+                Triple(courses, allUnits, preferredCourseId)
+            }.collect { (courses, allUnits, preferredCourseId) ->
+                val resolvedCourse = courses.firstOrNull { it.entity.id == preferredCourseId }
+                    ?: courses.firstOrNull()
+                val activeId = resolvedCourse?.entity?.id
+                if (activeId != null && activeId != preferredCourseId) {
+                    selectedCourseId.value = activeId
+                    prefs.edit().putString(KEY_ACTIVE_COURSE_ID, activeId).apply()
+                }
+                val unitsForCourse = if (activeId != null) {
+                    allUnits.filter { it.courseId == activeId }
+                } else {
+                    emptyList()
+                }
+                val bookmarked = allUnits.filter { it.isBookmarked }
+                val noted = allUnits.filter { it.userNote.isNotBlank() }
+
+                _uiState.update { prev ->
+                    val syncedExpanded = prev.expandedUnit?.let { exp ->
+                        allUnits.firstOrNull { it.courseId == exp.courseId && it.id == exp.id }
                     }
-                    val activeUnits = if (resolvedCourseId != null) {
-                        units.filter { it.courseId == resolvedCourseId }.sortedBy { it.orderIndex }
+                    val maxIdx = (unitsForCourse.size - 1).coerceAtLeast(0)
+                    val safeIndex = if (prev.activeCourse?.entity?.id != activeId) {
+                        val firstUncompleted = unitsForCourse.indexOfFirst { !it.isCompleted }
+                        if (firstUncompleted >= 0) firstUncompleted else 0
                     } else {
-                        emptyList()
+                        prev.selectedUnitIndex.coerceIn(0, maxIdx)
                     }
-                    // Default position = first uncompleted unit (the one right after completed units)
-                    val resolvedUnitIndex = if (!hasInitializedDefaultUnit && activeUnits.isNotEmpty()) {
-                        hasInitializedDefaultUnit = true
-                        activeUnits.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
-                            ?: activeUnits.lastIndex
-                    } else {
-                        state.selectedUnitIndex.coerceIn(0, (activeUnits.size - 1).coerceAtLeast(0))
-                    }
-                    state.copy(
+
+                    prev.copy(
                         isLoading = false,
                         courses = courses,
-                        allUnits = units,
-                        selectedCourseId = resolvedCourseId,
-                        selectedUnitIndex = resolvedUnitIndex
+                        activeCourse = resolvedCourse,
+                        activeCourseUnits = unitsForCourse,
+                        bookmarkedUnits = bookmarked,
+                        notedUnits = noted,
+                        selectedUnitIndex = safeIndex,
+                        expandedUnit = syncedExpanded ?: prev.expandedUnit
                     )
                 }
             }
         }
     }
 
-    fun selectUnitIndex(index: Int) {
-        _uiState.update { state ->
-            val max = (state.activeCourseUnits.size - 1).coerceAtLeast(0)
-            state.copy(selectedUnitIndex = index.coerceIn(0, max))
-        }
-    }
-
-    fun jumpToNextUncompletedUnit() {
-        _uiState.update { state ->
-            state.copy(selectedUnitIndex = state.nextRecommendedUnitIndex)
-        }
-    }
-
-    fun selectCourse(courseId: String, openUnits: Boolean = false) {
-        _uiState.update { state ->
-            val units = state.allUnits.filter { it.courseId == courseId }.sortedBy { it.orderIndex }
-            val startIdx = units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
-                ?: (units.size - 1).coerceAtLeast(0)
-            state.copy(
-                selectedCourseId = courseId,
-                selectedUnitIndex = startIdx,
+    fun selectTab(route: ActiveRoute) {
+        if (route == ActiveRoute.DETAIL) return
+        _uiState.update {
+            it.copy(
+                route = route,
+                previousTabRoute = route,
                 showCourseSheet = false,
-                route = if (openUnits) ActiveRoute.UNIT_LIST else ActiveRoute.DECK
+                showSettingsSheet = false,
+                showImportSheet = false
             )
         }
     }
 
-    fun selectCollectionIdOnly(courseId: String) {
+    fun selectUnitIndex(index: Int) {
         _uiState.update { state ->
-            if (state.selectedCourseId == courseId) return@update state
-            val units = state.allUnits.filter { it.courseId == courseId }.sortedBy { it.orderIndex }
-            val startIdx = units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 }
-                ?: (units.size - 1).coerceAtLeast(0)
-            state.copy(selectedCourseId = courseId, selectedUnitIndex = startIdx)
+            val maxIdx = (state.activeCourseUnits.size - 1).coerceAtLeast(0)
+            state.copy(selectedUnitIndex = index.coerceIn(0, maxIdx))
         }
     }
 
-    fun openUnitList(courseId: String) {
-        selectCourse(courseId, openUnits = true)
-    }
-
-    fun closeUnitList() {
-        _uiState.update { it.copy(route = ActiveRoute.DECK) }
-    }
-
-    /**
-     * Opens a unit in Learning mode (hints allowed) when uncompleted, or Hint-Free Review mode
-     * when already completed. Locked units are blocked with a friendly toast guiding to previous unit.
-     */
-    fun openLessonDetail(unit: UnitItem, forceReview: Boolean = false) {
-        val unitsInCourse = _uiState.value.allUnits
-            .filter { it.courseId == unit.courseId }
-            .sortedBy { it.orderIndex }
-        val idx = unitsInCourse.indexOfFirst { it.id == unit.id }.coerceAtLeast(0)
-
-        if (!isUnitUnlocked(unitsInCourse, idx)) {
-            val prev = unitsInCourse.getOrNull(idx - 1)
-            val prevTitle = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
-            emitMessage("请先完成 $prevTitle 后再解锁本单元", ToastTone.ERROR)
-            return
-        }
-
-        val reviewMode = forceReview || unit.isCompleted
+    fun selectCourse(courseId: String) {
+        selectedCourseId.value = courseId
+        prefs.edit().putString(KEY_ACTIVE_COURSE_ID, courseId).apply()
         _uiState.update {
-            val prevRoute = if (it.route == ActiveRoute.SAVED) ActiveRoute.SAVED else ActiveRoute.UNIT_LIST
             it.copy(
-                selectedCourseId = unit.courseId,
-                selectedUnitIndex = idx,
-                expandedUnitKey = "${unit.courseId}::${unit.id}",
-                isReviewMode = reviewMode,
-                previousRouteBeforeDetail = prevRoute,
-                route = ActiveRoute.DETAIL
+                showCourseSheet = false,
+                route = ActiveRoute.DECK,
+                previousTabRoute = ActiveRoute.DECK
+            )
+        }
+    }
+
+    fun openLessonDetail(unit: UnitItem) {
+        _uiState.update {
+            val prevTab = if (it.route == ActiveRoute.DETAIL) it.previousTabRoute else it.route
+            it.copy(
+                expandedUnit = unit,
+                isReviewMode = unit.isCompleted,
+                route = ActiveRoute.DETAIL,
+                previousTabRoute = prevTab
             )
         }
     }
 
     fun closeLessonDetail() {
-        _uiState.update { state ->
-            val nextIdx = state.nextRecommendedUnitIndex
-            state.copy(
-                route = state.previousRouteBeforeDetail,
-                selectedUnitIndex = nextIdx
+        _uiState.update {
+            it.copy(
+                route = it.previousTabRoute,
+                expandedUnit = null,
+                isReviewMode = false
             )
         }
-    }
-
-    fun openSavedAndNotes() {
-        _uiState.update { it.copy(route = ActiveRoute.SAVED) }
-    }
-
-    fun navigateBackToDeck() {
-        _uiState.update { it.copy(route = ActiveRoute.DECK) }
     }
 
     fun setCourseSheetVisible(visible: Boolean) {
@@ -286,51 +187,11 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(showSettingsSheet = visible) }
     }
 
-    fun setAiSettingsSheetVisible(visible: Boolean) {
-        _uiState.update {
-            it.copy(
-                showAiSettingsSheet = visible,
-                aiTestFeedback = if (!visible) null else it.aiTestFeedback
-            )
-        }
-    }
-
-    fun saveAiConfig(config: AiJudgeConfig) {
-        aiStore.save(config)
-        _uiState.update {
-            it.copy(
-                aiConfig = config,
-                showAiSettingsSheet = false,
-                aiTestFeedback = null
-            )
-        }
-        when {
-            config.isConfigured -> emitMessage("已保存并启用 AI 语义判题（${config.model}）", ToastTone.SUCCESS)
-            config.enabled -> emitMessage("已保存，但请补全 Base URL / API Key / 模型名", ToastTone.ERROR)
-            else -> emitMessage("已关闭 AI 语义判题", ToastTone.INFO)
-        }
-    }
-
-    fun testAiConnection(config: AiJudgeConfig) {
-        if (_uiState.value.isTestingAi) return
-        viewModelScope.launch {
-            _uiState.update { it.copy(isTestingAi = true, aiTestFeedback = null) }
-            val result = openAiJudgeClient.testConnection(config)
-            val feedback = when (result) {
-                is AiJudgeResult.Verdict -> true to result.reason
-                is AiJudgeResult.Error -> false to result.message
-            }
-            _uiState.update { it.copy(isTestingAi = false, aiTestFeedback = feedback) }
-        }
-    }
-
     fun setImportSheetVisible(visible: Boolean, initialTab: Int = 0) {
         _uiState.update {
             it.copy(
                 showImportSheet = visible,
-                importTabIndex = if (visible) initialTab else it.importTabIndex,
-                localImportError = if (!visible) null else it.localImportError,
-                urlImportState = if (!visible) ImportPreviewState.Idle else it.urlImportState
+                importTabIndex = if (visible) initialTab else it.importTabIndex
             )
         }
     }
@@ -339,136 +200,21 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(importTabIndex = index) }
     }
 
-    fun openCatalogSheet() {
-        _uiState.update { it.copy(showCatalogSheet = true, showSettingsSheet = false) }
-        if (_uiState.value.catalogEntries.isEmpty() && !_uiState.value.isLoadingCatalog) {
-            refreshCatalogEntries()
-        }
-    }
-
-    fun closeCatalogSheet() {
-        if (_uiState.value.isDownloadingCatalog) return
-        _uiState.update { it.copy(showCatalogSheet = false) }
-    }
-
-    fun refreshCatalogEntries() {
-        if (_uiState.value.isLoadingCatalog || _uiState.value.isDownloadingCatalog) return
+    fun toggleUnitBookmarked(unit: UnitItem) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoadingCatalog = true, catalogError = null) }
-            when (val res = repository.fetchCatalogEntries(CourseSubscription.CATALOG_URL)) {
-                is CatalogListResult.Success -> {
-                    val existingIds = _uiState.value.courses.map { it.entity.id }.toSet()
-                    val defaultSelection = res.entries
-                        .filter { it.courseIdGuess !in existingIds }
-                        .map { it.path }
-                        .toSet()
-                    _uiState.update {
-                        it.copy(
-                            isLoadingCatalog = false,
-                            catalogEntries = res.entries,
-                            catalogError = null,
-                            selectedCatalogPaths = defaultSelection
-                        )
-                    }
-                }
-                is CatalogListResult.Error -> {
-                    _uiState.update {
-                        it.copy(
-                            isLoadingCatalog = false,
-                            catalogError = res.message
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    fun toggleCatalogSelection(path: String) {
-        if (_uiState.value.isDownloadingCatalog) return
-        _uiState.update { state ->
-            val next = if (path in state.selectedCatalogPaths) {
-                state.selectedCatalogPaths - path
-            } else {
-                state.selectedCatalogPaths + path
-            }
-            state.copy(selectedCatalogPaths = next)
-        }
-    }
-
-    fun toggleSelectAllCatalog() {
-        if (_uiState.value.isDownloadingCatalog) return
-        _uiState.update { state ->
-            val allPaths = state.catalogEntries.map { it.path }.toSet()
-            val next = if (state.selectedCatalogPaths.size == allPaths.size) emptySet() else allPaths
-            state.copy(selectedCatalogPaths = next)
-        }
-    }
-
-    fun downloadSelectedCatalogCourses() {
-        val state = _uiState.value
-        if (state.isDownloadingCatalog) return
-        val targets = state.catalogEntries.filter { it.path in state.selectedCatalogPaths }
-        if (targets.isEmpty()) {
-            emitMessage("请至少勾选一门课程后再下载", ToastTone.ERROR)
-            return
-        }
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    isDownloadingCatalog = true,
-                    downloadProgressText = "准备下载 0/${targets.size}"
-                )
-            }
-            val count = repository.downloadSelectedCatalogCourses(
-                entries = targets,
-                base = CourseSubscription.COURSES_BASE_URL
-            ) { done, total, title ->
-                _uiState.update {
-                    it.copy(
-                        downloadProgressText = if (done < total) {
-                            "正在下载 (${done + 1}/$total)：$title"
-                        } else {
-                            "下载完成"
-                        }
-                    )
-                }
-            }
-            _uiState.update {
-                it.copy(
-                    isDownloadingCatalog = false,
-                    downloadProgressText = null,
-                    showCatalogSheet = count == 0
-                )
-            }
-            if (count > 0) {
-                emitMessage("已下载并导入 $count 套课程", ToastTone.SUCCESS)
-            } else {
-                emitMessage("下载失败，请检查网络连接后重试", ToastTone.ERROR)
-            }
+            repository.setUnitBookmarked(unit.courseId, unit.id, !unit.isBookmarked)
         }
     }
 
     fun toggleUnitCompleted(unit: UnitItem) {
         viewModelScope.launch {
-            val next = !unit.isCompleted
-            repository.setUnitCompleted(unit.courseId, unit.id, next)
-            emitMessage(if (next) "已完成「${unit.title}」打卡" else "已取消打卡", if (next) ToastTone.SUCCESS else ToastTone.INFO)
+            repository.setUnitCompleted(unit.courseId, unit.id, !unit.isCompleted)
         }
     }
 
     fun markUnitCompleted(unit: UnitItem) {
-        if (unit.isCompleted) return
         viewModelScope.launch {
             repository.setUnitCompleted(unit.courseId, unit.id, true)
-            emitMessage("打卡成功，已解锁下一单元", ToastTone.SUCCESS)
-        }
-    }
-
-    fun toggleUnitBookmarked(unit: UnitItem) {
-        viewModelScope.launch {
-            val next = !unit.isBookmarked
-            repository.setUnitBookmarked(unit.courseId, unit.id, next)
-            emitMessage(if (next) "已加入收藏" else "已取消收藏", if (next) ToastTone.SUCCESS else ToastTone.INFO)
         }
     }
 
@@ -480,91 +226,65 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
 
     fun recordQuizResult(unit: UnitItem, score: Int, total: Int) {
         viewModelScope.launch {
-            repository.recordQuizScore(unit.courseId, unit.id, score, total)
+            val best = maxOf(unit.bestQuizScore ?: 0, score)
+            repository.recordQuizScore(unit.courseId, unit.id, best, total)
         }
     }
 
     fun importLocalUri(uri: Uri, displayName: String? = null) {
         viewModelScope.launch {
-            when (val result = repository.importFromUri(uri, displayName)) {
+            when (val res = repository.importFromUri(uri, displayName)) {
                 is LocalImportResult.Success -> {
-                    val targetCourse = result.importedCourses.first()
+                    val firstId = res.importedCourses.firstOrNull()?.id
+                    if (firstId != null) {
+                        selectedCourseId.value = firstId
+                        prefs.edit().putString(KEY_ACTIVE_COURSE_ID, firstId).apply()
+                    }
                     _uiState.update {
-                        it.copy(
-                            selectedCourseId = targetCourse.id,
-                            selectedUnitIndex = 0,
-                            showImportSheet = false,
-                            showSettingsSheet = false,
-                            localImportError = null,
-                            route = ActiveRoute.DECK
-                        )
+                        it.copy(showImportSheet = false)
                     }
-                    val skipSuffix = if (result.skippedCount > 0) "（跳过 ${result.skippedCount} 个无效文件）" else ""
-                    val msg = if (result.fromZip) {
-                        if (result.importedCourses.size == 1) {
-                            "已从 ZIP 导入「${targetCourse.title}」（${targetCourse.units.size} 个单元）$skipSuffix"
-                        } else {
-                            "已从 ZIP 导入 ${result.importedCourses.size} 套课程$skipSuffix"
-                        }
-                    } else {
-                        "已导入「${targetCourse.title}」（${targetCourse.units.size} 个单元）"
-                    }
-                    emitMessage(msg, ToastTone.SUCCESS)
                 }
-                is LocalImportResult.Error -> {
-                    _uiState.update { it.copy(localImportError = result.message) }
-                    emitMessage(result.message, ToastTone.ERROR)
-                }
+                is LocalImportResult.Error -> Unit
             }
         }
     }
 
-    fun importLocalJson(rawJson: String) {
+    fun syncOnlineCatalog() {
+        if (_uiState.value.isSyncingCatalog) return
         viewModelScope.launch {
-            when (val result = repository.importCourseFromString(rawJson, CourseSource.LOCAL)) {
-                is ParseCourseResult.Success -> {
-                    _uiState.update {
-                        it.copy(
-                            selectedCourseId = result.course.id,
-                            selectedUnitIndex = 0,
-                            showImportSheet = false,
-                            showSettingsSheet = false,
-                            localImportError = null,
-                            route = ActiveRoute.DECK
-                        )
-                    }
-                    emitMessage("已导入「${result.course.title}」（${result.course.units.size} 个单元）", ToastTone.SUCCESS)
+            _uiState.update { it.copy(isSyncingCatalog = true) }
+            try {
+                val synced = repository.syncFromCatalog(
+                    catalogUrl = CourseSubscription.CATALOG_URL,
+                    base = CourseSubscription.COURSES_BASE_URL,
+                    source = CourseSource.URL
+                )
+                if (synced == 0) {
+                    repository.syncFromCatalog(
+                        catalogUrl = CourseSubscription.CATALOG_FALLBACK_URL,
+                        base = CourseSubscription.COURSES_FALLBACK_BASE_URL,
+                        source = CourseSource.URL
+                    )
                 }
-                is ParseCourseResult.Error -> {
-                    _uiState.update { it.copy(localImportError = result.message) }
-                    emitMessage(result.message, ToastTone.ERROR)
-                }
+            } finally {
+                _uiState.update { it.copy(isSyncingCatalog = false) }
             }
         }
     }
 
-    fun deleteCourse(course: CourseOverview) {
+    fun deleteCourse(overview: CourseOverview) {
         viewModelScope.launch {
-            repository.deleteCourse(course.entity.id)
-            emitMessage("已移除课程「${course.entity.title}」", ToastTone.INFO)
+            repository.deleteCourse(overview.entity.id)
         }
     }
 
     fun restoreBundledCourse() {
         viewModelScope.launch {
             repository.restoreBundledCourse()
-            _uiState.update {
-                it.copy(
-                    selectedCourseId = CourseTemplateAndSeed.BUNDLED_COURSE_ID,
-                    selectedUnitIndex = 0,
-                    showCourseSheet = false
-                )
-            }
-            emitMessage("已恢复内置英文主课", ToastTone.SUCCESS)
         }
     }
 
-    fun emitMessage(msg: String, tone: ToastTone = ToastTone.INFO) {
-        _messages.tryEmit(ToastMessage(text = msg, tone = tone))
+    companion object {
+        private const val KEY_ACTIVE_COURSE_ID = "active_course_id"
     }
 }
