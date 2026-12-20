@@ -131,6 +131,16 @@ class CourseAndEvaluatorTest {
 
     @Test
     fun `feedback cues synthesize non-empty gentle pcm audio and distinct pitch contours`() {
+        assertEquals(
+            setOf(
+                FeedbackCue.ANSWER_CORRECT,
+                FeedbackCue.ANSWER_WRONG,
+                FeedbackCue.LESSON_COMPLETE,
+                FeedbackCue.REVIEW_PASS,
+                FeedbackCue.REVIEW_FAIL
+            ),
+            FeedbackCue.entries.toSet()
+        )
         FeedbackCue.entries.forEach { cue ->
             assertEquals(cue.vibrationTimings.size, cue.vibrationAmplitudes.size)
             assertTrue(cue.vibrationTimings.size >= 4)
@@ -149,5 +159,15 @@ class CourseAndEvaluatorTest {
         assertTrue(correctFreqs.last() > correctFreqs.first())
         assertTrue(wrongFreqs.last() < wrongFreqs.first())
         assertTrue(wrongFreqs.max() < correctFreqs.min())
+    }
+
+    @Test
+    fun `language options always display invariant native names`() {
+        assertEquals("简体中文", com.example.settings.AppLanguage.ZH_CN.nativeLabel)
+        assertEquals("English", com.example.settings.AppLanguage.EN.nativeLabel)
+        assertEquals("简体中文", com.example.ui.i18n.ZhCnStrings.languageChineseNative)
+        assertEquals("English", com.example.ui.i18n.ZhCnStrings.languageEnglishNative)
+        assertEquals("简体中文", com.example.ui.i18n.EnStrings.languageChineseNative)
+        assertEquals("English", com.example.ui.i18n.EnStrings.languageEnglishNative)
     }
 }

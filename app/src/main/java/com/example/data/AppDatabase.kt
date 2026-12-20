@@ -16,6 +16,9 @@ interface CourseDao {
     @Query("SELECT * FROM courses ORDER BY importedAt ASC")
     fun observeCourses(): Flow<List<CourseEntity>>
 
+    @Query("SELECT * FROM courses ORDER BY importedAt ASC")
+    suspend fun getCoursesOnce(): List<CourseEntity>
+
     @Query("SELECT * FROM units ORDER BY courseId ASC, orderIndex ASC")
     fun observeAllUnits(): Flow<List<UnitEntity>>
 

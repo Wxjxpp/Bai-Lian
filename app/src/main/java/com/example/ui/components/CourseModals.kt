@@ -53,18 +53,8 @@ import androidx.compose.ui.unit.dp
 import com.example.data.CatalogCourseEntry
 import com.example.data.CourseOverview
 import com.example.data.CourseSource
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
-import com.example.ui.theme.CardSubtleSurface
-import com.example.ui.theme.CardWhite
-import com.example.ui.theme.ErrorRed
-import com.example.ui.theme.ErrorRedSoft
-import com.example.ui.theme.HairlineDivider
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.SuccessGreen
-import com.example.ui.theme.SuccessGreenSoft
+import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.theme.LocalBailianColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,11 +72,13 @@ fun CatalogDownloadSheet(
     onDownloadSelected: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = CardWhite,
+        containerColor = extended.cardSurface,
         shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
     ) {
         Column(
@@ -102,9 +94,9 @@ fun CatalogDownloadSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "在线课程",
+                    text = strings.onlineCourses,
                     style = MaterialTheme.typography.titleLarge,
-                    color = InkPrimary,
+                    color = extended.inkPrimary,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
@@ -115,8 +107,8 @@ fun CatalogDownloadSheet(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "刷新",
-                        tint = InkSecondary
+                        contentDescription = strings.retry,
+                        tint = extended.inkSecondary
                     )
                 }
             }
@@ -144,9 +136,10 @@ fun CatalogDownloadSheet(
                         OutlinedButton(
                             onClick = onRefresh,
                             shape = RoundedCornerShape(50),
+                            border = BorderStroke(1.dp, extended.cardBorder),
                             modifier = Modifier.height(48.dp)
                         ) {
-                            Text("重试")
+                            Text(strings.retry, color = extended.inkPrimary)
                         }
                     }
                 }
@@ -158,9 +151,9 @@ fun CatalogDownloadSheet(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "暂无课程",
+                            text = strings.noCourses,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = InkSecondary
+                            color = extended.inkSecondary
                         )
                     }
                 }
@@ -173,13 +166,13 @@ fun CatalogDownloadSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${entries.size} 套",
+                            text = "${entries.size} ${strings.coursesUnitSuffix}",
                             style = MaterialTheme.typography.labelMedium,
-                            color = InkSecondary
+                            color = extended.inkSecondary
                         )
                         val allSelected = selectedPaths.size == entries.size
                         Text(
-                            text = if (allSelected) "取消全选" else "全选",
+                            text = if (allSelected) strings.deselectAll else strings.selectAll,
                             style = MaterialTheme.typography.labelLarge,
                             color = monetPrimary,
                             fontWeight = FontWeight.SemiBold,
@@ -200,10 +193,10 @@ fun CatalogDownloadSheet(
                             val isSelected = entry.path in selectedPaths
                             Surface(
                                 shape = RoundedCornerShape(24.dp),
-                                color = if (isSelected) monetPrimarySoft.copy(alpha = 0.6f) else CardSubtleSurface,
+                                color = if (isSelected) monetPrimarySoft.copy(alpha = 0.65f) else extended.cardSubtleSurface,
                                 border = BorderStroke(
                                     width = if (isSelected) 1.4.dp else 1.dp,
-                                    color = if (isSelected) monetPrimary else HairlineDivider
+                                    color = if (isSelected) monetPrimary else extended.cardBorder
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -232,7 +225,7 @@ fun CatalogDownloadSheet(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(10.dp))
-                                                .background(monetPrimary.copy(alpha = 0.12f))
+                                                .background(monetPrimary.copy(alpha = 0.14f))
                                                 .padding(horizontal = 7.dp, vertical = 3.dp)
                                         ) {
                                             Text(
@@ -245,7 +238,7 @@ fun CatalogDownloadSheet(
                                         Text(
                                             text = entry.displayTitle,
                                             style = MaterialTheme.typography.titleSmall,
-                                            color = InkPrimary,
+                                            color = extended.inkPrimary,
                                             fontWeight = FontWeight.SemiBold,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
@@ -255,13 +248,13 @@ fun CatalogDownloadSheet(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(50))
-                                            .background(if (isInstalled) SuccessGreenSoft else Color(0xFFEDF0F5))
+                                            .background(if (isInstalled) extended.successSoft else extended.cardSurface)
                                             .padding(horizontal = 9.dp, vertical = 4.dp)
                                     ) {
                                         Text(
-                                            text = if (isInstalled) "已下载" else "未下载",
+                                            text = if (isInstalled) strings.installedBadge else strings.notInstalledBadge,
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = if (isInstalled) SuccessGreen else InkSecondary,
+                                            color = if (isInstalled) extended.success else extended.inkSecondary,
                                             fontWeight = FontWeight.SemiBold
                                         )
                                     }
@@ -308,11 +301,11 @@ fun CatalogDownloadSheet(
                     ) {
                         Text(
                             text = if (isDownloading) {
-                                "下载中"
+                                strings.downloading
                             } else {
-                                "下载（${selectedPaths.size}）"
+                                "${strings.download} (${selectedPaths.size})"
                             },
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -333,11 +326,13 @@ fun CourseLibrarySheet(
     onOpenImport: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = CardWhite,
+        containerColor = extended.cardSurface,
         shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
     ) {
         Column(
@@ -352,20 +347,26 @@ fun CourseLibrarySheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "课程库",
+                    text = strings.courseLibrary,
                     style = MaterialTheme.typography.titleLarge,
+                    color = extended.inkPrimary,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
                 OutlinedButton(
                     onClick = onOpenImport,
                     shape = RoundedCornerShape(50),
-                    border = BorderStroke(1.2.dp, HairlineDivider),
+                    border = BorderStroke(1.2.dp, extended.cardBorder),
                     modifier = Modifier.testTag("sheet_import_button")
                 ) {
-                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(
+                        Icons.Rounded.Add,
+                        contentDescription = null,
+                        tint = extended.inkPrimary,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("导入课程")
+                    Text(strings.importCourse, color = extended.inkPrimary)
                 }
             }
 
@@ -379,11 +380,15 @@ fun CourseLibrarySheet(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("暂无课程", style = MaterialTheme.typography.bodyMedium)
-                    OutlinedButton(onClick = onRestoreBundled, shape = RoundedCornerShape(50)) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(strings.noCourses, style = MaterialTheme.typography.bodyMedium, color = extended.inkSecondary)
+                    OutlinedButton(
+                        onClick = onRestoreBundled,
+                        shape = RoundedCornerShape(50),
+                        border = BorderStroke(1.dp, extended.cardBorder)
+                    ) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, tint = extended.inkPrimary, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("恢复内置课程")
+                        Text(strings.restoreBundledCourse, color = extended.inkPrimary)
                     }
                 }
             } else {
@@ -400,10 +405,10 @@ fun CourseLibrarySheet(
                         }
                         Surface(
                             shape = RoundedCornerShape(26.dp),
-                            color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f) else CardSubtleSurface,
+                            color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f) else extended.cardSubtleSurface,
                             border = BorderStroke(
                                 1.2.dp,
-                                if (isActive) MaterialTheme.colorScheme.primary else HairlineDivider
+                                if (isActive) MaterialTheme.colorScheme.primary else extended.cardBorder
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -423,6 +428,7 @@ fun CourseLibrarySheet(
                                             Text(
                                                 text = overview.entity.title,
                                                 style = MaterialTheme.typography.titleMedium,
+                                                color = extended.inkPrimary,
                                                 fontWeight = FontWeight.SemiBold,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
@@ -433,13 +439,13 @@ fun CourseLibrarySheet(
                                         Text(
                                             text = "v${overview.entity.version}",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = InkTertiary
+                                            color = extended.inkTertiary
                                         )
                                     }
                                     if (isActive) {
                                         Icon(
                                             imageVector = Icons.Rounded.CheckCircle,
-                                            contentDescription = "当前",
+                                            contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(20.dp)
                                         )
@@ -448,8 +454,8 @@ fun CourseLibrarySheet(
                                         IconButton(onClick = { onDeleteCourse(overview) }) {
                                             Icon(
                                                 imageVector = Icons.Rounded.DeleteOutline,
-                                                contentDescription = "删除",
-                                                tint = InkSecondary
+                                                contentDescription = null,
+                                                tint = extended.inkSecondary
                                             )
                                         }
                                     }
@@ -461,8 +467,8 @@ fun CourseLibrarySheet(
                                 ) {
                                     LinearProgressIndicator(
                                         progress = { progress },
-                                        color = if (progress >= 1f) SuccessGreen else MaterialTheme.colorScheme.primary,
-                                        trackColor = HairlineDivider,
+                                        color = if (progress >= 1f) extended.success else MaterialTheme.colorScheme.primary,
+                                        trackColor = extended.hairlineDivider,
                                         modifier = Modifier
                                             .weight(1f)
                                             .height(6.dp)
@@ -471,7 +477,7 @@ fun CourseLibrarySheet(
                                     Text(
                                         text = "${overview.completedUnits}/${overview.totalUnits}",
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = InkSecondary
+                                        color = extended.inkSecondary
                                     )
                                 }
                             }
@@ -483,12 +489,6 @@ fun CourseLibrarySheet(
     }
 }
 
-/**
- * Clean Import Course Modal inside Course Library with direct options for:
- * - Downloading online courses (on-demand catalog picker)
- * - Importing local `.json` / `.zip` files
- * (JSON template completely removed as requested.)
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImportCourseSheet(
@@ -497,11 +497,13 @@ fun ImportCourseSheet(
     onPickLocalFile: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = CardWhite,
+        containerColor = extended.cardSurface,
         shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
     ) {
         Column(
@@ -513,17 +515,17 @@ fun ImportCourseSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "导入课程",
+                text = strings.importCourse,
                 style = MaterialTheme.typography.titleLarge,
-                color = InkPrimary,
+                color = extended.inkPrimary,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
 
             Surface(
                 shape = RoundedCornerShape(26.dp),
-                color = CardSubtleSurface,
-                border = BorderStroke(1.dp, HairlineDivider),
+                color = extended.cardSubtleSurface,
+                border = BorderStroke(1.dp, extended.cardBorder),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(26.dp))
@@ -550,24 +552,24 @@ fun ImportCourseSheet(
                         )
                     }
                     Text(
-                        text = "下载在线课程",
+                        text = strings.onlineCourses,
                         style = MaterialTheme.typography.titleMedium,
-                        color = InkPrimary,
+                        color = extended.inkPrimary,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = InkTertiary
+                        tint = extended.inkTertiary
                     )
                 }
             }
 
             Surface(
                 shape = RoundedCornerShape(26.dp),
-                color = CardSubtleSurface,
-                border = BorderStroke(1.dp, HairlineDivider),
+                color = extended.cardSubtleSurface,
+                border = BorderStroke(1.dp, extended.cardBorder),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(26.dp))
@@ -594,16 +596,16 @@ fun ImportCourseSheet(
                         )
                     }
                     Text(
-                        text = "本地 JSON / ZIP",
+                        text = strings.localJsonZip,
                         style = MaterialTheme.typography.titleMedium,
-                        color = InkPrimary,
+                        color = extended.inkPrimary,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = InkTertiary
+                        tint = extended.inkTertiary
                     )
                 }
             }
@@ -617,15 +619,16 @@ fun ImportCourseSheet(
 
 @Composable
 private fun SourceBadge(source: CourseSource) {
+    val extended = LocalBailianColors.current
     val bg = when (source) {
         CourseSource.BUNDLED -> MaterialTheme.colorScheme.primaryContainer
-        CourseSource.LOCAL -> SuccessGreenSoft
-        CourseSource.URL -> Color(0xFFFEF3C7)
+        CourseSource.LOCAL -> extended.successSoft
+        CourseSource.URL -> extended.warningSoft
     }
     val fg = when (source) {
         CourseSource.BUNDLED -> MaterialTheme.colorScheme.primary
-        CourseSource.LOCAL -> SuccessGreen
-        CourseSource.URL -> Color(0xFFB45309)
+        CourseSource.LOCAL -> extended.success
+        CourseSource.URL -> extended.warning
     }
     Box(
         modifier = Modifier
@@ -644,15 +647,16 @@ private fun SourceBadge(source: CourseSource) {
 
 @Composable
 private fun ErrorBanner(message: String) {
+    val extended = LocalBailianColors.current
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = ErrorRedSoft,
+        color = extended.errorSoft,
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
-            color = ErrorRed,
+            color = extended.error,
             modifier = Modifier.padding(14.dp)
         )
     }

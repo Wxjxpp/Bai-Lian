@@ -19,9 +19,13 @@ import com.example.data.CourseRepository
 import com.example.data.CourseSource
 import com.example.data.CourseSubscription
 import com.example.data.CourseTemplateAndSeed
+import com.example.data.FetchResult
 import com.example.data.LocalImportResult
 import com.example.data.ParseCourseResult
 import com.example.data.UnitItem
+import com.example.settings.AppSettings
+import com.example.settings.AppSettingsStore
+import com.example.work.CourseAutoUpdateScheduler
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -90,6 +94,8 @@ data class BailianUiState(
     val urlImportState: ImportPreviewState = ImportPreviewState.Idle,
     val localImportError: String? = null,
     val smartConfig: SmartRecognitionConfig = SmartRecognitionConfig(),
+    val appSettings: AppSettings = AppSettings(),
+    val isRunningManualCourseUpdate: Boolean = false,
     val isTestingAi: Boolean = false,
     val aiTestFeedback: Pair<Boolean, String>? = null,
     val justReviewedUnitKey: String? = null,
@@ -135,13 +141,20 @@ fun isUnitUnlocked(orderedUnits: List<UnitItem>, index: Int): Boolean {
 }
 
 class BailianViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository: CourseRepository =
-        CourseRepository(AppDatabase.getInstance(application).courseDao(), application)
+    private val courseDao = AppDatabase.getInstance(application).courseDao()
+    private val repository: CourseRepository = CourseRepository(courseDao, application)
     private val aiStore: AiJudgeSettingsStore = AiJudgeSettingsStore(application)
+    private val settingsStore: AppSettingsStore = AppSettingsStore(application)
     val openAiJudgeClient: OpenAiJudgeClient = OpenAiJudgeClient()
     val openAiSpeechClient: OpenAiSpeechClient = OpenAiSpeechClient()
 
-    private val _uiState = MutableStateFlow(BailianUiState(smartConfig = aiStore.loadSmartConfig()))
+    private val initialAppSettings = settingsStore.load()
+    private val _uiState = MutableStateFlow(
+        BailianUiState(
+            smartConfig = aiStore.loadSmartConfig(),
+            appSettings = initialAppSettings
+        )
+    )
     val uiState: StateFlow<BailianUiState> = _uiState.asStateFlow()
 
     private val _messages = MutableSharedFlow<ToastMessage>(extraBufferCapacity = 4)
@@ -150,6 +163,7 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
     private var hasInitializedDefaultUnit = false
 
     init {
+        CourseAutoUpdateScheduler.syncSchedule(application, initialAppSettings)
         viewModelScope.launch {
             repository.ensureSeeded()
             // Do NOT auto-download online courses on launch to respect user mobile data.
@@ -336,6 +350,76 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(showCourseSheet = visible) }
     }
 
+    fun updateAppSettings(transform: (AppSettings) -> AppSettings) {
+        val current = _uiState.value.appSettings
+        val updated = transform(current)
+        if (updated == current) return
+        settingsStore.save(updated)
+        _uiState.update { it.copy(appSettings = updated) }
+        val scheduleChanged = current.autoUpdateCoursesEnabled != updated.autoUpdateCoursesEnabled ||
+            current.autoUpdateIntervalHours != updated.autoUpdateIntervalHours ||
+            current.autoUpdateNetworkMode != updated.autoUpdateNetworkMode
+        if (scheduleChanged) {
+            CourseAutoUpdateScheduler.syncSchedule(getApplication(), updated)
+        }
+    }
+
+    fun triggerManualCourseUpdateNow() {
+        if (_uiState.value.isRunningManualCourseUpdate) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isRunningManualCourseUpdate = true) }
+            val installedCourses = courseDao.getCoursesOnce()
+            val installedIds = installedCourses.map { it.id }.toSet()
+            var updatedCount = 0
+
+            when (val catalogRes = repository.fetchCatalogEntries(CourseSubscription.CATALOG_URL)) {
+                is CatalogListResult.Success -> {
+                    val matching = catalogRes.entries.filter { it.courseIdGuess in installedIds }
+                    if (matching.isNotEmpty()) {
+                        updatedCount += repository.downloadSelectedCatalogCourses(
+                            entries = matching,
+                            base = CourseSubscription.COURSES_BASE_URL,
+                            source = CourseSource.URL
+                        )
+                    }
+                }
+                is CatalogListResult.Error -> Unit
+            }
+
+            installedCourses
+                .filter { it.sourceType == CourseSource.URL.name && !it.sourceUrl.isNullOrBlank() }
+                .forEach { entity ->
+                    val url = entity.sourceUrl ?: return@forEach
+                    when (val fetched = repository.fetchCoursePreviewFromUrl(url)) {
+                        is FetchResult.Success -> {
+                            repository.importCourseJson(
+                                courseJson = fetched.course,
+                                source = CourseSource.URL,
+                                sourceUrl = url
+                            )
+                            updatedCount++
+                        }
+                        is FetchResult.Error -> Unit
+                    }
+                }
+
+            val now = System.currentTimeMillis()
+            settingsStore.updateLastAutoUpdateAt(now)
+            _uiState.update {
+                it.copy(
+                    isRunningManualCourseUpdate = false,
+                    appSettings = it.appSettings.copy(lastCourseAutoUpdateAt = now)
+                )
+            }
+            val msg = if (_uiState.value.appSettings.appLanguage == com.example.settings.AppLanguage.EN) {
+                if (updatedCount > 0) "Updated $updatedCount course(s)" else "Courses are up to date"
+            } else {
+                if (updatedCount > 0) "已更新 $updatedCount 套课程" else "课程已是最新"
+            }
+            emitMessage(msg, if (updatedCount > 0) ToastTone.SUCCESS else ToastTone.INFO)
+        }
+    }
+
     fun saveSmartConfig(config: SmartRecognitionConfig) {
         aiStore.saveSmartConfig(config)
         _uiState.update {
@@ -345,11 +429,17 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
             )
         }
         val activeCount = config.activeModuleCount
+        val isEn = _uiState.value.appSettings.appLanguage == com.example.settings.AppLanguage.EN
         when {
-            activeCount > 0 -> emitMessage("已保存智能识别（$activeCount 项已启用）", ToastTone.SUCCESS)
-            config.judgeEnabled || config.sttEnabled || config.ttsEnabled ->
-                emitMessage("已保存，请补全 API Key / Base URL 与模型", ToastTone.ERROR)
-            else -> emitMessage("已保存设置", ToastTone.INFO)
+            activeCount > 0 -> emitMessage(
+                if (isEn) "Saved ($activeCount enabled)" else "已保存智能识别（$activeCount 项已启用）",
+                ToastTone.SUCCESS
+            )
+            config.judgeEnabled || config.sttEnabled || config.ttsEnabled -> emitMessage(
+                if (isEn) "Complete Base URL, API Key & model" else "已保存，请补全 API Key / Base URL 与模型",
+                ToastTone.ERROR
+            )
+            else -> emitMessage(if (isEn) "Settings saved" else "已保存设置", ToastTone.INFO)
         }
     }
 

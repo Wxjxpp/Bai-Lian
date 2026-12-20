@@ -1,11 +1,12 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,29 +26,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.RecordVoiceOver
-import androidx.compose.material.icons.rounded.SettingsVoice
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -61,37 +49,38 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.ai.SmartRecognitionConfig
-import com.example.ui.components.SolidLiquidSurface
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
-import com.example.ui.theme.CardSubtleSurface
-import com.example.ui.theme.CardWhite
-import com.example.ui.theme.ErrorRed
-import com.example.ui.theme.ErrorRedSoft
-import com.example.ui.theme.GeminiIndigo
-import com.example.ui.theme.GeminiVioletSoft
-import com.example.ui.theme.HairlineDivider
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.PaperBackground
-import com.example.ui.theme.SuccessGreen
-import com.example.ui.theme.SuccessGreenSoft
+import com.example.settings.AppSettings
+import com.example.ui.components.HyperOsAmbientBackground
+import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.theme.LocalBailianColors
+
+private enum class SettingsSubPage {
+    HUB,
+    THEME,
+    LANGUAGE,
+    GENERAL,
+    ADVANCED,
+    ABOUT
+}
 
 /**
- * Full-page Settings screen integrating unified OpenAI-format Smart Recognition
- * (AI Judge, STT Speech-to-Text, TTS Text-to-Speech), system TTS, and course library access.
+ * Modular full-page Settings hub with 3 categories:
+ * - General (Theme, Language)
+ * - Preferences (General Settings, Advanced Settings)
+ * - Other (About)
  */
 @Composable
 fun SettingsScreen(
     initialConfig: SmartRecognitionConfig,
+    appSettings: AppSettings,
+    isRunningManualUpdate: Boolean,
     isTestingAi: Boolean,
     aiTestFeedback: Pair<Boolean, String>?,
     onBack: () -> Unit,
+    onUpdateAppSettings: ((AppSettings) -> AppSettings) -> Unit,
+    onTriggerManualCourseUpdate: () -> Unit,
     onSaveSmartConfig: (SmartRecognitionConfig) -> Unit,
     onTestAiConnection: (SmartRecognitionConfig) -> Unit,
     onTestTts: (SmartRecognitionConfig) -> Unit,
@@ -99,58 +88,34 @@ fun SettingsScreen(
     onOpenCourseLibrary: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BackHandler(onBack = onBack)
+    var activePage by remember { mutableStateOf(SettingsSubPage.HUB) }
+    var smartDraft by remember(initialConfig) { mutableStateOf(initialConfig) }
 
-    var baseUrl by remember(initialConfig) { mutableStateOf(initialConfig.baseUrl) }
-    var apiKey by remember(initialConfig) { mutableStateOf(initialConfig.apiKey) }
-    var showApiKey by remember { mutableStateOf(false) }
+    val handleBack: () -> Unit = {
+        if (activePage == SettingsSubPage.HUB) onBack() else activePage = SettingsSubPage.HUB
+    }
+    BackHandler(onBack = handleBack)
 
-    var judgeEnabled by remember(initialConfig) { mutableStateOf(initialConfig.judgeEnabled) }
-    var judgeModel by remember(initialConfig) { mutableStateOf(initialConfig.judgeModel) }
-    var judgeBaseUrl by remember(initialConfig) { mutableStateOf(initialConfig.judgeBaseUrl) }
-    var judgeApiKey by remember(initialConfig) { mutableStateOf(initialConfig.judgeApiKey) }
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
+    val primary = MaterialTheme.colorScheme.primary
+    val primarySoft = MaterialTheme.colorScheme.primaryContainer
 
-    var sttEnabled by remember(initialConfig) { mutableStateOf(initialConfig.sttEnabled) }
-    var sttModel by remember(initialConfig) { mutableStateOf(initialConfig.sttModel) }
-    var sttBaseUrl by remember(initialConfig) { mutableStateOf(initialConfig.sttBaseUrl) }
-    var sttApiKey by remember(initialConfig) { mutableStateOf(initialConfig.sttApiKey) }
+    val topTitle = when (activePage) {
+        SettingsSubPage.HUB -> strings.settingsTitle
+        SettingsSubPage.THEME -> strings.themeTitle
+        SettingsSubPage.LANGUAGE -> strings.languageTitle
+        SettingsSubPage.GENERAL -> strings.generalSettingsTitle
+        SettingsSubPage.ADVANCED -> strings.advancedSettingsTitle
+        SettingsSubPage.ABOUT -> strings.aboutTitle
+    }
 
-    var ttsEnabled by remember(initialConfig) { mutableStateOf(initialConfig.ttsEnabled) }
-    var ttsModel by remember(initialConfig) { mutableStateOf(initialConfig.ttsModel) }
-    var ttsVoice by remember(initialConfig) { mutableStateOf(initialConfig.ttsVoice) }
-    var ttsBaseUrl by remember(initialConfig) { mutableStateOf(initialConfig.ttsBaseUrl) }
-    var ttsApiKey by remember(initialConfig) { mutableStateOf(initialConfig.ttsApiKey) }
+    Box(modifier = modifier.fillMaxSize()) {
+        HyperOsAmbientBackground(
+            accentColor = if (extended.isMonochrome) extended.monoAccent else primary,
+            modifier = Modifier.fillMaxSize()
+        )
 
-    var showOverridesJudge by remember { mutableStateOf(initialConfig.judgeBaseUrl.isNotBlank() || initialConfig.judgeApiKey.isNotBlank()) }
-    var showOverridesStt by remember { mutableStateOf(initialConfig.sttBaseUrl.isNotBlank() || initialConfig.sttApiKey.isNotBlank()) }
-    var showOverridesTts by remember { mutableStateOf(initialConfig.ttsBaseUrl.isNotBlank() || initialConfig.ttsApiKey.isNotBlank()) }
-
-    val draft = SmartRecognitionConfig(
-        baseUrl = baseUrl.trim(),
-        apiKey = apiKey.trim(),
-        judgeEnabled = judgeEnabled,
-        judgeModel = judgeModel.trim(),
-        judgeBaseUrl = judgeBaseUrl.trim(),
-        judgeApiKey = judgeApiKey.trim(),
-        sttEnabled = sttEnabled,
-        sttModel = sttModel.trim(),
-        sttBaseUrl = sttBaseUrl.trim(),
-        sttApiKey = sttApiKey.trim(),
-        ttsEnabled = ttsEnabled,
-        ttsModel = ttsModel.trim(),
-        ttsVoice = ttsVoice.trim(),
-        ttsBaseUrl = ttsBaseUrl.trim(),
-        ttsApiKey = ttsApiKey.trim()
-    )
-
-    val monetPrimary = MaterialTheme.colorScheme.primary
-    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
-    val monetBackground = MaterialTheme.colorScheme.background
-
-    Surface(
-        color = monetBackground,
-        modifier = modifier.fillMaxSize()
-    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -158,482 +123,282 @@ fun SettingsScreen(
                 .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Top bar
+            // Top bar with circular back button matching About & rest of app
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
-                    .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
                 FloatingCircleButton(
-                    onClick = onBack,
-                    contentDescription = "返回",
+                    onClick = handleBack,
+                    contentDescription = strings.back,
                     testTag = "settings_back_button",
-                    surfaceColor = CardWhite
+                    surfaceColor = extended.cardSurface
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = null,
-                        tint = InkPrimary,
+                        tint = extended.inkPrimary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
                 Text(
-                    text = "设置",
+                    text = topTitle,
                     style = MaterialTheme.typography.titleLarge,
-                    color = InkPrimary,
-                    fontWeight = FontWeight.Bold,
+                    color = extended.inkPrimary,
+                    fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier
                         .weight(1f)
                         .padding(horizontal = 14.dp)
                 )
-                Button(
-                    onClick = { onSaveSmartConfig(draft) },
-                    shape = RoundedCornerShape(50),
-                    colors = ButtonDefaults.buttonColors(containerColor = monetPrimary),
-                    modifier = Modifier
-                        .height(48.dp)
-                        .testTag("settings_save_smart_button")
-                ) {
-                    Text("保存", color = Color.White, fontWeight = FontWeight.Bold)
+                if (activePage == SettingsSubPage.ADVANCED) {
+                    Button(
+                        onClick = { onSaveSmartConfig(smartDraft) },
+                        shape = RoundedCornerShape(50),
+                        colors = ButtonDefaults.buttonColors(containerColor = primary),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("settings_save_smart_button")
+                    ) {
+                        Text(
+                            text = strings.save,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
 
-            Column(
+            AnimatedContent(
+                targetState = activePage,
+                transitionSpec = {
+                    val forward = targetState != SettingsSubPage.HUB
+                    if (forward) {
+                        slideInHorizontally(tween(240)) { it } togetherWith
+                            slideOutHorizontally(tween(240)) { -it }
+                    } else {
+                        slideInHorizontally(tween(240)) { -it } togetherWith
+                            slideOutHorizontally(tween(240)) { it }
+                    }
+                },
+                label = "settings_subpage_slide",
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 18.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                // Unified Smart Recognition module (OpenAI format)
-                Surface(
-                    shape = RoundedCornerShape(34.dp),
-                    color = CardWhite,
-                    shadowElevation = 4.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(MaterialTheme.colorScheme.tertiaryContainer)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.tertiary,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                            Text(
-                                text = "智能识别",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = InkPrimary,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .background(monetPrimarySoft)
-                                    .padding(horizontal = 10.dp, vertical = 4.dp)
-                            ) {
-                                Text(
-                                    text = "OpenAI",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = monetPrimary,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                        }
-
-                        // Shared Base URL & API Key
-                        SettingsField(
-                            value = baseUrl,
-                            onValueChange = { baseUrl = it },
-                            label = "Base URL",
-                            placeholder = "https://api.openai.com/v1",
-                            testTag = "smart_base_url_input"
+            ) { page ->
+                when (page) {
+                    SettingsSubPage.HUB -> {
+                        SettingsHubContent(
+                            settings = appSettings,
+                            smartActiveCount = initialConfig.activeModuleCount,
+                            onNavigate = { activePage = it }
                         )
-                        SettingsField(
-                            value = apiKey,
-                            onValueChange = { apiKey = it },
-                            label = "API Key",
-                            placeholder = "sk-...",
-                            isSecret = true,
-                            showSecret = showApiKey,
-                            onToggleSecret = { showApiKey = !showApiKey },
-                            testTag = "smart_api_key_input"
+                    }
+                    SettingsSubPage.THEME -> {
+                        ThemeSettingsPage(
+                            settings = appSettings,
+                            onUpdateSettings = onUpdateAppSettings,
+                            onBack = { activePage = SettingsSubPage.HUB }
                         )
-
-                        HorizontalDivider(color = HairlineDivider)
-
-                        // 1. AI Judge
-                        SmartCapabilityBlock(
-                            icon = Icons.Rounded.AutoAwesome,
-                            title = "AI 判题",
-                            checked = judgeEnabled,
-                            onCheckedChange = { judgeEnabled = it },
-                            switchTag = "smart_judge_switch",
-                            modelValue = judgeModel,
-                            onModelChange = { judgeModel = it },
-                            modelPlaceholder = "gpt-4o-mini",
-                            modelTag = "smart_judge_model_input",
-                            showOverrides = showOverridesJudge,
-                            onToggleOverrides = { showOverridesJudge = !showOverridesJudge },
-                            overrideBaseUrl = judgeBaseUrl,
-                            onOverrideBaseUrlChange = { judgeBaseUrl = it },
-                            overrideApiKey = judgeApiKey,
-                            onOverrideApiKeyChange = { judgeApiKey = it }
+                    }
+                    SettingsSubPage.LANGUAGE -> {
+                        LanguageSettingsPage(
+                            settings = appSettings,
+                            onUpdateSettings = onUpdateAppSettings,
+                            onBack = { activePage = SettingsSubPage.HUB }
                         )
-
-                        HorizontalDivider(color = HairlineDivider)
-
-                        // 2. STT Speech-to-Text
-                        SmartCapabilityBlock(
-                            icon = Icons.Rounded.GraphicEq,
-                            title = "STT 语音识别",
-                            checked = sttEnabled,
-                            onCheckedChange = { sttEnabled = it },
-                            switchTag = "smart_stt_switch",
-                            modelValue = sttModel,
-                            onModelChange = { sttModel = it },
-                            modelPlaceholder = "whisper-1",
-                            modelTag = "smart_stt_model_input",
-                            showOverrides = showOverridesStt,
-                            onToggleOverrides = { showOverridesStt = !showOverridesStt },
-                            overrideBaseUrl = sttBaseUrl,
-                            onOverrideBaseUrlChange = { sttBaseUrl = it },
-                            overrideApiKey = sttApiKey,
-                            onOverrideApiKeyChange = { sttApiKey = it }
+                    }
+                    SettingsSubPage.GENERAL -> {
+                        GeneralSettingsPage(
+                            settings = appSettings,
+                            isRunningManualUpdate = isRunningManualUpdate,
+                            onUpdateSettings = onUpdateAppSettings,
+                            onTriggerManualUpdate = onTriggerManualCourseUpdate,
+                            onBack = { activePage = SettingsSubPage.HUB }
                         )
-
-                        HorizontalDivider(color = HairlineDivider)
-
-                        // 3. TTS Text-to-Speech
-                        SmartCapabilityBlock(
-                            icon = Icons.Rounded.RecordVoiceOver,
-                            title = "TTS 语音合成",
-                            checked = ttsEnabled,
-                            onCheckedChange = { ttsEnabled = it },
-                            switchTag = "smart_tts_switch",
-                            modelValue = ttsModel,
-                            onModelChange = { ttsModel = it },
-                            modelPlaceholder = "tts-1",
-                            modelTag = "smart_tts_model_input",
-                            showOverrides = showOverridesTts,
-                            onToggleOverrides = { showOverridesTts = !showOverridesTts },
-                            overrideBaseUrl = ttsBaseUrl,
-                            onOverrideBaseUrlChange = { ttsBaseUrl = it },
-                            overrideApiKey = ttsApiKey,
-                            onOverrideApiKeyChange = { ttsApiKey = it },
-                            extraContent = {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .horizontalScroll(rememberScrollState()),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    SmartRecognitionConfig.AVAILABLE_VOICES.forEach { voice ->
-                                        val selected = ttsVoice == voice
-                                        Surface(
-                                            onClick = { ttsVoice = voice },
-                                            shape = RoundedCornerShape(50),
-                                            color = if (selected) monetPrimary else CardSubtleSurface,
-                                            border = BorderStroke(
-                                                1.dp,
-                                                if (selected) monetPrimary else HairlineDivider
-                                            )
-                                        ) {
-                                            Text(
-                                                text = voice,
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = if (selected) Color.White else InkSecondary,
-                                                fontWeight = FontWeight.SemiBold,
-                                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
-                                            )
-                                        }
-                                    }
-                                }
-                            }
+                    }
+                    SettingsSubPage.ADVANCED -> {
+                        AdvancedSettingsPage(
+                            draft = smartDraft,
+                            onDraftChange = { smartDraft = it },
+                            filledBg = appSettings.settingsIconFilledBg,
+                            isTestingAi = isTestingAi,
+                            aiTestFeedback = aiTestFeedback,
+                            onSaveSmartConfig = onSaveSmartConfig,
+                            onTestAiConnection = onTestAiConnection,
+                            onTestTts = onTestTts,
+                            onOpenSystemTtsSettings = onOpenSystemTtsSettings,
+                            onOpenCourseLibrary = onOpenCourseLibrary,
+                            onBack = { activePage = SettingsSubPage.HUB }
                         )
-
-                        if (aiTestFeedback != null) {
-                            val (ok, msg) = aiTestFeedback
-                            Surface(
-                                shape = RoundedCornerShape(20.dp),
-                                color = if (ok) SuccessGreenSoft else ErrorRedSoft,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = msg,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (ok) SuccessGreen else ErrorRed,
-                                    fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier.padding(14.dp)
-                                )
-                            }
-                        }
-
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            OutlinedButton(
-                                onClick = { onTestAiConnection(draft) },
-                                enabled = !isTestingAi,
-                                shape = RoundedCornerShape(50),
-                                border = BorderStroke(1.2.dp, HairlineDivider),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(48.dp)
-                                    .testTag("smart_test_connection_button")
-                            ) {
-                                if (isTestingAi) {
-                                    CircularProgressIndicator(
-                                        color = monetPrimary,
-                                        strokeWidth = 2.dp,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                } else {
-                                    Text("测试判题", color = InkPrimary)
-                                }
-                            }
-                            OutlinedButton(
-                                onClick = { onTestTts(draft) },
-                                shape = RoundedCornerShape(50),
-                                border = BorderStroke(1.2.dp, HairlineDivider),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(48.dp)
-                                    .testTag("smart_test_tts_button")
-                            ) {
-                                Text("试听 TTS", color = InkPrimary)
-                            }
-                        }
+                    }
+                    SettingsSubPage.ABOUT -> {
+                        AboutSettingsPage(
+                            filledBg = appSettings.settingsIconFilledBg,
+                            onBack = { activePage = SettingsSubPage.HUB }
+                        )
                     }
                 }
-
-                // System Speech & Library
-                SettingsLinkCard(
-                    icon = Icons.AutoMirrored.Rounded.VolumeUp,
-                    title = "本地英语朗读测试",
-                    onClick = { onTestTts(draft.copy(ttsEnabled = false)) },
-                    testTag = "settings_test_local_tts"
-                )
-                SettingsLinkCard(
-                    icon = Icons.Rounded.SettingsVoice,
-                    title = "系统 TTS 设置",
-                    onClick = onOpenSystemTtsSettings,
-                    testTag = "settings_system_tts"
-                )
-                SettingsLinkCard(
-                    icon = Icons.AutoMirrored.Rounded.LibraryBooks,
-                    title = "课程库",
-                    onClick = onOpenCourseLibrary,
-                    testTag = "settings_course_library"
-                )
-                Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }
 }
 
 @Composable
-private fun SmartCapabilityBlock(
-    icon: ImageVector,
-    title: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    switchTag: String,
-    modelValue: String,
-    onModelChange: (String) -> Unit,
-    modelPlaceholder: String,
-    modelTag: String,
-    showOverrides: Boolean,
-    onToggleOverrides: () -> Unit,
-    overrideBaseUrl: String,
-    onOverrideBaseUrlChange: (String) -> Unit,
-    overrideApiKey: String,
-    onOverrideApiKeyChange: (String) -> Unit,
-    extraContent: (@Composable () -> Unit)? = null
+private fun SettingsHubContent(
+    settings: AppSettings,
+    smartActiveCount: Int,
+    onNavigate: (SettingsSubPage) -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (checked) MaterialTheme.colorScheme.primary else InkTertiary,
-                modifier = Modifier.size(21.dp)
-            )
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = InkPrimary,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f)
-            )
-            IconButton(onClick = onToggleOverrides) {
-                Icon(
-                    imageVector = if (showOverrides) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = "独立接口",
-                    tint = InkSecondary
-                )
-            }
-            Switch(
-                checked = checked,
-                onCheckedChange = onCheckedChange,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
-                    checkedTrackColor = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier.testTag(switchTag)
-            )
-        }
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
+    val primary = MaterialTheme.colorScheme.primary
+    val primarySoft = MaterialTheme.colorScheme.primaryContainer
+    val filledBg = settings.settingsIconFilledBg
 
-        AnimatedVisibility(visible = checked || showOverrides) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SettingsField(
-                    value = modelValue,
-                    onValueChange = onModelChange,
-                    label = "Model",
-                    placeholder = modelPlaceholder,
-                    testTag = modelTag
-                )
-                extraContent?.invoke()
-                if (showOverrides) {
-                    SettingsField(
-                        value = overrideBaseUrl,
-                        onValueChange = onOverrideBaseUrlChange,
-                        label = "独立 Base URL",
-                        placeholder = "留空则复用上方配置",
-                        testTag = "${modelTag}_override_url"
-                    )
-                    SettingsField(
-                        value = overrideApiKey,
-                        onValueChange = onOverrideApiKeyChange,
-                        label = "独立 API Key",
-                        placeholder = "留空则复用上方配置",
-                        isSecret = true,
-                        showSecret = false,
-                        onToggleSecret = null,
-                        testTag = "${modelTag}_override_key"
-                    )
-                }
-            }
-        }
+    val badgeValue = if (smartActiveCount > 0) {
+        "$smartActiveCount${strings.configuredModulesSuffix}"
+    } else {
+        null
     }
-}
 
-@Composable
-private fun SettingsField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    placeholder: String,
-    testTag: String,
-    isSecret: Boolean = false,
-    showSecret: Boolean = true,
-    onToggleSecret: (() -> Unit)? = null
-) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = { Text(label) },
-        placeholder = { Text(placeholder) },
-        singleLine = true,
-        visualTransformation = if (isSecret && !showSecret) PasswordVisualTransformation() else VisualTransformation.None,
-        trailingIcon = if (isSecret && onToggleSecret != null) {
-            {
-                IconButton(onClick = onToggleSecret) {
-                    Icon(
-                        imageVector = if (showSecret) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                        contentDescription = null,
-                        tint = InkSecondary
-                    )
-                }
-            }
-        } else {
-            null
-        },
-        shape = RoundedCornerShape(22.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = HairlineDivider,
-            focusedContainerColor = CardSubtleSurface,
-            unfocusedContainerColor = CardSubtleSurface
-        ),
+    Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .testTag(testTag)
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 18.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // Category 1: General (Theme, Language)
+        SettingsGroupLabel(strings.sectionGeneralCategory)
+        SettingsSectionCard {
+            SettingsNavRow(
+                icon = Icons.Rounded.Palette,
+                title = strings.themeTitle,
+                tint = primary,
+                tintBg = primarySoft,
+                filledBg = filledBg,
+                onClick = { onNavigate(SettingsSubPage.THEME) },
+                testTag = "settings_hub_theme"
+            )
+            HorizontalDivider(color = extended.hairlineDivider)
+            SettingsNavRow(
+                icon = Icons.Rounded.Translate,
+                title = strings.languageTitle,
+                valueText = settings.appLanguage.nativeLabel,
+                tint = if (extended.isMonochrome) primary else extended.success,
+                tintBg = if (extended.isMonochrome) primarySoft else extended.successSoft,
+                filledBg = filledBg,
+                onClick = { onNavigate(SettingsSubPage.LANGUAGE) },
+                testTag = "settings_hub_language"
+            )
+        }
+
+        // Category 2: Preferences (General Settings, Advanced Settings)
+        SettingsGroupLabel(strings.sectionSettingsCategory)
+        SettingsSectionCard {
+            SettingsNavRow(
+                icon = Icons.Rounded.Tune,
+                title = strings.generalSettingsTitle,
+                tint = primary,
+                tintBg = primarySoft,
+                filledBg = filledBg,
+                onClick = { onNavigate(SettingsSubPage.GENERAL) },
+                testTag = "settings_hub_general"
+            )
+            HorizontalDivider(color = extended.hairlineDivider)
+            SettingsNavRow(
+                icon = Icons.Rounded.AutoAwesome,
+                title = strings.advancedSettingsTitle,
+                valueText = badgeValue,
+                tint = MaterialTheme.colorScheme.tertiary,
+                tintBg = MaterialTheme.colorScheme.tertiaryContainer,
+                filledBg = filledBg,
+                onClick = { onNavigate(SettingsSubPage.ADVANCED) },
+                testTag = "settings_hub_advanced"
+            )
+        }
+
+        // Category 3: Other (About)
+        SettingsGroupLabel(strings.sectionOtherCategory)
+        SettingsSectionCard {
+            SettingsNavRow(
+                icon = Icons.Rounded.Info,
+                title = strings.aboutTitle,
+                tint = extended.inkPrimary,
+                tintBg = extended.cardSubtleSurface,
+                filledBg = filledBg,
+                onClick = { onNavigate(SettingsSubPage.ABOUT) },
+                testTag = "settings_hub_about"
+            )
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+    }
+}
+
+@Composable
+private fun SettingsGroupLabel(text: String) {
+    val extended = LocalBailianColors.current
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = extended.inkSecondary,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(start = 8.dp, top = 4.dp)
     )
 }
 
 @Composable
-private fun SettingsLinkCard(
+internal fun SettingsNavRow(
     icon: ImageVector,
     title: String,
+    tint: Color,
+    tintBg: Color,
+    filledBg: Boolean,
     onClick: () -> Unit,
-    testTag: String
+    testTag: String,
+    valueText: String? = null
 ) {
-    SolidLiquidSurface(
-        shape = RoundedCornerShape(28.dp),
-        surfaceColor = CardWhite,
-        shadowElevation = 3.dp,
-        onClick = onClick,
-        testTag = testTag,
-        modifier = Modifier.fillMaxWidth()
+    val extended = LocalBailianColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp)
+            .testTag(testTag),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer)
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+        SettingsLeadingIcon(
+            icon = icon,
+            tint = tint,
+            tintBg = tintBg,
+            filledBg = filledBg
+        )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = extended.inkPrimary,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f)
+        )
+        if (!valueText.isNullOrBlank()) {
             Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = InkPrimary,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f)
-            )
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                contentDescription = null,
-                tint = InkTertiary
+                text = valueText,
+                style = MaterialTheme.typography.labelLarge,
+                color = extended.inkSecondary,
+                fontWeight = FontWeight.Medium
             )
         }
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = extended.inkTertiary
+        )
     }
 }

@@ -31,6 +31,26 @@ val ErrorRedSoft = Color(0xFFFCEBEE)
 val BookmarkGold = Color(0xFFC98722)
 val BookmarkGoldSoft = Color(0xFFFDF3DF)
 
+// Dark-mode semantic counterparts
+val DarkPaperBackground = Color(0xFF11141B)
+val DarkCardSurface = Color(0xFF1B202B)
+val DarkCardSubtleSurface = Color(0xFF242A38)
+val PureBlackCardSurface = Color(0xFF111318)
+val PureBlackSubtleSurface = Color(0xFF191C24)
+
+val DarkInkPrimary = Color(0xFFEDF1F8)
+val DarkInkSecondary = Color(0xFFAEB7CA)
+val DarkInkTertiary = Color(0xFF7B8499)
+val DarkHairlineDivider = Color(0xFF2B3242)
+val PureBlackDivider = Color(0xFF212530)
+
+val DarkSuccessGreen = Color(0xFF5BD4A0)
+val DarkSuccessGreenSoft = Color(0xFF163528)
+val DarkErrorRed = Color(0xFFF2798F)
+val DarkErrorRedSoft = Color(0xFF3E1924)
+val DarkBookmarkGold = Color(0xFFF2B652)
+val DarkBookmarkGoldSoft = Color(0xFF3A2B12)
+
 /**
  * Safely parses a "#RRGGBB" hex string into a Compose Color, falling back to ActionBlue.
  */

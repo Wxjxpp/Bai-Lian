@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,20 +42,10 @@ import androidx.compose.ui.unit.sp
 import com.example.ai.SmartRecognitionConfig
 import com.example.ui.components.HyperOsAmbientBackground
 import com.example.ui.components.SolidLiquidSurface
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.AccentTeal
 import com.example.ui.theme.AccentTealSoft
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
-import com.example.ui.theme.BookmarkGold
-import com.example.ui.theme.BookmarkGoldSoft
-import com.example.ui.theme.CardWhite
-import com.example.ui.theme.GeminiIndigo
-import com.example.ui.theme.GeminiVioletSoft
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.SuccessGreen
-import com.example.ui.theme.SuccessGreenSoft
+import com.example.ui.theme.LocalBailianColors
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 
@@ -71,10 +62,14 @@ fun MineScreen(
     modifier: Modifier = Modifier
 ) {
     val layerBackdrop = rememberLayerBackdrop()
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val monetPrimary = MaterialTheme.colorScheme.primary
     val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
     val monetTertiary = MaterialTheme.colorScheme.tertiary
     val monetTertiarySoft = MaterialTheme.colorScheme.tertiaryContainer
+    val notesTint = if (extended.isMonochrome) monetPrimary else if (extended.isDark) Color(0xFF8CD0DC) else AccentTeal
+    val notesTintSoft = if (extended.isMonochrome) monetPrimarySoft else if (extended.isDark) Color(0xFF1A4B56) else AccentTealSoft
 
     Box(modifier = modifier.fillMaxSize()) {
         HyperOsAmbientBackground(
@@ -100,21 +95,21 @@ fun MineScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "我的",
+                    text = strings.mineTitle,
                     style = MaterialTheme.typography.headlineSmall,
-                    color = InkPrimary,
+                    color = extended.inkPrimary,
                     fontWeight = FontWeight.ExtraBold
                 )
                 FloatingCircleButton(
                     onClick = onOpenSettings,
-                    contentDescription = "设置",
+                    contentDescription = strings.settingsTitle,
                     testTag = "mine_settings_button",
                     backdrop = layerBackdrop
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Settings,
                         contentDescription = null,
-                        tint = InkPrimary,
+                        tint = extended.inkPrimary,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -137,15 +132,15 @@ fun MineScreen(
                     MineStatCard(
                         icon = Icons.Rounded.CheckCircle,
                         value = completedUnitCount.toString(),
-                        label = "已完成",
-                        tint = SuccessGreen,
-                        tintBg = SuccessGreenSoft,
+                        label = strings.statCompleted,
+                        tint = extended.success,
+                        tintBg = extended.successSoft,
                         modifier = Modifier.weight(1f)
                     )
                     MineStatCard(
                         icon = Icons.AutoMirrored.Rounded.LibraryBooks,
                         value = courseCount.toString(),
-                        label = "课程数",
+                        label = strings.statCourses,
                         tint = monetPrimary,
                         tintBg = monetPrimarySoft,
                         modifier = Modifier.weight(1f)
@@ -158,17 +153,17 @@ fun MineScreen(
                     MineStatCard(
                         icon = Icons.Rounded.Bookmarks,
                         value = bookmarkedCount.toString(),
-                        label = "收藏",
-                        tint = BookmarkGold,
-                        tintBg = BookmarkGoldSoft,
+                        label = strings.statSaved,
+                        tint = extended.warning,
+                        tintBg = extended.warningSoft,
                         modifier = Modifier.weight(1f)
                     )
                     MineStatCard(
                         icon = Icons.Rounded.EditNote,
                         value = notedCount.toString(),
-                        label = "笔记",
-                        tint = AccentTeal,
-                        tintBg = AccentTealSoft,
+                        label = strings.statNotes,
+                        tint = notesTint,
+                        tintBg = notesTintSoft,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -177,8 +172,8 @@ fun MineScreen(
 
                 MineActionRow(
                     icon = Icons.AutoMirrored.Rounded.LibraryBooks,
-                    title = "课程库",
-                    badge = "$courseCount 套",
+                    title = strings.courseLibrary,
+                    badge = "$courseCount ${strings.coursesUnitSuffix}",
                     tint = monetPrimary,
                     tintBg = monetPrimarySoft,
                     backdrop = layerBackdrop,
@@ -187,18 +182,22 @@ fun MineScreen(
                 )
                 MineActionRow(
                     icon = Icons.Rounded.Bookmarks,
-                    title = "收藏与笔记",
+                    title = strings.savedAndNotesTitle,
                     badge = "${bookmarkedCount + notedCount}",
-                    tint = BookmarkGold,
-                    tintBg = BookmarkGoldSoft,
+                    tint = extended.warning,
+                    tintBg = extended.warningSoft,
                     backdrop = layerBackdrop,
                     onClick = onOpenSavedNotes,
                     testTag = "mine_saved_notes_row"
                 )
                 MineActionRow(
                     icon = Icons.Rounded.AutoAwesome,
-                    title = "智能识别",
-                    badge = if (smartConfig.activeModuleCount > 0) "${smartConfig.activeModuleCount}/3" else "未配置",
+                    title = strings.smartRecognitionTitle,
+                    badge = if (smartConfig.activeModuleCount > 0) {
+                        "${smartConfig.activeModuleCount}${strings.configuredModulesSuffix}"
+                    } else {
+                        strings.notConfigured
+                    },
                     tint = monetTertiary,
                     tintBg = monetTertiarySoft,
                     backdrop = layerBackdrop,
@@ -207,10 +206,10 @@ fun MineScreen(
                 )
                 MineActionRow(
                     icon = Icons.Rounded.Settings,
-                    title = "设置",
+                    title = strings.settingsTitle,
                     badge = null,
-                    tint = InkSecondary,
-                    tintBg = Color(0xFFECEFF5),
+                    tint = extended.inkSecondary,
+                    tintBg = extended.cardSubtleSurface,
                     backdrop = layerBackdrop,
                     onClick = onOpenSettings,
                     testTag = "mine_open_settings_row"
@@ -229,10 +228,12 @@ private fun MineStatCard(
     tintBg: Color,
     modifier: Modifier = Modifier
 ) {
+    val extended = LocalBailianColors.current
     Surface(
         shape = RoundedCornerShape(30.dp),
-        color = CardWhite,
-        shadowElevation = 4.dp,
+        color = extended.cardSurface,
+        border = if (extended.isDark) BorderStroke(1.dp, extended.cardBorder) else null,
+        shadowElevation = if (extended.isDark) 0.dp else 4.dp,
         modifier = modifier
     ) {
         Column(
@@ -257,12 +258,12 @@ private fun MineStatCard(
                 text = value,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.ExtraBold,
-                color = InkPrimary
+                color = extended.inkPrimary
             )
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
-                color = InkSecondary,
+                color = extended.inkSecondary,
                 fontWeight = FontWeight.SemiBold
             )
         }
@@ -280,11 +281,12 @@ private fun MineActionRow(
     onClick: () -> Unit,
     testTag: String
 ) {
+    val extended = LocalBailianColors.current
     SolidLiquidSurface(
         backdrop = backdrop,
         shape = RoundedCornerShape(28.dp),
-        surfaceColor = CardWhite,
-        shadowElevation = 4.dp,
+        surfaceColor = extended.cardSurface,
+        shadowElevation = if (extended.isDark) 0.dp else 4.dp,
         onClick = onClick,
         testTag = testTag,
         modifier = Modifier.fillMaxWidth()
@@ -313,7 +315,7 @@ private fun MineActionRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                color = InkPrimary,
+                color = extended.inkPrimary,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
@@ -321,14 +323,14 @@ private fun MineActionRow(
                 Text(
                     text = badge,
                     style = MaterialTheme.typography.labelMedium,
-                    color = InkSecondary,
+                    color = extended.inkSecondary,
                     fontWeight = FontWeight.SemiBold
                 )
             }
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = null,
-                tint = InkTertiary
+                tint = extended.inkTertiary
             )
         }
     }

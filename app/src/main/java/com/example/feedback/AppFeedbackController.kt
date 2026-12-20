@@ -34,12 +34,6 @@ enum class FeedbackCue(
     val vibrationTimings: LongArray,
     val vibrationAmplitudes: IntArray
 ) {
-    /** Entering course unit list or unit card: soothing gentle swell + calm hold. */
-    ENTER_COURSE(
-        vibrationTimings = longArrayOf(0L, 18L, 45L, 58L),
-        vibrationAmplitudes = intArrayOf(0, 85, 0, 130)
-    ),
-
     /** Answering correctly on Check: bright energetic short-short-strong upward burst. */
     ANSWER_CORRECT(
         vibrationTimings = longArrayOf(0L, 18L, 28L, 24L, 34L, 78L),
@@ -52,22 +46,10 @@ enum class FeedbackCue(
         vibrationAmplitudes = intArrayOf(0, 185, 0, 135)
     ),
 
-    /** Advancing to next card/question: delicate feather-light tactile tick. */
-    NEXT_QUESTION(
-        vibrationTimings = longArrayOf(0L, 14L, 24L, 24L),
-        vibrationAmplitudes = intArrayOf(0, 85, 0, 115)
-    ),
-
     /** Normal unit study completion: celebratory short-short-long cadence. */
     LESSON_COMPLETE(
         vibrationTimings = longArrayOf(0L, 24L, 34L, 38L, 42L, 145L),
         vibrationAmplitudes = intArrayOf(0, 135, 0, 175, 0, 225)
-    ),
-
-    /** Mid-lesson exit confirmation prompt: calm long-short nudge. */
-    EXIT_PROMPT(
-        vibrationTimings = longArrayOf(0L, 85L, 45L, 24L),
-        vibrationAmplitudes = intArrayOf(0, 155, 0, 105)
     ),
 
     /** Review passed (error rate <= 40%): uplifting short-medium-long celebration. */
@@ -87,13 +69,6 @@ internal object FeedbackToneSynth {
     const val SAMPLE_RATE = 44_100
 
     fun segmentsFor(cue: FeedbackCue): List<ToneSegment> = when (cue) {
-        // Soothing, warm, airy major chord bloom for entering unit list / courses
-        FeedbackCue.ENTER_COURSE -> listOf(
-            ToneSegment(frequencyHz = 523.25, startMs = 0, durationMs = 230, attackMs = 28, releaseMs = 95, harmonicMix = 0.06, gain = 0.14),
-            ToneSegment(frequencyHz = 659.25, startMs = 90, durationMs = 250, attackMs = 28, releaseMs = 105, harmonicMix = 0.06, gain = 0.13),
-            ToneSegment(frequencyHz = 783.99, startMs = 185, durationMs = 320, attackMs = 30, releaseMs = 140, harmonicMix = 0.08, gain = 0.13)
-        )
-
         // Spirited, uplifting ascending D-major fanfare for correct answers
         FeedbackCue.ANSWER_CORRECT -> listOf(
             ToneSegment(frequencyHz = 587.33, startMs = 0, durationMs = 110, attackMs = 8, releaseMs = 42, harmonicMix = 0.09, gain = 0.21),
@@ -108,24 +83,12 @@ internal object FeedbackToneSynth {
             ToneSegment(frequencyHz = 220.00, startMs = 115, durationMs = 255, attackMs = 16, releaseMs = 115, harmonicMix = 0.04, gain = 0.21)
         )
 
-        // Subtle, whisper-quiet light tap for moving to the next question/card
-        FeedbackCue.NEXT_QUESTION -> listOf(
-            ToneSegment(frequencyHz = 523.25, startMs = 0, durationMs = 58, attackMs = 7, releaseMs = 28, harmonicMix = 0.03, gain = 0.10),
-            ToneSegment(frequencyHz = 783.99, startMs = 36, durationMs = 68, attackMs = 7, releaseMs = 34, harmonicMix = 0.03, gain = 0.09)
-        )
-
         // Warm celebratory ascending arpeggio on unit study completion
         FeedbackCue.LESSON_COMPLETE -> listOf(
             ToneSegment(frequencyHz = 523.25, startMs = 0, durationMs = 130, attackMs = 10, releaseMs = 50, harmonicMix = 0.07, gain = 0.18),
             ToneSegment(frequencyHz = 659.25, startMs = 72, durationMs = 135, attackMs = 10, releaseMs = 50, harmonicMix = 0.08, gain = 0.19),
             ToneSegment(frequencyHz = 783.99, startMs = 144, durationMs = 150, attackMs = 10, releaseMs = 55, harmonicMix = 0.09, gain = 0.20),
             ToneSegment(frequencyHz = 1046.50, startMs = 220, durationMs = 310, attackMs = 12, releaseMs = 145, harmonicMix = 0.10, gain = 0.20)
-        )
-
-        // Gentle, calm downward nudge when exit confirmation sheet opens
-        FeedbackCue.EXIT_PROMPT -> listOf(
-            ToneSegment(frequencyHz = 440.00, startMs = 0, durationMs = 120, attackMs = 16, releaseMs = 55, harmonicMix = 0.04, gain = 0.13),
-            ToneSegment(frequencyHz = 369.99, startMs = 88, durationMs = 185, attackMs = 18, releaseMs = 85, harmonicMix = 0.04, gain = 0.14)
         )
 
         // Inspiring, bright triumphant cadence when review passes (<= 40% wrong)
@@ -202,6 +165,12 @@ class AppFeedbackController(context: Context) {
     private val playSequence = AtomicLong(0L)
 
     @Volatile
+    var soundEnabled: Boolean = true
+
+    @Volatile
+    var hapticEnabled: Boolean = true
+
+    @Volatile
     private var activeTrack: AudioTrack? = null
 
     @Volatile
@@ -221,9 +190,13 @@ class AppFeedbackController(context: Context) {
 
     fun play(cue: FeedbackCue) {
         if (released) return
-        val seq = playSequence.incrementAndGet()
-        triggerVibration(cue)
-        triggerSound(cue, seq)
+        if (hapticEnabled) {
+            triggerVibration(cue)
+        }
+        if (soundEnabled) {
+            val seq = playSequence.incrementAndGet()
+            triggerSound(cue, seq)
+        }
     }
 
     private fun triggerVibration(cue: FeedbackCue) {
@@ -247,7 +220,7 @@ class AppFeedbackController(context: Context) {
     private fun triggerSound(cue: FeedbackCue, seq: Long) {
         if (released || scheduler.isShutdown) return
         scheduler.execute {
-            if (released || seq != playSequence.get()) return@execute
+            if (released || !soundEnabled || seq != playSequence.get()) return@execute
             runCatching {
                 val samples = pcmCache.getOrPut(cue) { FeedbackToneSynth.synthesizePcm(cue) }
                 if (samples.isEmpty()) return@runCatching

@@ -77,19 +77,9 @@ import com.example.data.UnitItem
 import com.example.quiz.AnswerEvaluator
 import com.example.tts.TtsUiState
 import com.example.ui.components.HyperOsAmbientBackground
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
-import com.example.ui.theme.CardSubtleSurface
-import com.example.ui.theme.CardWhite
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.EditorialSerifFamily
-import com.example.ui.theme.ErrorRed
-import com.example.ui.theme.ErrorRedSoft
-import com.example.ui.theme.HairlineDivider
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.SuccessGreen
-import com.example.ui.theme.SuccessGreenSoft
+import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -144,10 +134,16 @@ fun MoZuiScreen(
     val safeIndex = if (prompts.isEmpty()) 0 else cursor.coerceIn(0, prompts.lastIndex)
     val current = prompts.getOrNull(safeIndex)
 
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val monetPrimary = MaterialTheme.colorScheme.primary
     val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
-    val rawAccent = remember(current?.accentHex, monetPrimary) {
-        if (!current?.accentHex.isNullOrBlank()) parseAccentColor(current!!.accentHex) else monetPrimary
+    val rawAccent = remember(current?.accentHex, monetPrimary, extended.isMonochrome) {
+        when {
+            extended.isMonochrome -> extended.monoAccent
+            !current?.accentHex.isNullOrBlank() -> parseAccentColor(current!!.accentHex)
+            else -> monetPrimary
+        }
     }
     val accent by animateColorAsState(
         targetValue = rawAccent,
@@ -304,21 +300,21 @@ fun MoZuiScreen(
                 ) {
                     FloatingCircleButton(
                         onClick = onOpenCourseLibrary,
-                        contentDescription = "课程库",
+                        contentDescription = strings.courseLibrary,
                         testTag = "mozui_library_button",
                         backdrop = layerBackdrop
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.LibraryBooks,
                             contentDescription = null,
-                            tint = InkPrimary,
+                            tint = extended.inkPrimary,
                             modifier = Modifier.size(21.dp)
                         )
                     }
                     Text(
-                        text = "磨嘴",
+                        text = strings.mozuiTitle,
                         style = MaterialTheme.typography.headlineSmall,
-                        color = InkPrimary,
+                        color = extended.inkPrimary,
                         fontWeight = FontWeight.ExtraBold
                     )
                 }
@@ -326,8 +322,9 @@ fun MoZuiScreen(
                 if (prompts.isNotEmpty()) {
                     Surface(
                         shape = RoundedCornerShape(50),
-                        color = CardWhite,
-                        shadowElevation = 4.dp
+                        color = extended.cardSurface,
+                        border = if (extended.isDark) BorderStroke(1.dp, extended.cardBorder) else null,
+                        shadowElevation = if (extended.isDark) 0.dp else 4.dp
                     ) {
                         Text(
                             text = "${safeIndex + 1} / ${prompts.size}",
@@ -350,8 +347,9 @@ fun MoZuiScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(38.dp),
-                        color = CardWhite,
-                        shadowElevation = 8.dp,
+                        color = extended.cardSurface,
+                        border = if (extended.isDark) BorderStroke(1.dp, extended.cardBorder) else null,
+                        shadowElevation = if (extended.isDark) 0.dp else 8.dp,
                         modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp)
                     ) {
                         Column(
@@ -374,9 +372,9 @@ fun MoZuiScreen(
                                 )
                             }
                             Text(
-                                text = "暂无可练习句型",
+                                text = strings.noPracticeSentences,
                                 style = MaterialTheme.typography.titleLarge,
-                                color = InkPrimary
+                                color = extended.inkPrimary
                             )
                             Button(
                                 onClick = onOpenCourseLibrary,
@@ -384,7 +382,7 @@ fun MoZuiScreen(
                                 colors = ButtonDefaults.buttonColors(containerColor = monetPrimary),
                                 modifier = Modifier.height(50.dp)
                             ) {
-                                Text("选择课程", color = Color.White, fontWeight = FontWeight.Bold)
+                                Text(strings.chooseCourse, color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -402,8 +400,9 @@ fun MoZuiScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(38.dp),
-                        color = CardWhite,
-                        shadowElevation = 10.dp,
+                        color = extended.cardSurface,
+                        border = if (extended.isDark) BorderStroke(1.dp, extended.cardBorder) else null,
+                        shadowElevation = if (extended.isDark) 0.dp else 10.dp,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -413,7 +412,7 @@ fun MoZuiScreen(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(50))
-                                    .background(accent.copy(alpha = 0.14f))
+                                    .background(accent.copy(alpha = if (extended.isDark) 0.24f else 0.14f))
                                     .padding(horizontal = 12.dp, vertical = 5.dp)
                             ) {
                                 Text(
@@ -432,18 +431,18 @@ fun MoZuiScreen(
                                 fontSize = 27.sp,
                                 lineHeight = 38.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = InkPrimary
+                                color = extended.inkPrimary
                             )
 
                             if (current.zh.isNotBlank()) {
                                 Text(
                                     text = current.zh,
                                     style = MaterialTheme.typography.bodyLarge,
-                                    color = InkSecondary
+                                    color = extended.inkSecondary
                                 )
                             }
 
-                            HorizontalDivider(color = HairlineDivider)
+                            HorizontalDivider(color = extended.hairlineDivider)
 
                             val normalId = "mozui_n_$safeIndex"
                             val slowId = "mozui_s_$safeIndex"
@@ -457,7 +456,7 @@ fun MoZuiScreen(
                                 Surface(
                                     onClick = { onSpeak(current.en, false, normalId) },
                                     shape = RoundedCornerShape(50),
-                                    color = if (speakingNormal) accent else accent.copy(alpha = 0.12f),
+                                    color = if (speakingNormal) accent else accent.copy(alpha = if (extended.isDark) 0.22f else 0.12f),
                                     modifier = Modifier.height(48.dp).testTag("mozui_speak_normal")
                                 ) {
                                     Row(
@@ -467,12 +466,12 @@ fun MoZuiScreen(
                                     ) {
                                         Icon(
                                             imageVector = if (speakingNormal) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
-                                            contentDescription = "朗读",
+                                            contentDescription = strings.speak,
                                             tint = if (speakingNormal) Color.White else accent,
                                             modifier = Modifier.size(19.dp)
                                         )
                                         Text(
-                                            text = if (speakingNormal) "停止" else "朗读",
+                                            text = if (speakingNormal) strings.stop else strings.speak,
                                             style = MaterialTheme.typography.labelLarge,
                                             color = if (speakingNormal) Color.White else accent,
                                             fontWeight = FontWeight.Bold
@@ -483,7 +482,7 @@ fun MoZuiScreen(
                                 Surface(
                                     onClick = { onSpeak(current.en, true, slowId) },
                                     shape = RoundedCornerShape(50),
-                                    color = if (speakingSlow) accent else accent.copy(alpha = 0.12f),
+                                    color = if (speakingSlow) accent else accent.copy(alpha = if (extended.isDark) 0.22f else 0.12f),
                                     modifier = Modifier.height(48.dp).testTag("mozui_speak_slow")
                                 ) {
                                     Row(
@@ -493,12 +492,12 @@ fun MoZuiScreen(
                                     ) {
                                         Icon(
                                             imageVector = if (speakingSlow) Icons.Rounded.Stop else Icons.Rounded.SlowMotionVideo,
-                                            contentDescription = "慢速",
+                                            contentDescription = strings.slow07,
                                             tint = if (speakingSlow) Color.White else accent,
                                             modifier = Modifier.size(19.dp)
                                         )
                                         Text(
-                                            text = if (speakingSlow) "停止" else "0.7×",
+                                            text = if (speakingSlow) strings.stop else "0.7×",
                                             style = MaterialTheme.typography.labelLarge,
                                             color = if (speakingSlow) Color.White else accent,
                                             fontWeight = FontWeight.Bold
@@ -527,10 +526,10 @@ fun MoZuiScreen(
 
                         Surface(
                             shape = RoundedCornerShape(32.dp),
-                            color = if (allMatched) SuccessGreenSoft else CardWhite,
+                            color = if (allMatched) extended.successSoft else extended.cardSurface,
                             border = BorderStroke(
                                 1.5.dp,
-                                if (allMatched) SuccessGreen else accent.copy(alpha = 0.35f)
+                                if (allMatched) extended.success else accent.copy(alpha = 0.35f)
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -548,14 +547,14 @@ fun MoZuiScreen(
                                     Text(
                                         text = recognizedText.orEmpty(),
                                         style = MaterialTheme.typography.titleMedium,
-                                        color = InkPrimary,
+                                        color = extended.inkPrimary,
                                         fontWeight = FontWeight.SemiBold,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
                                         text = "$hitCount/${targetTokens.size}",
                                         style = MaterialTheme.typography.labelLarge,
-                                        color = if (allMatched) SuccessGreen else accent,
+                                        color = if (allMatched) extended.success else accent,
                                         fontWeight = FontWeight.ExtraBold
                                     )
                                 }
@@ -568,13 +567,13 @@ fun MoZuiScreen(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(50))
-                                                .background(if (ok) SuccessGreenSoft else ErrorRedSoft)
+                                                .background(if (ok) extended.successSoft else extended.errorSoft)
                                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                                         ) {
                                             Text(
                                                 text = word,
                                                 style = MaterialTheme.typography.labelMedium,
-                                                color = if (ok) SuccessGreen else ErrorRed,
+                                                color = if (ok) extended.success else extended.error,
                                                 fontWeight = FontWeight.SemiBold
                                             )
                                         }
@@ -596,14 +595,14 @@ fun MoZuiScreen(
                             onClick = {
                                 if (safeIndex > 0) cursor = safeIndex - 1
                             },
-                            contentDescription = "上一句",
+                            contentDescription = strings.back,
                             testTag = "mozui_prev_button",
                             backdrop = layerBackdrop
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = null,
-                                tint = if (safeIndex > 0) InkPrimary else InkTertiary,
+                                tint = if (safeIndex > 0) extended.inkPrimary else extended.inkTertiary,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -611,8 +610,8 @@ fun MoZuiScreen(
                         Surface(
                             onClick = onMicTap,
                             shape = RoundedCornerShape(50),
-                            color = if (isRecording) ErrorRed else accent,
-                            shadowElevation = 10.dp,
+                            color = if (isRecording) extended.error else accent,
+                            shadowElevation = if (extended.isDark) 2.dp else 10.dp,
                             modifier = Modifier
                                 .height(64.dp)
                                 .widthIn(min = 148.dp)
@@ -632,16 +631,16 @@ fun MoZuiScreen(
                                 } else {
                                     Icon(
                                         imageVector = if (isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                                        contentDescription = "跟读识别",
+                                        contentDescription = strings.repeatAfter,
                                         tint = Color.White,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 }
                                 Text(
                                     text = when {
-                                        isTranscribing -> "识别中"
-                                        isRecording -> "停止"
-                                        else -> "跟读"
+                                        isTranscribing -> strings.recognizing
+                                        isRecording -> strings.stop
+                                        else -> strings.repeatAfter
                                     },
                                     style = MaterialTheme.typography.titleMedium,
                                     color = Color.White,
@@ -654,14 +653,14 @@ fun MoZuiScreen(
                             onClick = {
                                 if (safeIndex < prompts.lastIndex) cursor = safeIndex + 1
                             },
-                            contentDescription = "下一句",
+                            contentDescription = strings.nextQuestion,
                             testTag = "mozui_next_button",
                             backdrop = layerBackdrop
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                                 contentDescription = null,
-                                tint = if (safeIndex < prompts.lastIndex) InkPrimary else InkTertiary,
+                                tint = if (safeIndex < prompts.lastIndex) extended.inkPrimary else extended.inkTertiary,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -671,12 +670,12 @@ fun MoZuiScreen(
                         Surface(
                             onClick = onOpenSettings,
                             shape = RoundedCornerShape(50),
-                            color = CardSubtleSurface,
-                            border = BorderStroke(1.dp, HairlineDivider),
+                            color = extended.cardSubtleSurface,
+                            border = BorderStroke(1.dp, extended.cardBorder),
                             modifier = Modifier.testTag("mozui_stt_settings_pill")
                         ) {
                             Text(
-                                text = "智能识别",
+                                text = strings.smartRecognitionTitle,
                                 style = MaterialTheme.typography.labelLarge,
                                 color = monetPrimary,
                                 fontWeight = FontWeight.SemiBold,

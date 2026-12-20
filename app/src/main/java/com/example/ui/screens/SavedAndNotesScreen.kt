@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +30,6 @@ import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -50,23 +50,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.R
 import com.example.data.UnitItem
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.BookmarkGold
-import com.example.ui.theme.CardSubtleSurface
-import com.example.ui.theme.CardWhite
-import com.example.ui.theme.HairlineDivider
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.PaperBackground
-import com.example.ui.theme.SuccessGreen
+import com.example.ui.components.HyperOsAmbientBackground
+import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
 
 @Composable
@@ -78,6 +69,10 @@ fun SavedAndNotesScreen(
     modifier: Modifier = Modifier
 ) {
     BackHandler(onBack = onBack)
+
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
+    val monetPrimary = MaterialTheme.colorScheme.primary
 
     var selectedTab by remember { mutableIntStateOf(0) }
     var searchQuery by remember { mutableStateOf("") }
@@ -93,10 +88,11 @@ fun SavedAndNotesScreen(
         }
     }
 
-    Surface(
-        color = CardWhite,
-        modifier = modifier.fillMaxSize()
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
+        HyperOsAmbientBackground(
+            accentColor = monetPrimary,
+            modifier = Modifier.fillMaxSize()
+        )
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -108,38 +104,47 @@ fun SavedAndNotesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(
+                FloatingCircleButton(
                     onClick = onBack,
-                    modifier = Modifier.testTag("saved_back_button")
+                    contentDescription = strings.back,
+                    testTag = "saved_back_button",
+                    surfaceColor = extended.cardSurface
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.cd_back_to_deck),
-                        tint = InkPrimary
+                        contentDescription = null,
+                        tint = extended.inkPrimary,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
                 Text(
-                    text = stringResource(R.string.cd_saved_notes),
+                    text = strings.savedAndNotesTitle,
                     style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f)
+                    color = extended.inkPrimary,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 14.dp)
                 )
             }
 
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("搜索") },
-                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = InkTertiary) },
+                placeholder = { Text(strings.search, color = extended.inkTertiary) },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = extended.inkTertiary) },
                 singleLine = true,
                 shape = RoundedCornerShape(26.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = HairlineDivider,
-                    focusedContainerColor = CardSubtleSurface,
-                    unfocusedContainerColor = CardSubtleSurface
+                    focusedBorderColor = monetPrimary,
+                    unfocusedBorderColor = extended.cardBorder,
+                    focusedContainerColor = extended.cardSurface,
+                    unfocusedContainerColor = extended.cardSurface,
+                    focusedTextColor = extended.inkPrimary,
+                    unfocusedTextColor = extended.inkPrimary
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -151,13 +156,12 @@ fun SavedAndNotesScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             val tabs = listOf(
-                "${stringResource(R.string.label_saved_tab)} (${bookmarkedUnits.size})",
-                "${stringResource(R.string.label_notes_tab)} (${notedUnits.size})"
+                "${strings.savedTab} (${bookmarkedUnits.size})",
+                "${strings.notesTab} (${notedUnits.size})"
             )
-            val monetPrimary = MaterialTheme.colorScheme.primary
             TabRow(
                 selectedTabIndex = selectedTab,
-                containerColor = CardWhite,
+                containerColor = Color.Transparent,
                 contentColor = monetPrimary,
                 indicator = { tabPositions ->
                     TabRowDefaults.SecondaryIndicator(
@@ -165,7 +169,7 @@ fun SavedAndNotesScreen(
                         color = monetPrimary
                     )
                 },
-                divider = { HorizontalDivider(color = HairlineDivider) },
+                divider = { HorizontalDivider(color = extended.hairlineDivider) },
                 modifier = Modifier.widthIn(max = 720.dp)
             ) {
                 tabs.forEachIndexed { idx, title ->
@@ -176,7 +180,7 @@ fun SavedAndNotesScreen(
                             Text(
                                 text = title,
                                 style = MaterialTheme.typography.labelLarge,
-                                color = if (selectedTab == idx) monetPrimary else InkSecondary
+                                color = if (selectedTab == idx) monetPrimary else extended.inkSecondary
                             )
                         }
                     )
@@ -186,8 +190,7 @@ fun SavedAndNotesScreen(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background),
+                    .fillMaxWidth(),
                 contentAlignment = Alignment.TopCenter
             ) {
                 if (displayed.isEmpty()) {
@@ -200,19 +203,17 @@ fun SavedAndNotesScreen(
                         Icon(
                             imageVector = if (selectedTab == 0) Icons.Rounded.Bookmark else Icons.Rounded.EditNote,
                             contentDescription = null,
-                            tint = InkTertiary.copy(alpha = 0.6f),
+                            tint = extended.inkTertiary.copy(alpha = 0.6f),
                             modifier = Modifier.size(44.dp)
                         )
                         Text(
-                            text = if (searchQuery.isNotBlank()) {
-                                "无匹配"
-                            } else if (selectedTab == 0) {
-                                stringResource(R.string.empty_saved)
-                            } else {
-                                stringResource(R.string.empty_notes)
+                            text = when {
+                                searchQuery.isNotBlank() -> strings.noMatch
+                                selectedTab == 0 -> strings.noSavedItems
+                                else -> strings.noNotesItems
                             },
                             style = MaterialTheme.typography.bodyMedium,
-                            color = InkSecondary,
+                            color = extended.inkSecondary,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -225,10 +226,14 @@ fun SavedAndNotesScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(displayed, key = { "${it.courseId}::${it.id}" }) { unit ->
-                            val accent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
+                            val accent = remember(unit.accentHex, extended.isMonochrome, monetPrimary) {
+                                if (extended.isMonochrome) monetPrimary else parseAccentColor(unit.accentHex)
+                            }
                             Surface(
                                 shape = RoundedCornerShape(28.dp),
-                                color = CardWhite,
+                                color = extended.cardSurface,
+                                border = if (extended.isDark) BorderStroke(1.dp, extended.cardBorder) else null,
+                                shadowElevation = if (extended.isDark) 0.dp else 3.dp,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(28.dp))
@@ -260,6 +265,7 @@ fun SavedAndNotesScreen(
                                             Text(
                                                 text = unit.title,
                                                 style = MaterialTheme.typography.titleMedium,
+                                                color = extended.inkPrimary,
                                                 fontWeight = FontWeight.SemiBold,
                                                 modifier = Modifier.weight(1f),
                                                 maxLines = 1,
@@ -268,8 +274,8 @@ fun SavedAndNotesScreen(
                                             if (unit.isCompleted) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.CheckCircle,
-                                                    contentDescription = "已完成",
-                                                    tint = SuccessGreen,
+                                                    contentDescription = strings.completedBadge,
+                                                    tint = extended.success,
                                                     modifier = Modifier.size(16.dp)
                                                 )
                                             }
@@ -277,8 +283,8 @@ fun SavedAndNotesScreen(
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Icon(
                                                     imageVector = Icons.Rounded.Bookmark,
-                                                    contentDescription = "已收藏",
-                                                    tint = BookmarkGold,
+                                                    contentDescription = strings.savedTab,
+                                                    tint = extended.warning,
                                                     modifier = Modifier.size(16.dp)
                                                 )
                                             }
@@ -286,27 +292,27 @@ fun SavedAndNotesScreen(
                                         Text(
                                             text = unit.courseTitle,
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = InkTertiary
+                                            color = extended.inkTertiary
                                         )
                                         if (unit.userNote.isNotBlank()) {
                                             Text(
                                                 text = unit.userNote,
                                                 style = MaterialTheme.typography.bodyMedium,
-                                                color = InkPrimary,
+                                                color = extended.inkPrimary,
                                                 maxLines = 3,
                                                 overflow = TextOverflow.Ellipsis,
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .padding(top = 4.dp)
                                                     .clip(RoundedCornerShape(16.dp))
-                                                    .background(CardSubtleSurface)
+                                                    .background(extended.cardSubtleSurface)
                                                     .padding(12.dp)
                                             )
                                         } else if (unit.summary.isNotBlank()) {
                                             Text(
                                                 text = unit.summary,
                                                 style = MaterialTheme.typography.bodyMedium,
-                                                color = InkSecondary,
+                                                color = extended.inkSecondary,
                                                 maxLines = 2,
                                                 overflow = TextOverflow.Ellipsis
                                             )

@@ -73,28 +73,14 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.example.data.CourseOverview
 import com.example.data.UnitItem
-import com.example.feedback.FeedbackCue
-import com.example.feedback.LocalAppFeedback
+import com.example.ui.components.HyperOsAmbientBackground
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.isUnitUnlocked
-import com.example.ui.theme.BookmarkGold
-import com.example.ui.theme.CardSubtleSurface
-import com.example.ui.theme.CardWhite
 import com.example.ui.theme.EditorialSerifFamily
-import com.example.ui.theme.HairlineDivider
-import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.InkSecondary
-import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.SuccessGreen
-import com.example.ui.theme.SuccessGreenSoft
+import com.example.ui.theme.LocalBailianColors
 import com.example.ui.theme.parseAccentColor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-
-private val ReviewedGraySurface = Color(0xFFE7E9EF)
-private val ReviewedGrayBorder = Color(0xFFD0D4DF)
-private val ReviewedGrayBadgeBg = Color(0xFFD9DCE5)
-private val ReviewedGrayInk = Color(0xFF646C7E)
-private val ReviewedGraySubInk = Color(0xFF7D8596)
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -114,7 +100,8 @@ fun UnitListScreen(
 ) {
     BackHandler(onBack = onBack)
 
-    val feedback = LocalAppFeedback.current
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val monetPrimary = MaterialTheme.colorScheme.primary
     val monetBackground = MaterialTheme.colorScheme.background
 
@@ -242,8 +229,9 @@ fun UnitListScreen(
         label = "glasmio_header_divider"
     )
 
-    val accent = remember(course.entity.id, canonicalUnits.firstOrNull()?.accentHex, monetPrimary) {
-        collectionAccent(course, canonicalUnits, fallbackPrimary = monetPrimary)
+    val accent = remember(course.entity.id, canonicalUnits.firstOrNull()?.accentHex, monetPrimary, extended.isMonochrome) {
+        if (extended.isMonochrome) extended.monoAccent
+        else collectionAccent(course, canonicalUnits, fallbackPrimary = monetPrimary)
     }
     val progress = if (course.totalUnits > 0) {
         course.completedUnits.toFloat() / course.totalUnits.toFloat()
@@ -252,9 +240,7 @@ fun UnitListScreen(
     }
 
     with(sharedTransitionScope) {
-        Surface(
-            color = monetBackground,
-            shape = RoundedCornerShape(0.dp),
+        Box(
             modifier = modifier
                 .fillMaxSize()
                 .sharedBounds(
@@ -263,6 +249,10 @@ fun UnitListScreen(
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds
                 )
         ) {
+            HyperOsAmbientBackground(
+                accentColor = accent,
+                modifier = Modifier.fillMaxSize()
+            )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -273,7 +263,7 @@ fun UnitListScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(monetBackground)
+                        .background(monetBackground.copy(alpha = if (isScrolled) 0.92f else 0f))
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -285,14 +275,14 @@ fun UnitListScreen(
                     ) {
                         FloatingCircleButton(
                             onClick = onBack,
-                            contentDescription = "返回",
+                            contentDescription = strings.back,
                             testTag = "unit_list_back_button",
-                            surfaceColor = CardWhite
+                            surfaceColor = extended.cardSurface
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = null,
-                                tint = InkPrimary,
+                                tint = extended.inkPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -301,7 +291,7 @@ fun UnitListScreen(
                             text = course.entity.title,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = InkPrimary,
+                            color = extended.inkPrimary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
@@ -313,7 +303,7 @@ fun UnitListScreen(
                         Text(
                             text = "${course.completedUnits}/${course.totalUnits}",
                             style = MaterialTheme.typography.labelLarge,
-                            color = if (progress >= 1f) SuccessGreen else InkSecondary,
+                            color = if (progress >= 1f) extended.success else extended.inkSecondary,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.padding(end = 6.dp)
                         )
@@ -321,14 +311,14 @@ fun UnitListScreen(
 
                     LinearProgressIndicator(
                         progress = { progress },
-                        color = if (progress >= 1f) SuccessGreen else accent,
-                        trackColor = HairlineDivider.copy(alpha = 0.7f),
+                        color = if (progress >= 1f) extended.success else accent,
+                        trackColor = extended.hairlineDivider.copy(alpha = 0.7f),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(2.5.dp)
                     )
                     HorizontalDivider(
-                        color = HairlineDivider.copy(alpha = dividerAlpha),
+                        color = extended.hairlineDivider.copy(alpha = dividerAlpha),
                         thickness = 0.5.dp
                     )
                 }
@@ -348,7 +338,7 @@ fun UnitListScreen(
                             fontSize = 22.sp,
                             lineHeight = 28.sp,
                             fontWeight = FontWeight.Bold,
-                            color = InkPrimary,
+                            color = extended.inkPrimary,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
@@ -393,7 +383,6 @@ fun UnitListScreen(
                                         listState.firstVisibleItemIndex,
                                         listState.firstVisibleItemScrollOffset
                                     )
-                                    feedback?.play(FeedbackCue.ENTER_COURSE)
                                     onOpenUnit(unit)
                                 } else {
                                     onLockedUnitClick(unit, prevUnit)
@@ -433,20 +422,26 @@ private fun FlatUnitCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val strings = LocalAppStrings.current
+    val extended = LocalBailianColors.current
     val monetPrimary = MaterialTheme.colorScheme.primary
     val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
 
-    val rawAccent = remember(unit.accentHex, displayAccentOverride) {
-        if (unit.accentHex.isNotBlank()) parseAccentColor(unit.accentHex) else displayAccentOverride
+    val rawAccent = remember(unit.accentHex, displayAccentOverride, extended.isMonochrome) {
+        when {
+            extended.isMonochrome -> extended.monoAccent
+            unit.accentHex.isNotBlank() -> parseAccentColor(unit.accentHex)
+            else -> displayAccentOverride
+        }
     }
     val displayAccent = when {
-        isSettledGray -> ReviewedGrayInk
+        isSettledGray -> extended.reviewedInk
         unlocked -> rawAccent
-        else -> Color(0xFF94A3B8)
+        else -> extended.inkTertiary
     }
     val previewSentence = unit.sentences.firstOrNull()?.en.orEmpty()
 
-    val targetCardColor = if (isSettledGray) ReviewedGraySurface else CardWhite
+    val targetCardColor = if (isSettledGray) extended.reviewedSurface else extended.cardSurface
     val animatedCardColor by animateColorAsState(
         targetValue = targetCardColor,
         animationSpec = tween(durationMillis = 480),
@@ -456,10 +451,10 @@ private fun FlatUnitCard(
     val borderColor by animateColorAsState(
         targetValue = when {
             rainbowOverlayAlpha > 0.15f -> Color.White.copy(alpha = 0.85f)
-            isSettledGray -> ReviewedGrayBorder
+            isSettledGray -> extended.reviewedBorder
             isNextRecommended -> displayAccent
-            unit.isCompleted -> SuccessGreen.copy(alpha = 0.4f)
-            else -> HairlineDivider
+            unit.isCompleted -> extended.success.copy(alpha = 0.45f)
+            else -> extended.cardBorder
         },
         animationSpec = tween(durationMillis = 360),
         label = "unit_card_border_${unit.id}"
@@ -471,9 +466,9 @@ private fun FlatUnitCard(
     }
 
     val statsLabel = buildString {
-        if (unit.words.isNotEmpty()) append("${unit.words.size} 词  ")
-        if (unit.sentences.isNotEmpty()) append("${unit.sentences.size} 精讲  ")
-        append("${unit.quizzes.size} 题")
+        if (unit.words.isNotEmpty()) append("${unit.words.size} ${strings.wordsUnitLabel}  ")
+        if (unit.sentences.isNotEmpty()) append("${unit.sentences.size} ${strings.sentencesUnitLabel}  ")
+        append("${unit.quizzes.size} ${strings.quizzesUnitLabel}")
     }
 
     val infiniteTransition = rememberInfiniteTransition(label = "flowing_card_rainbow")
@@ -490,18 +485,18 @@ private fun FlatUnitCard(
     val isRainbowActive = rainbowOverlayAlpha > 0.25f
     val titleColor = when {
         isRainbowActive -> Color(0xFF141821)
-        isSettledGray -> ReviewedGrayInk
-        else -> InkPrimary
+        isSettledGray -> extended.reviewedInk
+        else -> extended.inkPrimary
     }
     val subtitleColor = when {
         isRainbowActive -> Color(0xFF283044)
-        isSettledGray -> ReviewedGraySubInk
-        else -> InkSecondary
+        isSettledGray -> extended.reviewedSubInk
+        else -> extended.inkSecondary
     }
     val metaColor = when {
         isRainbowActive -> Color(0xFF394256)
-        isSettledGray -> ReviewedGraySubInk
-        else -> InkTertiary
+        isSettledGray -> extended.reviewedSubInk
+        else -> extended.inkTertiary
     }
 
     with(sharedTransitionScope) {
@@ -510,6 +505,7 @@ private fun FlatUnitCard(
             shape = RoundedCornerShape(30.dp),
             color = animatedCardColor,
             shadowElevation = when {
+                extended.isDark -> 0.dp
                 bounceScale > 1.01f -> 14.dp
                 rainbowOverlayAlpha > 0.1f -> 8.dp
                 isSettledGray -> 0.dp
@@ -575,27 +571,27 @@ private fun FlatUnitCard(
                             .background(
                                 when {
                                     isRainbowActive -> Color.White.copy(alpha = 0.72f)
-                                    isSettledGray -> ReviewedGrayBadgeBg
-                                    unit.isCompleted -> SuccessGreenSoft
-                                    unlocked -> displayAccent.copy(alpha = 0.14f)
-                                    else -> Color(0xFFF1F3F8)
+                                    isSettledGray -> extended.reviewedBadgeBg
+                                    unit.isCompleted -> extended.successSoft
+                                    unlocked -> displayAccent.copy(alpha = if (extended.isDark) 0.24f else 0.14f)
+                                    else -> extended.cardSubtleSurface
                                 }
                             )
                     ) {
                         when {
                             unit.isCompleted -> Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = "已完成",
+                                contentDescription = strings.completedBadge,
                                 tint = when {
-                                    isSettledGray -> ReviewedGrayInk
-                                    else -> SuccessGreen
+                                    isSettledGray -> extended.reviewedInk
+                                    else -> extended.success
                                 },
                                 modifier = Modifier.size(26.dp)
                             )
                             !unlocked -> Icon(
                                 imageVector = Icons.Rounded.Lock,
-                                contentDescription = "未解锁",
-                                tint = InkSecondary,
+                                contentDescription = null,
+                                tint = extended.inkSecondary,
                                 modifier = Modifier.size(22.dp)
                             )
                             else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -637,8 +633,8 @@ private fun FlatUnitCard(
                             if (unit.isBookmarked) {
                                 Icon(
                                     imageVector = Icons.Rounded.Bookmark,
-                                    contentDescription = "已收藏",
-                                    tint = if (isSettledGray) ReviewedGraySubInk else BookmarkGold,
+                                    contentDescription = null,
+                                    tint = if (isSettledGray) extended.reviewedSubInk else extended.warning,
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -666,9 +662,9 @@ private fun FlatUnitCard(
                             )
                             if (unit.isCompleted && unit.bestQuizScore != null && unit.totalQuizCount > 0) {
                                 Text(
-                                    text = "最佳 ${unit.bestQuizScore}/${unit.totalQuizCount}",
+                                    text = "${strings.bestScorePrefix} ${unit.bestQuizScore}/${unit.totalQuizCount}",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (isSettledGray) ReviewedGraySubInk else SuccessGreen,
+                                    color = if (isSettledGray) extended.reviewedSubInk else extended.success,
                                     fontWeight = FontWeight.SemiBold
                                 )
                             }
@@ -684,8 +680,8 @@ private fun FlatUnitCard(
                                 .background(
                                     when {
                                         isRainbowActive -> Color.White.copy(alpha = 0.78f)
-                                        isSettledGray -> ReviewedGrayBadgeBg
-                                        else -> CardSubtleSurface
+                                        isSettledGray -> extended.reviewedBadgeBg
+                                        else -> extended.cardSubtleSurface
                                     }
                                 )
                                 .padding(horizontal = 12.dp, vertical = 7.dp)
@@ -696,12 +692,12 @@ private fun FlatUnitCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Replay,
-                                    contentDescription = "复习",
+                                    contentDescription = strings.reviewChip,
                                     tint = if (isRainbowActive) monetPrimary else displayAccent,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Text(
-                                    text = "复习",
+                                    text = strings.reviewChip,
                                     style = MaterialTheme.typography.labelMedium,
                                     color = if (isRainbowActive) monetPrimary else displayAccent,
                                     fontWeight = FontWeight.Bold
