@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "id": "renai-g9a-2024",
+  "title": "九年级上册 · 仁爱版",
+  "subtitle": "2024新版同步课程：变化的世界、绿色地球、伟大想法、词语、科技与杰出人物",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g9a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#0F766E",
+      "title": "Unit 1 The Changing World 变化的世界",
+      "summary": "谈论家乡与生活今昔变化，学会用现在完成时和 used to 描述改变",
+      "sentences": [
+        {
+          "id": "g9a_u1_s1",
+          "en": "My hometown has changed a lot in the past ten years.",
+          "zh": "我的家乡在过去十年里发生了很大变化。",
+          "segments": [
+            {
+              "text": "My hometown has changed a lot",
+              "grammarId": "g9a_u1_g2"
+            },
+            {
+              "text": " in the past ten years.",
+              "grammarId": "g9a_u1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u1_s2",
+          "en": "People used to ride bicycles to work, but now many drive cars.",
+          "zh": "人们过去骑自行车上班，但现在许多人开车。",
+          "segments": [
+            {
+              "text": "People used to ride bicycles to work,",
+              "grammarId": "g9a_u1_g3"
+            },
+            {
+              "text": " but now many drive cars.",
+              "grammarId": "g9a_u1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u1_s3",
+          "en": "The new bridge has brought great development to the village.",
+          "zh": "新桥给这个村庄带来了很大的发展。",
+          "segments": [
+            {
+              "text": "The new bridge has brought great development",
+              "grammarId": "g9a_u1_g1"
+            },
+            {
+              "text": " to the village.",
+              "grammarId": "g9a_u1_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9a_u1_g1",
+          "title": "后缀 -ment：动词变名词",
+          "tag": "构词精讲",
+          "explanation": "在动词后加 -ment 可构成名词：develop→development 发展，improve→improvement 改善，agree→agreement 协议，move→movement 运动。注意个别拼写变化，如 judge→judgement。",
+          "exampleEn": "Education is important for the development of a country.",
+          "exampleZh": "教育对一个国家的发展很重要。"
+        },
+        {
+          "id": "g9a_u1_g2",
+          "title": "现在完成时（Ⅰ）：have/has + 过去分词",
+          "tag": "语法精讲",
+          "explanation": "现在完成时表示过去发生、与现在有关或持续到现在的事：主语 + have/has + 过去分词。常与 already、yet、ever、never、just、in the past few years 连用。否定在 have/has 后加 not，疑问把 have/has 提前。",
+          "exampleEn": "China has made great progress in science.",
+          "exampleZh": "中国在科学方面取得了巨大进步。"
+        },
+        {
+          "id": "g9a_u1_g3",
+          "title": "used to do：过去常常",
+          "tag": "语法精讲",
+          "explanation": "used to + 动词原形表示过去的习惯或状态，现在已不如此：People used to write letters. 否定用 didn't use to，疑问用 Did ... use to ...? 注意与 be used to doing（习惯于做）区分。",
+          "exampleEn": "He used to be shy, but now he is outgoing.",
+          "exampleZh": "他过去很害羞，但现在很外向。"
+        },
+        {
+          "id": "g9a_u1_g4",
+          "title": "谈论变化：change 与比较今昔",
+          "tag": "句型精讲",
+          "explanation": "描述变化常用：... has changed a lot. / In the past, ... but now ... / Great changes have taken place in ...（某地发生了巨大变化）。take place 指（变化、事件）发生，无被动语态。",
+          "exampleEn": "Great changes have taken place in my school.",
+          "exampleZh": "我的学校发生了巨大变化。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9a_u1_p1",
+          "en": "in the past ten years",
+          "zh": "在过去十年里",
+          "note": "现在完成时常用时间状语"
+        },
+        {
+          "id": "g9a_u1_p2",
+          "en": "take place",
+          "zh": "发生",
+          "note": "Great changes have taken place. 发生了巨大变化"
+        },
+        {
+          "id": "g9a_u1_p3",
+          "en": "used to do",
+          "zh": "过去常常做",
+          "note": "used to ride a bike 过去常骑自行车"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9a_u1_q1",
+          "type": "choice",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "My hometown ___ a lot since 2015.",
+          "options": [
+            "changes",
+            "has changed",
+            "changed"
+          ],
+          "answer": "has changed",
+          "explanation": "since 2015 表示从过去持续到现在，用现在完成时。"
+        },
+        {
+          "id": "g9a_u1_q2",
+          "type": "choice",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "— Have you ever ___ to Beijing? — Yes, twice.",
+          "options": [
+            "been",
+            "be",
+            "went"
+          ],
+          "answer": "been",
+          "explanation": "have been to 表示去过某地，been 是 be 的过去分词。"
+        },
+        {
+          "id": "g9a_u1_q3",
+          "type": "choice",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "She ___ finished her homework yet.",
+          "options": [
+            "haven't",
+            "doesn't",
+            "hasn't"
+          ],
+          "answer": "hasn't",
+          "explanation": "yet 用于否定句，主语 she 用 has not。"
+        },
+        {
+          "id": "g9a_u1_q4",
+          "type": "choice",
+          "grammarId": "g9a_u1_g3",
+          "prompt": "People ___ write letters to keep in touch.",
+          "options": [
+            "used to",
+            "are used to",
+            "use to"
+          ],
+          "answer": "used to",
+          "explanation": "过去常常写信，用 used to do。"
+        },
+        {
+          "id": "g9a_u1_q5",
+          "type": "choice",
+          "grammarId": "g9a_u1_g3",
+          "prompt": "He didn't use to ___ late, but now he often does.",
+          "options": [
+            "stays up",
+            "stay up",
+            "staying up"
+          ],
+          "answer": "stay up",
+          "explanation": "didn't use to 后接动词原形。"
+        },
+        {
+          "id": "g9a_u1_q6",
+          "type": "choice",
+          "grammarId": "g9a_u1_g3",
+          "prompt": "— Did you use to play football? — Yes, I ___.",
+          "options": [
+            "did",
+            "do",
+            "was"
+          ],
+          "answer": "did",
+          "explanation": "Did 引导的疑问句，肯定回答用 Yes, I did。"
+        },
+        {
+          "id": "g9a_u1_q7",
+          "type": "choice",
+          "grammarId": "g9a_u1_g1",
+          "prompt": "The ___ of technology has changed our life.",
+          "options": [
+            "developed",
+            "development",
+            "develop"
+          ],
+          "answer": "development",
+          "explanation": "the 后需要名词，develop 加 -ment 变 development。"
+        },
+        {
+          "id": "g9a_u1_q8",
+          "type": "choice",
+          "grammarId": "g9a_u1_g1",
+          "prompt": "There is great ___ in his English this term.",
+          "options": [
+            "improve",
+            "improving",
+            "improvement"
+          ],
+          "answer": "improvement",
+          "explanation": "great 后接名词 improvement（改善）。"
+        },
+        {
+          "id": "g9a_u1_q9",
+          "type": "choice",
+          "grammarId": "g9a_u1_g4",
+          "prompt": "Great changes have ___ in my village.",
+          "options": [
+            "happened to",
+            "been taken place",
+            "taken place"
+          ],
+          "answer": "taken place",
+          "explanation": "take place 无被动语态，have taken place。"
+        },
+        {
+          "id": "g9a_u1_q10",
+          "type": "choice",
+          "grammarId": "g9a_u1_g4",
+          "prompt": "In the past, people travelled by bus, but now many ___ the subway.",
+          "options": [
+            "take",
+            "has taken",
+            "took"
+          ],
+          "answer": "take",
+          "explanation": "now 表示现在习惯，用一般现在时 take。"
+        },
+        {
+          "id": "g9a_u1_q11",
+          "type": "choice",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "I have just ___ my homework.",
+          "options": [
+            "finish",
+            "finished",
+            "finishing"
+          ],
+          "answer": "finished",
+          "explanation": "just 与现在完成时连用，have finished。"
+        },
+        {
+          "id": "g9a_u1_q12",
+          "type": "choice",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "— Has the train arrived ___? — Not yet.",
+          "options": [
+            "ever",
+            "already",
+            "yet"
+          ],
+          "answer": "yet",
+          "explanation": "疑问句中“已经”用 yet。"
+        },
+        {
+          "id": "g9a_u1_q13",
+          "type": "fill",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "Great changes have taken ___ in our city.（填词，意为“发生”）",
+          "options": [],
+          "answer": "place",
+          "explanation": "take place 意为发生。"
+        },
+        {
+          "id": "g9a_u1_q14",
+          "type": "fill",
+          "grammarId": "g9a_u1_g3",
+          "prompt": "My grandpa used to ___ (live) in a small village.",
+          "options": [],
+          "answer": "live",
+          "explanation": "used to 后接动词原形 live。"
+        },
+        {
+          "id": "g9a_u1_q15",
+          "type": "fill",
+          "grammarId": "g9a_u1_g4",
+          "prompt": "Life today is very different ___ life in the past.（填介词）",
+          "options": [],
+          "answer": "from",
+          "explanation": "be different from 意为与……不同。"
+        },
+        {
+          "id": "g9a_u1_q16",
+          "type": "fill",
+          "grammarId": "g9a_u1_g1",
+          "prompt": "【挑战题】They reached an ___ (agree) at last.",
+          "options": [],
+          "answer": "agreement",
+          "explanation": "agree 加 -ment 构成名词 agreement（协议）。"
+        },
+        {
+          "id": "g9a_u1_q17",
+          "type": "fill",
+          "grammarId": "g9a_u1_g2",
+          "prompt": "【挑战题】We have ___ (learn) English for six years.",
+          "options": [],
+          "answer": "learned",
+          "explanation": "have + 过去分词，learn 的过去分词是 learned。"
+        }
+      ]
+    },
+    {
+      "id": "g9a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#16A34A",
+      "title": "Unit 2 Greener Planet, Better Home 更绿的地球，更好的家园",
+      "summary": "谈论污染与环保、低碳生活，学会用 for/since 谈持续时间",
+      "sentences": [
+        {
+          "id": "g9a_u2_s1",
+          "en": "We have lived in this green city for five years.",
+          "zh": "我们已经在这座绿色城市住了五年了。",
+          "segments": [
+            {
+              "text": "We have lived in this green city",
+              "grammarId": "g9a_u2_g1"
+            },
+            {
+              "text": " for five years.",
+              "grammarId": "g9a_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u2_s2",
+          "en": "Air pollution has become a serious problem since the factory was built.",
+          "zh": "自从工厂建成以来，空气污染已成为一个严重的问题。",
+          "segments": [
+            {
+              "text": "Air pollution has become a serious problem",
+              "grammarId": "g9a_u2_g2"
+            },
+            {
+              "text": " since the factory was built.",
+              "grammarId": "g9a_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u2_s3",
+          "en": "It is our duty to protect the earth for our children.",
+          "zh": "保护地球是我们对子孙后代的责任。",
+          "segments": [
+            {
+              "text": "It is our duty",
+              "grammarId": "g9a_u2_g3"
+            },
+            {
+              "text": " to protect the earth for our children.",
+              "grammarId": "g9a_u2_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9a_u2_g1",
+          "title": "现在完成时（Ⅱ）：for 与 since",
+          "tag": "语法精讲",
+          "explanation": "for + 时间段（for five years），since + 时间点或从句（since 2020 / since I was a child），都与现在完成时连用。注意短暂性动词不能与 for 连用，要换成延续性表达：buy→have had，die→have been dead。",
+          "exampleEn": "He has worked here since 2019.",
+          "exampleZh": "他从 2019 年起就在这里工作。"
+        },
+        {
+          "id": "g9a_u2_g2",
+          "title": "have been to / have gone to / have been in",
+          "tag": "语法精讲",
+          "explanation": "have been to 去过（已回来），have gone to 去了（还没回来），have been in 在某地待了多久：He has been in Beijing for a week. 三者是中考高频辨析点。",
+          "exampleEn": "She has gone to the library. She isn't here.",
+          "exampleZh": "她去图书馆了。她不在这里。"
+        },
+        {
+          "id": "g9a_u2_g3",
+          "title": "It is + 形容词/名词 + to do",
+          "tag": "句型精讲",
+          "explanation": "It 作形式主语，真正主语是后面的 to do：It is important to save water.（节约用水很重要）It is our duty to protect nature.（保护自然是我们的责任）",
+          "exampleEn": "It is necessary to reduce plastic waste.",
+          "exampleZh": "减少塑料垃圾是必要的。"
+        },
+        {
+          "id": "g9a_u2_g4",
+          "title": "环保倡议：should / must / had better",
+          "tag": "句型精讲",
+          "explanation": "提出环保建议：We should plant more trees. / We must stop polluting rivers. / We had better ride bikes instead of driving. instead of 后接名词或动名词，表示“而不是”。",
+          "exampleEn": "We had better take buses instead of driving cars.",
+          "exampleZh": "我们最好乘公交车而不是开车。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9a_u2_p1",
+          "en": "cut down",
+          "zh": "砍倒；减少",
+          "note": "cut down trees 砍树；cut down waste 减少浪费"
+        },
+        {
+          "id": "g9a_u2_p2",
+          "en": "instead of",
+          "zh": "代替；而不是",
+          "note": "by bike instead of by car 骑车而不是开车"
+        },
+        {
+          "id": "g9a_u2_p3",
+          "en": "take action",
+          "zh": "采取行动",
+          "note": "take action to protect the earth 采取行动保护地球"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9a_u2_q1",
+          "type": "choice",
+          "grammarId": "g9a_u2_g1",
+          "prompt": "They have lived here ___ 2018.",
+          "options": [
+            "in",
+            "since",
+            "for"
+          ],
+          "answer": "since",
+          "explanation": "2018 是时间点，用 since。"
+        },
+        {
+          "id": "g9a_u2_q2",
+          "type": "choice",
+          "grammarId": "g9a_u2_g1",
+          "prompt": "She has studied English ___ six years.",
+          "options": [
+            "since",
+            "for",
+            "from"
+          ],
+          "answer": "for",
+          "explanation": "six years 是时间段，用 for。"
+        },
+        {
+          "id": "g9a_u2_q3",
+          "type": "choice",
+          "grammarId": "g9a_u2_g1",
+          "prompt": "His grandpa has ___ for two years.",
+          "options": [
+            "been dead",
+            "died",
+            "dead"
+          ],
+          "answer": "been dead",
+          "explanation": "die 是短暂性动词，与 for 连用要换成 have been dead。"
+        },
+        {
+          "id": "g9a_u2_q4",
+          "type": "choice",
+          "grammarId": "g9a_u2_g2",
+          "prompt": "— Where is Tom? — He ___ to the recycling station.",
+          "options": [
+            "has gone",
+            "have gone",
+            "has been"
+          ],
+          "answer": "has gone",
+          "explanation": "人不在现场，用 has gone to。"
+        },
+        {
+          "id": "g9a_u2_q5",
+          "type": "choice",
+          "grammarId": "g9a_u2_g2",
+          "prompt": "I ___ to Hangzhou twice. It's a beautiful city.",
+          "options": [
+            "go",
+            "have been",
+            "have gone"
+          ],
+          "answer": "have been",
+          "explanation": "去过两次且已回来，用 have been to。"
+        },
+        {
+          "id": "g9a_u2_q6",
+          "type": "choice",
+          "grammarId": "g9a_u2_g2",
+          "prompt": "She has been ___ Beijing for three days.",
+          "options": [
+            "to",
+            "at",
+            "in"
+          ],
+          "answer": "in",
+          "explanation": "have been in 表示在某地待了多久。"
+        },
+        {
+          "id": "g9a_u2_q7",
+          "type": "choice",
+          "grammarId": "g9a_u2_g3",
+          "prompt": "___ is important to save every drop of water.",
+          "options": [
+            "It",
+            "This",
+            "That"
+          ],
+          "answer": "It",
+          "explanation": "It is important to do 是固定句型。"
+        },
+        {
+          "id": "g9a_u2_q8",
+          "type": "choice",
+          "grammarId": "g9a_u2_g3",
+          "prompt": "It is our duty ___ the environment.",
+          "options": [
+            "protecting",
+            "protect",
+            "to protect"
+          ],
+          "answer": "to protect",
+          "explanation": "It is our duty to do，真正主语是不定式。"
+        },
+        {
+          "id": "g9a_u2_q9",
+          "type": "choice",
+          "grammarId": "g9a_u2_g4",
+          "prompt": "We should plant more trees ___ cutting them down.",
+          "options": [
+            "because of",
+            "instead of",
+            "in order to"
+          ],
+          "answer": "instead of",
+          "explanation": "instead of doing 意为而不是做某事。"
+        },
+        {
+          "id": "g9a_u2_q10",
+          "type": "choice",
+          "grammarId": "g9a_u2_g4",
+          "prompt": "You had better ___ a cloth bag when shopping.",
+          "options": [
+            "taking",
+            "to take",
+            "take"
+          ],
+          "answer": "take",
+          "explanation": "had better 后接动词原形。"
+        },
+        {
+          "id": "g9a_u2_q11",
+          "type": "choice",
+          "grammarId": "g9a_u2_g1",
+          "prompt": "The factory has been closed ___ last year.",
+          "options": [
+            "since",
+            "for",
+            "in"
+          ],
+          "answer": "since",
+          "explanation": "last year 是时间点，用 since。"
+        },
+        {
+          "id": "g9a_u2_q12",
+          "type": "choice",
+          "grammarId": "g9a_u2_g2",
+          "prompt": "— How long have you ___ here? — For two weeks.",
+          "options": [
+            "gone",
+            "went",
+            "been"
+          ],
+          "answer": "been",
+          "explanation": "have been here 表示待在这里多久。"
+        },
+        {
+          "id": "g9a_u2_q13",
+          "type": "fill",
+          "grammarId": "g9a_u2_g1",
+          "prompt": "We have known each other since we ___ (be) children.",
+          "options": [],
+          "answer": "were",
+          "explanation": "since 从句用一般过去时 were。"
+        },
+        {
+          "id": "g9a_u2_q14",
+          "type": "fill",
+          "grammarId": "g9a_u2_g2",
+          "prompt": "My parents have ___ (go) to work, so I'm home alone.",
+          "options": [],
+          "answer": "gone",
+          "explanation": "父母去上班还没回来，用 have gone。"
+        },
+        {
+          "id": "g9a_u2_q15",
+          "type": "fill",
+          "grammarId": "g9a_u2_g1",
+          "prompt": "He has had the bike ___ three years.（填 for/since）",
+          "options": [],
+          "answer": "for",
+          "explanation": "three years 是时间段，用 for。"
+        },
+        {
+          "id": "g9a_u2_q16",
+          "type": "fill",
+          "grammarId": "g9a_u2_g3",
+          "prompt": "【挑战题】It is ___ (necessary) to sort the rubbish.",
+          "options": [],
+          "answer": "necessary",
+          "explanation": "be 动词后用形容词 necessary。"
+        },
+        {
+          "id": "g9a_u2_q17",
+          "type": "fill",
+          "grammarId": "g9a_u2_g4",
+          "prompt": "【挑战题】We must stop ___ (pollute) the river.",
+          "options": [],
+          "answer": "polluting",
+          "explanation": "stop doing 意为停止做某事。"
+        }
+      ]
+    },
+    {
+      "id": "g9a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#7C3AED",
+      "title": "Unit 3 Great Ideas 伟大的想法",
+      "summary": "谈论发明与创新，学会用被动语态介绍发明的用途与材料",
+      "sentences": [
+        {
+          "id": "g9a_u3_s1",
+          "en": "The light bulb was invented by Edison in 1879.",
+          "zh": "电灯是爱迪生在 1879 年发明的。",
+          "segments": [
+            {
+              "text": "The light bulb was invented by Edison",
+              "grammarId": "g9a_u3_g2"
+            },
+            {
+              "text": " in 1879.",
+              "grammarId": "g9a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u3_s2",
+          "en": "Paper is made from wood, and it is used for writing.",
+          "zh": "纸是由木材制成的，它被用来书写。",
+          "segments": [
+            {
+              "text": "Paper is made from wood,",
+              "grammarId": "g9a_u3_g3"
+            },
+            {
+              "text": " and it is used for writing.",
+              "grammarId": "g9a_u3_g3"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u3_s3",
+          "en": "His invention brought great satisfaction to the whole team.",
+          "zh": "他的发明给整个团队带来了极大的满足感。",
+          "segments": [
+            {
+              "text": "His invention brought great satisfaction",
+              "grammarId": "g9a_u3_g1"
+            },
+            {
+              "text": " to the whole team.",
+              "grammarId": "g9a_u3_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9a_u3_g1",
+          "title": "后缀 -tion / -sion：动词变名词",
+          "tag": "构词精讲",
+          "explanation": "许多动词加 -tion 或 -sion 构成名词：invent→invention 发明，pollute→pollution 污染，decide→decision 决定，discuss→discussion 讨论。注意拼写变化，如 invite→invitation。",
+          "exampleEn": "The invention of the computer changed the world.",
+          "exampleZh": "电脑的发明改变了世界。"
+        },
+        {
+          "id": "g9a_u3_g2",
+          "title": "被动语态（Ⅰ）：一般现在时与一般过去时被动",
+          "tag": "语法精讲",
+          "explanation": "被动语态 = be + 过去分词，强调动作承受者。一般现在时被动：am/is/are + 过去分词（English is spoken in many countries.）；一般过去时被动：was/were + 过去分词（The bridge was built in 1990.）。动作执行者用 by 引出，可省略。",
+          "exampleEn": "The classroom is cleaned every day.",
+          "exampleZh": "教室每天都被打扫。"
+        },
+        {
+          "id": "g9a_u3_g3",
+          "title": "be made of / from、be used for",
+          "tag": "句型精讲",
+          "explanation": "be made of 指看得出原材料（The desk is made of wood.），be made from 指看不出原材料（Paper is made from wood.）。be used for doing / be used to do 表示“被用来做……”。",
+          "exampleEn": "This machine is used for washing clothes.",
+          "exampleZh": "这台机器是用来洗衣服的。"
+        },
+        {
+          "id": "g9a_u3_g4",
+          "title": "谈论发明：invent 与 discover",
+          "tag": "句型精讲",
+          "explanation": "invent 指发明原来不存在的东西，discover 指发现原来已存在的事物：Edison invented the light bulb. Columbus discovered America. 提问发明者用 Who invented ...? 提问时间用 When was ... invented?",
+          "exampleEn": "Who invented the telephone?",
+          "exampleZh": "谁发明了电话？"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9a_u3_p1",
+          "en": "be made from",
+          "zh": "由……制成（看不出原料）",
+          "note": "Paper is made from wood. 纸由木材制成"
+        },
+        {
+          "id": "g9a_u3_p2",
+          "en": "be used for",
+          "zh": "被用来做",
+          "note": "be used for writing 被用来书写"
+        },
+        {
+          "id": "g9a_u3_p3",
+          "en": "come up with",
+          "zh": "想出（主意）",
+          "note": "come up with a great idea 想出一个好主意"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9a_u3_q1",
+          "type": "choice",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "The light bulb ___ by Edison.",
+          "options": [
+            "was invented",
+            "invented",
+            "invents"
+          ],
+          "answer": "was invented",
+          "explanation": "电灯是被发明的，用过去时被动 was invented。"
+        },
+        {
+          "id": "g9a_u3_q2",
+          "type": "choice",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "English ___ in many countries.",
+          "options": [
+            "spoke",
+            "is spoken",
+            "speaks"
+          ],
+          "answer": "is spoken",
+          "explanation": "英语被说，用现在时被动 is spoken。"
+        },
+        {
+          "id": "g9a_u3_q3",
+          "type": "choice",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "The bridge ___ in 1990.",
+          "options": [
+            "built",
+            "was built",
+            "builds"
+          ],
+          "answer": "was built",
+          "explanation": "桥是被建的，1990 年用 was built。"
+        },
+        {
+          "id": "g9a_u3_q4",
+          "type": "choice",
+          "grammarId": "g9a_u3_g3",
+          "prompt": "The table is made ___ wood. You can see the wood.",
+          "options": [
+            "by",
+            "of",
+            "from"
+          ],
+          "answer": "of",
+          "explanation": "看得出原材料用 be made of。"
+        },
+        {
+          "id": "g9a_u3_q5",
+          "type": "choice",
+          "grammarId": "g9a_u3_g3",
+          "prompt": "Wine is made ___ grapes.",
+          "options": [
+            "from",
+            "of",
+            "in"
+          ],
+          "answer": "from",
+          "explanation": "看不出原材料用 be made from。"
+        },
+        {
+          "id": "g9a_u3_q6",
+          "type": "choice",
+          "grammarId": "g9a_u3_g3",
+          "prompt": "A knife is used for ___ things.",
+          "options": [
+            "cuts",
+            "cut",
+            "cutting"
+          ],
+          "answer": "cutting",
+          "explanation": "be used for doing。"
+        },
+        {
+          "id": "g9a_u3_q7",
+          "type": "choice",
+          "grammarId": "g9a_u3_g1",
+          "prompt": "The ___ of printing changed the world.",
+          "options": [
+            "invented",
+            "invent",
+            "invention"
+          ],
+          "answer": "invention",
+          "explanation": "the 后用名词 invention。"
+        },
+        {
+          "id": "g9a_u3_q8",
+          "type": "choice",
+          "grammarId": "g9a_u3_g1",
+          "prompt": "Air ___ is a serious problem in big cities.",
+          "options": [
+            "polluted",
+            "pollute",
+            "pollution"
+          ],
+          "answer": "pollution",
+          "explanation": "作主语用名词 pollution。"
+        },
+        {
+          "id": "g9a_u3_q9",
+          "type": "choice",
+          "grammarId": "g9a_u3_g4",
+          "prompt": "Columbus ___ America in 1492.",
+          "options": [
+            "discovered",
+            "made",
+            "invented"
+          ],
+          "answer": "discovered",
+          "explanation": "美洲原本存在，用 discover（发现）。"
+        },
+        {
+          "id": "g9a_u3_q10",
+          "type": "choice",
+          "grammarId": "g9a_u3_g4",
+          "prompt": "— Who ___ the computer? — Many scientists worked on it.",
+          "options": [
+            "found",
+            "invented",
+            "discovered"
+          ],
+          "answer": "invented",
+          "explanation": "电脑是发明出来的，用 invent。"
+        },
+        {
+          "id": "g9a_u3_q11",
+          "type": "choice",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "These photos ___ last year.",
+          "options": [
+            "are taken",
+            "took",
+            "were taken"
+          ],
+          "answer": "were taken",
+          "explanation": "照片被拍，last year 用 were taken。"
+        },
+        {
+          "id": "g9a_u3_q12",
+          "type": "choice",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "Rice ___ in the south of China.",
+          "options": [
+            "is grown",
+            "grew",
+            "grows"
+          ],
+          "answer": "is grown",
+          "explanation": "水稻被种植，用 is grown。"
+        },
+        {
+          "id": "g9a_u3_q13",
+          "type": "fill",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "The windows are ___ (clean) every week.",
+          "options": [],
+          "answer": "cleaned",
+          "explanation": "are + 过去分词 cleaned。"
+        },
+        {
+          "id": "g9a_u3_q14",
+          "type": "fill",
+          "grammarId": "g9a_u3_g3",
+          "prompt": "This tool is used ___ open bottles.（填 to/for）",
+          "options": [],
+          "answer": "to",
+          "explanation": "be used to do 表示被用来做。"
+        },
+        {
+          "id": "g9a_u3_q15",
+          "type": "fill",
+          "grammarId": "g9a_u3_g4",
+          "prompt": "She came up ___ a great idea.（填介词）",
+          "options": [],
+          "answer": "with",
+          "explanation": "come up with 意为想出。"
+        },
+        {
+          "id": "g9a_u3_q16",
+          "type": "fill",
+          "grammarId": "g9a_u3_g1",
+          "prompt": "【挑战题】We had a ___ (discuss) about the new plan.",
+          "options": [],
+          "answer": "discussion",
+          "explanation": "discuss 加 -sion 变 discussion。"
+        },
+        {
+          "id": "g9a_u3_q17",
+          "type": "fill",
+          "grammarId": "g9a_u3_g2",
+          "prompt": "【挑战题】This song was ___ (write) by a young singer.",
+          "options": [],
+          "answer": "written",
+          "explanation": "write 的过去分词是 written。"
+        }
+      ]
+    },
+    {
+      "id": "g9a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#2563EB",
+      "title": "Unit 4 A World of Words 词语的世界",
+      "summary": "谈论语言与词汇、跨文化交际，学会用定语从句修饰事物",
+      "sentences": [
+        {
+          "id": "g9a_u4_s1",
+          "en": "English is a language that is used all over the world.",
+          "zh": "英语是一种在全世界使用的语言。",
+          "segments": [
+            {
+              "text": "English is a language",
+              "grammarId": "g9a_u4_g1"
+            },
+            {
+              "text": " that is used all over the world.",
+              "grammarId": "g9a_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u4_s2",
+          "en": "The dictionary which I bought yesterday is very useful.",
+          "zh": "我昨天买的那本词典非常有用。",
+          "segments": [
+            {
+              "text": "The dictionary which I bought yesterday",
+              "grammarId": "g9a_u4_g1"
+            },
+            {
+              "text": " is very useful.",
+              "grammarId": "g9a_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u4_s3",
+          "en": "We can learn new words by reading stories every day.",
+          "zh": "我们可以通过每天读故事来学习新单词。",
+          "segments": [
+            {
+              "text": "We can learn new words",
+              "grammarId": "g9a_u4_g3"
+            },
+            {
+              "text": " by reading stories every day.",
+              "grammarId": "g9a_u4_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9a_u4_g1",
+          "title": "定语从句（Ⅰ）：that / which 修饰事物",
+          "tag": "语法精讲",
+          "explanation": "定语从句修饰前面的名词（先行词）。先行词是事物时，关系词用 that 或 which：the book that/which I bought。关系词在从句中作宾语时可省略：the book (that) I bought。作主语时不可省略。",
+          "exampleEn": "I like the song that you sang.",
+          "exampleZh": "我喜欢你唱的那首歌。"
+        },
+        {
+          "id": "g9a_u4_g2",
+          "title": "复合词：两个词拼成新词",
+          "tag": "构词精讲",
+          "explanation": "复合词由两个词组合而成：notebook 笔记本，blackboard 黑板，football 足球，classroom 教室，newspaper 报纸。理解复合词可先拆分再猜义，是阅读中猜词的好方法。",
+          "exampleEn": "Our classroom is bright and clean.",
+          "exampleZh": "我们的教室明亮又干净。"
+        },
+        {
+          "id": "g9a_u4_g3",
+          "title": "learn ... by doing：通过做某事学习",
+          "tag": "句型精讲",
+          "explanation": "by + 动名词表示方式：learn English by listening and speaking（通过听说学英语），improve writing by keeping a diary（通过写日记提高写作）。by 后也可接交通工具：by bus。",
+          "exampleEn": "He learned Chinese by watching TV shows.",
+          "exampleZh": "他通过看电视节目学中文。"
+        },
+        {
+          "id": "g9a_u4_g4",
+          "title": "宾语从句入门：I think / know that ...",
+          "tag": "句型精讲",
+          "explanation": "that 引导的宾语从句放在 think、know、believe、hope 后，that 常可省略：I think (that) English is useful. 注意从句用陈述语序：I know that he is right.（不能说 that is he right）",
+          "exampleEn": "I believe that practice makes perfect.",
+          "exampleZh": "我相信熟能生巧。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9a_u4_p1",
+          "en": "all over the world",
+          "zh": "全世界",
+          "note": "English is used all over the world. 英语在全世界使用"
+        },
+        {
+          "id": "g9a_u4_p2",
+          "en": "look up",
+          "zh": "查阅",
+          "note": "look up a word in the dictionary 查词典"
+        },
+        {
+          "id": "g9a_u4_p3",
+          "en": "mother tongue",
+          "zh": "母语",
+          "note": "Chinese is my mother tongue. 汉语是我的母语"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9a_u4_q1",
+          "type": "choice",
+          "grammarId": "g9a_u4_g1",
+          "prompt": "The book ___ I bought yesterday is interesting.",
+          "options": [
+            "who",
+            "whom",
+            "that"
+          ],
+          "answer": "that",
+          "explanation": "先行词 book 是事物，用 that。"
+        },
+        {
+          "id": "g9a_u4_q2",
+          "type": "choice",
+          "grammarId": "g9a_u4_g1",
+          "prompt": "I like music ___ makes me relaxed.",
+          "options": [
+            "who",
+            "which",
+            "whom"
+          ],
+          "answer": "which",
+          "explanation": "先行词 music 是事物，用 which。"
+        },
+        {
+          "id": "g9a_u4_q3",
+          "type": "choice",
+          "grammarId": "g9a_u4_g1",
+          "prompt": "This is the house ___ Lu Xun lived in.",
+          "options": [
+            "who",
+            "which",
+            "whom"
+          ],
+          "answer": "which",
+          "explanation": "先行词 house 是事物，用 which。"
+        },
+        {
+          "id": "g9a_u4_q4",
+          "type": "choice",
+          "grammarId": "g9a_u4_g1",
+          "prompt": "He is reading a story ___ was written by a Chinese writer.",
+          "options": [
+            "who",
+            "that",
+            "whom"
+          ],
+          "answer": "that",
+          "explanation": "先行词 story 是事物且关系词作主语，用 that。"
+        },
+        {
+          "id": "g9a_u4_q5",
+          "type": "choice",
+          "grammarId": "g9a_u4_g2",
+          "prompt": "Which is a compound word?",
+          "options": [
+            "notebook",
+            "happy",
+            "quickly"
+          ],
+          "answer": "notebook",
+          "explanation": "notebook = note + book，是复合词。"
+        },
+        {
+          "id": "g9a_u4_q6",
+          "type": "choice",
+          "grammarId": "g9a_u4_g2",
+          "prompt": "A ___ is a room where we have classes.",
+          "options": [
+            "bathroom",
+            "classroom",
+            "bedroom"
+          ],
+          "answer": "classroom",
+          "explanation": "classroom = class + room，教室。"
+        },
+        {
+          "id": "g9a_u4_q7",
+          "type": "choice",
+          "grammarId": "g9a_u4_g3",
+          "prompt": "You can improve your English ___ reading aloud.",
+          "options": [
+            "by",
+            "with",
+            "for"
+          ],
+          "answer": "by",
+          "explanation": "by doing 表示通过做某事。"
+        },
+        {
+          "id": "g9a_u4_q8",
+          "type": "choice",
+          "grammarId": "g9a_u4_g3",
+          "prompt": "She learned to cook ___ watching videos.",
+          "options": [
+            "by",
+            "at",
+            "in"
+          ],
+          "answer": "by",
+          "explanation": "by watching 表示通过看视频。"
+        },
+        {
+          "id": "g9a_u4_q9",
+          "type": "choice",
+          "grammarId": "g9a_u4_g4",
+          "prompt": "I think ___ English is useful.",
+          "options": [
+            "if",
+            "what",
+            "that"
+          ],
+          "answer": "that",
+          "explanation": "think 后接 that 引导的宾语从句。"
+        },
+        {
+          "id": "g9a_u4_q10",
+          "type": "choice",
+          "grammarId": "g9a_u4_g4",
+          "prompt": "I know that he ___ right.",
+          "options": [
+            "is",
+            "be",
+            "does"
+          ],
+          "answer": "is",
+          "explanation": "宾语从句用陈述语序，he is right。"
+        },
+        {
+          "id": "g9a_u4_q11",
+          "type": "choice",
+          "grammarId": "g9a_u4_g1",
+          "prompt": "The dictionary ___ is on the desk is mine.",
+          "options": [
+            "whom",
+            "who",
+            "which"
+          ],
+          "answer": "which",
+          "explanation": "先行词 dictionary 是事物，用 which。"
+        },
+        {
+          "id": "g9a_u4_q12",
+          "type": "choice",
+          "grammarId": "g9a_u4_g3",
+          "prompt": "We go to school ___ bus every day.",
+          "options": [
+            "in",
+            "on",
+            "by"
+          ],
+          "answer": "by",
+          "explanation": "by bus 乘公交车。"
+        },
+        {
+          "id": "g9a_u4_q13",
+          "type": "fill",
+          "grammarId": "g9a_u4_g1",
+          "prompt": "The film ___ we saw last night was moving.（填 that/which）",
+          "options": [],
+          "answer": "that",
+          "explanation": "先行词 film 是事物，填 that（which 也可）。"
+        },
+        {
+          "id": "g9a_u4_q14",
+          "type": "fill",
+          "grammarId": "g9a_u4_g4",
+          "prompt": "I hope ___ you can come to my party.（填连词）",
+          "options": [],
+          "answer": "that",
+          "explanation": "hope 后接 that 宾语从句。"
+        },
+        {
+          "id": "g9a_u4_q15",
+          "type": "fill",
+          "grammarId": "g9a_u4_g2",
+          "prompt": "Please look ___ the new word in the dictionary.（填介词）",
+          "options": [],
+          "answer": "up",
+          "explanation": "look up 意为查阅。"
+        },
+        {
+          "id": "g9a_u4_q16",
+          "type": "fill",
+          "grammarId": "g9a_u4_g2",
+          "prompt": "【挑战题】We read the ___ (news + paper) every morning.",
+          "options": [],
+          "answer": "newspaper",
+          "explanation": "news + paper = newspaper 报纸。"
+        },
+        {
+          "id": "g9a_u4_q17",
+          "type": "fill",
+          "grammarId": "g9a_u4_g3",
+          "prompt": "【挑战题】He remembers words by ___ (write) them down.",
+          "options": [],
+          "answer": "writing",
+          "explanation": "by 后接动名词 writing。"
+        }
+      ]
+    },
+    {
+      "id": "g9a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#0891B2",
+      "title": "Unit 5 Path to a Better World 通往更美好世界之路",
+      "summary": "谈论科技如何改变生活，学会用将来时与情态动词的被动语态",
+      "sentences": [
+        {
+          "id": "g9a_u5_s1",
+          "en": "More robots will be used in hospitals in the future.",
+          "zh": "未来更多的机器人将被用在医院里。",
+          "segments": [
+            {
+              "text": "More robots will be used in hospitals",
+              "grammarId": "g9a_u5_g1"
+            },
+            {
+              "text": " in the future.",
+              "grammarId": "g9a_u5_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u5_s2",
+          "en": "Online classes can be taken anywhere with a phone.",
+          "zh": "只要有一部手机，在任何地方都能上网课。",
+          "segments": [
+            {
+              "text": "Online classes can be taken anywhere",
+              "grammarId": "g9a_u5_g1"
+            },
+            {
+              "text": " with a phone.",
+              "grammarId": "g9a_u5_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u5_s3",
+          "en": "Technology makes our life easier and easier.",
+          "zh": "科技使我们的生活越来越方便。",
+          "segments": [
+            {
+              "text": "Technology makes our life",
+              "grammarId": "g9a_u5_g3"
+            },
+            {
+              "text": " easier and easier.",
+              "grammarId": "g9a_u5_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9a_u5_g1",
+          "title": "被动语态（Ⅱ）：will / can / must be done",
+          "tag": "语法精讲",
+          "explanation": "将来时被动：will be + 过去分词（A new school will be built.）；情态动词被动：can/must/should be + 过去分词（The work must be finished today.）。注意 be 不能省略，过去分词不能用原形。",
+          "exampleEn": "The problem can be solved in this way.",
+          "exampleZh": "这个问题可以用这种方法解决。"
+        },
+        {
+          "id": "g9a_u5_g2",
+          "title": "目的状语：so that / in order to",
+          "tag": "句型精讲",
+          "explanation": "so that + 从句（从句常含 can/could/will）表示目的：He got up early so that he could catch the bus. in order to + 动词原形也表示目的：He got up early in order to catch the bus. 两者可互换改写。",
+          "exampleEn": "We study hard in order to build a better future.",
+          "exampleZh": "我们努力学习，为的是建设更美好的未来。"
+        },
+        {
+          "id": "g9a_u5_g3",
+          "title": "比较级 + and + 比较级：越来越……",
+          "tag": "句型精讲",
+          "explanation": "“比较级 + and + 比较级”表示“越来越……”:easier and easier 越来越容易，more and more important 越来越重要。make sb./sth. + 形容词表示“使……变得……”:Technology makes life easier.",
+          "exampleEn": "Our city is becoming more and more beautiful.",
+          "exampleZh": "我们的城市变得越来越美了。"
+        },
+        {
+          "id": "g9a_u5_g4",
+          "title": "词缀 -ize / -ify：构成动词",
+          "tag": "构词精讲",
+          "explanation": "在形容词或名词后加 -ize 或 -ify 可构成动词：modern→modernize 使现代化，simple→simplify 使简化，beauty→beautify 美化。认识这类词缀有助于在阅读中猜测生词词性。",
+          "exampleEn": "We should simplify the process.",
+          "exampleZh": "我们应该简化这个流程。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9a_u5_p1",
+          "en": "in the future",
+          "zh": "在未来",
+          "note": "Robots will help us in the future. 未来机器人会帮助我们"
+        },
+        {
+          "id": "g9a_u5_p2",
+          "en": "make a difference",
+          "zh": "产生影响；起作用",
+          "note": "Technology makes a difference. 科技改变生活"
+        },
+        {
+          "id": "g9a_u5_p3",
+          "en": "thanks to",
+          "zh": "多亏；由于",
+          "note": "Thanks to the Internet, we learn faster. 多亏互联网，我们学得更快"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9a_u5_q1",
+          "type": "choice",
+          "grammarId": "g9a_u5_g1",
+          "prompt": "A new library ___ in our school next year.",
+          "options": [
+            "will build",
+            "builds",
+            "will be built"
+          ],
+          "answer": "will be built",
+          "explanation": "图书馆被建，next year 用 will be built。"
+        },
+        {
+          "id": "g9a_u5_q2",
+          "type": "choice",
+          "grammarId": "g9a_u5_g1",
+          "prompt": "The work must ___ before Friday.",
+          "options": [
+            "be finished",
+            "finished",
+            "finish"
+          ],
+          "answer": "be finished",
+          "explanation": "情态动词被动 must be done。"
+        },
+        {
+          "id": "g9a_u5_q3",
+          "type": "choice",
+          "grammarId": "g9a_u5_g1",
+          "prompt": "This problem can ___ by the new technology.",
+          "options": [
+            "be solved",
+            "solved",
+            "solve"
+          ],
+          "answer": "be solved",
+          "explanation": "问题被解决，can be solved。"
+        },
+        {
+          "id": "g9a_u5_q4",
+          "type": "choice",
+          "grammarId": "g9a_u5_g2",
+          "prompt": "He spoke slowly ___ everyone could understand him.",
+          "options": [
+            "although",
+            "so that",
+            "because"
+          ],
+          "answer": "so that",
+          "explanation": "so that 引导目的状语从句。"
+        },
+        {
+          "id": "g9a_u5_q5",
+          "type": "choice",
+          "grammarId": "g9a_u5_g2",
+          "prompt": "She saved money in order ___ a computer.",
+          "options": [
+            "buying",
+            "to buy",
+            "buy"
+          ],
+          "answer": "to buy",
+          "explanation": "in order to do 表示目的。"
+        },
+        {
+          "id": "g9a_u5_q6",
+          "type": "choice",
+          "grammarId": "g9a_u5_g2",
+          "prompt": "We use solar energy so that we ___ save coal.",
+          "options": [
+            "mustn't",
+            "can",
+            "couldn't"
+          ],
+          "answer": "can",
+          "explanation": "目的从句常用 can 表示能够。"
+        },
+        {
+          "id": "g9a_u5_q7",
+          "type": "choice",
+          "grammarId": "g9a_u5_g3",
+          "prompt": "Life is becoming ___ with technology.",
+          "options": [
+            "more easy",
+            "easy and easy",
+            "easier and easier"
+          ],
+          "answer": "easier and easier",
+          "explanation": "比较级 and 比较级表示越来越容易。"
+        },
+        {
+          "id": "g9a_u5_q8",
+          "type": "choice",
+          "grammarId": "g9a_u5_g3",
+          "prompt": "The Internet makes communication ___.",
+          "options": [
+            "easily",
+            "easiness",
+            "easy"
+          ],
+          "answer": "easy",
+          "explanation": "make sth. + 形容词。"
+        },
+        {
+          "id": "g9a_u5_q9",
+          "type": "choice",
+          "grammarId": "g9a_u5_g4",
+          "prompt": "We need to ___ the plan to make it simple.",
+          "options": [
+            "simplify",
+            "simply",
+            "simple"
+          ],
+          "answer": "simplify",
+          "explanation": "to 后用动词 simplify（使简化）。"
+        },
+        {
+          "id": "g9a_u5_q10",
+          "type": "choice",
+          "grammarId": "g9a_u5_g4",
+          "prompt": "Trees help to ___ our city.",
+          "options": [
+            "beauty",
+            "beautify",
+            "beautiful"
+          ],
+          "answer": "beautify",
+          "explanation": "beautify 是动词，意为美化。"
+        },
+        {
+          "id": "g9a_u5_q11",
+          "type": "choice",
+          "grammarId": "g9a_u5_g1",
+          "prompt": "Old phones should not ___ away carelessly.",
+          "options": [
+            "thrown",
+            "throw",
+            "be thrown"
+          ],
+          "answer": "be thrown",
+          "explanation": "情态动词被动否定 should not be thrown。"
+        },
+        {
+          "id": "g9a_u5_q12",
+          "type": "choice",
+          "grammarId": "g9a_u5_g2",
+          "prompt": "___ to the Internet, we can learn at home.",
+          "options": [
+            "Thanks",
+            "Thank",
+            "Thanking"
+          ],
+          "answer": "Thanks",
+          "explanation": "thanks to 意为多亏、由于。"
+        },
+        {
+          "id": "g9a_u5_q13",
+          "type": "fill",
+          "grammarId": "g9a_u5_g1",
+          "prompt": "The meeting will be ___ (hold) online tomorrow.",
+          "options": [],
+          "answer": "held",
+          "explanation": "hold 的过去分词是 held。"
+        },
+        {
+          "id": "g9a_u5_q14",
+          "type": "fill",
+          "grammarId": "g9a_u5_g2",
+          "prompt": "He got up early in order to ___ (catch) the first bus.",
+          "options": [],
+          "answer": "catch",
+          "explanation": "in order to 后接动词原形 catch。"
+        },
+        {
+          "id": "g9a_u5_q15",
+          "type": "fill",
+          "grammarId": "g9a_u5_g3",
+          "prompt": "Our hometown is more and ___ beautiful.（填词）",
+          "options": [],
+          "answer": "more",
+          "explanation": "more and more beautiful 越来越美。"
+        },
+        {
+          "id": "g9a_u5_q16",
+          "type": "fill",
+          "grammarId": "g9a_u5_g3",
+          "prompt": "【挑战题】Technology makes a big ___ to our life.（填词，意为“影响”）",
+          "options": [],
+          "answer": "difference",
+          "explanation": "make a difference 产生影响。"
+        },
+        {
+          "id": "g9a_u5_q17",
+          "type": "fill",
+          "grammarId": "g9a_u5_g1",
+          "prompt": "【挑战题】More trees should be ___ (plant) along the river.",
+          "options": [],
+          "answer": "planted",
+          "explanation": "should be + 过去分词 planted。"
+        }
+      ]
+    },
+    {
+      "id": "g9a_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#DC2626",
+      "title": "Unit 6 From Nobody to Somebody 从平凡到杰出",
+      "summary": "谈论杰出人物与成长成才，学会用 who/whom/whose 定语从句介绍人物",
+      "sentences": [
+        {
+          "id": "g9a_u6_s1",
+          "en": "Yuan Longping was a scientist who devoted his life to rice research.",
+          "zh": "袁隆平是一位把一生献给水稻研究的科学家。",
+          "segments": [
+            {
+              "text": "Yuan Longping was a scientist",
+              "grammarId": "g9a_u6_g2"
+            },
+            {
+              "text": " who devoted his life to rice research.",
+              "grammarId": "g9a_u6_g2"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u6_s2",
+          "en": "The teacher whom we respect most always encourages us.",
+          "zh": "我们最尊敬的那位老师总是鼓励我们。",
+          "segments": [
+            {
+              "text": "The teacher whom we respect most",
+              "grammarId": "g9a_u6_g2"
+            },
+            {
+              "text": " always encourages us.",
+              "grammarId": "g9a_u6_g3"
+            }
+          ]
+        },
+        {
+          "id": "g9a_u6_s3",
+          "en": "Reading can enrich our mind and open a new world.",
+          "zh": "阅读能丰富我们的思想，打开一个新世界。",
+          "segments": [
+            {
+              "text": "Reading can enrich our mind",
+              "grammarId": "g9a_u6_g1"
+            },
+            {
+              "text": " and open a new world.",
+              "grammarId": "g9a_u6_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9a_u6_g1",
+          "title": "前缀 en-：构成动词",
+          "tag": "构词精讲",
+          "explanation": "en- 加在名词或形容词前构成动词，表示“使……”:rich→enrich 使丰富，courage→encourage 鼓励，able→enable 使能够，large→enlarge 扩大。en- 也可加在词尾：wide→widen 加宽。",
+          "exampleEn": "Travel can enrich our life.",
+          "exampleZh": "旅行能丰富我们的生活。"
+        },
+        {
+          "id": "g9a_u6_g2",
+          "title": "定语从句（Ⅱ）：who / whom / whose 修饰人",
+          "tag": "语法精讲",
+          "explanation": "先行词是人时：关系词作主语用 who（the man who lives next door），作宾语用 whom 或 who（可省略），表示所属用 whose（the writer whose books are famous）。that 也可修饰人，但介词后只能用 whom。",
+          "exampleEn": "I admire the doctor who saved many lives.",
+          "exampleZh": "我敬佩那位挽救了许多生命的医生。"
+        },
+        {
+          "id": "g9a_u6_g3",
+          "title": "devote ... to / encourage sb. to do",
+          "tag": "句型精讲",
+          "explanation": "devote one's life/time to doing 把一生/时间献给……，to 是介词，后接动名词。encourage sb. to do 鼓励某人做某事；be proud of 以……为傲。",
+          "exampleEn": "She devoted herself to teaching.",
+          "exampleZh": "她把自己的一生献给了教育事业。"
+        },
+        {
+          "id": "g9a_u6_g4",
+          "title": "谈论人物品质：形容词与事例",
+          "tag": "句型精讲",
+          "explanation": "介绍人物常用品质词：hard-working 勤奋的，brave 勇敢的，creative 有创造力的，determined 坚定的。用事例支撑评价：He failed many times, but he never gave up. give up doing 放弃做某事。",
+          "exampleEn": "He is determined and never gives up.",
+          "exampleZh": "他意志坚定，从不放弃。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9a_u6_p1",
+          "en": "devote one's life to",
+          "zh": "把一生献给",
+          "note": "devote his life to science 把一生献给科学"
+        },
+        {
+          "id": "g9a_u6_p2",
+          "en": "give up",
+          "zh": "放弃",
+          "note": "never give up 永不放弃"
+        },
+        {
+          "id": "g9a_u6_p3",
+          "en": "be proud of",
+          "zh": "以……为傲",
+          "note": "We are proud of her. 我们为她感到自豪"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9a_u6_q1",
+          "type": "choice",
+          "grammarId": "g9a_u6_g2",
+          "prompt": "The man ___ lives next door is a doctor.",
+          "options": [
+            "which",
+            "who",
+            "whom"
+          ],
+          "answer": "who",
+          "explanation": "先行词是人且关系词作主语，用 who。"
+        },
+        {
+          "id": "g9a_u6_q2",
+          "type": "choice",
+          "grammarId": "g9a_u6_g2",
+          "prompt": "The writer ___ books are famous came to our school.",
+          "options": [
+            "whose",
+            "whom",
+            "who"
+          ],
+          "answer": "whose",
+          "explanation": "表示所属“他的书”，用 whose。"
+        },
+        {
+          "id": "g9a_u6_q3",
+          "type": "choice",
+          "grammarId": "g9a_u6_g2",
+          "prompt": "She is the teacher ___ we all love.",
+          "options": [
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": "whom",
+          "explanation": "先行词是人且关系词作宾语，用 whom。"
+        },
+        {
+          "id": "g9a_u6_q4",
+          "type": "choice",
+          "grammarId": "g9a_u6_g2",
+          "prompt": "This is the scientist ___ won the Nobel Prize.",
+          "options": [
+            "which",
+            "whom",
+            "who"
+          ],
+          "answer": "who",
+          "explanation": "关系词作主语指人，用 who。"
+        },
+        {
+          "id": "g9a_u6_q5",
+          "type": "choice",
+          "grammarId": "g9a_u6_g1",
+          "prompt": "Reading can ___ our mind.",
+          "options": [
+            "enrich",
+            "richly",
+            "rich"
+          ],
+          "answer": "enrich",
+          "explanation": "enrich 使丰富，can 后用动词。"
+        },
+        {
+          "id": "g9a_u6_q6",
+          "type": "choice",
+          "grammarId": "g9a_u6_g1",
+          "prompt": "Our teacher always ___ us to ask questions.",
+          "options": [
+            "encouragement",
+            "encourages",
+            "courage"
+          ],
+          "answer": "encourages",
+          "explanation": "encourage sb. to do，主语单数加 s。"
+        },
+        {
+          "id": "g9a_u6_q7",
+          "type": "choice",
+          "grammarId": "g9a_u6_g3",
+          "prompt": "He devoted his life ___ helping poor children.",
+          "options": [
+            "with",
+            "for",
+            "to"
+          ],
+          "answer": "to",
+          "explanation": "devote ... to doing，to 是介词。"
+        },
+        {
+          "id": "g9a_u6_q8",
+          "type": "choice",
+          "grammarId": "g9a_u6_g3",
+          "prompt": "She encouraged me ___ again.",
+          "options": [
+            "trying",
+            "try",
+            "to try"
+          ],
+          "answer": "to try",
+          "explanation": "encourage sb. to do。"
+        },
+        {
+          "id": "g9a_u6_q9",
+          "type": "choice",
+          "grammarId": "g9a_u6_g4",
+          "prompt": "He failed many times, but he never ___.",
+          "options": [
+            "gave up",
+            "gave in",
+            "gave away"
+          ],
+          "answer": "gave up",
+          "explanation": "give up 意为放弃。"
+        },
+        {
+          "id": "g9a_u6_q10",
+          "type": "choice",
+          "grammarId": "g9a_u6_g4",
+          "prompt": "A ___ person does not change his goal easily.",
+          "options": [
+            "determines",
+            "determined",
+            "determining"
+          ],
+          "answer": "determined",
+          "explanation": "determined 意为坚定的，修饰 person。"
+        },
+        {
+          "id": "g9a_u6_q11",
+          "type": "choice",
+          "grammarId": "g9a_u6_g2",
+          "prompt": "The girl ___ father is a pilot wants to fly planes.",
+          "options": [
+            "whose",
+            "who",
+            "whom"
+          ],
+          "answer": "whose",
+          "explanation": "表示所属“她的父亲”，用 whose。"
+        },
+        {
+          "id": "g9a_u6_q12",
+          "type": "choice",
+          "grammarId": "g9a_u6_g1",
+          "prompt": "We should ___ our knowledge by reading.",
+          "options": [
+            "large",
+            "enlarge",
+            "largely"
+          ],
+          "answer": "enlarge",
+          "explanation": "enlarge 扩大，should 后用动词原形。"
+        },
+        {
+          "id": "g9a_u6_q13",
+          "type": "fill",
+          "grammarId": "g9a_u6_g2",
+          "prompt": "I admire people ___ never give up.（填 who/which）",
+          "options": [],
+          "answer": "who",
+          "explanation": "先行词 people 是人，用 who。"
+        },
+        {
+          "id": "g9a_u6_q14",
+          "type": "fill",
+          "grammarId": "g9a_u6_g3",
+          "prompt": "We are proud ___ our country.（填介词）",
+          "options": [],
+          "answer": "of",
+          "explanation": "be proud of 以……为傲。"
+        },
+        {
+          "id": "g9a_u6_q15",
+          "type": "fill",
+          "grammarId": "g9a_u6_g3",
+          "prompt": "He gave up ___ (smoke) last year.",
+          "options": [],
+          "answer": "smoking",
+          "explanation": "give up doing 放弃做某事。"
+        },
+        {
+          "id": "g9a_u6_q16",
+          "type": "fill",
+          "grammarId": "g9a_u6_g4",
+          "prompt": "【挑战题】She is hard-working and ___ (create).",
+          "options": [],
+          "answer": "creative",
+          "explanation": "creative 意为有创造力的。"
+        },
+        {
+          "id": "g9a_u6_q17",
+          "type": "fill",
+          "grammarId": "g9a_u6_g1",
+          "prompt": "【挑战题】The Internet ___ (able) us to learn anywhere.",
+          "options": [],
+          "answer": "enables",
+          "explanation": "en- + able = enable，主语单数 enables。"
+        }
+      ]
+    }
+  ]
+}

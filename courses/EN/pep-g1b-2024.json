@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g1b-2024",
+  "title": "一年级下册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：有礼貌、好习惯与我的宠物",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g1b_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#EC4899",
+      "title": "Unit 1 Nice boys and girls 有礼貌的男孩和女孩",
+      "summary": "学会说谢谢、抱歉和打扰一下，做有礼貌的好孩子",
+      "sentences": [
+        {
+          "id": "g1b_u1_s1",
+          "en": "Thank you, Mia. You're welcome, Ben.",
+          "zh": "谢谢你，米娅。不客气，本。",
+          "segments": [
+            {
+              "text": "Thank you, Mia.",
+              "grammarId": "g1b_u1_g1"
+            },
+            {
+              "text": " You're welcome, Ben.",
+              "grammarId": "g1b_u1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u1_s2",
+          "en": "Sorry, Miss Li. That's OK.",
+          "zh": "对不起，李老师。没关系。",
+          "segments": [
+            {
+              "text": "Sorry, Miss Li.",
+              "grammarId": "g1b_u1_g3"
+            },
+            {
+              "text": " That's OK.",
+              "grammarId": "g1b_u1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u1_s3",
+          "en": "Excuse me. Please help me.",
+          "zh": "打扰一下。请帮帮我。",
+          "segments": [
+            {
+              "text": "Excuse me.",
+              "grammarId": "g1b_u1_g4"
+            },
+            {
+              "text": " Please help me.",
+              "grammarId": "g1b_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1b_u1_g1",
+          "title": "Thank you. 谢谢你",
+          "tag": "句型精讲",
+          "explanation": "别人帮助了你，要说 Thank you.，表示“谢谢你”。说的时候看着对方，笑一笑。",
+          "exampleEn": "Thank you, Mum!",
+          "exampleZh": "谢谢你，妈妈！"
+        },
+        {
+          "id": "g1b_u1_g2",
+          "title": "You're welcome. 不客气",
+          "tag": "句型精讲",
+          "explanation": "别人对你说 Thank you.，你就回答 You're welcome.，意思是“不客气”。",
+          "exampleEn": "You're welcome.",
+          "exampleZh": "不客气。"
+        },
+        {
+          "id": "g1b_u1_g3",
+          "title": "Sorry. / That's OK. 对不起 / 没关系",
+          "tag": "句型精讲",
+          "explanation": "不小心碰到别人，先说 Sorry.（对不起）。别人说 Sorry. 时，回答 That's OK.（没关系）。",
+          "exampleEn": "Sorry! That's OK.",
+          "exampleZh": "对不起！没关系。"
+        },
+        {
+          "id": "g1b_u1_g4",
+          "title": "Excuse me. / Please ... 打扰一下 / 请……",
+          "tag": "句型精讲",
+          "explanation": "想请别人让一让或帮忙，先说 Excuse me.（打扰一下），再说 Please 加上想请他做的事。",
+          "exampleEn": "Excuse me. Please sit down.",
+          "exampleZh": "打扰一下。请坐下。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g1b_u1_p1",
+          "en": "Thank you very much.",
+          "zh": "非常感谢你。",
+          "note": "特别感谢时加上 very much"
+        },
+        {
+          "id": "g1b_u1_p2",
+          "en": "Here you are.",
+          "zh": "给你。",
+          "note": "把东西递给别人时说"
+        },
+        {
+          "id": "g1b_u1_p3",
+          "en": "After you.",
+          "zh": "你先请。",
+          "note": "进门时让别人先走"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g1b_u1_q1",
+          "type": "choice",
+          "grammarId": "g1b_u1_g1",
+          "prompt": "同学借给你铅笔，你应该说什么？",
+          "options": [
+            "Bye!",
+            "Thank you.",
+            "Sorry."
+          ],
+          "answer": "Thank you.",
+          "explanation": "得到帮助要说 Thank you. 谢谢。"
+        },
+        {
+          "id": "g1b_u1_q2",
+          "type": "choice",
+          "grammarId": "g1b_u1_g1",
+          "prompt": "Thank you. 的意思是？",
+          "options": [
+            "对不起",
+            "打扰一下",
+            "谢谢你"
+          ],
+          "answer": "谢谢你",
+          "explanation": "Thank you. 表示“谢谢你”。"
+        },
+        {
+          "id": "g1b_u1_q3",
+          "type": "choice",
+          "grammarId": "g1b_u1_g2",
+          "prompt": "别人对你说 Thank you.，你回答什么？",
+          "options": [
+            "Excuse me.",
+            "You're welcome.",
+            "Sorry."
+          ],
+          "answer": "You're welcome.",
+          "explanation": "回答感谢说 You're welcome. 不客气。"
+        },
+        {
+          "id": "g1b_u1_q4",
+          "type": "choice",
+          "grammarId": "g1b_u1_g2",
+          "prompt": "You're welcome. 的意思是？",
+          "options": [
+            "请坐",
+            "没关系",
+            "不客气"
+          ],
+          "answer": "不客气",
+          "explanation": "You're welcome. 是“不客气”。"
+        },
+        {
+          "id": "g1b_u1_q5",
+          "type": "choice",
+          "grammarId": "g1b_u1_g3",
+          "prompt": "不小心踩到同学的脚，先说什么？",
+          "options": [
+            "Sorry.",
+            "Thank you.",
+            "Hello!"
+          ],
+          "answer": "Sorry.",
+          "explanation": "做错事要先说 Sorry. 对不起。"
+        },
+        {
+          "id": "g1b_u1_q6",
+          "type": "choice",
+          "grammarId": "g1b_u1_g3",
+          "prompt": "同学说 Sorry.，你回答什么？",
+          "options": [
+            "Please.",
+            "Thank you.",
+            "That's OK."
+          ],
+          "answer": "That's OK.",
+          "explanation": "原谅别人时说 That's OK. 没关系。"
+        },
+        {
+          "id": "g1b_u1_q7",
+          "type": "choice",
+          "grammarId": "g1b_u1_g4",
+          "prompt": "想请前面的同学让一让，先说什么？",
+          "options": [
+            "Sorry, thank you.",
+            "Excuse me.",
+            "Bye!"
+          ],
+          "answer": "Excuse me.",
+          "explanation": "请别人让一让先说 Excuse me.。"
+        },
+        {
+          "id": "g1b_u1_q8",
+          "type": "choice",
+          "grammarId": "g1b_u1_g4",
+          "prompt": "Please help me. 的意思是？",
+          "options": [
+            "没关系。",
+            "谢谢你。",
+            "请帮帮我。"
+          ],
+          "answer": "请帮帮我。",
+          "explanation": "Please 后面加事情，表示“请……”。"
+        },
+        {
+          "id": "g1b_u1_q9",
+          "type": "choice",
+          "grammarId": "g1b_u1_g1",
+          "prompt": "老师帮你捡起书，你说什么？",
+          "options": [
+            "Thank you, Miss Li.",
+            "Bye, Miss Li.",
+            "Sorry, Miss Li."
+          ],
+          "answer": "Thank you, Miss Li.",
+          "explanation": "得到老师帮助要说谢谢。"
+        },
+        {
+          "id": "g1b_u1_q10",
+          "type": "choice",
+          "grammarId": "g1b_u1_g3",
+          "prompt": "Sorry. 的意思是？",
+          "options": [
+            "对不起",
+            "谢谢",
+            "你好"
+          ],
+          "answer": "对不起",
+          "explanation": "Sorry. 是“对不起”。"
+        },
+        {
+          "id": "g1b_u1_q11",
+          "type": "choice",
+          "grammarId": "g1b_u1_g4",
+          "prompt": "Excuse me. 的意思是？",
+          "options": [
+            "不客气",
+            "打扰一下",
+            "再见"
+          ],
+          "answer": "打扰一下",
+          "explanation": "Excuse me. 表示“打扰一下”。"
+        },
+        {
+          "id": "g1b_u1_q12",
+          "type": "choice",
+          "grammarId": "g1b_u1_g2",
+          "prompt": "哪一句是回答感谢的话？",
+          "options": [
+            "You're welcome.",
+            "Please help me.",
+            "Excuse me."
+          ],
+          "answer": "You're welcome.",
+          "explanation": "You're welcome. 用来回答 Thank you.。"
+        },
+        {
+          "id": "g1b_u1_q13",
+          "type": "fill",
+          "grammarId": "g1b_u1_g1",
+          "prompt": "谢谢你：___ you.",
+          "options": [],
+          "answer": "Thank",
+          "explanation": "Thank you. 是“谢谢你”。"
+        },
+        {
+          "id": "g1b_u1_q14",
+          "type": "fill",
+          "grammarId": "g1b_u1_g3",
+          "prompt": "对不起：___.",
+          "options": [],
+          "answer": "Sorry",
+          "explanation": "做错事说 Sorry.。"
+        },
+        {
+          "id": "g1b_u1_q15",
+          "type": "fill",
+          "grammarId": "g1b_u1_g3",
+          "prompt": "没关系：That's ___.",
+          "options": [],
+          "answer": "OK",
+          "explanation": "That's OK. 表示“没关系”。"
+        },
+        {
+          "id": "g1b_u1_q16",
+          "type": "fill",
+          "grammarId": "g1b_u1_g2",
+          "prompt": "【挑战题】不客气：You're ___.",
+          "options": [],
+          "answer": "welcome",
+          "explanation": "回答感谢说 You're welcome.。"
+        },
+        {
+          "id": "g1b_u1_q17",
+          "type": "fill",
+          "grammarId": "g1b_u1_g4",
+          "prompt": "【挑战题】打扰一下：___ me.",
+          "options": [],
+          "answer": "Excuse",
+          "explanation": "Excuse me. 表示“打扰一下”。"
+        }
+      ]
+    },
+    {
+      "id": "g1b_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#06B6D4",
+      "title": "Unit 2 Wash, brush, clean! 洗一洗，刷一刷，擦一擦",
+      "summary": "洗手、刷牙、整理桌面，养成好习惯",
+      "sentences": [
+        {
+          "id": "g1b_u2_s1",
+          "en": "Wash your hands, Ben.",
+          "zh": "本，洗洗你的手。",
+          "segments": [
+            {
+              "text": "Wash",
+              "grammarId": "g1b_u2_g1"
+            },
+            {
+              "text": " your hands, Ben.",
+              "grammarId": "g1b_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u2_s2",
+          "en": "Brush your teeth in the morning.",
+          "zh": "早上刷刷你的牙。",
+          "segments": [
+            {
+              "text": "Brush",
+              "grammarId": "g1b_u2_g2"
+            },
+            {
+              "text": " your teeth in the morning.",
+              "grammarId": "g1b_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u2_s3",
+          "en": "Clean your desk, please.",
+          "zh": "请把你的桌子擦干净。",
+          "segments": [
+            {
+              "text": "Clean",
+              "grammarId": "g1b_u2_g3"
+            },
+            {
+              "text": " your desk, please.",
+              "grammarId": "g1b_u2_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1b_u2_g1",
+          "title": "Wash your ... 洗一洗你的……",
+          "tag": "句型精讲",
+          "explanation": "Wash 是“洗”。吃饭前 Wash your hands.（洗洗手），早上 Wash your face.（洗洗脸）。",
+          "exampleEn": "Wash your face.",
+          "exampleZh": "洗洗你的脸。"
+        },
+        {
+          "id": "g1b_u2_g2",
+          "title": "Brush your teeth. 刷刷你的牙",
+          "tag": "句型精讲",
+          "explanation": "Brush 是“刷”。早上和晚上都要 Brush your teeth.，牙齿才会白白的。",
+          "exampleEn": "Brush your teeth.",
+          "exampleZh": "刷刷你的牙。"
+        },
+        {
+          "id": "g1b_u2_g3",
+          "title": "Clean your ... 把你的……弄干净",
+          "tag": "句型精讲",
+          "explanation": "Clean 是“弄干净、擦干净”。Clean your desk. 是把桌子擦干净，Clean your room. 是整理房间。",
+          "exampleEn": "Clean your room.",
+          "exampleZh": "把你的房间整理干净。"
+        },
+        {
+          "id": "g1b_u2_g4",
+          "title": "your + 东西 / please 你的…… / 请",
+          "tag": "句型精讲",
+          "explanation": "your 后面加东西，表示“你的……”，比如 your hands（你的手）。句尾加 please，说话更有礼貌。",
+          "exampleEn": "Wash your hands, please.",
+          "exampleZh": "请洗洗你的手。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g1b_u2_p1",
+          "en": "Wash your hands.",
+          "zh": "洗洗你的手。",
+          "note": "吃饭前、上厕所后都要洗手"
+        },
+        {
+          "id": "g1b_u2_p2",
+          "en": "Brush your teeth.",
+          "zh": "刷刷你的牙。",
+          "note": "早上和睡前各刷一次"
+        },
+        {
+          "id": "g1b_u2_p3",
+          "en": "Clean up!",
+          "zh": "收拾干净！",
+          "note": "玩完玩具后收拾好"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g1b_u2_q1",
+          "type": "choice",
+          "grammarId": "g1b_u2_g1",
+          "prompt": "吃饭前应该先做什么？",
+          "options": [
+            "Brush your teeth.",
+            "Clean your desk.",
+            "Wash your hands."
+          ],
+          "answer": "Wash your hands.",
+          "explanation": "吃饭前先洗手。"
+        },
+        {
+          "id": "g1b_u2_q2",
+          "type": "choice",
+          "grammarId": "g1b_u2_g1",
+          "prompt": "Wash your face. 的意思是？",
+          "options": [
+            "洗洗你的脸。",
+            "擦擦桌子。",
+            "刷刷你的牙。"
+          ],
+          "answer": "洗洗你的脸。",
+          "explanation": "Wash 是“洗”，face 是“脸”。"
+        },
+        {
+          "id": "g1b_u2_q3",
+          "type": "choice",
+          "grammarId": "g1b_u2_g2",
+          "prompt": "早上起床后刷牙，用哪一句？",
+          "options": [
+            "Brush your teeth.",
+            "Wash your hands.",
+            "Clean your room."
+          ],
+          "answer": "Brush your teeth.",
+          "explanation": "Brush your teeth. 是“刷刷你的牙”。"
+        },
+        {
+          "id": "g1b_u2_q4",
+          "type": "choice",
+          "grammarId": "g1b_u2_g2",
+          "prompt": "teeth 的意思是？",
+          "options": [
+            "脸",
+            "牙齿",
+            "手"
+          ],
+          "answer": "牙齿",
+          "explanation": "teeth 是“牙齿”。"
+        },
+        {
+          "id": "g1b_u2_q5",
+          "type": "choice",
+          "grammarId": "g1b_u2_g3",
+          "prompt": "桌子脏了，老师会说什么？",
+          "options": [
+            "Wash your face.",
+            "Brush your teeth.",
+            "Clean your desk."
+          ],
+          "answer": "Clean your desk.",
+          "explanation": "Clean your desk. 是把桌子擦干净。"
+        },
+        {
+          "id": "g1b_u2_q6",
+          "type": "choice",
+          "grammarId": "g1b_u2_g3",
+          "prompt": "Clean your room. 的意思是？",
+          "options": [
+            "洗洗手。",
+            "整理你的房间。",
+            "刷刷牙。"
+          ],
+          "answer": "整理你的房间。",
+          "explanation": "Clean your room. 是把房间整理干净。"
+        },
+        {
+          "id": "g1b_u2_q7",
+          "type": "choice",
+          "grammarId": "g1b_u2_g4",
+          "prompt": "your hands 的意思是？",
+          "options": [
+            "我的手",
+            "你的手",
+            "他的手"
+          ],
+          "answer": "你的手",
+          "explanation": "your 表示“你的”。"
+        },
+        {
+          "id": "g1b_u2_q8",
+          "type": "choice",
+          "grammarId": "g1b_u2_g4",
+          "prompt": "哪一句更有礼貌？",
+          "options": [
+            "Clean your desk!",
+            "Desk!",
+            "Clean your desk, please."
+          ],
+          "answer": "Clean your desk, please.",
+          "explanation": "句尾加 please 更有礼貌。"
+        },
+        {
+          "id": "g1b_u2_q9",
+          "type": "choice",
+          "grammarId": "g1b_u2_g1",
+          "prompt": "hands 的意思是？",
+          "options": [
+            "手",
+            "脚",
+            "眼睛"
+          ],
+          "answer": "手",
+          "explanation": "hands 是“手”。"
+        },
+        {
+          "id": "g1b_u2_q10",
+          "type": "choice",
+          "grammarId": "g1b_u2_g2",
+          "prompt": "Brush 的意思是？",
+          "options": [
+            "刷",
+            "擦",
+            "洗"
+          ],
+          "answer": "刷",
+          "explanation": "Brush 是“刷”。"
+        },
+        {
+          "id": "g1b_u2_q11",
+          "type": "choice",
+          "grammarId": "g1b_u2_g3",
+          "prompt": "Clean 的意思是？",
+          "options": [
+            "跑",
+            "弄干净",
+            "吃"
+          ],
+          "answer": "弄干净",
+          "explanation": "Clean 是“弄干净、擦干净”。"
+        },
+        {
+          "id": "g1b_u2_q12",
+          "type": "choice",
+          "grammarId": "g1b_u2_g4",
+          "prompt": "“你的桌子”怎么说？",
+          "options": [
+            "my desk",
+            "a desk",
+            "your desk"
+          ],
+          "answer": "your desk",
+          "explanation": "your 加东西表示“你的……”。"
+        },
+        {
+          "id": "g1b_u2_q13",
+          "type": "fill",
+          "grammarId": "g1b_u2_g1",
+          "prompt": "洗洗你的手：___ your hands.",
+          "options": [],
+          "answer": "Wash",
+          "explanation": "Wash 是“洗”。"
+        },
+        {
+          "id": "g1b_u2_q14",
+          "type": "fill",
+          "grammarId": "g1b_u2_g4",
+          "prompt": "你的脸：___ face",
+          "options": [],
+          "answer": "your",
+          "explanation": "your 表示“你的”。"
+        },
+        {
+          "id": "g1b_u2_q15",
+          "type": "fill",
+          "grammarId": "g1b_u2_g1",
+          "prompt": "洗洗你的脸：Wash your ___.",
+          "options": [],
+          "answer": "face",
+          "explanation": "face 是“脸”。"
+        },
+        {
+          "id": "g1b_u2_q16",
+          "type": "fill",
+          "grammarId": "g1b_u2_g2",
+          "prompt": "【挑战题】刷刷你的牙：___ your teeth.",
+          "options": [],
+          "answer": "Brush",
+          "explanation": "Brush 是“刷”。"
+        },
+        {
+          "id": "g1b_u2_q17",
+          "type": "fill",
+          "grammarId": "g1b_u2_g3",
+          "prompt": "【挑战题】把桌子擦干净：___ your desk.",
+          "options": [],
+          "answer": "Clean",
+          "explanation": "Clean 是“弄干净”。"
+        }
+      ]
+    },
+    {
+      "id": "g1b_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#22C55E",
+      "title": "Unit 3 Eat well 吃得健康",
+      "summary": "说说喜欢和不喜欢的食物，多吃蔬菜水果",
+      "sentences": [
+        {
+          "id": "g1b_u3_s1",
+          "en": "I like apples and bananas.",
+          "zh": "我喜欢苹果和香蕉。",
+          "segments": [
+            {
+              "text": "I like",
+              "grammarId": "g1b_u3_g1"
+            },
+            {
+              "text": " apples and bananas.",
+              "grammarId": "g1b_u3_g1"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u3_s2",
+          "en": "I don't like candy.",
+          "zh": "我不喜欢糖果。",
+          "segments": [
+            {
+              "text": "I don't like",
+              "grammarId": "g1b_u3_g2"
+            },
+            {
+              "text": " candy.",
+              "grammarId": "g1b_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u3_s3",
+          "en": "Eat vegetables. Drink water.",
+          "zh": "吃蔬菜。喝水。",
+          "segments": [
+            {
+              "text": "Eat vegetables.",
+              "grammarId": "g1b_u3_g4"
+            },
+            {
+              "text": " Drink water.",
+              "grammarId": "g1b_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1b_u3_g1",
+          "title": "I like ... 我喜欢……",
+          "tag": "句型精讲",
+          "explanation": "喜欢吃的东西，用 I like 加上食物名字。比如 I like apples.（我喜欢苹果）。",
+          "exampleEn": "I like bananas.",
+          "exampleZh": "我喜欢香蕉。"
+        },
+        {
+          "id": "g1b_u3_g2",
+          "title": "I don't like ... 我不喜欢……",
+          "tag": "句型精讲",
+          "explanation": "不喜欢的东西，用 I don't like 加上食物名字。don't 就是“不”的意思。",
+          "exampleEn": "I don't like candy.",
+          "exampleZh": "我不喜欢糖果。"
+        },
+        {
+          "id": "g1b_u3_g3",
+          "title": "Do you like ...? 你喜欢……吗？",
+          "tag": "句型精讲",
+          "explanation": "问朋友喜不喜欢，用 Do you like ...? 回答 Yes, I do.（喜欢）或 No, I don't.（不喜欢）。",
+          "exampleEn": "Do you like milk? Yes, I do.",
+          "exampleZh": "你喜欢牛奶吗？喜欢。"
+        },
+        {
+          "id": "g1b_u3_g4",
+          "title": "Eat ... / Drink ... 吃…… / 喝……",
+          "tag": "句型精讲",
+          "explanation": "Eat 后面加吃的东西，Drink 后面加喝的东西。多吃蔬菜水果，少吃糖果。",
+          "exampleEn": "Eat fruit. Drink milk.",
+          "exampleZh": "吃水果。喝牛奶。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g1b_u3_p1",
+          "en": "Eat well.",
+          "zh": "吃得健康。",
+          "note": "不挑食，营养均衡"
+        },
+        {
+          "id": "g1b_u3_p2",
+          "en": "Drink water.",
+          "zh": "喝水。",
+          "note": "每天都要喝水"
+        },
+        {
+          "id": "g1b_u3_p3",
+          "en": "Yummy!",
+          "zh": "真好吃！",
+          "note": "吃到好吃的可以这样说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g1b_u3_q1",
+          "type": "choice",
+          "grammarId": "g1b_u3_g1",
+          "prompt": "I like apples. 的意思是？",
+          "options": [
+            "我喜欢苹果。",
+            "你喜欢苹果吗？",
+            "我不喜欢苹果。"
+          ],
+          "answer": "我喜欢苹果。",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g1b_u3_q2",
+          "type": "choice",
+          "grammarId": "g1b_u3_g1",
+          "prompt": "“我喜欢香蕉”怎么说？",
+          "options": [
+            "Do you like bananas?",
+            "I don't like bananas.",
+            "I like bananas."
+          ],
+          "answer": "I like bananas.",
+          "explanation": "喜欢用 I like 加食物。"
+        },
+        {
+          "id": "g1b_u3_q3",
+          "type": "choice",
+          "grammarId": "g1b_u3_g2",
+          "prompt": "I don't like candy. 的意思是？",
+          "options": [
+            "我喜欢糖果。",
+            "我不喜欢糖果。",
+            "吃糖果。"
+          ],
+          "answer": "我不喜欢糖果。",
+          "explanation": "don't 表示“不”。"
+        },
+        {
+          "id": "g1b_u3_q4",
+          "type": "choice",
+          "grammarId": "g1b_u3_g2",
+          "prompt": "“我不喜欢牛奶”怎么说？",
+          "options": [
+            "Drink milk.",
+            "I don't like milk.",
+            "I like milk."
+          ],
+          "answer": "I don't like milk.",
+          "explanation": "不喜欢用 I don't like ...。"
+        },
+        {
+          "id": "g1b_u3_q5",
+          "type": "choice",
+          "grammarId": "g1b_u3_g3",
+          "prompt": "问朋友“你喜欢苹果吗？”，说什么？",
+          "options": [
+            "I like apples.",
+            "Do you like apples?",
+            "Eat apples."
+          ],
+          "answer": "Do you like apples?",
+          "explanation": "问喜不喜欢用 Do you like ...?。"
+        },
+        {
+          "id": "g1b_u3_q6",
+          "type": "choice",
+          "grammarId": "g1b_u3_g3",
+          "prompt": "Do you like milk? 喜欢的话回答什么？",
+          "options": [
+            "Yes, I do.",
+            "Thank you.",
+            "No, I don't."
+          ],
+          "answer": "Yes, I do.",
+          "explanation": "喜欢回答 Yes, I do.。"
+        },
+        {
+          "id": "g1b_u3_q7",
+          "type": "choice",
+          "grammarId": "g1b_u3_g4",
+          "prompt": "“吃蔬菜”怎么说？",
+          "options": [
+            "I like vegetables.",
+            "Eat vegetables.",
+            "Drink vegetables."
+          ],
+          "answer": "Eat vegetables.",
+          "explanation": "Eat 后面加吃的东西。"
+        },
+        {
+          "id": "g1b_u3_q8",
+          "type": "choice",
+          "grammarId": "g1b_u3_g4",
+          "prompt": "“喝水”怎么说？",
+          "options": [
+            "Eat water.",
+            "I don't like water.",
+            "Drink water."
+          ],
+          "answer": "Drink water.",
+          "explanation": "Drink 后面加喝的东西。"
+        },
+        {
+          "id": "g1b_u3_q9",
+          "type": "choice",
+          "grammarId": "g1b_u3_g1",
+          "prompt": "apples 的意思是？",
+          "options": [
+            "苹果",
+            "牛奶",
+            "香蕉"
+          ],
+          "answer": "苹果",
+          "explanation": "apples 是“苹果”。"
+        },
+        {
+          "id": "g1b_u3_q10",
+          "type": "choice",
+          "grammarId": "g1b_u3_g4",
+          "prompt": "vegetables 的意思是？",
+          "options": [
+            "水果",
+            "糖果",
+            "蔬菜"
+          ],
+          "answer": "蔬菜",
+          "explanation": "vegetables 是“蔬菜”。"
+        },
+        {
+          "id": "g1b_u3_q11",
+          "type": "choice",
+          "grammarId": "g1b_u3_g3",
+          "prompt": "Do you like candy? 不喜欢的话回答什么？",
+          "options": [
+            "No, I don't.",
+            "Yes, I do.",
+            "You're welcome."
+          ],
+          "answer": "No, I don't.",
+          "explanation": "不喜欢回答 No, I don't.。"
+        },
+        {
+          "id": "g1b_u3_q12",
+          "type": "choice",
+          "grammarId": "g1b_u3_g2",
+          "prompt": "candy 的意思是？",
+          "options": [
+            "水",
+            "面包",
+            "糖果"
+          ],
+          "answer": "糖果",
+          "explanation": "candy 是“糖果”，要少吃。"
+        },
+        {
+          "id": "g1b_u3_q13",
+          "type": "fill",
+          "grammarId": "g1b_u3_g1",
+          "prompt": "我喜欢苹果：I ___ apples.",
+          "options": [],
+          "answer": "like",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g1b_u3_q14",
+          "type": "fill",
+          "grammarId": "g1b_u3_g3",
+          "prompt": "你喜欢牛奶吗：___ you like milk?",
+          "options": [],
+          "answer": "Do",
+          "explanation": "问喜不喜欢用 Do you like ...?。"
+        },
+        {
+          "id": "g1b_u3_q15",
+          "type": "fill",
+          "grammarId": "g1b_u3_g4",
+          "prompt": "吃水果：___ fruit.",
+          "options": [],
+          "answer": "Eat",
+          "explanation": "Eat 后面加吃的东西。"
+        },
+        {
+          "id": "g1b_u3_q16",
+          "type": "fill",
+          "grammarId": "g1b_u3_g2",
+          "prompt": "【挑战题】我不喜欢糖果：I ___ like candy.",
+          "options": [],
+          "answer": "don't",
+          "explanation": "don't 表示“不”。"
+        },
+        {
+          "id": "g1b_u3_q17",
+          "type": "fill",
+          "grammarId": "g1b_u3_g4",
+          "prompt": "【挑战题】喝水：___ water.",
+          "options": [],
+          "answer": "Drink",
+          "explanation": "Drink 后面加喝的东西。"
+        }
+      ]
+    },
+    {
+      "id": "g1b_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#F97316",
+      "title": "Unit 4 My pet 我的宠物",
+      "summary": "介绍自己的宠物，说说它的样子和本领",
+      "sentences": [
+        {
+          "id": "g1b_u4_s1",
+          "en": "This is my dog.",
+          "zh": "这是我的小狗。",
+          "segments": [
+            {
+              "text": "This is",
+              "grammarId": "g1b_u4_g1"
+            },
+            {
+              "text": " my dog.",
+              "grammarId": "g1b_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u4_s2",
+          "en": "It is small and cute.",
+          "zh": "它又小又可爱。",
+          "segments": [
+            {
+              "text": "It is",
+              "grammarId": "g1b_u4_g2"
+            },
+            {
+              "text": " small and cute.",
+              "grammarId": "g1b_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u4_s3",
+          "en": "It can run fast.",
+          "zh": "它能跑得很快。",
+          "segments": [
+            {
+              "text": "It can",
+              "grammarId": "g1b_u4_g4"
+            },
+            {
+              "text": " run fast.",
+              "grammarId": "g1b_u4_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1b_u4_g1",
+          "title": "This is my ... 这是我的……",
+          "tag": "句型精讲",
+          "explanation": "介绍自己的宠物或东西，用 This is my 加上名字。比如 This is my cat.（这是我的猫）。",
+          "exampleEn": "This is my cat.",
+          "exampleZh": "这是我的猫。"
+        },
+        {
+          "id": "g1b_u4_g2",
+          "title": "It is ... 它是……",
+          "tag": "句型精讲",
+          "explanation": "说宠物长什么样，用 It is 加上样子，比如 small（小的）、big（大的）、cute（可爱的）。",
+          "exampleEn": "It is big.",
+          "exampleZh": "它很大。"
+        },
+        {
+          "id": "g1b_u4_g3",
+          "title": "It has ... 它有……",
+          "tag": "句型精讲",
+          "explanation": "说宠物身上有什么，用 It has ...。比如 It has two ears.（它有两只耳朵）。",
+          "exampleEn": "It has a long tail.",
+          "exampleZh": "它有一条长尾巴。"
+        },
+        {
+          "id": "g1b_u4_g4",
+          "title": "It can ... 它能……",
+          "tag": "句型精讲",
+          "explanation": "说宠物的本领，用 It can 加上动作，比如 run（跑）、jump（跳）、swim（游泳）。",
+          "exampleEn": "It can jump.",
+          "exampleZh": "它能跳。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g1b_u4_p1",
+          "en": "my pet",
+          "zh": "我的宠物",
+          "note": "介绍宠物时先说 my pet"
+        },
+        {
+          "id": "g1b_u4_p2",
+          "en": "I love my pet.",
+          "zh": "我爱我的宠物。",
+          "note": "要爱护小动物"
+        },
+        {
+          "id": "g1b_u4_p3",
+          "en": "Be kind to animals.",
+          "zh": "对动物友好。",
+          "note": "不欺负小动物"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g1b_u4_q1",
+          "type": "choice",
+          "grammarId": "g1b_u4_g1",
+          "prompt": "This is my dog. 的意思是？",
+          "options": [
+            "我喜欢小狗。",
+            "那是你的小狗。",
+            "这是我的小狗。"
+          ],
+          "answer": "这是我的小狗。",
+          "explanation": "This is my ... 表示“这是我的……”。"
+        },
+        {
+          "id": "g1b_u4_q2",
+          "type": "choice",
+          "grammarId": "g1b_u4_g1",
+          "prompt": "“这是我的猫”怎么说？",
+          "options": [
+            "This is my cat.",
+            "I like my cat.",
+            "It is my cat."
+          ],
+          "answer": "This is my cat.",
+          "explanation": "介绍宠物用 This is my ...。"
+        },
+        {
+          "id": "g1b_u4_q3",
+          "type": "choice",
+          "grammarId": "g1b_u4_g2",
+          "prompt": "It is small. 的意思是？",
+          "options": [
+            "它很小。",
+            "它能跑。",
+            "它很大。"
+          ],
+          "answer": "它很小。",
+          "explanation": "small 是“小的”。"
+        },
+        {
+          "id": "g1b_u4_q4",
+          "type": "choice",
+          "grammarId": "g1b_u4_g2",
+          "prompt": "“它很可爱”怎么说？",
+          "options": [
+            "It can cute.",
+            "It has cute.",
+            "It is cute."
+          ],
+          "answer": "It is cute.",
+          "explanation": "说样子用 It is ...。"
+        },
+        {
+          "id": "g1b_u4_q5",
+          "type": "choice",
+          "grammarId": "g1b_u4_g3",
+          "prompt": "It has two ears. 的意思是？",
+          "options": [
+            "它很小。",
+            "它能跳。",
+            "它有两只耳朵。"
+          ],
+          "answer": "它有两只耳朵。",
+          "explanation": "It has ... 表示“它有……”。"
+        },
+        {
+          "id": "g1b_u4_q6",
+          "type": "choice",
+          "grammarId": "g1b_u4_g3",
+          "prompt": "tail 的意思是？",
+          "options": [
+            "尾巴",
+            "耳朵",
+            "眼睛"
+          ],
+          "answer": "尾巴",
+          "explanation": "tail 是“尾巴”。"
+        },
+        {
+          "id": "g1b_u4_q7",
+          "type": "choice",
+          "grammarId": "g1b_u4_g4",
+          "prompt": "It can run. 的意思是？",
+          "options": [
+            "它喜欢跑。",
+            "它能跑。",
+            "它在跑。"
+          ],
+          "answer": "它能跑。",
+          "explanation": "It can ... 表示“它能……”。"
+        },
+        {
+          "id": "g1b_u4_q8",
+          "type": "choice",
+          "grammarId": "g1b_u4_g4",
+          "prompt": "“它能游泳”怎么说？",
+          "options": [
+            "It is swim.",
+            "It can swim.",
+            "It has swim."
+          ],
+          "answer": "It can swim.",
+          "explanation": "说本领用 It can 加动作。"
+        },
+        {
+          "id": "g1b_u4_q9",
+          "type": "choice",
+          "grammarId": "g1b_u4_g1",
+          "prompt": "pet 的意思是？",
+          "options": [
+            "书包",
+            "玩具",
+            "宠物"
+          ],
+          "answer": "宠物",
+          "explanation": "pet 是“宠物”。"
+        },
+        {
+          "id": "g1b_u4_q10",
+          "type": "choice",
+          "grammarId": "g1b_u4_g2",
+          "prompt": "big 的意思是？",
+          "options": [
+            "小的",
+            "大的",
+            "可爱的"
+          ],
+          "answer": "大的",
+          "explanation": "big 是“大的”。"
+        },
+        {
+          "id": "g1b_u4_q11",
+          "type": "choice",
+          "grammarId": "g1b_u4_g4",
+          "prompt": "jump 的意思是？",
+          "options": [
+            "跑",
+            "跳",
+            "游泳"
+          ],
+          "answer": "跳",
+          "explanation": "jump 是“跳”。"
+        },
+        {
+          "id": "g1b_u4_q12",
+          "type": "choice",
+          "grammarId": "g1b_u4_g3",
+          "prompt": "“它有一条长尾巴”怎么说？",
+          "options": [
+            "It has a long tail.",
+            "It can a long tail.",
+            "It is a long tail."
+          ],
+          "answer": "It has a long tail.",
+          "explanation": "说身上有什么用 It has ...。"
+        },
+        {
+          "id": "g1b_u4_q13",
+          "type": "fill",
+          "grammarId": "g1b_u4_g1",
+          "prompt": "这是我的小狗：This is ___ dog.",
+          "options": [],
+          "answer": "my",
+          "explanation": "my 表示“我的”。"
+        },
+        {
+          "id": "g1b_u4_q14",
+          "type": "fill",
+          "grammarId": "g1b_u4_g3",
+          "prompt": "它有两只耳朵：It ___ two ears.",
+          "options": [],
+          "answer": "has",
+          "explanation": "It has ... 表示“它有……”。"
+        },
+        {
+          "id": "g1b_u4_q15",
+          "type": "fill",
+          "grammarId": "g1b_u4_g4",
+          "prompt": "它能跑：It ___ run.",
+          "options": [],
+          "answer": "can",
+          "explanation": "It can ... 表示“它能……”。"
+        },
+        {
+          "id": "g1b_u4_q16",
+          "type": "fill",
+          "grammarId": "g1b_u4_g2",
+          "prompt": "【挑战题】它很小：It is ___.",
+          "options": [],
+          "answer": "small",
+          "explanation": "small 是“小的”。"
+        },
+        {
+          "id": "g1b_u4_q17",
+          "type": "fill",
+          "grammarId": "g1b_u4_g1",
+          "prompt": "【挑战题】这是我的猫：___ is my cat.",
+          "options": [],
+          "answer": "This",
+          "explanation": "This is my ... 表示“这是我的……”。"
+        }
+      ]
+    },
+    {
+      "id": "g1b_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 5 We are special! 我们都很特别",
+      "summary": "说说自己能做什么，每个人都有自己的本领",
+      "sentences": [
+        {
+          "id": "g1b_u5_s1",
+          "en": "I can draw a cat.",
+          "zh": "我能画一只猫。",
+          "segments": [
+            {
+              "text": "I can",
+              "grammarId": "g1b_u5_g1"
+            },
+            {
+              "text": " draw a cat.",
+              "grammarId": "g1b_u5_g1"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u5_s2",
+          "en": "Can you swim, Mia? Yes, I can.",
+          "zh": "米娅，你会游泳吗？是的，我会。",
+          "segments": [
+            {
+              "text": "Can you swim, Mia?",
+              "grammarId": "g1b_u5_g2"
+            },
+            {
+              "text": " Yes, I can.",
+              "grammarId": "g1b_u5_g3"
+            }
+          ]
+        },
+        {
+          "id": "g1b_u5_s3",
+          "en": "We are special!",
+          "zh": "我们都很特别！",
+          "segments": [
+            {
+              "text": "We are",
+              "grammarId": "g1b_u5_g4"
+            },
+            {
+              "text": " special!",
+              "grammarId": "g1b_u5_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1b_u5_g1",
+          "title": "I can ... 我能……",
+          "tag": "句型精讲",
+          "explanation": "说自己会做的事，用 I can 加上动作。比如 I can sing.（我会唱歌）、I can dance.（我会跳舞）。",
+          "exampleEn": "I can sing.",
+          "exampleZh": "我会唱歌。"
+        },
+        {
+          "id": "g1b_u5_g2",
+          "title": "Can you ...? 你会……吗？",
+          "tag": "句型精讲",
+          "explanation": "问朋友会不会，用 Can you 加上动作。比如 Can you swim?（你会游泳吗？）",
+          "exampleEn": "Can you dance?",
+          "exampleZh": "你会跳舞吗？"
+        },
+        {
+          "id": "g1b_u5_g3",
+          "title": "Yes, I can. / No, I can't. 会 / 不会",
+          "tag": "句型精讲",
+          "explanation": "会就回答 Yes, I can.，还不会就回答 No, I can't.。不会没关系，慢慢学。",
+          "exampleEn": "Can you swim? No, I can't.",
+          "exampleZh": "你会游泳吗？不，我不会。"
+        },
+        {
+          "id": "g1b_u5_g4",
+          "title": "We are special! 我们都很特别",
+          "tag": "句型精讲",
+          "explanation": "每个人都有自己的本领。We are special! 就是说我们每个人都很特别、都很棒。",
+          "exampleEn": "We are special!",
+          "exampleZh": "我们都很特别！"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g1b_u5_p1",
+          "en": "I can do it!",
+          "zh": "我能做到！",
+          "note": "给自己加油时说"
+        },
+        {
+          "id": "g1b_u5_p2",
+          "en": "Good job!",
+          "zh": "做得好！",
+          "note": "夸奖别人时说"
+        },
+        {
+          "id": "g1b_u5_p3",
+          "en": "Try again.",
+          "zh": "再试一次。",
+          "note": "没成功时鼓励自己"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g1b_u5_q1",
+          "type": "choice",
+          "grammarId": "g1b_u5_g1",
+          "prompt": "I can sing. 的意思是？",
+          "options": [
+            "我会唱歌。",
+            "你会唱歌吗？",
+            "我喜欢唱歌。"
+          ],
+          "answer": "我会唱歌。",
+          "explanation": "I can ... 表示“我能、我会……”。"
+        },
+        {
+          "id": "g1b_u5_q2",
+          "type": "choice",
+          "grammarId": "g1b_u5_g1",
+          "prompt": "“我会跳舞”怎么说？",
+          "options": [
+            "I like dance.",
+            "I can dance.",
+            "Can you dance?"
+          ],
+          "answer": "I can dance.",
+          "explanation": "说自己会做的事用 I can ...。"
+        },
+        {
+          "id": "g1b_u5_q3",
+          "type": "choice",
+          "grammarId": "g1b_u5_g2",
+          "prompt": "问朋友“你会游泳吗？”，说什么？",
+          "options": [
+            "I can swim.",
+            "Yes, I can.",
+            "Can you swim?"
+          ],
+          "answer": "Can you swim?",
+          "explanation": "问会不会用 Can you ...?。"
+        },
+        {
+          "id": "g1b_u5_q4",
+          "type": "choice",
+          "grammarId": "g1b_u5_g2",
+          "prompt": "Can you draw? 的意思是？",
+          "options": [
+            "画一只猫。",
+            "我会画画。",
+            "你会画画吗？"
+          ],
+          "answer": "你会画画吗？",
+          "explanation": "Can you ...? 是问“你会……吗？”。"
+        },
+        {
+          "id": "g1b_u5_q5",
+          "type": "choice",
+          "grammarId": "g1b_u5_g3",
+          "prompt": "Can you swim? 会的话回答什么？",
+          "options": [
+            "No, I can't.",
+            "Yes, I can.",
+            "Thank you."
+          ],
+          "answer": "Yes, I can.",
+          "explanation": "会回答 Yes, I can.。"
+        },
+        {
+          "id": "g1b_u5_q6",
+          "type": "choice",
+          "grammarId": "g1b_u5_g3",
+          "prompt": "Can you swim? 还不会的话回答什么？",
+          "options": [
+            "You're welcome.",
+            "Yes, I can.",
+            "No, I can't."
+          ],
+          "answer": "No, I can't.",
+          "explanation": "还不会回答 No, I can't.。"
+        },
+        {
+          "id": "g1b_u5_q7",
+          "type": "choice",
+          "grammarId": "g1b_u5_g4",
+          "prompt": "We are special! 的意思是？",
+          "options": [
+            "我们都很特别！",
+            "我们是朋友！",
+            "我们上学了！"
+          ],
+          "answer": "我们都很特别！",
+          "explanation": "special 是“特别的”。"
+        },
+        {
+          "id": "g1b_u5_q8",
+          "type": "choice",
+          "grammarId": "g1b_u5_g1",
+          "prompt": "draw 的意思是？",
+          "options": [
+            "游泳",
+            "画画",
+            "唱歌"
+          ],
+          "answer": "画画",
+          "explanation": "draw 是“画画”。"
+        },
+        {
+          "id": "g1b_u5_q9",
+          "type": "choice",
+          "grammarId": "g1b_u5_g1",
+          "prompt": "swim 的意思是？",
+          "options": [
+            "游泳",
+            "跑步",
+            "跳舞"
+          ],
+          "answer": "游泳",
+          "explanation": "swim 是“游泳”。"
+        },
+        {
+          "id": "g1b_u5_q10",
+          "type": "choice",
+          "grammarId": "g1b_u5_g2",
+          "prompt": "dance 的意思是？",
+          "options": [
+            "画画",
+            "跳舞",
+            "唱歌"
+          ],
+          "answer": "跳舞",
+          "explanation": "dance 是“跳舞”。"
+        },
+        {
+          "id": "g1b_u5_q11",
+          "type": "choice",
+          "grammarId": "g1b_u5_g3",
+          "prompt": "can't 的意思是？",
+          "options": [
+            "能",
+            "喜欢",
+            "不能、不会"
+          ],
+          "answer": "不能、不会",
+          "explanation": "can't 表示“不能、不会”。"
+        },
+        {
+          "id": "g1b_u5_q12",
+          "type": "choice",
+          "grammarId": "g1b_u5_g4",
+          "prompt": "special 的意思是？",
+          "options": [
+            "特别的",
+            "快乐的",
+            "小的"
+          ],
+          "answer": "特别的",
+          "explanation": "special 是“特别的”。"
+        },
+        {
+          "id": "g1b_u5_q13",
+          "type": "fill",
+          "grammarId": "g1b_u5_g1",
+          "prompt": "我会唱歌：I ___ sing.",
+          "options": [],
+          "answer": "can",
+          "explanation": "I can ... 表示“我会……”。"
+        },
+        {
+          "id": "g1b_u5_q14",
+          "type": "fill",
+          "grammarId": "g1b_u5_g2",
+          "prompt": "你会游泳吗：___ you swim?",
+          "options": [],
+          "answer": "Can",
+          "explanation": "问会不会用 Can you ...?。"
+        },
+        {
+          "id": "g1b_u5_q15",
+          "type": "fill",
+          "grammarId": "g1b_u5_g3",
+          "prompt": "是的，我会：Yes, I ___.",
+          "options": [],
+          "answer": "can",
+          "explanation": "会回答 Yes, I can.。"
+        },
+        {
+          "id": "g1b_u5_q16",
+          "type": "fill",
+          "grammarId": "g1b_u5_g4",
+          "prompt": "【挑战题】我们都很特别：We are ___!",
+          "options": [],
+          "answer": "special",
+          "explanation": "special 是“特别的”。"
+        },
+        {
+          "id": "g1b_u5_q17",
+          "type": "fill",
+          "grammarId": "g1b_u5_g3",
+          "prompt": "【挑战题】不，我不会：No, I ___.",
+          "options": [],
+          "answer": "can't",
+          "explanation": "还不会回答 No, I can't.。"
+        }
+      ]
+    },
+    {
+      "id": "g1b_r1",
+      "badgeTop": "R",
+      "badgeBottom": "R",
+      "accentHex": "#0EA5E9",
+      "title": "Revision We are great! 我们真棒（复习）",
+      "summary": "复习全册：有礼貌、好习惯、健康吃、爱宠物、有本领",
+      "sentences": [
+        {
+          "id": "g1b_r1_s1",
+          "en": "Thank you! You're welcome.",
+          "zh": "谢谢你！不客气。",
+          "segments": [
+            {
+              "text": "Thank you!",
+              "grammarId": "g1b_r1_g1"
+            },
+            {
+              "text": " You're welcome.",
+              "grammarId": "g1b_r1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g1b_r1_s2",
+          "en": "I wash my hands and brush my teeth.",
+          "zh": "我洗手，也刷牙。",
+          "segments": [
+            {
+              "text": "I wash my hands",
+              "grammarId": "g1b_r1_g2"
+            },
+            {
+              "text": " and brush my teeth.",
+              "grammarId": "g1b_r1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g1b_r1_s3",
+          "en": "I can sing. We are great!",
+          "zh": "我会唱歌。我们真棒！",
+          "segments": [
+            {
+              "text": "I can sing.",
+              "grammarId": "g1b_r1_g4"
+            },
+            {
+              "text": " We are great!",
+              "grammarId": "g1b_r1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g1b_r1_g1",
+          "title": "有礼貌的话复习",
+          "tag": "句型精讲",
+          "explanation": "Thank you.（谢谢）— You're welcome.（不客气）；Sorry.（对不起）— That's OK.（没关系）；Excuse me.（打扰一下）。",
+          "exampleEn": "Excuse me. Thank you!",
+          "exampleZh": "打扰一下。谢谢你！"
+        },
+        {
+          "id": "g1b_r1_g2",
+          "title": "好习惯复习",
+          "tag": "句型精讲",
+          "explanation": "Wash your hands.（洗手）、Brush your teeth.（刷牙）、Clean your desk.（擦桌子），每天都要做。",
+          "exampleEn": "Wash your hands, please.",
+          "exampleZh": "请洗洗你的手。"
+        },
+        {
+          "id": "g1b_r1_g3",
+          "title": "吃得健康、爱宠物复习",
+          "tag": "句型精讲",
+          "explanation": "I like apples.（我喜欢苹果），I don't like candy.（我不喜欢糖果）；This is my pet. It is cute.（这是我的宠物，它很可爱）。",
+          "exampleEn": "I like fruit. This is my cat.",
+          "exampleZh": "我喜欢水果。这是我的猫。"
+        },
+        {
+          "id": "g1b_r1_g4",
+          "title": "I can ... 复习",
+          "tag": "句型精讲",
+          "explanation": "I can sing.（我会唱歌），Can you swim?（你会游泳吗？）每个人都有本领，We are great!（我们真棒！）",
+          "exampleEn": "I can draw. We are great!",
+          "exampleZh": "我会画画。我们真棒！"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g1b_r1_p1",
+          "en": "We are great!",
+          "zh": "我们真棒！",
+          "note": "复习完给自己点赞"
+        },
+        {
+          "id": "g1b_r1_p2",
+          "en": "Good habits.",
+          "zh": "好习惯。",
+          "note": "洗手刷牙都是好习惯"
+        },
+        {
+          "id": "g1b_r1_p3",
+          "en": "I love my pet.",
+          "zh": "我爱我的宠物。",
+          "note": "爱护小动物"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g1b_r1_q1",
+          "type": "choice",
+          "grammarId": "g1b_r1_g1",
+          "prompt": "别人帮助了你，你说什么？",
+          "options": [
+            "Thank you.",
+            "Excuse me.",
+            "Sorry."
+          ],
+          "answer": "Thank you.",
+          "explanation": "得到帮助说 Thank you.。"
+        },
+        {
+          "id": "g1b_r1_q2",
+          "type": "choice",
+          "grammarId": "g1b_r1_g1",
+          "prompt": "不小心碰到同学，先说什么？",
+          "options": [
+            "Thank you.",
+            "You're welcome.",
+            "Sorry."
+          ],
+          "answer": "Sorry.",
+          "explanation": "做错事先说 Sorry.。"
+        },
+        {
+          "id": "g1b_r1_q3",
+          "type": "choice",
+          "grammarId": "g1b_r1_g2",
+          "prompt": "吃饭前先做什么？",
+          "options": [
+            "Brush your teeth.",
+            "Wash your hands.",
+            "Clean your desk."
+          ],
+          "answer": "Wash your hands.",
+          "explanation": "吃饭前先洗手。"
+        },
+        {
+          "id": "g1b_r1_q4",
+          "type": "choice",
+          "grammarId": "g1b_r1_g2",
+          "prompt": "Brush your teeth. 的意思是？",
+          "options": [
+            "刷刷牙。",
+            "洗洗手。",
+            "擦桌子。"
+          ],
+          "answer": "刷刷牙。",
+          "explanation": "Brush your teeth. 是“刷刷牙”。"
+        },
+        {
+          "id": "g1b_r1_q5",
+          "type": "choice",
+          "grammarId": "g1b_r1_g3",
+          "prompt": "I like apples. 的意思是？",
+          "options": [
+            "吃苹果。",
+            "我喜欢苹果。",
+            "我不喜欢苹果。"
+          ],
+          "answer": "我喜欢苹果。",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g1b_r1_q6",
+          "type": "choice",
+          "grammarId": "g1b_r1_g3",
+          "prompt": "This is my pet. 的意思是？",
+          "options": [
+            "我爱宠物。",
+            "它很可爱。",
+            "这是我的宠物。"
+          ],
+          "answer": "这是我的宠物。",
+          "explanation": "This is my ... 表示“这是我的……”。"
+        },
+        {
+          "id": "g1b_r1_q7",
+          "type": "choice",
+          "grammarId": "g1b_r1_g4",
+          "prompt": "I can sing. 的意思是？",
+          "options": [
+            "我会唱歌。",
+            "你会唱歌吗？",
+            "我喜欢唱歌。"
+          ],
+          "answer": "我会唱歌。",
+          "explanation": "I can ... 表示“我会……”。"
+        },
+        {
+          "id": "g1b_r1_q8",
+          "type": "choice",
+          "grammarId": "g1b_r1_g4",
+          "prompt": "We are great! 的意思是？",
+          "options": [
+            "我们是朋友！",
+            "我们上学了！",
+            "我们真棒！"
+          ],
+          "answer": "我们真棒！",
+          "explanation": "great 是“棒的”。"
+        },
+        {
+          "id": "g1b_r1_q9",
+          "type": "choice",
+          "grammarId": "g1b_r1_g2",
+          "prompt": "Clean your desk. 的意思是？",
+          "options": [
+            "洗洗脸。",
+            "把桌子擦干净。",
+            "刷刷牙。"
+          ],
+          "answer": "把桌子擦干净。",
+          "explanation": "Clean 是“弄干净”。"
+        },
+        {
+          "id": "g1b_r1_q10",
+          "type": "choice",
+          "grammarId": "g1b_r1_g3",
+          "prompt": "I don't like candy. 的意思是？",
+          "options": [
+            "吃糖果。",
+            "我喜欢糖果。",
+            "我不喜欢糖果。"
+          ],
+          "answer": "我不喜欢糖果。",
+          "explanation": "don't 表示“不”。"
+        },
+        {
+          "id": "g1b_r1_q11",
+          "type": "choice",
+          "grammarId": "g1b_r1_g1",
+          "prompt": "Excuse me. 的意思是？",
+          "options": [
+            "打扰一下",
+            "不客气",
+            "没关系"
+          ],
+          "answer": "打扰一下",
+          "explanation": "Excuse me. 表示“打扰一下”。"
+        },
+        {
+          "id": "g1b_r1_q12",
+          "type": "choice",
+          "grammarId": "g1b_r1_g4",
+          "prompt": "Can you swim? 的意思是？",
+          "options": [
+            "我会游泳。",
+            "你会游泳吗？",
+            "去游泳。"
+          ],
+          "answer": "你会游泳吗？",
+          "explanation": "Can you ...? 是问“你会……吗？”。"
+        },
+        {
+          "id": "g1b_r1_q13",
+          "type": "fill",
+          "grammarId": "g1b_r1_g2",
+          "prompt": "洗洗你的手：___ your hands.",
+          "options": [],
+          "answer": "Wash",
+          "explanation": "Wash 是“洗”。"
+        },
+        {
+          "id": "g1b_r1_q14",
+          "type": "fill",
+          "grammarId": "g1b_r1_g3",
+          "prompt": "我喜欢香蕉：I ___ bananas.",
+          "options": [],
+          "answer": "like",
+          "explanation": "I like ... 表示“我喜欢……”。"
+        },
+        {
+          "id": "g1b_r1_q15",
+          "type": "fill",
+          "grammarId": "g1b_r1_g4",
+          "prompt": "我会画画：I ___ draw.",
+          "options": [],
+          "answer": "can",
+          "explanation": "I can ... 表示“我会……”。"
+        },
+        {
+          "id": "g1b_r1_q16",
+          "type": "fill",
+          "grammarId": "g1b_r1_g4",
+          "prompt": "【挑战题】我们真棒：We are ___!",
+          "options": [],
+          "answer": "great",
+          "explanation": "great 是“棒的”。"
+        },
+        {
+          "id": "g1b_r1_q17",
+          "type": "fill",
+          "grammarId": "g1b_r1_g1",
+          "prompt": "【挑战题】谢谢你：___ you.",
+          "options": [],
+          "answer": "Thank",
+          "explanation": "Thank you. 是“谢谢你”。"
+        }
+      ]
+    }
+  ]
+}

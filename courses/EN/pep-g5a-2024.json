@@ -1,0 +1,2195 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g5a-2024",
+  "title": "五年级上册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：朋友、情绪、学习与玩耍、健康习惯、食物与自然",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g5a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F59E0B",
+      "title": "Unit 1 Different friends 不同的朋友",
+      "summary": "描述朋友的外貌、性格与特长，学会欣赏彼此的不同",
+      "sentences": [
+        {
+          "id": "g5a_u1_s1",
+          "en": "What's your new friend like? She is kind and funny.",
+          "zh": "你的新朋友是什么样的人？她善良又风趣。",
+          "segments": [
+            {
+              "text": "What's your new friend like?",
+              "grammarId": "g5a_u1_g1"
+            },
+            {
+              "text": " She is kind and funny.",
+              "grammarId": "g5a_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u1_s2",
+          "en": "He is tall and strong. He can run fast, but he can't swim.",
+          "zh": "他又高又壮。他跑得快，但不会游泳。",
+          "segments": [
+            {
+              "text": "He is tall and strong.",
+              "grammarId": "g5a_u1_g1"
+            },
+            {
+              "text": " He can run fast, but he can't swim.",
+              "grammarId": "g5a_u1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u1_s3",
+          "en": "Lily has long hair and wears glasses. She is good at drawing.",
+          "zh": "莉莉留着长发，戴着眼镜。她擅长画画。",
+          "segments": [
+            {
+              "text": "Lily has long hair and wears glasses.",
+              "grammarId": "g5a_u1_g4"
+            },
+            {
+              "text": " She is good at drawing.",
+              "grammarId": "g5a_u1_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_u1_g1",
+          "title": "What's he/she like? 询问性格与外貌",
+          "tag": "语法精讲",
+          "explanation": "问某人是什么样的人用 What's he/she like? 回答用 He/She is + 形容词，如 kind 善良的、funny 风趣的、shy 害羞的、helpful 乐于助人的。注意 like 在这里不是“喜欢”，不要用 I like... 回答。",
+          "exampleEn": "What's your deskmate like? He is quiet but helpful.",
+          "exampleZh": "你的同桌是什么样的人？他安静但乐于助人。"
+        },
+        {
+          "id": "g5a_u1_g2",
+          "title": "can / can't + 动词原形 表示特长与能力",
+          "tag": "语法精讲",
+          "explanation": "can 表示“能、会”，后面跟动词原形；否定是 can't。问句 Can he...? 回答 Yes, he can. / No, he can't. 介绍特长时常和 but 连用形成对比。",
+          "exampleEn": "My friend can play chess, but he can't play football.",
+          "exampleZh": "我的朋友会下棋，但不会踢足球。"
+        },
+        {
+          "id": "g5a_u1_g3",
+          "title": "be good at 擅长某事",
+          "tag": "语法精讲",
+          "explanation": "be good at 后面跟名词或动词 -ing 形式：be good at maths（擅长数学）、be good at singing（擅长唱歌）。be 要随主语变化：I am / He is / They are good at...",
+          "exampleEn": "They are good at making model planes.",
+          "exampleZh": "他们擅长做飞机模型。"
+        },
+        {
+          "id": "g5a_u1_g4",
+          "title": "have/has 与 wear 描述外貌特征",
+          "tag": "语法精讲",
+          "explanation": "描述外貌特征用 have/has：He has short hair.（他留短发。）第三人称单数用 has，其他用 have。穿戴用 wear：She wears a red dress. / He wears glasses.",
+          "exampleEn": "My brother has big eyes and wears a blue cap.",
+          "exampleZh": "我哥哥眼睛大，戴着一顶蓝帽子。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_u1_p1",
+          "en": "be good at",
+          "zh": "擅长",
+          "note": "后面跟名词或动词-ing"
+        },
+        {
+          "id": "g5a_u1_p2",
+          "en": "make friends",
+          "zh": "交朋友",
+          "note": "make friends with sb. 和某人交朋友"
+        },
+        {
+          "id": "g5a_u1_p3",
+          "en": "help each other",
+          "zh": "互相帮助",
+          "note": "each other 表示“彼此”"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_u1_q1",
+          "type": "choice",
+          "grammarId": "g5a_u1_g1",
+          "prompt": "— What's your friend like? — ___",
+          "options": [
+            "She is kind and helpful.",
+            "She is a student.",
+            "She likes music."
+          ],
+          "answer": "She is kind and helpful.",
+          "explanation": "问性格特点，回答 She is + 形容词。"
+        },
+        {
+          "id": "g5a_u1_q2",
+          "type": "choice",
+          "grammarId": "g5a_u1_g1",
+          "prompt": "He is ___ and strong. He often helps us carry boxes.",
+          "options": [
+            "tallest",
+            "tall",
+            "taller"
+          ],
+          "answer": "tall",
+          "explanation": "be 动词后用形容词原形 tall。"
+        },
+        {
+          "id": "g5a_u1_q3",
+          "type": "choice",
+          "grammarId": "g5a_u1_g1",
+          "prompt": "“她很害羞，但很友好”正确的说法是？",
+          "options": [
+            "She is shy but friendly.",
+            "She is shy but friend.",
+            "She shy but friendly is."
+          ],
+          "answer": "She is shy but friendly.",
+          "explanation": "主语 + be + 形容词，but 连接两个形容词。"
+        },
+        {
+          "id": "g5a_u1_q4",
+          "type": "choice",
+          "grammarId": "g5a_u1_g2",
+          "prompt": "Tom ___ play basketball very well.",
+          "options": [
+            "is",
+            "can",
+            "does"
+          ],
+          "answer": "can",
+          "explanation": "表示能力用 can + 动词原形。"
+        },
+        {
+          "id": "g5a_u1_q5",
+          "type": "choice",
+          "grammarId": "g5a_u1_g2",
+          "prompt": "— Can she dance? — ___",
+          "options": [
+            "Yes, she can.",
+            "Yes, she is.",
+            "Yes, she does."
+          ],
+          "answer": "Yes, she can.",
+          "explanation": "Can 开头的问句用 can 回答。"
+        },
+        {
+          "id": "g5a_u1_q6",
+          "type": "choice",
+          "grammarId": "g5a_u1_g2",
+          "prompt": "I can sing, but I can't ___ the piano.",
+          "options": [
+            "play",
+            "plays",
+            "playing"
+          ],
+          "answer": "play",
+          "explanation": "can't 后面跟动词原形 play。"
+        },
+        {
+          "id": "g5a_u1_q7",
+          "type": "choice",
+          "grammarId": "g5a_u1_g3",
+          "prompt": "Lucy is good at ___.",
+          "options": [
+            "draw",
+            "draws",
+            "drawing"
+          ],
+          "answer": "drawing",
+          "explanation": "be good at 后面跟动词-ing 形式。"
+        },
+        {
+          "id": "g5a_u1_q8",
+          "type": "choice",
+          "grammarId": "g5a_u1_g3",
+          "prompt": "They ___ good at English.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "explanation": "主语 They 用 are。"
+        },
+        {
+          "id": "g5a_u1_q9",
+          "type": "choice",
+          "grammarId": "g5a_u1_g3",
+          "prompt": "“他擅长数学”正确的说法是？",
+          "options": [
+            "He good at maths.",
+            "He is good at maths.",
+            "He is good in maths."
+          ],
+          "answer": "He is good at maths.",
+          "explanation": "擅长用 be good at + 名词。"
+        },
+        {
+          "id": "g5a_u1_q10",
+          "type": "choice",
+          "grammarId": "g5a_u1_g4",
+          "prompt": "My sister ___ long black hair.",
+          "options": [
+            "is",
+            "have",
+            "has"
+          ],
+          "answer": "has",
+          "explanation": "第三人称单数用 has 描述特征。"
+        },
+        {
+          "id": "g5a_u1_q11",
+          "type": "choice",
+          "grammarId": "g5a_u1_g4",
+          "prompt": "He often ___ a green T-shirt.",
+          "options": [
+            "wear",
+            "wears",
+            "wearing"
+          ],
+          "answer": "wears",
+          "explanation": "主语 He 是第三人称单数，动词加 s。"
+        },
+        {
+          "id": "g5a_u1_q12",
+          "type": "choice",
+          "grammarId": "g5a_u1_g4",
+          "prompt": "We ___ different hobbies, but we are good friends.",
+          "options": [
+            "has",
+            "is",
+            "have"
+          ],
+          "answer": "have",
+          "explanation": "主语 We 用 have。"
+        },
+        {
+          "id": "g5a_u1_q13",
+          "type": "fill",
+          "grammarId": "g5a_u1_g1",
+          "prompt": "— What's he like? — He is ____（风趣的） and kind.",
+          "options": [],
+          "answer": "funny",
+          "explanation": "funny 表示“风趣的、滑稽的”。"
+        },
+        {
+          "id": "g5a_u1_q14",
+          "type": "fill",
+          "grammarId": "g5a_u1_g2",
+          "prompt": "She can ride a bike, but she ____（不能） drive a car.",
+          "options": [],
+          "answer": "can't",
+          "explanation": "表示“不能”用 can't。"
+        },
+        {
+          "id": "g5a_u1_q15",
+          "type": "fill",
+          "grammarId": "g5a_u1_g4",
+          "prompt": "The boy ____（戴着） glasses is my friend.",
+          "options": [],
+          "answer": "wears",
+          "explanation": "戴眼镜用 wears glasses。"
+        },
+        {
+          "id": "g5a_u1_q16",
+          "type": "fill",
+          "grammarId": "g5a_u1_g1",
+          "prompt": "【挑战题】Different friends make our life ____（多彩的）.",
+          "options": [],
+          "answer": "colourful",
+          "explanation": "colourful 表示“多彩的”。"
+        },
+        {
+          "id": "g5a_u1_q17",
+          "type": "fill",
+          "grammarId": "g5a_u1_g3",
+          "prompt": "【挑战题】I am good at ____（游泳）.",
+          "options": [],
+          "answer": "swimming",
+          "explanation": "be good at 后用动名词 swimming。"
+        }
+      ]
+    },
+    {
+      "id": "g5a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#EC4899",
+      "title": "Unit 2 My feelings 我的情绪",
+      "summary": "表达喜怒哀乐，学会关心他人并给出建议",
+      "sentences": [
+        {
+          "id": "g5a_u2_s1",
+          "en": "How do you feel today? I feel happy because I got a new book.",
+          "zh": "你今天感觉怎么样？我很开心，因为我得到了一本新书。",
+          "segments": [
+            {
+              "text": "How do you feel today? I feel happy",
+              "grammarId": "g5a_u2_g1"
+            },
+            {
+              "text": " because I got a new book.",
+              "grammarId": "g5a_u2_g2"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u2_s2",
+          "en": "She is sad. You should talk to her and help her.",
+          "zh": "她很难过。你应该和她聊聊，帮助她。",
+          "segments": [
+            {
+              "text": "She is sad.",
+              "grammarId": "g5a_u2_g1"
+            },
+            {
+              "text": " You should talk to her and help her.",
+              "grammarId": "g5a_u2_g3"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u2_s3",
+          "en": "Don't be angry. Take a deep breath and count to ten.",
+          "zh": "别生气。深呼吸，数到十。",
+          "segments": [
+            {
+              "text": "Don't be angry.",
+              "grammarId": "g5a_u2_g4"
+            },
+            {
+              "text": " Take a deep breath and count to ten.",
+              "grammarId": "g5a_u2_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_u2_g1",
+          "title": "be / feel + 情绪形容词",
+          "tag": "语法精讲",
+          "explanation": "表达情绪可用 be + 形容词：I am happy/sad/angry/tired。也可以用 feel + 形容词：I feel nervous. 问感受用 How do you feel? 或 How are you feeling?",
+          "exampleEn": "He feels worried before the test.",
+          "exampleZh": "考试前他感到担心。"
+        },
+        {
+          "id": "g5a_u2_g2",
+          "title": "because 说明原因",
+          "tag": "语法精讲",
+          "explanation": "because 引导原因，回答 Why...? 问句。结构：结果 + because + 原因。如 I am tired because I went to bed late. 注意 because 后面要跟完整的句子。",
+          "exampleEn": "Why are you late? Because the bus was slow.",
+          "exampleZh": "你为什么迟到？因为公交车很慢。"
+        },
+        {
+          "id": "g5a_u2_g3",
+          "title": "should + 动词原形 提建议",
+          "tag": "语法精讲",
+          "explanation": "should 表示“应该”，后面跟动词原形，用来提建议：You should have a rest. 否定 shouldn't 表示“不应该”。should 不随主语变化。",
+          "exampleEn": "You look tired. You should go to bed early.",
+          "exampleZh": "你看起来很累。你应该早点睡觉。"
+        },
+        {
+          "id": "g5a_u2_g4",
+          "title": "祈使句安慰与劝告",
+          "tag": "语法精讲",
+          "explanation": "安慰别人常用祈使句：Don't worry.（别担心。）Calm down.（冷静下来。）Take a deep breath.（深呼吸。）否定祈使句以 Don't 开头，后跟动词原形。",
+          "exampleEn": "Don't be afraid. We are here with you.",
+          "exampleZh": "别害怕。我们陪着你。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_u2_p1",
+          "en": "take a deep breath",
+          "zh": "深呼吸",
+          "note": "生气或紧张时平复情绪"
+        },
+        {
+          "id": "g5a_u2_p2",
+          "en": "cheer up",
+          "zh": "振作起来；使高兴",
+          "note": "Cheer up! 振作点！"
+        },
+        {
+          "id": "g5a_u2_p3",
+          "en": "talk to sb.",
+          "zh": "和某人交谈",
+          "note": "talk to your friend 和朋友聊聊"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_u2_q1",
+          "type": "choice",
+          "grammarId": "g5a_u2_g1",
+          "prompt": "— How do you feel? — ___",
+          "options": [
+            "I am a student.",
+            "I feel happy book.",
+            "I feel happy."
+          ],
+          "answer": "I feel happy.",
+          "explanation": "feel + 情绪形容词回答感受。"
+        },
+        {
+          "id": "g5a_u2_q2",
+          "type": "choice",
+          "grammarId": "g5a_u2_g1",
+          "prompt": "She is ___ because her cat is ill.",
+          "options": [
+            "happy",
+            "excited",
+            "sad"
+          ],
+          "answer": "sad",
+          "explanation": "猫生病了，她应该难过，选 sad。"
+        },
+        {
+          "id": "g5a_u2_q3",
+          "type": "choice",
+          "grammarId": "g5a_u2_g1",
+          "prompt": "“我感到紧张”正确的说法是？",
+          "options": [
+            "I feel nervous.",
+            "I am feel nervous.",
+            "I nervous feel."
+          ],
+          "answer": "I feel nervous.",
+          "explanation": "feel 后直接跟形容词 nervous。"
+        },
+        {
+          "id": "g5a_u2_q4",
+          "type": "choice",
+          "grammarId": "g5a_u2_g2",
+          "prompt": "— Why are you happy? — ___ I won the game.",
+          "options": [
+            "So",
+            "But",
+            "Because"
+          ],
+          "answer": "Because",
+          "explanation": "回答 Why 用 Because 说明原因。"
+        },
+        {
+          "id": "g5a_u2_q5",
+          "type": "choice",
+          "grammarId": "g5a_u2_g2",
+          "prompt": "He is tired ___ he played football all afternoon.",
+          "options": [
+            "because",
+            "or",
+            "and"
+          ],
+          "answer": "because",
+          "explanation": "后面是原因，用 because 连接。"
+        },
+        {
+          "id": "g5a_u2_q6",
+          "type": "choice",
+          "grammarId": "g5a_u2_g2",
+          "prompt": "“我生气是因为他打破了我的尺子”正确的说法是？",
+          "options": [
+            "I am angry because break ruler.",
+            "I am angry because he broke my ruler.",
+            "Because I am angry, he broke my ruler."
+          ],
+          "answer": "I am angry because he broke my ruler.",
+          "explanation": "结果在前，because + 完整原因句在后。"
+        },
+        {
+          "id": "g5a_u2_q7",
+          "type": "choice",
+          "grammarId": "g5a_u2_g3",
+          "prompt": "You look ill. You ___ see a doctor.",
+          "options": [
+            "are should",
+            "should",
+            "shoulds"
+          ],
+          "answer": "should",
+          "explanation": "提建议用 should + 动词原形。"
+        },
+        {
+          "id": "g5a_u2_q8",
+          "type": "choice",
+          "grammarId": "g5a_u2_g3",
+          "prompt": "We shouldn't ___ at others when we are angry.",
+          "options": [
+            "shouting",
+            "shout",
+            "shouts"
+          ],
+          "answer": "shout",
+          "explanation": "shouldn't 后跟动词原形 shout。"
+        },
+        {
+          "id": "g5a_u2_q9",
+          "type": "choice",
+          "grammarId": "g5a_u2_g3",
+          "prompt": "Your friend is sad. What should you do?",
+          "options": [
+            "Laugh at him.",
+            "Leave him alone and run away.",
+            "Talk to him and help him."
+          ],
+          "answer": "Talk to him and help him.",
+          "explanation": "朋友难过时应该关心帮助他。"
+        },
+        {
+          "id": "g5a_u2_q10",
+          "type": "choice",
+          "grammarId": "g5a_u2_g4",
+          "prompt": "___ worry. Everything will be OK.",
+          "options": [
+            "Don't",
+            "Doesn't",
+            "Isn't"
+          ],
+          "answer": "Don't",
+          "explanation": "否定祈使句以 Don't 开头。"
+        },
+        {
+          "id": "g5a_u2_q11",
+          "type": "choice",
+          "grammarId": "g5a_u2_g4",
+          "prompt": "“冷静下来”正确的说法是？",
+          "options": [
+            "Calm down.",
+            "Down calm.",
+            "Calm you down is."
+          ],
+          "answer": "Calm down.",
+          "explanation": "Calm down 是固定表达，意为冷静下来。"
+        },
+        {
+          "id": "g5a_u2_q12",
+          "type": "choice",
+          "grammarId": "g5a_u2_g4",
+          "prompt": "Take a deep ___, and you will feel better.",
+          "options": [
+            "breathe",
+            "breath",
+            "breathing"
+          ],
+          "answer": "breath",
+          "explanation": "take a deep breath 是固定短语，breath 是名词。"
+        },
+        {
+          "id": "g5a_u2_q13",
+          "type": "fill",
+          "grammarId": "g5a_u2_g3",
+          "prompt": "You ____（应该） drink some water when you are thirsty.",
+          "options": [],
+          "answer": "should",
+          "explanation": "提建议用 should。"
+        },
+        {
+          "id": "g5a_u2_q14",
+          "type": "fill",
+          "grammarId": "g5a_u2_g4",
+          "prompt": "____（不要） be afraid. I can help you.",
+          "options": [],
+          "answer": "Don't",
+          "explanation": "否定祈使句用 Don't 开头。"
+        },
+        {
+          "id": "g5a_u2_q15",
+          "type": "fill",
+          "grammarId": "g5a_u2_g1",
+          "prompt": "He is ____（生气的） with his brother.",
+          "options": [],
+          "answer": "angry",
+          "explanation": "be angry with sb. 生某人的气。"
+        },
+        {
+          "id": "g5a_u2_q16",
+          "type": "fill",
+          "grammarId": "g5a_u2_g2",
+          "prompt": "【挑战题】She is happy ____（因为） she made a new friend.",
+          "options": [],
+          "answer": "because",
+          "explanation": "because 引导原因。"
+        },
+        {
+          "id": "g5a_u2_q17",
+          "type": "fill",
+          "grammarId": "g5a_u2_g1",
+          "prompt": "【挑战题】I feel ____（兴奋的） about the school trip.",
+          "options": [],
+          "answer": "excited",
+          "explanation": "excited 表示“兴奋的”。"
+        }
+      ]
+    },
+    {
+      "id": "g5a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#3B82F6",
+      "title": "Unit 3 Work and play 学习与玩耍",
+      "summary": "谈论星期、科目与周末活动，平衡学习和玩耍",
+      "sentences": [
+        {
+          "id": "g5a_u3_s1",
+          "en": "What's your favourite subject? I like science best.",
+          "zh": "你最喜欢什么科目？我最喜欢科学。",
+          "segments": [
+            {
+              "text": "What's your favourite subject?",
+              "grammarId": "g5a_u3_g1"
+            },
+            {
+              "text": " I like science best.",
+              "grammarId": "g5a_u3_g1"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u3_s2",
+          "en": "We have music on Friday. I often sing with my friends.",
+          "zh": "我们周五有音乐课。我经常和朋友们一起唱歌。",
+          "segments": [
+            {
+              "text": "We have music on Friday.",
+              "grammarId": "g5a_u3_g4"
+            },
+            {
+              "text": " I often sing with my friends.",
+              "grammarId": "g5a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u3_s3",
+          "en": "My brother plays football on Saturdays, but he sometimes reads at home.",
+          "zh": "我哥哥周六踢足球，但他有时在家看书。",
+          "segments": [
+            {
+              "text": "My brother plays football on Saturdays,",
+              "grammarId": "g5a_u3_g3"
+            },
+            {
+              "text": " but he sometimes reads at home.",
+              "grammarId": "g5a_u3_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_u3_g1",
+          "title": "What's your favourite...? 询问最喜欢的事物",
+          "tag": "语法精讲",
+          "explanation": "问最喜欢的科目、星期、食物等用 What's your favourite + 名词? 回答 My favourite ... is ... 或 I like ... best。favourite 是英式拼写。",
+          "exampleEn": "What's your favourite day? Friday is my favourite day.",
+          "exampleZh": "你最喜欢星期几？我最喜欢星期五。"
+        },
+        {
+          "id": "g5a_u3_g2",
+          "title": "频度副词 often / sometimes / usually",
+          "tag": "语法精讲",
+          "explanation": "频度副词表示动作发生的频率：usually 通常、often 经常、sometimes 有时。它们一般放在实义动词前面、be 动词后面：I often read. / He is often late.",
+          "exampleEn": "She sometimes helps her mother cook.",
+          "exampleZh": "她有时帮妈妈做饭。"
+        },
+        {
+          "id": "g5a_u3_g3",
+          "title": "一般现在时第三人称单数",
+          "tag": "语法精讲",
+          "explanation": "主语是 he/she/it 或单个人名时，一般现在时动词要加 s/es：He plays football. She watches TV. 以 s/x/ch/sh/o 结尾加 es，辅音字母 + y 结尾把 y 变 i 加 es（study→studies）。",
+          "exampleEn": "My sister studies English every evening.",
+          "exampleZh": "我姐姐每天晚上学英语。"
+        },
+        {
+          "id": "g5a_u3_g4",
+          "title": "星期与课程表达 on + 星期",
+          "tag": "语法精讲",
+          "explanation": "在星期几用 on：on Monday、on Fridays（每个周五）。上某门课用 have + 科目：We have maths on Tuesday. 科目名称首字母大写的是语言类，如 English、Chinese。",
+          "exampleEn": "They have PE on Wednesday afternoon.",
+          "exampleZh": "他们周三下午有体育课。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_u3_p1",
+          "en": "at the weekend",
+          "zh": "在周末",
+          "note": "英式表达，也可说 on weekends"
+        },
+        {
+          "id": "g5a_u3_p2",
+          "en": "do homework",
+          "zh": "做家庭作业",
+          "note": "do one's homework"
+        },
+        {
+          "id": "g5a_u3_p3",
+          "en": "have a rest",
+          "zh": "休息一下",
+          "note": "学习后适当休息"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_u3_q1",
+          "type": "choice",
+          "grammarId": "g5a_u3_g1",
+          "prompt": "— What's your favourite subject? — ___",
+          "options": [
+            "I like art best.",
+            "I have art on Monday.",
+            "Art is a subject."
+          ],
+          "answer": "I like art best.",
+          "explanation": "回答最喜欢的科目用 I like ... best。"
+        },
+        {
+          "id": "g5a_u3_q2",
+          "type": "choice",
+          "grammarId": "g5a_u3_g1",
+          "prompt": "My favourite day is ___.",
+          "options": [
+            "Friday",
+            "football",
+            "maths"
+          ],
+          "answer": "Friday",
+          "explanation": "favourite day 指星期，选 Friday。"
+        },
+        {
+          "id": "g5a_u3_q3",
+          "type": "choice",
+          "grammarId": "g5a_u3_g1",
+          "prompt": "“你最喜欢什么颜色”正确的说法是？",
+          "options": [
+            "What colour you favourite?",
+            "Your favourite colour what is?",
+            "What's your favourite colour?"
+          ],
+          "answer": "What's your favourite colour?",
+          "explanation": "What's your favourite + 名词是固定问句。"
+        },
+        {
+          "id": "g5a_u3_q4",
+          "type": "choice",
+          "grammarId": "g5a_u3_g2",
+          "prompt": "I ___ read books before bed.（经常）",
+          "options": [
+            "often",
+            "often is",
+            "never reads"
+          ],
+          "answer": "often",
+          "explanation": "often 表示经常，放在动词前。"
+        },
+        {
+          "id": "g5a_u3_q5",
+          "type": "choice",
+          "grammarId": "g5a_u3_g2",
+          "prompt": "She is ___ late for school.（有时）",
+          "options": [
+            "sometime is",
+            "sometimes",
+            "some times"
+          ],
+          "answer": "sometimes",
+          "explanation": "sometimes 表示有时，放在 be 动词后。"
+        },
+        {
+          "id": "g5a_u3_q6",
+          "type": "choice",
+          "grammarId": "g5a_u3_g2",
+          "prompt": "频度从高到低排列正确的是？",
+          "options": [
+            "usually > often > sometimes",
+            "sometimes > often > usually",
+            "often > sometimes > usually"
+          ],
+          "answer": "usually > often > sometimes",
+          "explanation": "usually 通常 > often 经常 > sometimes 有时。"
+        },
+        {
+          "id": "g5a_u3_q7",
+          "type": "choice",
+          "grammarId": "g5a_u3_g3",
+          "prompt": "He ___ football every Sunday.",
+          "options": [
+            "play",
+            "plays",
+            "playing"
+          ],
+          "answer": "plays",
+          "explanation": "主语 He 是第三人称单数，动词加 s。"
+        },
+        {
+          "id": "g5a_u3_q8",
+          "type": "choice",
+          "grammarId": "g5a_u3_g3",
+          "prompt": "My mother ___ TV in the evening.",
+          "options": [
+            "watch",
+            "watchs",
+            "watches"
+          ],
+          "answer": "watches",
+          "explanation": "watch 以 ch 结尾，加 es。"
+        },
+        {
+          "id": "g5a_u3_q9",
+          "type": "choice",
+          "grammarId": "g5a_u3_g3",
+          "prompt": "Lily ___ English every morning.",
+          "options": [
+            "studys",
+            "study",
+            "studies"
+          ],
+          "answer": "studies",
+          "explanation": "study 以辅音 + y 结尾，变 y 为 i 加 es。"
+        },
+        {
+          "id": "g5a_u3_q10",
+          "type": "choice",
+          "grammarId": "g5a_u3_g4",
+          "prompt": "We have science ___ Thursday.",
+          "options": [
+            "in",
+            "on",
+            "at"
+          ],
+          "answer": "on",
+          "explanation": "在星期几前用介词 on。"
+        },
+        {
+          "id": "g5a_u3_q11",
+          "type": "choice",
+          "grammarId": "g5a_u3_g4",
+          "prompt": "They have ___ on Monday morning.",
+          "options": [
+            "english",
+            "English",
+            "the english"
+          ],
+          "answer": "English",
+          "explanation": "语言类科目首字母大写。"
+        },
+        {
+          "id": "g5a_u3_q12",
+          "type": "choice",
+          "grammarId": "g5a_u3_g4",
+          "prompt": "“我们周二有数学课”正确的说法是？",
+          "options": [
+            "We have maths Tuesday on.",
+            "We has maths in Tuesday.",
+            "We have maths on Tuesday."
+          ],
+          "answer": "We have maths on Tuesday.",
+          "explanation": "have + 科目 + on + 星期。"
+        },
+        {
+          "id": "g5a_u3_q13",
+          "type": "fill",
+          "grammarId": "g5a_u3_g3",
+          "prompt": "My father ____（去） to work by bus.",
+          "options": [],
+          "answer": "goes",
+          "explanation": "第三人称单数 go 变 goes。"
+        },
+        {
+          "id": "g5a_u3_q14",
+          "type": "fill",
+          "grammarId": "g5a_u3_g4",
+          "prompt": "We play games ____（在） Saturday.",
+          "options": [],
+          "answer": "on",
+          "explanation": "星期前用 on。"
+        },
+        {
+          "id": "g5a_u3_q15",
+          "type": "fill",
+          "grammarId": "g5a_u3_g3",
+          "prompt": "She ____（做） her homework after dinner.",
+          "options": [],
+          "answer": "does",
+          "explanation": "do 的第三人称单数是 does。"
+        },
+        {
+          "id": "g5a_u3_q16",
+          "type": "fill",
+          "grammarId": "g5a_u3_g1",
+          "prompt": "【挑战题】What's your ____（最喜欢的） food?",
+          "options": [],
+          "answer": "favourite",
+          "explanation": "favourite 表示“最喜欢的”。"
+        },
+        {
+          "id": "g5a_u3_q17",
+          "type": "fill",
+          "grammarId": "g5a_u3_g2",
+          "prompt": "【挑战题】He ____（通常） gets up at seven.",
+          "options": [],
+          "answer": "usually",
+          "explanation": "usually 表示“通常”。"
+        }
+      ]
+    },
+    {
+      "id": "g5a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#10B981",
+      "title": "Unit 4 Healthy habits 健康习惯",
+      "summary": "养成保护眼睛、牙齿和身体的健康习惯",
+      "sentences": [
+        {
+          "id": "g5a_u4_s1",
+          "en": "You should brush your teeth twice a day.",
+          "zh": "你应该每天刷两次牙。",
+          "segments": [
+            {
+              "text": "You should brush your teeth",
+              "grammarId": "g5a_u4_g1"
+            },
+            {
+              "text": " twice a day.",
+              "grammarId": "g5a_u4_g3"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u4_s2",
+          "en": "Don't read in bed. It's bad for your eyes.",
+          "zh": "不要在床上看书。这对眼睛不好。",
+          "segments": [
+            {
+              "text": "Don't read in bed.",
+              "grammarId": "g5a_u4_g4"
+            },
+            {
+              "text": " It's bad for your eyes.",
+              "grammarId": "g5a_u4_g4"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u4_s3",
+          "en": "We need enough sleep. We shouldn't stay up late.",
+          "zh": "我们需要充足的睡眠。我们不应该熬夜。",
+          "segments": [
+            {
+              "text": "We need enough sleep.",
+              "grammarId": "g5a_u4_g2"
+            },
+            {
+              "text": " We shouldn't stay up late.",
+              "grammarId": "g5a_u4_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_u4_g1",
+          "title": "should / shouldn't + 动词原形 表建议与劝告",
+          "tag": "语法精讲",
+          "explanation": "should 表示“应该”，shouldn't 表示“不应该”，后面都跟动词原形。谈健康习惯时高频使用：You should exercise every day. / You shouldn't eat too much candy.",
+          "exampleEn": "You shouldn't play computer games for too long.",
+          "exampleZh": "你不应该玩太久电脑游戏。"
+        },
+        {
+          "id": "g5a_u4_g2",
+          "title": "need 需要：need + 名词 / need to + 动词",
+          "tag": "语法精讲",
+          "explanation": "need 后跟名词表示需要某物：We need water. need to + 动词表示需要做某事：You need to rest. 注意 need to 后面是动词原形。",
+          "exampleEn": "Children need to sleep about ten hours a day.",
+          "exampleZh": "孩子们每天需要睡大约十个小时。"
+        },
+        {
+          "id": "g5a_u4_g3",
+          "title": "频率表达 once / twice / three times a day",
+          "tag": "语法精讲",
+          "explanation": "once 一次、twice 两次、三次及以上用数字 + times：three times a day 每天三次。问频率用 How often...? 回答 once a week 等。",
+          "exampleEn": "How often do you exercise? I exercise three times a week.",
+          "exampleZh": "你多久锻炼一次？我每周锻炼三次。"
+        },
+        {
+          "id": "g5a_u4_g4",
+          "title": "be good/bad for 对……有益/有害",
+          "tag": "语法精讲",
+          "explanation": "be good for 表示对……有益，be bad for 表示对……有害：Fruit is good for us. / Too much sugar is bad for our teeth. for 后面跟名词或代词宾格。",
+          "exampleEn": "Running is good for our health.",
+          "exampleZh": "跑步对我们的健康有益。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_u4_p1",
+          "en": "brush one's teeth",
+          "zh": "刷牙",
+          "note": "brush your teeth 刷你的牙"
+        },
+        {
+          "id": "g5a_u4_p2",
+          "en": "stay up late",
+          "zh": "熬夜",
+          "note": "stay up late is bad for health"
+        },
+        {
+          "id": "g5a_u4_p3",
+          "en": "do eye exercises",
+          "zh": "做眼保健操",
+          "note": "protect our eyes 保护眼睛"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_u4_q1",
+          "type": "choice",
+          "grammarId": "g5a_u4_g1",
+          "prompt": "You ___ wash your hands before meals.",
+          "options": [
+            "should",
+            "shoulds",
+            "are should"
+          ],
+          "answer": "should",
+          "explanation": "提建议用 should + 动词原形。"
+        },
+        {
+          "id": "g5a_u4_q2",
+          "type": "choice",
+          "grammarId": "g5a_u4_g1",
+          "prompt": "We shouldn't ___ too much cola.",
+          "options": [
+            "drinking",
+            "drinks",
+            "drink"
+          ],
+          "answer": "drink",
+          "explanation": "shouldn't 后跟动词原形 drink。"
+        },
+        {
+          "id": "g5a_u4_q3",
+          "type": "choice",
+          "grammarId": "g5a_u4_g1",
+          "prompt": "“你不应该熬夜”正确的说法是？",
+          "options": [
+            "You shouldn't stays up late.",
+            "You not should stay up late.",
+            "You shouldn't stay up late."
+          ],
+          "answer": "You shouldn't stay up late.",
+          "explanation": "shouldn't + 动词原形。"
+        },
+        {
+          "id": "g5a_u4_q4",
+          "type": "choice",
+          "grammarId": "g5a_u4_g2",
+          "prompt": "Plants need ___ and sunlight.",
+          "options": [
+            "water",
+            "waters",
+            "to water is"
+          ],
+          "answer": "water",
+          "explanation": "need + 名词，water 是不可数名词。"
+        },
+        {
+          "id": "g5a_u4_q5",
+          "type": "choice",
+          "grammarId": "g5a_u4_g2",
+          "prompt": "You need ___ a rest now.",
+          "options": [
+            "to have",
+            "having",
+            "have"
+          ],
+          "answer": "to have",
+          "explanation": "need to + 动词原形。"
+        },
+        {
+          "id": "g5a_u4_q6",
+          "type": "choice",
+          "grammarId": "g5a_u4_g2",
+          "prompt": "We need enough ___ every night.",
+          "options": [
+            "sleep",
+            "sleeps",
+            "sleeping is"
+          ],
+          "answer": "sleep",
+          "explanation": "enough 后跟不可数名词 sleep。"
+        },
+        {
+          "id": "g5a_u4_q7",
+          "type": "choice",
+          "grammarId": "g5a_u4_g3",
+          "prompt": "I brush my teeth ___ a day, in the morning and evening.",
+          "options": [
+            "two time",
+            "twice",
+            "once"
+          ],
+          "answer": "twice",
+          "explanation": "早晚各一次，共两次，用 twice。"
+        },
+        {
+          "id": "g5a_u4_q8",
+          "type": "choice",
+          "grammarId": "g5a_u4_g3",
+          "prompt": "— How often do you swim? — ___",
+          "options": [
+            "At the pool.",
+            "Twice a week.",
+            "Two weeks."
+          ],
+          "answer": "Twice a week.",
+          "explanation": "问频率 How often，回答 Twice a week。"
+        },
+        {
+          "id": "g5a_u4_q9",
+          "type": "choice",
+          "grammarId": "g5a_u4_g3",
+          "prompt": "“每天三次”正确的说法是？",
+          "options": [
+            "three time a day",
+            "three times a day",
+            "third times day"
+          ],
+          "answer": "three times a day",
+          "explanation": "三次及以上用数字 + times。"
+        },
+        {
+          "id": "g5a_u4_q10",
+          "type": "choice",
+          "grammarId": "g5a_u4_g4",
+          "prompt": "Vegetables are good ___ our health.",
+          "options": [
+            "with",
+            "to",
+            "for"
+          ],
+          "answer": "for",
+          "explanation": "be good for 是固定搭配。"
+        },
+        {
+          "id": "g5a_u4_q11",
+          "type": "choice",
+          "grammarId": "g5a_u4_g4",
+          "prompt": "Reading in the sun is bad ___ your eyes.",
+          "options": [
+            "at",
+            "for",
+            "of"
+          ],
+          "answer": "for",
+          "explanation": "be bad for 表示对……有害。"
+        },
+        {
+          "id": "g5a_u4_q12",
+          "type": "choice",
+          "grammarId": "g5a_u4_g4",
+          "prompt": "Which habit is healthy?",
+          "options": [
+            "Eat candy before sleep.",
+            "Read in bed every night.",
+            "Do eye exercises every day."
+          ],
+          "answer": "Do eye exercises every day.",
+          "explanation": "每天做眼保健操是健康习惯。"
+        },
+        {
+          "id": "g5a_u4_q13",
+          "type": "fill",
+          "grammarId": "g5a_u4_g3",
+          "prompt": "He washes his face ____（两次） a day.",
+          "options": [],
+          "answer": "twice",
+          "explanation": "twice 表示两次。"
+        },
+        {
+          "id": "g5a_u4_q14",
+          "type": "fill",
+          "grammarId": "g5a_u4_g4",
+          "prompt": "Too much sugar is ____（有害的） for our teeth.",
+          "options": [],
+          "answer": "bad",
+          "explanation": "be bad for 对……有害。"
+        },
+        {
+          "id": "g5a_u4_q15",
+          "type": "fill",
+          "grammarId": "g5a_u4_g1",
+          "prompt": "We shouldn't ____（玩） games all day.",
+          "options": [],
+          "answer": "play",
+          "explanation": "shouldn't 后跟动词原形 play。"
+        },
+        {
+          "id": "g5a_u4_q16",
+          "type": "fill",
+          "grammarId": "g5a_u4_g2",
+          "prompt": "【挑战题】We need ____（充足的） water every day.",
+          "options": [],
+          "answer": "enough",
+          "explanation": "enough 表示充足的。"
+        },
+        {
+          "id": "g5a_u4_q17",
+          "type": "fill",
+          "grammarId": "g5a_u4_g1",
+          "prompt": "【挑战题】You ____（应该） eat more vegetables.",
+          "options": [],
+          "answer": "should",
+          "explanation": "should 表示应该。"
+        }
+      ]
+    },
+    {
+      "id": "g5a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#F97316",
+      "title": "Unit 5 Food we eat 我们吃的食物",
+      "summary": "谈论食物与饮食，了解食物从哪里来",
+      "sentences": [
+        {
+          "id": "g5a_u5_s1",
+          "en": "Would you like some noodles? Yes, please. I'd like a bowl of noodles.",
+          "zh": "你想吃点面条吗？好的，请给我来一碗面条。",
+          "segments": [
+            {
+              "text": "Would you like some noodles?",
+              "grammarId": "g5a_u5_g2"
+            },
+            {
+              "text": " Yes, please. I'd like a bowl of noodles.",
+              "grammarId": "g5a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u5_s2",
+          "en": "There is some rice in the kitchen, but there aren't any eggs.",
+          "zh": "厨房里有一些米饭，但没有任何鸡蛋。",
+          "segments": [
+            {
+              "text": "There is some rice in the kitchen,",
+              "grammarId": "g5a_u5_g1"
+            },
+            {
+              "text": " but there aren't any eggs.",
+              "grammarId": "g5a_u5_g1"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u5_s3",
+          "en": "How many apples do we need? Plants need sunlight and water to grow.",
+          "zh": "我们需要多少个苹果？植物需要阳光和水才能生长。",
+          "segments": [
+            {
+              "text": "How many apples do we need?",
+              "grammarId": "g5a_u5_g3"
+            },
+            {
+              "text": " Plants need sunlight and water to grow.",
+              "grammarId": "g5a_u5_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_u5_g1",
+          "title": "some 与 any 的用法",
+          "tag": "语法精讲",
+          "explanation": "some 多用于肯定句：There is some milk. any 多用于否定句和疑问句：There isn't any milk. / Is there any milk? 但在表示请求、建议的疑问句中常用 some：Would you like some tea?",
+          "exampleEn": "Are there any oranges? Yes, there are some.",
+          "exampleZh": "有橙子吗？是的，有一些。"
+        },
+        {
+          "id": "g5a_u5_g2",
+          "title": "Would you like...? 礼貌询问与点餐",
+          "tag": "语法精讲",
+          "explanation": "Would you like + 名词/动词不定式表示礼貌地询问或邀请：Would you like some soup? 回答 Yes, please. / No, thanks. 表达自己想要用 I'd like...（= I would like...）。",
+          "exampleEn": "I'd like a glass of juice, please.",
+          "exampleZh": "请给我一杯果汁。"
+        },
+        {
+          "id": "g5a_u5_g3",
+          "title": "How many 与 How much 问数量",
+          "tag": "语法精讲",
+          "explanation": "How many + 可数名词复数：How many eggs? How much + 不可数名词：How much milk? How much 还可以问价格：How much is the bread?",
+          "exampleEn": "How much rice do you eat every day?",
+          "exampleZh": "你每天吃多少米饭？"
+        },
+        {
+          "id": "g5a_u5_g4",
+          "title": "need...to grow 与食物来源",
+          "tag": "语法精讲",
+          "explanation": "植物生长需要阳光和水：Plants need sunlight and water to grow. 谈食物来源可用 come from：Rice comes from plants. Milk comes from cows.",
+          "exampleEn": "Vegetables come from farms and gardens.",
+          "exampleZh": "蔬菜来自农场和菜园。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_u5_p1",
+          "en": "a bowl of noodles",
+          "zh": "一碗面条",
+          "note": "a glass of 一杯，a piece of 一片"
+        },
+        {
+          "id": "g5a_u5_p2",
+          "en": "come from",
+          "zh": "来自",
+          "note": "Where does rice come from?"
+        },
+        {
+          "id": "g5a_u5_p3",
+          "en": "healthy food",
+          "zh": "健康食物",
+          "note": "eat healthy food 吃健康食物"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_u5_q1",
+          "type": "choice",
+          "grammarId": "g5a_u5_g1",
+          "prompt": "There is ___ milk in the fridge.",
+          "options": [
+            "some",
+            "any",
+            "many"
+          ],
+          "answer": "some",
+          "explanation": "肯定句中用 some。"
+        },
+        {
+          "id": "g5a_u5_q2",
+          "type": "choice",
+          "grammarId": "g5a_u5_g1",
+          "prompt": "There aren't ___ bananas on the table.",
+          "options": [
+            "any",
+            "a",
+            "some"
+          ],
+          "answer": "any",
+          "explanation": "否定句中用 any。"
+        },
+        {
+          "id": "g5a_u5_q3",
+          "type": "choice",
+          "grammarId": "g5a_u5_g1",
+          "prompt": "— Is there ___ bread? — Yes, there is some.",
+          "options": [
+            "many",
+            "any",
+            "some is"
+          ],
+          "answer": "any",
+          "explanation": "一般疑问句中用 any。"
+        },
+        {
+          "id": "g5a_u5_q4",
+          "type": "choice",
+          "grammarId": "g5a_u5_g2",
+          "prompt": "— Would you like some tea? — ___",
+          "options": [
+            "No, I wouldn't like tea is.",
+            "Yes, I like tea yesterday.",
+            "Yes, please."
+          ],
+          "answer": "Yes, please.",
+          "explanation": "接受礼貌邀请回答 Yes, please.。"
+        },
+        {
+          "id": "g5a_u5_q5",
+          "type": "choice",
+          "grammarId": "g5a_u5_g2",
+          "prompt": "I'd like ___ egg and some bread.",
+          "options": [
+            "some is",
+            "an",
+            "a"
+          ],
+          "answer": "an",
+          "explanation": "egg 以元音音素开头，用 an。"
+        },
+        {
+          "id": "g5a_u5_q6",
+          "type": "choice",
+          "grammarId": "g5a_u5_g2",
+          "prompt": "“我想喝一杯水”正确的说法是？",
+          "options": [
+            "I'd like a glass of water.",
+            "I'd like glass of waters.",
+            "I like a glass water."
+          ],
+          "answer": "I'd like a glass of water.",
+          "explanation": "I'd like + a glass of + 不可数名词。"
+        },
+        {
+          "id": "g5a_u5_q7",
+          "type": "choice",
+          "grammarId": "g5a_u5_g3",
+          "prompt": "How ___ apples are there in the box?",
+          "options": [
+            "old",
+            "many",
+            "much"
+          ],
+          "answer": "many",
+          "explanation": "apples 是可数名词复数，用 How many。"
+        },
+        {
+          "id": "g5a_u5_q8",
+          "type": "choice",
+          "grammarId": "g5a_u5_g3",
+          "prompt": "How ___ milk do you drink every day?",
+          "options": [
+            "long",
+            "much",
+            "many"
+          ],
+          "answer": "much",
+          "explanation": "milk 是不可数名词，用 How much。"
+        },
+        {
+          "id": "g5a_u5_q9",
+          "type": "choice",
+          "grammarId": "g5a_u5_g3",
+          "prompt": "— How much is the cake? — ___",
+          "options": [
+            "In the shop.",
+            "Two cakes.",
+            "Twenty yuan."
+          ],
+          "answer": "Twenty yuan.",
+          "explanation": "How much 问价格，回答金额。"
+        },
+        {
+          "id": "g5a_u5_q10",
+          "type": "choice",
+          "grammarId": "g5a_u5_g4",
+          "prompt": "Rice ___ from plants.",
+          "options": [
+            "coming",
+            "come",
+            "comes"
+          ],
+          "answer": "comes",
+          "explanation": "主语 Rice 是第三人称单数，动词加 s。"
+        },
+        {
+          "id": "g5a_u5_q11",
+          "type": "choice",
+          "grammarId": "g5a_u5_g4",
+          "prompt": "Plants need water ___ grow.",
+          "options": [
+            "to",
+            "grow to",
+            "for to"
+          ],
+          "answer": "to",
+          "explanation": "need ... to grow 需要……才能生长。"
+        },
+        {
+          "id": "g5a_u5_q12",
+          "type": "choice",
+          "grammarId": "g5a_u5_g4",
+          "prompt": "Milk comes ___ cows.",
+          "options": [
+            "of from",
+            "at",
+            "from"
+          ],
+          "answer": "from",
+          "explanation": "come from 表示来自。"
+        },
+        {
+          "id": "g5a_u5_q13",
+          "type": "fill",
+          "grammarId": "g5a_u5_g1",
+          "prompt": "Would you like ____（一些） soup?",
+          "options": [],
+          "answer": "some",
+          "explanation": "邀请句中用 some。"
+        },
+        {
+          "id": "g5a_u5_q14",
+          "type": "fill",
+          "grammarId": "g5a_u5_g3",
+          "prompt": "How ____（多少） eggs do we need?",
+          "options": [],
+          "answer": "many",
+          "explanation": "eggs 可数，用 many。"
+        },
+        {
+          "id": "g5a_u5_q15",
+          "type": "fill",
+          "grammarId": "g5a_u5_g1",
+          "prompt": "There isn't ____（任何） juice in the bottle.",
+          "options": [],
+          "answer": "any",
+          "explanation": "否定句用 any。"
+        },
+        {
+          "id": "g5a_u5_q16",
+          "type": "fill",
+          "grammarId": "g5a_u5_g4",
+          "prompt": "【挑战题】Plants need ____（阳光） and water.",
+          "options": [],
+          "answer": "sunlight",
+          "explanation": "sunlight 表示阳光。"
+        },
+        {
+          "id": "g5a_u5_q17",
+          "type": "fill",
+          "grammarId": "g5a_u5_g2",
+          "prompt": "【挑战题】I'd ____（想要） some rice, please.",
+          "options": [],
+          "answer": "like",
+          "explanation": "I'd like 表示我想要。"
+        }
+      ]
+    },
+    {
+      "id": "g5a_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#06B6D4",
+      "title": "Unit 6 Nature and us 自然与我们",
+      "summary": "认识自然景观，学会在坏天气里保护自己",
+      "sentences": [
+        {
+          "id": "g5a_u6_s1",
+          "en": "There is a river near our village. There are many trees by the river.",
+          "zh": "我们村子附近有一条河。河边有许多树。",
+          "segments": [
+            {
+              "text": "There is a river near our village.",
+              "grammarId": "g5a_u6_g1"
+            },
+            {
+              "text": " There are many trees by the river.",
+              "grammarId": "g5a_u6_g1"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u6_s2",
+          "en": "There will be heavy rain tomorrow. You should take an umbrella.",
+          "zh": "明天将有大雨。你应该带把伞。",
+          "segments": [
+            {
+              "text": "There will be heavy rain tomorrow.",
+              "grammarId": "g5a_u6_g2"
+            },
+            {
+              "text": " You should take an umbrella.",
+              "grammarId": "g5a_u6_g3"
+            }
+          ]
+        },
+        {
+          "id": "g5a_u6_s3",
+          "en": "Don't stand under a tree in a storm. Stay away from the river.",
+          "zh": "暴风雨时不要站在树下。远离河流。",
+          "segments": [
+            {
+              "text": "Don't stand under a tree in a storm.",
+              "grammarId": "g5a_u6_g4"
+            },
+            {
+              "text": " Stay away from the river.",
+              "grammarId": "g5a_u6_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_u6_g1",
+          "title": "There is / There are 表示存在",
+          "tag": "语法精讲",
+          "explanation": "There be 句型表示某处有某物：单数或不可数用 There is，复数用 There are。就近原则：There is a book and two pens. 否定形式 There isn't/aren't，疑问形式 Is/Are there...?",
+          "exampleEn": "Are there any mountains near your home?",
+          "exampleZh": "你家附近有山吗？"
+        },
+        {
+          "id": "g5a_u6_g2",
+          "title": "There will be 将来天气与变化",
+          "tag": "语法精讲",
+          "explanation": "预测将来用 There will be + 名词：There will be snow tomorrow. will 后面跟动词原形 be。也可以说 It will rain/snow tomorrow.",
+          "exampleEn": "There will be a strong wind this evening.",
+          "exampleZh": "今天傍晚将有大风。"
+        },
+        {
+          "id": "g5a_u6_g3",
+          "title": "should / must / mustn't 安全建议",
+          "tag": "语法精讲",
+          "explanation": "should 应该、must 必须、mustn't 禁止，语气由弱到强，后面都跟动词原形。坏天气安全：You must stay indoors. You mustn't swim in the river.",
+          "exampleEn": "We must protect nature and keep rivers clean.",
+          "exampleZh": "我们必须保护自然，保持河流清洁。"
+        },
+        {
+          "id": "g5a_u6_g4",
+          "title": "祈使句表安全提醒",
+          "tag": "语法精讲",
+          "explanation": "安全提醒常用祈使句：Stay away from...（远离……）Don't play near...（不要在……附近玩。）Be careful!（小心！）否定祈使句以 Don't 开头。",
+          "exampleEn": "Be careful! The road is wet and slippery.",
+          "exampleZh": "小心！路面又湿又滑。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_u6_p1",
+          "en": "stay away from",
+          "zh": "远离",
+          "note": "stay away from danger 远离危险"
+        },
+        {
+          "id": "g5a_u6_p2",
+          "en": "heavy rain",
+          "zh": "大雨",
+          "note": "a strong wind 大风"
+        },
+        {
+          "id": "g5a_u6_p3",
+          "en": "protect nature",
+          "zh": "保护自然",
+          "note": "protect the environment 保护环境"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_u6_q1",
+          "type": "choice",
+          "grammarId": "g5a_u6_g1",
+          "prompt": "There ___ a lake in the park.",
+          "options": [
+            "are",
+            "be",
+            "is"
+          ],
+          "answer": "is",
+          "explanation": "a lake 是单数，用 There is。"
+        },
+        {
+          "id": "g5a_u6_q2",
+          "type": "choice",
+          "grammarId": "g5a_u6_g1",
+          "prompt": "There ___ many flowers in the garden.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": "are",
+          "explanation": "many flowers 是复数，用 There are。"
+        },
+        {
+          "id": "g5a_u6_q3",
+          "type": "choice",
+          "grammarId": "g5a_u6_g1",
+          "prompt": "— Are there any trees by the road? — ___",
+          "options": [
+            "Yes, there are.",
+            "Yes, they are trees is.",
+            "Yes, there is."
+          ],
+          "answer": "Yes, there are.",
+          "explanation": "Are there...? 用 there are 回答。"
+        },
+        {
+          "id": "g5a_u6_q4",
+          "type": "choice",
+          "grammarId": "g5a_u6_g2",
+          "prompt": "There will ___ snow tomorrow.",
+          "options": [
+            "is",
+            "be",
+            "are"
+          ],
+          "answer": "be",
+          "explanation": "will 后面跟动词原形 be。"
+        },
+        {
+          "id": "g5a_u6_q5",
+          "type": "choice",
+          "grammarId": "g5a_u6_g2",
+          "prompt": "“明天将有大风”正确的说法是？",
+          "options": [
+            "There be will a strong wind tomorrow.",
+            "There will be a strong wind tomorrow.",
+            "There will is a strong wind tomorrow."
+          ],
+          "answer": "There will be a strong wind tomorrow.",
+          "explanation": "There will be + 名词表示将来会有。"
+        },
+        {
+          "id": "g5a_u6_q6",
+          "type": "choice",
+          "grammarId": "g5a_u6_g2",
+          "prompt": "It ___ rain this afternoon. Take a raincoat.",
+          "options": [
+            "will to",
+            "wills",
+            "will"
+          ],
+          "answer": "will",
+          "explanation": "will + 动词原形表将来。"
+        },
+        {
+          "id": "g5a_u6_q7",
+          "type": "choice",
+          "grammarId": "g5a_u6_g3",
+          "prompt": "In a storm, you ___ stay indoors.",
+          "options": [
+            "are must",
+            "musts",
+            "must"
+          ],
+          "answer": "must",
+          "explanation": "must 表示必须，后跟动词原形。"
+        },
+        {
+          "id": "g5a_u6_q8",
+          "type": "choice",
+          "grammarId": "g5a_u6_g3",
+          "prompt": "You mustn't ___ in the river. It's dangerous.",
+          "options": [
+            "swims",
+            "swim",
+            "swimming"
+          ],
+          "answer": "swim",
+          "explanation": "mustn't 后跟动词原形 swim。"
+        },
+        {
+          "id": "g5a_u6_q9",
+          "type": "choice",
+          "grammarId": "g5a_u6_g3",
+          "prompt": "We should ___ trees to protect nature.",
+          "options": [
+            "plant",
+            "planting is",
+            "plants"
+          ],
+          "answer": "plant",
+          "explanation": "should 后跟动词原形 plant。"
+        },
+        {
+          "id": "g5a_u6_q10",
+          "type": "choice",
+          "grammarId": "g5a_u6_g4",
+          "prompt": "___ stand under a big tree in a storm.",
+          "options": [
+            "Isn't",
+            "Don't",
+            "Doesn't"
+          ],
+          "answer": "Don't",
+          "explanation": "否定祈使句以 Don't 开头。"
+        },
+        {
+          "id": "g5a_u6_q11",
+          "type": "choice",
+          "grammarId": "g5a_u6_g4",
+          "prompt": "Stay away ___ the river when it rains heavily.",
+          "options": [
+            "of",
+            "with",
+            "from"
+          ],
+          "answer": "from",
+          "explanation": "stay away from 是固定短语。"
+        },
+        {
+          "id": "g5a_u6_q12",
+          "type": "choice",
+          "grammarId": "g5a_u6_g4",
+          "prompt": "“小心！地面很滑”正确的说法是？",
+          "options": [
+            "Be careful! The ground is slippery.",
+            "Careful be! Ground slippery is.",
+            "You careful ground slippery."
+          ],
+          "answer": "Be careful! The ground is slippery.",
+          "explanation": "Be careful 表示小心。"
+        },
+        {
+          "id": "g5a_u6_q13",
+          "type": "fill",
+          "grammarId": "g5a_u6_g1",
+          "prompt": "There ____（有） a mountain behind our school.",
+          "options": [],
+          "answer": "is",
+          "explanation": "单数 a mountain 用 is。"
+        },
+        {
+          "id": "g5a_u6_q14",
+          "type": "fill",
+          "grammarId": "g5a_u6_g2",
+          "prompt": "There ____（将） be a picnic tomorrow if it is sunny.",
+          "options": [],
+          "answer": "will",
+          "explanation": "There will be 表将来。"
+        },
+        {
+          "id": "g5a_u6_q15",
+          "type": "fill",
+          "grammarId": "g5a_u6_g3",
+          "prompt": "We ____（必须） keep the park clean.",
+          "options": [],
+          "answer": "must",
+          "explanation": "must 表示必须。"
+        },
+        {
+          "id": "g5a_u6_q16",
+          "type": "fill",
+          "grammarId": "g5a_u6_g1",
+          "prompt": "【挑战题】There are many ____（树） in the forest.",
+          "options": [],
+          "answer": "trees",
+          "explanation": "many 后跟复数 trees。"
+        },
+        {
+          "id": "g5a_u6_q17",
+          "type": "fill",
+          "grammarId": "g5a_u6_g4",
+          "prompt": "【挑战题】____（不要） play near the lake alone.",
+          "options": [],
+          "answer": "Don't",
+          "explanation": "否定祈使句用 Don't。"
+        }
+      ]
+    },
+    {
+      "id": "g5a_r1",
+      "badgeTop": "R",
+      "badgeBottom": "★",
+      "accentHex": "#8B5CF6",
+      "title": "Revision New Year's party 复习：新年联欢会",
+      "summary": "在新年联欢会情境中综合复习全册语法与表达",
+      "sentences": [
+        {
+          "id": "g5a_r1_s1",
+          "en": "Our class will have a New Year's party. I can sing, and Lily is good at dancing.",
+          "zh": "我们班将举办新年联欢会。我会唱歌，莉莉擅长跳舞。",
+          "segments": [
+            {
+              "text": "Our class will have a New Year's party.",
+              "grammarId": "g5a_r1_g2"
+            },
+            {
+              "text": " I can sing, and Lily is good at dancing.",
+              "grammarId": "g5a_r1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g5a_r1_s2",
+          "en": "Would you like some fruit? We should eat healthy food at the party.",
+          "zh": "你想吃点水果吗？我们在联欢会上应该吃健康食物。",
+          "segments": [
+            {
+              "text": "Would you like some fruit?",
+              "grammarId": "g5a_r1_g3"
+            },
+            {
+              "text": " We should eat healthy food at the party.",
+              "grammarId": "g5a_r1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g5a_r1_s3",
+          "en": "There are balloons in the classroom. Everyone feels excited and happy.",
+          "zh": "教室里有气球。每个人都感到兴奋和开心。",
+          "segments": [
+            {
+              "text": "There are balloons in the classroom.",
+              "grammarId": "g5a_r1_g2"
+            },
+            {
+              "text": " Everyone feels excited and happy.",
+              "grammarId": "g5a_r1_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g5a_r1_g1",
+          "title": "复习：can 与 be good at 谈特长",
+          "tag": "语法精讲",
+          "explanation": "can + 动词原形表示会做某事；be good at + 名词/动名词表示擅长。联欢会表演介绍常用：I can play the piano. She is good at singing.",
+          "exampleEn": "He can tell stories and is good at drawing.",
+          "exampleZh": "他会讲故事，也擅长画画。"
+        },
+        {
+          "id": "g5a_r1_g2",
+          "title": "复习：There be 与 will 表将来",
+          "tag": "语法精讲",
+          "explanation": "There is/are 表示现在存在；There will be 表示将来会有。will + 动词原形也可表计划：We will have a party on Friday.",
+          "exampleEn": "There will be games and songs at the party.",
+          "exampleZh": "联欢会上将有游戏和歌曲。"
+        },
+        {
+          "id": "g5a_r1_g3",
+          "title": "复习：Would you like...? 与 some/any",
+          "tag": "语法精讲",
+          "explanation": "礼貌邀请用 Would you like some...? 回答 Yes, please. / No, thanks. 肯定句用 some，否定和一般疑问句多用 any，邀请句中用 some。",
+          "exampleEn": "Would you like some juice? Yes, please.",
+          "exampleZh": "你想喝点果汁吗？好的，谢谢。"
+        },
+        {
+          "id": "g5a_r1_g4",
+          "title": "复习：should 与健康、安全建议",
+          "tag": "语法精讲",
+          "explanation": "should/shouldn't + 动词原形提建议；must/mustn't 语气更强。健康与安全：We should sleep well. We mustn't run in the classroom.",
+          "exampleEn": "We should help each other and keep the classroom clean.",
+          "exampleZh": "我们应该互相帮助，保持教室整洁。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g5a_r1_p1",
+          "en": "New Year's party",
+          "zh": "新年联欢会",
+          "note": "have a party 举办聚会"
+        },
+        {
+          "id": "g5a_r1_p2",
+          "en": "make a wish",
+          "zh": "许愿",
+          "note": "make a New Year wish 许新年愿望"
+        },
+        {
+          "id": "g5a_r1_p3",
+          "en": "best wishes",
+          "zh": "最美好的祝愿",
+          "note": "Best wishes to you! 祝你一切顺利！"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g5a_r1_q1",
+          "type": "choice",
+          "grammarId": "g5a_r1_g1",
+          "prompt": "I can ___ English songs.",
+          "options": [
+            "sings",
+            "singing is",
+            "sing"
+          ],
+          "answer": "sing",
+          "explanation": "can 后跟动词原形 sing。"
+        },
+        {
+          "id": "g5a_r1_q2",
+          "type": "choice",
+          "grammarId": "g5a_r1_g1",
+          "prompt": "She is good at ___ pictures.",
+          "options": [
+            "draws",
+            "drawing",
+            "draw"
+          ],
+          "answer": "drawing",
+          "explanation": "be good at 后跟动名词。"
+        },
+        {
+          "id": "g5a_r1_q3",
+          "type": "choice",
+          "grammarId": "g5a_r1_g1",
+          "prompt": "— Can you dance at the party? — ___",
+          "options": [
+            "Yes, I am.",
+            "Yes, I do dance is.",
+            "Yes, I can."
+          ],
+          "answer": "Yes, I can.",
+          "explanation": "Can 问句用 can 回答。"
+        },
+        {
+          "id": "g5a_r1_q4",
+          "type": "choice",
+          "grammarId": "g5a_r1_g2",
+          "prompt": "There ___ many balloons in the classroom.",
+          "options": [
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanation": "balloons 是复数，用 are。"
+        },
+        {
+          "id": "g5a_r1_q5",
+          "type": "choice",
+          "grammarId": "g5a_r1_g2",
+          "prompt": "There will ___ a party tomorrow.",
+          "options": [
+            "are",
+            "be",
+            "is"
+          ],
+          "answer": "be",
+          "explanation": "will 后跟动词原形 be。"
+        },
+        {
+          "id": "g5a_r1_q6",
+          "type": "choice",
+          "grammarId": "g5a_r1_g2",
+          "prompt": "We ___ have a New Year's party on Friday.",
+          "options": [
+            "will to",
+            "wills",
+            "will"
+          ],
+          "answer": "will",
+          "explanation": "will + 动词原形表将来计划。"
+        },
+        {
+          "id": "g5a_r1_q7",
+          "type": "choice",
+          "grammarId": "g5a_r1_g3",
+          "prompt": "— Would you like some cake? — ___",
+          "options": [
+            "No, thanks you is.",
+            "Yes, I like cake yesterday.",
+            "Yes, please."
+          ],
+          "answer": "Yes, please.",
+          "explanation": "接受邀请回答 Yes, please.。"
+        },
+        {
+          "id": "g5a_r1_q8",
+          "type": "choice",
+          "grammarId": "g5a_r1_g3",
+          "prompt": "There isn't ___ milk left.",
+          "options": [
+            "any",
+            "some",
+            "many"
+          ],
+          "answer": "any",
+          "explanation": "否定句用 any。"
+        },
+        {
+          "id": "g5a_r1_q9",
+          "type": "choice",
+          "grammarId": "g5a_r1_g3",
+          "prompt": "I'd like ___ glass of juice.",
+          "options": [
+            "a",
+            "any is",
+            "an"
+          ],
+          "answer": "a",
+          "explanation": "glass 以辅音音素开头，用 a。"
+        },
+        {
+          "id": "g5a_r1_q10",
+          "type": "choice",
+          "grammarId": "g5a_r1_g4",
+          "prompt": "We ___ eat too much candy at the party.",
+          "options": [
+            "not should",
+            "shouldn't",
+            "shouldn't to"
+          ],
+          "answer": "shouldn't",
+          "explanation": "shouldn't + 动词原形表示不应该。"
+        },
+        {
+          "id": "g5a_r1_q11",
+          "type": "choice",
+          "grammarId": "g5a_r1_g4",
+          "prompt": "You mustn't ___ in the classroom.",
+          "options": [
+            "run",
+            "runs",
+            "running is"
+          ],
+          "answer": "run",
+          "explanation": "mustn't 后跟动词原形 run。"
+        },
+        {
+          "id": "g5a_r1_q12",
+          "type": "choice",
+          "grammarId": "g5a_r1_g4",
+          "prompt": "We should ___ our classroom clean after the party.",
+          "options": [
+            "keep",
+            "keeps",
+            "keeping is"
+          ],
+          "answer": "keep",
+          "explanation": "should 后跟动词原形 keep。"
+        },
+        {
+          "id": "g5a_r1_q13",
+          "type": "fill",
+          "grammarId": "g5a_r1_g2",
+          "prompt": "There ____（有） a big cake on the table.",
+          "options": [],
+          "answer": "is",
+          "explanation": "单数 a cake 用 is。"
+        },
+        {
+          "id": "g5a_r1_q14",
+          "type": "fill",
+          "grammarId": "g5a_r1_g3",
+          "prompt": "Would you like ____（一些） fruit?",
+          "options": [],
+          "answer": "some",
+          "explanation": "邀请句用 some。"
+        },
+        {
+          "id": "g5a_r1_q15",
+          "type": "fill",
+          "grammarId": "g5a_r1_g1",
+          "prompt": "Everyone feels ____（开心的） at the party.",
+          "options": [],
+          "answer": "happy",
+          "explanation": "happy 表示开心的。"
+        },
+        {
+          "id": "g5a_r1_q16",
+          "type": "fill",
+          "grammarId": "g5a_r1_g1",
+          "prompt": "【挑战题】He is good at ____（讲） stories.",
+          "options": [],
+          "answer": "telling",
+          "explanation": "be good at 后用动名词 telling。"
+        },
+        {
+          "id": "g5a_r1_q17",
+          "type": "fill",
+          "grammarId": "g5a_r1_g4",
+          "prompt": "【挑战题】We ____（应该） help each other.",
+          "options": [],
+          "answer": "should",
+          "explanation": "should 表示应该。"
+        }
+      ]
+    }
+  ]
+}

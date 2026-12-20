@@ -1,0 +1,1575 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g6b-2024",
+  "title": "六年级下册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：各国朋友与英雄、传统故事、今昔变化、发明与毕业周（单元标题待正式版确认）",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g6b_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#2563EB",
+      "title": "Unit 1 Friends Around the World and My Hero 各国新朋友与心目中的英雄",
+      "summary": "冬令营里结识各国新朋友，介绍国家、语言和自己心目中的英雄（单元标题为占位，待正式版确认）",
+      "sentences": [
+        {
+          "id": "g6b_u1_s1",
+          "en": "My new friend Emma is from Canada. She speaks English and French.",
+          "zh": "我的新朋友艾玛来自加拿大。她说英语和法语。",
+          "segments": [
+            {
+              "text": "My new friend Emma is from Canada.",
+              "grammarId": "g6b_u1_g1"
+            },
+            {
+              "text": " She speaks English and French.",
+              "grammarId": "g6b_u1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u1_s2",
+          "en": "I want to be a doctor when I grow up because I want to help sick people.",
+          "zh": "我长大后想成为一名医生，因为我想帮助病人。",
+          "segments": [
+            {
+              "text": "I want to be a doctor when I grow up",
+              "grammarId": "g6b_u1_g3"
+            },
+            {
+              "text": " because I want to help sick people.",
+              "grammarId": "g6b_u1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u1_s3",
+          "en": "My hero is brave and kind. He never gives up when things are hard.",
+          "zh": "我心目中的英雄勇敢又善良。遇到困难时，他从不放弃。",
+          "segments": [
+            {
+              "text": "My hero is brave and kind.",
+              "grammarId": "g6b_u1_g4"
+            },
+            {
+              "text": " He never gives up when things are hard.",
+              "grammarId": "g6b_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g6b_u1_g1",
+          "title": "be from / come from 来自某地",
+          "tag": "语法精讲",
+          "explanation": "说某人来自哪里用 be from 或 come from，后面跟国家或城市。主语是第三人称单数时，come 要变成 comes：She comes from Canada. 注意 be from 里的 be 要随主语变 am/is/are。",
+          "exampleEn": "Tom is from Australia. He comes from Sydney.",
+          "exampleZh": "汤姆来自澳大利亚。他来自悉尼。"
+        },
+        {
+          "id": "g6b_u1_g2",
+          "title": "speak + 语言 说某种语言",
+          "tag": "语法精讲",
+          "explanation": "说某种语言用 speak + 语言名称，语言名称首字母大写：speak Chinese / speak English。主语是 he/she 时 speak 要加 s 变成 speaks。不要用 say a language。",
+          "exampleEn": "My friend speaks Chinese and English.",
+          "exampleZh": "我的朋友会说中文和英语。"
+        },
+        {
+          "id": "g6b_u1_g3",
+          "title": "want to be + 职业 想成为……",
+          "tag": "语法精讲",
+          "explanation": "谈理想职业用 want to be + a/an + 职业，如 want to be a teacher。when I grow up 表示“当我长大时”，常放在句尾。注意 want 后面跟 to do，不能直接跟动词原形。",
+          "exampleEn": "She wants to be a scientist when she grows up.",
+          "exampleZh": "她长大后想成为一名科学家。"
+        },
+        {
+          "id": "g6b_u1_g4",
+          "title": "because 说明理由；描述人物品质",
+          "tag": "语法精讲",
+          "explanation": "回答 Why 或说明理由用 because + 完整句子。描述英雄品质常用 brave（勇敢的）、kind（善良的）、hard-working（勤奋的）、helpful（乐于助人的）等形容词，放在 be 动词后面。",
+          "exampleEn": "I like her because she is kind and helpful.",
+          "exampleZh": "我喜欢她，因为她善良又乐于助人。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g6b_u1_p1",
+          "en": "winter camp",
+          "zh": "冬令营",
+          "note": "假期里参加的集体活动营"
+        },
+        {
+          "id": "g6b_u1_p2",
+          "en": "when I grow up",
+          "zh": "当我长大时",
+          "note": "谈理想时的常用表达"
+        },
+        {
+          "id": "g6b_u1_p3",
+          "en": "never give up",
+          "zh": "永不放弃",
+          "note": "英雄品质的高频表达"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g6b_u1_q1",
+          "type": "choice",
+          "grammarId": "g6b_u1_g1",
+          "prompt": "Emma ___ from Canada.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": "is",
+          "explanation": "主语 Emma 是第三人称单数，be 动词用 is。"
+        },
+        {
+          "id": "g6b_u1_q2",
+          "type": "choice",
+          "grammarId": "g6b_u1_g1",
+          "prompt": "He ___ from the UK.",
+          "options": [
+            "come",
+            "coming",
+            "comes"
+          ],
+          "answer": "comes",
+          "explanation": "主语是 he，come 要加 s 变成 comes。"
+        },
+        {
+          "id": "g6b_u1_q3",
+          "type": "choice",
+          "grammarId": "g6b_u1_g1",
+          "prompt": "— Where are you from? — ___",
+          "options": [
+            "I'm from China.",
+            "I'm twelve.",
+            "I speak Chinese."
+          ],
+          "answer": "I'm from China.",
+          "explanation": "问来自哪里，回答 I'm from + 国家。"
+        },
+        {
+          "id": "g6b_u1_q4",
+          "type": "choice",
+          "grammarId": "g6b_u1_g2",
+          "prompt": "My pen pal ___ English and Chinese.",
+          "options": [
+            "speaks",
+            "speaking",
+            "speak"
+          ],
+          "answer": "speaks",
+          "explanation": "主语是第三人称单数，speak 加 s。"
+        },
+        {
+          "id": "g6b_u1_q5",
+          "type": "choice",
+          "grammarId": "g6b_u1_g2",
+          "prompt": "People in Australia speak ___.",
+          "options": [
+            "French",
+            "Japanese",
+            "English"
+          ],
+          "answer": "English",
+          "explanation": "澳大利亚人说英语。"
+        },
+        {
+          "id": "g6b_u1_q6",
+          "type": "choice",
+          "grammarId": "g6b_u1_g2",
+          "prompt": "“她会说日语”正确的说法是？",
+          "options": [
+            "She speak Japanese.",
+            "She speaks Japanese.",
+            "She says Japanese."
+          ],
+          "answer": "She speaks Japanese.",
+          "explanation": "说某种语言用 speaks + 语言名称。"
+        },
+        {
+          "id": "g6b_u1_q7",
+          "type": "choice",
+          "grammarId": "g6b_u1_g3",
+          "prompt": "I want ___ a teacher when I grow up.",
+          "options": [
+            "be",
+            "to be",
+            "am"
+          ],
+          "answer": "to be",
+          "explanation": "want to be + 职业表示想成为……。"
+        },
+        {
+          "id": "g6b_u1_q8",
+          "type": "choice",
+          "grammarId": "g6b_u1_g3",
+          "prompt": "She wants to be ___ engineer.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "an",
+          "explanation": "engineer 以元音音素开头，前面用 an。"
+        },
+        {
+          "id": "g6b_u1_q9",
+          "type": "choice",
+          "grammarId": "g6b_u1_g3",
+          "prompt": "— What do you want to be? — ___",
+          "options": [
+            "I can swim.",
+            "I am from China.",
+            "I want to be a pilot."
+          ],
+          "answer": "I want to be a pilot.",
+          "explanation": "问理想职业，回答 I want to be a/an + 职业。"
+        },
+        {
+          "id": "g6b_u1_q10",
+          "type": "choice",
+          "grammarId": "g6b_u1_g4",
+          "prompt": "I admire him ___ he is brave and never gives up.",
+          "options": [
+            "but",
+            "or",
+            "because"
+          ],
+          "answer": "because",
+          "explanation": "后面是理由，用 because 连接。"
+        },
+        {
+          "id": "g6b_u1_q11",
+          "type": "choice",
+          "grammarId": "g6b_u1_g4",
+          "prompt": "A hero is usually ___ and helpful.",
+          "options": [
+            "rude",
+            "kind",
+            "lazy"
+          ],
+          "answer": "kind",
+          "explanation": "英雄通常善良、乐于助人，选 kind。"
+        },
+        {
+          "id": "g6b_u1_q12",
+          "type": "choice",
+          "grammarId": "g6b_u1_g4",
+          "prompt": "— Why do you like your hero? — ___",
+          "options": [
+            "Because she helps many people.",
+            "She speaks English.",
+            "She is from Canada."
+          ],
+          "answer": "Because she helps many people.",
+          "explanation": "Why 提问用 Because 回答理由。"
+        },
+        {
+          "id": "g6b_u1_q13",
+          "type": "fill",
+          "grammarId": "g6b_u1_g1",
+          "prompt": "填空：My new friend ___ from France.（be 动词）",
+          "options": [],
+          "answer": "is",
+          "explanation": "主语是单数第三人称，填 is。"
+        },
+        {
+          "id": "g6b_u1_q14",
+          "type": "fill",
+          "grammarId": "g6b_u1_g3",
+          "prompt": "填空：He wants to ___ a football player.（填 be 的形式）",
+          "options": [],
+          "answer": "be",
+          "explanation": "want to be 是固定搭配，填 be。"
+        },
+        {
+          "id": "g6b_u1_q15",
+          "type": "fill",
+          "grammarId": "g6b_u1_g4",
+          "prompt": "填空：Never give ___! Keep trying.（填介词）",
+          "options": [],
+          "answer": "up",
+          "explanation": "never give up 表示永不放弃。"
+        },
+        {
+          "id": "g6b_u1_q16",
+          "type": "fill",
+          "grammarId": "g6b_u1_g4",
+          "prompt": "【挑战题】填空：She works hard ___ she has a big dream.（填连词）",
+          "options": [],
+          "answer": "because",
+          "explanation": "后面说明原因，填 because。"
+        },
+        {
+          "id": "g6b_u1_q17",
+          "type": "fill",
+          "grammarId": "g6b_u1_g2",
+          "prompt": "【挑战题】填空：We ___ Chinese at school.（speak 的正确形式）",
+          "options": [],
+          "answer": "speak",
+          "explanation": "主语 We 是复数，动词用原形 speak。"
+        }
+      ]
+    },
+    {
+      "id": "g6b_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#B45309",
+      "title": "Unit 2 Traditional Stories and Culture 传统文化与故事",
+      "summary": "讲中国传统故事，认识传统文化，学习用过去时叙述故事（单元标题为占位，待正式版确认）",
+      "sentences": [
+        {
+          "id": "g6b_u2_s1",
+          "en": "Long ago, an old man moved the mountains with his family. He never stopped working.",
+          "zh": "很久以前，一位老人和家人一起移山。他从未停止努力。",
+          "segments": [
+            {
+              "text": "Long ago, an old man moved the mountains with his family.",
+              "grammarId": "g6b_u2_g1"
+            },
+            {
+              "text": " He never stopped working.",
+              "grammarId": "g6b_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u2_s2",
+          "en": "First, they dug the earth. Then they carried the stones away. Finally, a road appeared.",
+          "zh": "首先，他们挖土。然后他们把石头搬走。最后，一条路出现了。",
+          "segments": [
+            {
+              "text": "First, they dug the earth.",
+              "grammarId": "g6b_u2_g2"
+            },
+            {
+              "text": " Then they carried the stones away.",
+              "grammarId": "g6b_u2_g2"
+            },
+            {
+              "text": " Finally, a road appeared.",
+              "grammarId": "g6b_u2_g2"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u2_s3",
+          "en": "There was a small village near the river. People there told stories about heroes.",
+          "zh": "河边曾经有一个小村庄。那里的人们讲述英雄的故事。",
+          "segments": [
+            {
+              "text": "There was a small village near the river.",
+              "grammarId": "g6b_u2_g3"
+            },
+            {
+              "text": " People there told stories about heroes.",
+              "grammarId": "g6b_u2_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g6b_u2_g1",
+          "title": "一般过去时讲故事",
+          "tag": "语法精讲",
+          "explanation": "讲过去发生的故事用一般过去时。规则动词加 -ed（move→moved, carry→carried），不规则动词要单独记（dig→dug, tell→told）。long ago、in the past 是过去时的标志词。",
+          "exampleEn": "Long ago, people built a long canal by hand.",
+          "exampleZh": "很久以前，人们用双手修建了一条长长的水渠。"
+        },
+        {
+          "id": "g6b_u2_g2",
+          "title": "First / Then / Finally 讲故事顺序",
+          "tag": "语法精讲",
+          "explanation": "按顺序讲故事可用 First（首先）→ Then / Next（然后）→ Finally（最后）。这些词放在句首，后面加逗号，能让故事条理清楚。",
+          "exampleEn": "First, he planted seeds. Then he watered them. Finally, trees grew.",
+          "exampleZh": "首先，他播下种子。然后他浇水。最后，树长大了。"
+        },
+        {
+          "id": "g6b_u2_g3",
+          "title": "There was / were 过去有……",
+          "tag": "语法精讲",
+          "explanation": "There be 的过去式是 There was（单数）和 There were（复数），表示过去某地有某物。判断用 was 还是 were，看后面名词的单复数。",
+          "exampleEn": "There were many old houses in the village.",
+          "exampleZh": "村子里曾经有许多老房子。"
+        },
+        {
+          "id": "g6b_u2_g4",
+          "title": "tell a story / learn from 讲故事、向……学习",
+          "tag": "语法精讲",
+          "explanation": "讲故事用 tell a story（过去式 told a story）；从故事中学到道理用 learn from the story；表示坚持不懈可用 keep doing 或 never give up。",
+          "exampleEn": "We can learn from the story: never give up.",
+          "exampleZh": "我们可以从这个故事中学到：永不放弃。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g6b_u2_p1",
+          "en": "long ago",
+          "zh": "很久以前",
+          "note": "故事开头的常用时间表达"
+        },
+        {
+          "id": "g6b_u2_p2",
+          "en": "traditional culture",
+          "zh": "传统文化",
+          "note": "本单元主题词组"
+        },
+        {
+          "id": "g6b_u2_p3",
+          "en": "keep working hard",
+          "zh": "坚持努力",
+          "note": "keep + 动词-ing 表示持续做某事"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g6b_u2_q1",
+          "type": "choice",
+          "grammarId": "g6b_u2_g1",
+          "prompt": "Long ago, people ___ a canal by hand.",
+          "options": [
+            "build",
+            "builds",
+            "built"
+          ],
+          "answer": "built",
+          "explanation": "long ago 表示过去，build 的过去式是 built。"
+        },
+        {
+          "id": "g6b_u2_q2",
+          "type": "choice",
+          "grammarId": "g6b_u2_g1",
+          "prompt": "The old man ___ the stones away yesterday.",
+          "options": [
+            "carry",
+            "carries",
+            "carried"
+          ],
+          "answer": "carried",
+          "explanation": "yesterday 用过去时，carry 变 carried。"
+        },
+        {
+          "id": "g6b_u2_q3",
+          "type": "choice",
+          "grammarId": "g6b_u2_g1",
+          "prompt": "Which is the past form of “tell”?",
+          "options": [
+            "telled",
+            "told",
+            "tells"
+          ],
+          "answer": "told",
+          "explanation": "tell 的过去式是不规则的 told。"
+        },
+        {
+          "id": "g6b_u2_q4",
+          "type": "choice",
+          "grammarId": "g6b_u2_g2",
+          "prompt": "First, he dug the earth. ___, he carried the stones.",
+          "options": [
+            "But",
+            "Finally",
+            "Then"
+          ],
+          "answer": "Then",
+          "explanation": "中间步骤用 Then。"
+        },
+        {
+          "id": "g6b_u2_q5",
+          "type": "choice",
+          "grammarId": "g6b_u2_g2",
+          "prompt": "讲故事的正确顺序词是？",
+          "options": [
+            "First → Then → Finally",
+            "Then → Finally → First",
+            "Finally → First → Then"
+          ],
+          "answer": "First → Then → Finally",
+          "explanation": "先 First，再 Then，最后 Finally。"
+        },
+        {
+          "id": "g6b_u2_q6",
+          "type": "choice",
+          "grammarId": "g6b_u2_g2",
+          "prompt": "_____, a new road appeared in front of the village.",
+          "options": [
+            "Finally",
+            "Yesterday night",
+            "First of all the"
+          ],
+          "answer": "Finally",
+          "explanation": "故事结尾一步用 Finally。"
+        },
+        {
+          "id": "g6b_u2_q7",
+          "type": "choice",
+          "grammarId": "g6b_u2_g3",
+          "prompt": "There ___ a temple near the river long ago.",
+          "options": [
+            "were",
+            "was",
+            "are"
+          ],
+          "answer": "was",
+          "explanation": "单数名词 a temple，过去式用 was。"
+        },
+        {
+          "id": "g6b_u2_q8",
+          "type": "choice",
+          "grammarId": "g6b_u2_g3",
+          "prompt": "There ___ many storytellers in the town.",
+          "options": [
+            "were",
+            "was",
+            "is"
+          ],
+          "answer": "were",
+          "explanation": "复数名词 storytellers，用 were。"
+        },
+        {
+          "id": "g6b_u2_q9",
+          "type": "choice",
+          "grammarId": "g6b_u2_g3",
+          "prompt": "“过去这里有一座桥”正确的说法是？",
+          "options": [
+            "There is a bridge here now.",
+            "There was a bridge here.",
+            "There were a bridge here."
+          ],
+          "answer": "There was a bridge here.",
+          "explanation": "过去有单数事物用 There was。"
+        },
+        {
+          "id": "g6b_u2_q10",
+          "type": "choice",
+          "grammarId": "g6b_u2_g4",
+          "prompt": "Grandma often ___ us stories about heroes.",
+          "options": [
+            "tells",
+            "says to",
+            "speaks"
+          ],
+          "answer": "tells",
+          "explanation": "讲故事用 tell a story。"
+        },
+        {
+          "id": "g6b_u2_q11",
+          "type": "choice",
+          "grammarId": "g6b_u2_g4",
+          "prompt": "We can learn ___ the story.",
+          "options": [
+            "with",
+            "to",
+            "from"
+          ],
+          "answer": "from",
+          "explanation": "learn from 表示向……学习。"
+        },
+        {
+          "id": "g6b_u2_q12",
+          "type": "choice",
+          "grammarId": "g6b_u2_g4",
+          "prompt": "The story teaches us to ___ give up.",
+          "options": [
+            "sometimes",
+            "never",
+            "always"
+          ],
+          "answer": "never",
+          "explanation": "故事告诉我们永不放弃，选 never。"
+        },
+        {
+          "id": "g6b_u2_q13",
+          "type": "fill",
+          "grammarId": "g6b_u2_g1",
+          "prompt": "填空：They ___ (dig) the earth day after day long ago.",
+          "options": [],
+          "answer": "dug",
+          "explanation": "dig 的过去式是 dug。"
+        },
+        {
+          "id": "g6b_u2_q14",
+          "type": "fill",
+          "grammarId": "g6b_u2_g3",
+          "prompt": "填空：There ___ (be) two mountains in front of his house.",
+          "options": [],
+          "answer": "were",
+          "explanation": "复数 two mountains，过去式用 were。"
+        },
+        {
+          "id": "g6b_u2_q15",
+          "type": "fill",
+          "grammarId": "g6b_u2_g4",
+          "prompt": "填空：He ___ (tell) the story to his children last night.",
+          "options": [],
+          "answer": "told",
+          "explanation": "last night 用过去式 told。"
+        },
+        {
+          "id": "g6b_u2_q16",
+          "type": "fill",
+          "grammarId": "g6b_u2_g2",
+          "prompt": "【挑战题】填空：___, they finished the work after many years.（填顺序词，首字母大写）",
+          "options": [],
+          "answer": "Finally",
+          "explanation": "最后一步用 Finally。"
+        },
+        {
+          "id": "g6b_u2_q17",
+          "type": "fill",
+          "grammarId": "g6b_u2_g1",
+          "prompt": "【挑战题】填空：People ___ (work) hard and changed their hometown.",
+          "options": [],
+          "answer": "worked",
+          "explanation": "讲过去的故事，work 加 -ed。"
+        }
+      ]
+    },
+    {
+      "id": "g6b_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#059669",
+      "title": "Unit 3 Then and Now 过去与现在的变化",
+      "summary": "比较自己和生活方式的今昔变化，掌握比较级和时态对照（单元标题为占位，待正式版确认）",
+      "sentences": [
+        {
+          "id": "g6b_u3_s1",
+          "en": "I was short and quiet before. Now I am taller and more active than before.",
+          "zh": "我以前又矮又安静。现在我比以前更高、更活跃了。",
+          "segments": [
+            {
+              "text": "I was short and quiet before.",
+              "grammarId": "g6b_u3_g3"
+            },
+            {
+              "text": " Now I am taller and more active than before.",
+              "grammarId": "g6b_u3_g1"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u3_s2",
+          "en": "My brother runs faster than me, but I swim better than him.",
+          "zh": "我弟弟跑得比我快，但我游泳比他好。",
+          "segments": [
+            {
+              "text": "My brother runs faster than me,",
+              "grammarId": "g6b_u3_g2"
+            },
+            {
+              "text": " but I swim better than him.",
+              "grammarId": "g6b_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u3_s3",
+          "en": "People travelled by bike in the past. Now many people take the underground.",
+          "zh": "过去人们骑自行车出行。现在很多人坐地铁。",
+          "segments": [
+            {
+              "text": "People travelled by bike in the past.",
+              "grammarId": "g6b_u3_g3"
+            },
+            {
+              "text": " Now many people take the underground.",
+              "grammarId": "g6b_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g6b_u3_g1",
+          "title": "形容词比较级 + than 比……更……",
+          "tag": "语法精讲",
+          "explanation": "比较两个人或物用比较级 + than。短形容词加 -er（tall→taller, strong→stronger），以 e 结尾只加 -r，长形容词前面加 more（more active）。than 后面跟比较的对象。",
+          "exampleEn": "She is stronger than her sister.",
+          "exampleZh": "她比她姐姐更强壮。"
+        },
+        {
+          "id": "g6b_u3_g2",
+          "title": "副词比较级与不规则变化",
+          "tag": "语法精讲",
+          "explanation": "修饰动词的副词也有比较级：fast→faster, hard→harder。不规则的要单独记：good/well→better, bad→worse, many/much→more。如 swim better than him。",
+          "exampleEn": "He studies harder than before.",
+          "exampleZh": "他比以前学习更努力了。"
+        },
+        {
+          "id": "g6b_u3_g3",
+          "title": "过去时与现在时对照",
+          "tag": "语法精讲",
+          "explanation": "讲今昔变化常把过去时和现在时放在一起：before / in the past + 过去时，now + 一般现在时。was/were 是 be 的过去式，如 I was short. Now I am tall.",
+          "exampleEn": "I was shy before. Now I am confident.",
+          "exampleZh": "我以前很害羞。现在我很自信。"
+        },
+        {
+          "id": "g6b_u3_g4",
+          "title": "much + 比较级 强调“……得多”",
+          "tag": "语法精讲",
+          "explanation": "在比较级前加 much 表示程度大很多：much taller（高得多）、much faster（快得多）。注意不能说 very taller，very 不能修饰比较级。",
+          "exampleEn": "Our school is much bigger than before.",
+          "exampleZh": "我们学校比以前大得多。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g6b_u3_p1",
+          "en": "in the past",
+          "zh": "在过去",
+          "note": "与 now 对照的时间表达"
+        },
+        {
+          "id": "g6b_u3_p2",
+          "en": "than before",
+          "zh": "比以前",
+          "note": "比较级句中的常用搭配"
+        },
+        {
+          "id": "g6b_u3_p3",
+          "en": "more and more",
+          "zh": "越来越……",
+          "note": "如 more and more convenient 越来越方便"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g6b_u3_q1",
+          "type": "choice",
+          "grammarId": "g6b_u3_g1",
+          "prompt": "I am ___ than my sister now.",
+          "options": [
+            "tall",
+            "tallest",
+            "taller"
+          ],
+          "answer": "taller",
+          "explanation": "有 than 用比较级 taller。"
+        },
+        {
+          "id": "g6b_u3_q2",
+          "type": "choice",
+          "grammarId": "g6b_u3_g1",
+          "prompt": "This book is ___ interesting than that one.",
+          "options": [
+            "much more many",
+            "more",
+            "most"
+          ],
+          "answer": "more",
+          "explanation": "长形容词比较级用 more + 原级。"
+        },
+        {
+          "id": "g6b_u3_q3",
+          "type": "choice",
+          "grammarId": "g6b_u3_g1",
+          "prompt": "He is stronger ___ before.",
+          "options": [
+            "to",
+            "than",
+            "then"
+          ],
+          "answer": "than",
+          "explanation": "比较级后面跟 than。"
+        },
+        {
+          "id": "g6b_u3_q4",
+          "type": "choice",
+          "grammarId": "g6b_u3_g2",
+          "prompt": "She runs ___ than me.",
+          "options": [
+            "fast",
+            "fastest",
+            "faster"
+          ],
+          "answer": "faster",
+          "explanation": "修饰 runs 的副词比较级是 faster。"
+        },
+        {
+          "id": "g6b_u3_q5",
+          "type": "choice",
+          "grammarId": "g6b_u3_g2",
+          "prompt": "I swim ___ than my brother.",
+          "options": [
+            "best",
+            "better",
+            "good"
+          ],
+          "answer": "better",
+          "explanation": "well 的比较级是 better。"
+        },
+        {
+          "id": "g6b_u3_q6",
+          "type": "choice",
+          "grammarId": "g6b_u3_g2",
+          "prompt": "Which is the comparative form of “bad”?",
+          "options": [
+            "badder",
+            "worse",
+            "more bad"
+          ],
+          "answer": "worse",
+          "explanation": "bad 的比较级是不规则的 worse。"
+        },
+        {
+          "id": "g6b_u3_q7",
+          "type": "choice",
+          "grammarId": "g6b_u3_g3",
+          "prompt": "I ___ quiet before, but now I am active.",
+          "options": [
+            "am",
+            "were",
+            "was"
+          ],
+          "answer": "was",
+          "explanation": "before 表示过去，主语 I 用 was。"
+        },
+        {
+          "id": "g6b_u3_q8",
+          "type": "choice",
+          "grammarId": "g6b_u3_g3",
+          "prompt": "People ___ by bike in the past.",
+          "options": [
+            "travelled",
+            "travels",
+            "travel"
+          ],
+          "answer": "travelled",
+          "explanation": "in the past 用过去时 travelled。"
+        },
+        {
+          "id": "g6b_u3_q9",
+          "type": "choice",
+          "grammarId": "g6b_u3_g3",
+          "prompt": "Now our city ___ many tall buildings.",
+          "options": [
+            "has",
+            "have",
+            "had"
+          ],
+          "answer": "has",
+          "explanation": "now 用现在时，city 是单数用 has。"
+        },
+        {
+          "id": "g6b_u3_q10",
+          "type": "choice",
+          "grammarId": "g6b_u3_g4",
+          "prompt": "Our classroom is ___ bigger than before.",
+          "options": [
+            "much",
+            "more",
+            "very"
+          ],
+          "answer": "much",
+          "explanation": "much + 比较级表示大得多。"
+        },
+        {
+          "id": "g6b_u3_q11",
+          "type": "choice",
+          "grammarId": "g6b_u3_g4",
+          "prompt": "Life is much ___ now than in the past.",
+          "options": [
+            "easier",
+            "easy",
+            "easiest"
+          ],
+          "answer": "easier",
+          "explanation": "much 后面跟比较级 easier。"
+        },
+        {
+          "id": "g6b_u3_q12",
+          "type": "choice",
+          "grammarId": "g6b_u3_g4",
+          "prompt": "哪一句是正确的？",
+          "options": [
+            "He is more tall than me.",
+            "He is very taller than me.",
+            "He is much taller than me."
+          ],
+          "answer": "He is much taller than me.",
+          "explanation": "比较级前用 much 强调，不能用 very。"
+        },
+        {
+          "id": "g6b_u3_q13",
+          "type": "fill",
+          "grammarId": "g6b_u3_g2",
+          "prompt": "填空：She studies ___ (hard) than before.",
+          "options": [],
+          "answer": "harder",
+          "explanation": "hard 的比较级是 harder。"
+        },
+        {
+          "id": "g6b_u3_q14",
+          "type": "fill",
+          "grammarId": "g6b_u3_g3",
+          "prompt": "填空：There ___ (be) few cars in my hometown in the past.",
+          "options": [],
+          "answer": "were",
+          "explanation": "过去复数 cars，用 were。"
+        },
+        {
+          "id": "g6b_u3_q15",
+          "type": "fill",
+          "grammarId": "g6b_u3_g4",
+          "prompt": "填空：The underground is much ___ (fast) than the bus.",
+          "options": [],
+          "answer": "faster",
+          "explanation": "much + 比较级 faster。"
+        },
+        {
+          "id": "g6b_u3_q16",
+          "type": "fill",
+          "grammarId": "g6b_u3_g1",
+          "prompt": "【挑战题】填空：He is ___ (strong) than his father now.",
+          "options": [],
+          "answer": "stronger",
+          "explanation": "strong 加 -er 变成 stronger。"
+        },
+        {
+          "id": "g6b_u3_q17",
+          "type": "fill",
+          "grammarId": "g6b_u3_g1",
+          "prompt": "【挑战题】填空：My bag is ___ (heavy) than yours.",
+          "options": [],
+          "answer": "heavier",
+          "explanation": "heavy 变 y 为 i 再加 -er。"
+        }
+      ]
+    },
+    {
+      "id": "g6b_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#7C3AED",
+      "title": "Unit 4 Inventions and Communication 发明与通信的演变",
+      "summary": "认识重要发明和通信方式的变化，畅想未来发明并制订目标计划（单元标题为占位，待正式版确认）",
+      "sentences": [
+        {
+          "id": "g6b_u4_s1",
+          "en": "The telephone was invented long ago. Now we can see each other on video calls.",
+          "zh": "电话是很久以前发明的。现在我们可以在视频通话中看到彼此。",
+          "segments": [
+            {
+              "text": "The telephone was invented long ago.",
+              "grammarId": "g6b_u4_g1"
+            },
+            {
+              "text": " Now we can see each other on video calls.",
+              "grammarId": "g6b_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u4_s2",
+          "en": "In the future, robots will help us do housework and keep us safe.",
+          "zh": "将来，机器人会帮助我们做家务，保护我们的安全。",
+          "segments": [
+            {
+              "text": "In the future, robots will help us do housework",
+              "grammarId": "g6b_u4_g3"
+            },
+            {
+              "text": " and keep us safe.",
+              "grammarId": "g6b_u4_g3"
+            }
+          ]
+        },
+        {
+          "id": "g6b_u4_s3",
+          "en": "I set a goal to invent a smart bag. I am going to make a plan and work hard.",
+          "zh": "我定了一个目标：发明一个智能书包。我打算制订计划并努力实现。",
+          "segments": [
+            {
+              "text": "I set a goal to invent a smart bag.",
+              "grammarId": "g6b_u4_g4"
+            },
+            {
+              "text": " I am going to make a plan and work hard.",
+              "grammarId": "g6b_u4_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g6b_u4_g1",
+          "title": "was/were invented 被发明（初步认识被动语态）",
+          "tag": "语法精讲",
+          "explanation": "说某物被发明用 was/were invented：The light bulb was invented by Edison. 主语是单数用 was，复数用 were。by 后面跟发明者。这是被动语态的初步认识，初中会系统学习。",
+          "exampleEn": "Paper was invented in ancient China.",
+          "exampleZh": "纸是在中国古代发明的。"
+        },
+        {
+          "id": "g6b_u4_g2",
+          "title": "通信方式的演变表达",
+          "tag": "语法精讲",
+          "explanation": "过去通信用 write letters（写信）、send emails（发邮件）；现在可用 make a video call（视频通话）、send a message（发消息）。keep in touch with 表示与某人保持联系。",
+          "exampleEn": "We keep in touch with friends by video calls.",
+          "exampleZh": "我们通过视频通话和朋友保持联系。"
+        },
+        {
+          "id": "g6b_u4_g3",
+          "title": "will + 动词原形 预测未来",
+          "tag": "语法精讲",
+          "explanation": "预测将来会发生的事用 will + 动词原形：Robots will help us. 否定是 won't。in the future（在将来）是常用时间标志。will 后面不能加 to。",
+          "exampleEn": "People will travel to space in the future.",
+          "exampleZh": "将来人们会去太空旅行。"
+        },
+        {
+          "id": "g6b_u4_g4",
+          "title": "set goals / make plans 定目标、做计划",
+          "tag": "语法精讲",
+          "explanation": "set a goal 表示定目标，make a plan 表示制订计划。谈已打算好的计划用 be going to + 动词原形：I am going to study hard. 注意 be 要随主语变化。",
+          "exampleEn": "She set a goal and made a plan to read more books.",
+          "exampleZh": "她定了一个目标，并制订了多读书的计划。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g6b_u4_p1",
+          "en": "keep in touch with",
+          "zh": "与……保持联系",
+          "note": "通信主题高频短语"
+        },
+        {
+          "id": "g6b_u4_p2",
+          "en": "in the future",
+          "zh": "在将来",
+          "note": "will 句的常用时间标志"
+        },
+        {
+          "id": "g6b_u4_p3",
+          "en": "set a goal",
+          "zh": "定一个目标",
+          "note": "与 make a plan 搭配使用"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g6b_u4_q1",
+          "type": "choice",
+          "grammarId": "g6b_u4_g1",
+          "prompt": "The light bulb ___ invented by Edison.",
+          "options": [
+            "was",
+            "is invent",
+            "were"
+          ],
+          "answer": "was",
+          "explanation": "单数主语，过去被发明用 was invented。"
+        },
+        {
+          "id": "g6b_u4_q2",
+          "type": "choice",
+          "grammarId": "g6b_u4_g1",
+          "prompt": "Paper was invented ___ ancient China.",
+          "options": [
+            "on",
+            "by the",
+            "in"
+          ],
+          "answer": "in",
+          "explanation": "在古代中国用 in ancient China。"
+        },
+        {
+          "id": "g6b_u4_q3",
+          "type": "choice",
+          "grammarId": "g6b_u4_g1",
+          "prompt": "哪一句是正确的？",
+          "options": [
+            "The telephone invented in 1876.",
+            "The telephone was invented in 1876.",
+            "The telephone was invent in 1876."
+          ],
+          "answer": "The telephone was invented in 1876.",
+          "explanation": "被发明用 was invented。"
+        },
+        {
+          "id": "g6b_u4_q4",
+          "type": "choice",
+          "grammarId": "g6b_u4_g2",
+          "prompt": "We often ___ video calls with our grandparents.",
+          "options": [
+            "play",
+            "do a",
+            "make"
+          ],
+          "answer": "make",
+          "explanation": "make a video call 表示视频通话。"
+        },
+        {
+          "id": "g6b_u4_q5",
+          "type": "choice",
+          "grammarId": "g6b_u4_g2",
+          "prompt": "I keep in touch ___ my old friends online.",
+          "options": [
+            "to",
+            "with",
+            "for"
+          ],
+          "answer": "with",
+          "explanation": "keep in touch with 是固定搭配。"
+        },
+        {
+          "id": "g6b_u4_q6",
+          "type": "choice",
+          "grammarId": "g6b_u4_g2",
+          "prompt": "Long ago, people wrote ___ to keep in touch.",
+          "options": [
+            "letters",
+            "messages online",
+            "video calls"
+          ],
+          "answer": "letters",
+          "explanation": "过去人们靠写信联系。"
+        },
+        {
+          "id": "g6b_u4_q7",
+          "type": "choice",
+          "grammarId": "g6b_u4_g3",
+          "prompt": "Robots ___ help us in the future.",
+          "options": [
+            "will",
+            "will to",
+            "are will"
+          ],
+          "answer": "will",
+          "explanation": "will + 动词原形预测未来。"
+        },
+        {
+          "id": "g6b_u4_q8",
+          "type": "choice",
+          "grammarId": "g6b_u4_g3",
+          "prompt": "People ___ travel by flying cars one day.",
+          "options": [
+            "were",
+            "did",
+            "will"
+          ],
+          "answer": "will",
+          "explanation": "one day 指将来，用 will。"
+        },
+        {
+          "id": "g6b_u4_q9",
+          "type": "choice",
+          "grammarId": "g6b_u4_g3",
+          "prompt": "哪一句是正确的？",
+          "options": [
+            "She will be a scientist.",
+            "She will is a scientist.",
+            "She will to be a scientist."
+          ],
+          "answer": "She will be a scientist.",
+          "explanation": "will 后面直接跟动词原形 be。"
+        },
+        {
+          "id": "g6b_u4_q10",
+          "type": "choice",
+          "grammarId": "g6b_u4_g4",
+          "prompt": "I ___ a goal to read ten books this year.",
+          "options": [
+            "put on",
+            "set",
+            "make up"
+          ],
+          "answer": "set",
+          "explanation": "set a goal 表示定目标。"
+        },
+        {
+          "id": "g6b_u4_q11",
+          "type": "choice",
+          "grammarId": "g6b_u4_g4",
+          "prompt": "We are going to ___ a plan for the new term.",
+          "options": [
+            "do make",
+            "making",
+            "make"
+          ],
+          "answer": "make",
+          "explanation": "make a plan 制订计划；going to 后跟原形。"
+        },
+        {
+          "id": "g6b_u4_q12",
+          "type": "choice",
+          "grammarId": "g6b_u4_g4",
+          "prompt": "— What are you going to do? — ___",
+          "options": [
+            "I was invented.",
+            "I am going to invent a smart umbrella.",
+            "I will to go."
+          ],
+          "answer": "I am going to invent a smart umbrella.",
+          "explanation": "问计划用 be going to 回答。"
+        },
+        {
+          "id": "g6b_u4_q13",
+          "type": "fill",
+          "grammarId": "g6b_u4_g1",
+          "prompt": "填空：The compass ___ invented in ancient China.（be 动词过去式）",
+          "options": [],
+          "answer": "was",
+          "explanation": "单数主语用 was invented。"
+        },
+        {
+          "id": "g6b_u4_q14",
+          "type": "fill",
+          "grammarId": "g6b_u4_g4",
+          "prompt": "填空：She is going to ___ a plan and follow it.（制订）",
+          "options": [],
+          "answer": "make",
+          "explanation": "make a plan 是固定搭配。"
+        },
+        {
+          "id": "g6b_u4_q15",
+          "type": "fill",
+          "grammarId": "g6b_u4_g4",
+          "prompt": "填空：Set a ___ and work hard for it.（目标）",
+          "options": [],
+          "answer": "goal",
+          "explanation": "set a goal 定目标。"
+        },
+        {
+          "id": "g6b_u4_q16",
+          "type": "fill",
+          "grammarId": "g6b_u4_g2",
+          "prompt": "【挑战题】填空：Please send me a ___ when you get home.（消息）",
+          "options": [],
+          "answer": "message",
+          "explanation": "send a message 表示发消息。"
+        },
+        {
+          "id": "g6b_u4_q17",
+          "type": "fill",
+          "grammarId": "g6b_u4_g3",
+          "prompt": "【挑战题】填空：In the future, cars ___ drive themselves.（填助动词）",
+          "options": [],
+          "answer": "will",
+          "explanation": "预测未来用 will。"
+        }
+      ]
+    },
+    {
+      "id": "g6b_r1",
+      "badgeTop": "R",
+      "badgeBottom": "R",
+      "accentHex": "#DC2626",
+      "title": "Revision Graduation Week 毕业周（复习）",
+      "summary": "毕业周综合复习：回顾小学英语，表达感谢与告别，展望初中生活（单元标题为占位，待正式版确认）",
+      "sentences": [
+        {
+          "id": "g6b_r1_s1",
+          "en": "We learned English together for four years. I will miss my teachers and friends.",
+          "zh": "我们一起学了四年英语。我会想念我的老师和朋友们。",
+          "segments": [
+            {
+              "text": "We learned English together for four years.",
+              "grammarId": "g6b_r1_g1"
+            },
+            {
+              "text": " I will miss my teachers and friends.",
+              "grammarId": "g6b_r1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g6b_r1_s2",
+          "en": "I am better at speaking English than before, and I am going to keep practising.",
+          "zh": "我的英语口语比以前更好了，我打算继续练习。",
+          "segments": [
+            {
+              "text": "I am better at speaking English than before,",
+              "grammarId": "g6b_r1_g3"
+            },
+            {
+              "text": " and I am going to keep practising.",
+              "grammarId": "g6b_r1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g6b_r1_s3",
+          "en": "Thank you for your help. I wish you a bright future in middle school.",
+          "zh": "感谢你的帮助。祝你在初中有一个光明的未来。",
+          "segments": [
+            {
+              "text": "Thank you for your help.",
+              "grammarId": "g6b_r1_g2"
+            },
+            {
+              "text": " I wish you a bright future in middle school.",
+              "grammarId": "g6b_r1_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g6b_r1_g1",
+          "title": "一般过去时总复习",
+          "tag": "语法精讲",
+          "explanation": "回顾过去的事用一般过去时：规则动词加 -ed（learned, played），不规则动词单独记（go→went, see→saw, buy→bought）。yesterday、last week、four years ago 是标志词。",
+          "exampleEn": "We visited a museum last week.",
+          "exampleZh": "上周我们参观了一家博物馆。"
+        },
+        {
+          "id": "g6b_r1_g2",
+          "title": "告别与祝福表达",
+          "tag": "语法精讲",
+          "explanation": "毕业告别常用：Thank you for your help.（感谢你的帮助）I will miss you.（我会想念你）Good luck!（祝你好运）I wish you a bright future.（祝你前程似锦）",
+          "exampleEn": "Good luck in your new school!",
+          "exampleZh": "祝你在新学校一切顺利！"
+        },
+        {
+          "id": "g6b_r1_g3",
+          "title": "比较级总复习",
+          "tag": "语法精讲",
+          "explanation": "比较级 + than 表示“比……更……”：taller, stronger, faster；不规则：better, worse, more。be good at 的比较级是 be better at，如 better at speaking English。",
+          "exampleEn": "I am better at reading than before.",
+          "exampleZh": "我的阅读比以前更好了。"
+        },
+        {
+          "id": "g6b_r1_g4",
+          "title": "be going to / will 谈未来计划",
+          "tag": "语法精讲",
+          "explanation": "已打算好的计划用 be going to：I am going to study hard in middle school. 预测或临时决定用 will：I will miss you. 两者后面都跟动词原形。",
+          "exampleEn": "We are going to make new friends in middle school.",
+          "exampleZh": "我们将在初中结交新朋友。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g6b_r1_p1",
+          "en": "graduation week",
+          "zh": "毕业周",
+          "note": "本复习单元主题"
+        },
+        {
+          "id": "g6b_r1_p2",
+          "en": "bright future",
+          "zh": "光明的未来",
+          "note": "祝福语常用搭配"
+        },
+        {
+          "id": "g6b_r1_p3",
+          "en": "keep practising",
+          "zh": "坚持练习",
+          "note": "keep + 动词-ing"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g6b_r1_q1",
+          "type": "choice",
+          "grammarId": "g6b_r1_g1",
+          "prompt": "We ___ English together for four years.",
+          "options": [
+            "learn",
+            "learns",
+            "learned"
+          ],
+          "answer": "learned",
+          "explanation": "回顾过去用过去式 learned。"
+        },
+        {
+          "id": "g6b_r1_q2",
+          "type": "choice",
+          "grammarId": "g6b_r1_g1",
+          "prompt": "Which is the past form of “buy”?",
+          "options": [
+            "buys",
+            "bought",
+            "buyed"
+          ],
+          "answer": "bought",
+          "explanation": "buy 的过去式是不规则的 bought。"
+        },
+        {
+          "id": "g6b_r1_q3",
+          "type": "choice",
+          "grammarId": "g6b_r1_g1",
+          "prompt": "Last year, our class ___ to a farm.",
+          "options": [
+            "go",
+            "goes",
+            "went"
+          ],
+          "answer": "went",
+          "explanation": "last year 用过去式 went。"
+        },
+        {
+          "id": "g6b_r1_q4",
+          "type": "choice",
+          "grammarId": "g6b_r1_g2",
+          "prompt": "— Thank you for your help. — ___",
+          "options": [
+            "You're welcome.",
+            "I am twelve.",
+            "See you yesterday."
+          ],
+          "answer": "You're welcome.",
+          "explanation": "感谢的回答是 You're welcome.。"
+        },
+        {
+          "id": "g6b_r1_q5",
+          "type": "choice",
+          "grammarId": "g6b_r1_g2",
+          "prompt": "毕业时对老师说哪句最合适？",
+          "options": [
+            "Where is the library?",
+            "How much is it?",
+            "Thank you for teaching us."
+          ],
+          "answer": "Thank you for teaching us.",
+          "explanation": "感谢老师的教导最合适。"
+        },
+        {
+          "id": "g6b_r1_q6",
+          "type": "choice",
+          "grammarId": "g6b_r1_g2",
+          "prompt": "I will ___ my friends after graduation.",
+          "options": [
+            "missing",
+            "miss",
+            "missed to"
+          ],
+          "answer": "miss",
+          "explanation": "will 后跟原形 miss，表示想念。"
+        },
+        {
+          "id": "g6b_r1_q7",
+          "type": "choice",
+          "grammarId": "g6b_r1_g3",
+          "prompt": "I am ___ at English than before.",
+          "options": [
+            "good",
+            "best",
+            "better"
+          ],
+          "answer": "better",
+          "explanation": "有 than 用比较级 better。"
+        },
+        {
+          "id": "g6b_r1_q8",
+          "type": "choice",
+          "grammarId": "g6b_r1_g3",
+          "prompt": "She runs ___ than me now.",
+          "options": [
+            "fastest",
+            "faster",
+            "fast"
+          ],
+          "answer": "faster",
+          "explanation": "比较级 faster + than。"
+        },
+        {
+          "id": "g6b_r1_q9",
+          "type": "choice",
+          "grammarId": "g6b_r1_g3",
+          "prompt": "Our school is much ___ than four years ago.",
+          "options": [
+            "bigger",
+            "biggest",
+            "big"
+          ],
+          "answer": "bigger",
+          "explanation": "much + 比较级 bigger。"
+        },
+        {
+          "id": "g6b_r1_q10",
+          "type": "choice",
+          "grammarId": "g6b_r1_g4",
+          "prompt": "I ___ study hard in middle school.",
+          "options": [
+            "am going to",
+            "goes to",
+            "going"
+          ],
+          "answer": "am going to",
+          "explanation": "主语 I 用 am going to 谈计划。"
+        },
+        {
+          "id": "g6b_r1_q11",
+          "type": "choice",
+          "grammarId": "g6b_r1_g4",
+          "prompt": "We ___ make new friends next term.",
+          "options": [
+            "did",
+            "will",
+            "were"
+          ],
+          "answer": "will",
+          "explanation": "next term 指将来，用 will。"
+        },
+        {
+          "id": "g6b_r1_q12",
+          "type": "choice",
+          "grammarId": "g6b_r1_g4",
+          "prompt": "哪一句是正确的？",
+          "options": [
+            "She is going to read more books.",
+            "She is going to reads more books.",
+            "She going to read more books."
+          ],
+          "answer": "She is going to read more books.",
+          "explanation": "be going to 后跟动词原形。"
+        },
+        {
+          "id": "g6b_r1_q13",
+          "type": "fill",
+          "grammarId": "g6b_r1_g1",
+          "prompt": "填空：We ___ (have) a graduation party yesterday.",
+          "options": [],
+          "answer": "had",
+          "explanation": "yesterday 用过去式 had。"
+        },
+        {
+          "id": "g6b_r1_q14",
+          "type": "fill",
+          "grammarId": "g6b_r1_g2",
+          "prompt": "填空：Good ___ in your new school!（运气）",
+          "options": [],
+          "answer": "luck",
+          "explanation": "Good luck 表示祝你好运。"
+        },
+        {
+          "id": "g6b_r1_q15",
+          "type": "fill",
+          "grammarId": "g6b_r1_g4",
+          "prompt": "填空：I am going to ___ practising English every day.（坚持）",
+          "options": [],
+          "answer": "keep",
+          "explanation": "keep practising 表示坚持练习。"
+        },
+        {
+          "id": "g6b_r1_q16",
+          "type": "fill",
+          "grammarId": "g6b_r1_g2",
+          "prompt": "【挑战题】填空：I wish you a bright ___ in middle school.（未来）",
+          "options": [],
+          "answer": "future",
+          "explanation": "bright future 光明的未来。"
+        },
+        {
+          "id": "g6b_r1_q17",
+          "type": "fill",
+          "grammarId": "g6b_r1_g3",
+          "prompt": "【挑战题】填空：He is ___ (tall) than his father now.",
+          "options": [],
+          "answer": "taller",
+          "explanation": "比较级 taller。"
+        }
+      ]
+    }
+  ]
+}

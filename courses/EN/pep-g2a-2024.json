@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g2a-2024",
+  "title": "二年级上册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：数字字母、颜色绘画、帮忙与心情",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g2a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F59E0B",
+      "title": "Unit 1 Fun numbers and letters 有趣的数字和字母",
+      "summary": "数一数 1 到 10，认一认英文字母",
+      "sentences": [
+        {
+          "id": "g2a_u1_s1",
+          "en": "I see five apples. One, two, three, four, five!",
+          "zh": "我看见五个苹果。一、二、三、四、五！",
+          "segments": [
+            {
+              "text": "I see five apples.",
+              "grammarId": "g2a_u1_g3"
+            },
+            {
+              "text": " One, two, three, four, five!",
+              "grammarId": "g2a_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u1_s2",
+          "en": "How many cats? Three cats.",
+          "zh": "有几只猫？三只猫。",
+          "segments": [
+            {
+              "text": "How many cats?",
+              "grammarId": "g2a_u1_g2"
+            },
+            {
+              "text": " Three cats.",
+              "grammarId": "g2a_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u1_s3",
+          "en": "This is the letter B. B is for bear.",
+          "zh": "这是字母 B。B 开头的词有 bear（熊）。",
+          "segments": [
+            {
+              "text": "This is the letter B.",
+              "grammarId": "g2a_u1_g4"
+            },
+            {
+              "text": " B is for bear.",
+              "grammarId": "g2a_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2a_u1_g1",
+          "title": "数字 one 到 ten",
+          "tag": "句型精讲",
+          "explanation": "one、two、three、four、five 是 1 到 5，six、seven、eight、nine、ten 是 6 到 10。数东西时用手指点着，一个一个慢慢数。",
+          "exampleEn": "I have ten fingers.",
+          "exampleZh": "我有十根手指。"
+        },
+        {
+          "id": "g2a_u1_g2",
+          "title": "How many ...? 有几个？",
+          "tag": "句型精讲",
+          "explanation": "想问“有几个”就说 How many，后面加上东西的名字。回答时直接说数字就可以。",
+          "exampleEn": "How many dogs? Two.",
+          "exampleZh": "有几只狗？两只。"
+        },
+        {
+          "id": "g2a_u1_g3",
+          "title": "I see ... 我看见……",
+          "tag": "句型精讲",
+          "explanation": "看见什么就说 I see 加上它，再加上数字就能说清有几个，比如 I see six birds（我看见六只鸟）。",
+          "exampleEn": "I see seven stars.",
+          "exampleZh": "我看见七颗星星。"
+        },
+        {
+          "id": "g2a_u1_g4",
+          "title": "This is the letter ... 这是字母……",
+          "tag": "句型精讲",
+          "explanation": "介绍字母时说 This is the letter，再说出字母的名字。字母有大写和小写，样子不一样，读法一样。",
+          "exampleEn": "This is the letter A.",
+          "exampleZh": "这是字母 A。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2a_u1_p1",
+          "en": "Let's count together!",
+          "zh": "我们一起数吧！",
+          "note": "邀请朋友一起数数"
+        },
+        {
+          "id": "g2a_u1_p2",
+          "en": "How many?",
+          "zh": "有几个？",
+          "note": "数数前先问一问"
+        },
+        {
+          "id": "g2a_u1_p3",
+          "en": "Good job!",
+          "zh": "做得好！",
+          "note": "数对了，夸夸自己和朋友"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2a_u1_q1",
+          "type": "choice",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "数字“3”的英文是？",
+          "options": [
+            "two",
+            "ten",
+            "three"
+          ],
+          "answer": "three",
+          "explanation": "three 是 3。"
+        },
+        {
+          "id": "g2a_u1_q2",
+          "type": "choice",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "one, two, ___ , four，空里填？",
+          "options": [
+            "five",
+            "six",
+            "three"
+          ],
+          "answer": "three",
+          "explanation": "1、2 后面是 3，three。"
+        },
+        {
+          "id": "g2a_u1_q3",
+          "type": "choice",
+          "grammarId": "g2a_u1_g3",
+          "prompt": "“我看见四只鸟”怎么说？",
+          "options": [
+            "I am four birds.",
+            "I see four birds.",
+            "How many birds?"
+          ],
+          "answer": "I see four birds.",
+          "explanation": "I see 加数字和东西，表示“我看见……”。"
+        },
+        {
+          "id": "g2a_u1_q4",
+          "type": "choice",
+          "grammarId": "g2a_u1_g2",
+          "prompt": "想问“有几本书”，应该说？",
+          "options": [
+            "How many books?",
+            "This is a book.",
+            "I see books."
+          ],
+          "answer": "How many books?",
+          "explanation": "问数量用 How many。"
+        },
+        {
+          "id": "g2a_u1_q5",
+          "type": "choice",
+          "grammarId": "g2a_u1_g2",
+          "prompt": "—How many pens? —___ pens.（五支）",
+          "options": [
+            "Fine",
+            "Letter",
+            "Five"
+          ],
+          "answer": "Five",
+          "explanation": "回答数量直接说数字 five。"
+        },
+        {
+          "id": "g2a_u1_q6",
+          "type": "choice",
+          "grammarId": "g2a_u1_g4",
+          "prompt": "字母 B 的小写是？",
+          "options": [
+            "p",
+            "b",
+            "d"
+          ],
+          "answer": "b",
+          "explanation": "大写 B 的小写是 b。"
+        },
+        {
+          "id": "g2a_u1_q7",
+          "type": "choice",
+          "grammarId": "g2a_u1_g4",
+          "prompt": "“这是字母 C”怎么说？",
+          "options": [
+            "This is the letter C.",
+            "I see C cats.",
+            "How many C?"
+          ],
+          "answer": "This is the letter C.",
+          "explanation": "介绍字母用 This is the letter ...。"
+        },
+        {
+          "id": "g2a_u1_q8",
+          "type": "choice",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "six, seven, ___ , nine，空里填？",
+          "options": [
+            "eight",
+            "ten",
+            "five"
+          ],
+          "answer": "eight",
+          "explanation": "6、7 后面是 8，eight。"
+        },
+        {
+          "id": "g2a_u1_q9",
+          "type": "choice",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "“十”的英文是？",
+          "options": [
+            "ten",
+            "nine",
+            "two"
+          ],
+          "answer": "ten",
+          "explanation": "ten 是 10。"
+        },
+        {
+          "id": "g2a_u1_q10",
+          "type": "choice",
+          "grammarId": "g2a_u1_g3",
+          "prompt": "I see ___ stars.（八颗星星）",
+          "options": [
+            "many",
+            "letter",
+            "eight"
+          ],
+          "answer": "eight",
+          "explanation": "I see 后面加数字 eight。"
+        },
+        {
+          "id": "g2a_u1_q11",
+          "type": "choice",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "数一数：🍎🍎🍎🍎🍎🍎 一共有几个？",
+          "options": [
+            "five",
+            "six",
+            "seven"
+          ],
+          "answer": "six",
+          "explanation": "一共 6 个苹果，six。"
+        },
+        {
+          "id": "g2a_u1_q12",
+          "type": "choice",
+          "grammarId": "g2a_u1_g4",
+          "prompt": "下面哪个是字母？",
+          "options": [
+            "7",
+            "G",
+            "ten"
+          ],
+          "answer": "G",
+          "explanation": "G 是英文字母。"
+        },
+        {
+          "id": "g2a_u1_q13",
+          "type": "fill",
+          "grammarId": "g2a_u1_g2",
+          "prompt": "补全句子：___ many apples?（有几个苹果？）",
+          "options": [],
+          "answer": "How",
+          "explanation": "问“有几个”用 How many。"
+        },
+        {
+          "id": "g2a_u1_q14",
+          "type": "fill",
+          "grammarId": "g2a_u1_g3",
+          "prompt": "补全句子：I ___ two dogs.（我看见两只狗。）",
+          "options": [],
+          "answer": "see",
+          "explanation": "“我看见”是 I see。"
+        },
+        {
+          "id": "g2a_u1_q15",
+          "type": "fill",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "写出数字的英文：1 = ___",
+          "options": [],
+          "answer": "one",
+          "explanation": "1 的英文是 one。"
+        },
+        {
+          "id": "g2a_u1_q16",
+          "type": "fill",
+          "grammarId": "g2a_u1_g4",
+          "prompt": "【挑战题】补全句子：This is the ___ D.（这是字母 D。）",
+          "options": [],
+          "answer": "letter",
+          "explanation": "介绍字母说 the letter D。"
+        },
+        {
+          "id": "g2a_u1_q17",
+          "type": "fill",
+          "grammarId": "g2a_u1_g1",
+          "prompt": "【挑战题】写出数字的英文：9 = ___",
+          "options": [],
+          "answer": "nine",
+          "explanation": "9 的英文是 nine。"
+        }
+      ]
+    },
+    {
+      "id": "g2a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 2 A great picture 一幅很棒的画",
+      "summary": "认颜色、说颜色，画一幅自己的画",
+      "sentences": [
+        {
+          "id": "g2a_u2_s1",
+          "en": "Look at my picture! It's red and blue.",
+          "zh": "看我的画！它是红色和蓝色的。",
+          "segments": [
+            {
+              "text": "Look at my picture!",
+              "grammarId": "g2a_u2_g2"
+            },
+            {
+              "text": " It's red and blue.",
+              "grammarId": "g2a_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u2_s2",
+          "en": "What colour is the sun? It's yellow.",
+          "zh": "太阳是什么颜色？它是黄色的。",
+          "segments": [
+            {
+              "text": "What colour is the sun?",
+              "grammarId": "g2a_u2_g3"
+            },
+            {
+              "text": " It's yellow.",
+              "grammarId": "g2a_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u2_s3",
+          "en": "I can draw a green tree and a pink flower.",
+          "zh": "我会画一棵绿色的树和一朵粉色的花。",
+          "segments": [
+            {
+              "text": "I can draw",
+              "grammarId": "g2a_u2_g4"
+            },
+            {
+              "text": " a green tree and a pink flower.",
+              "grammarId": "g2a_u2_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2a_u2_g1",
+          "title": "It's + 颜色 它是……色的",
+          "tag": "句型精讲",
+          "explanation": "说东西的颜色，就说 It's 加上颜色，比如 It's green（它是绿色的）。red 红、blue 蓝、yellow 黄、green 绿，先记住这四个。",
+          "exampleEn": "It's blue.",
+          "exampleZh": "它是蓝色的。"
+        },
+        {
+          "id": "g2a_u2_g2",
+          "title": "颜色放在东西前面",
+          "tag": "句型精讲",
+          "explanation": "颜色词要放在东西的前面，比如 a red apple（一只红苹果）、a pink flower（一朵粉花），先说颜色，再说东西。",
+          "exampleEn": "a yellow banana",
+          "exampleZh": "一根黄色的香蕉"
+        },
+        {
+          "id": "g2a_u2_g3",
+          "title": "What colour is it? 它是什么颜色？",
+          "tag": "句型精讲",
+          "explanation": "想问颜色就说 What colour is it? 回答时说 It's 加上颜色。",
+          "exampleEn": "What colour is it? It's black.",
+          "exampleZh": "它是什么颜色？它是黑色的。"
+        },
+        {
+          "id": "g2a_u2_g4",
+          "title": "I can draw ... 我会画……",
+          "tag": "句型精讲",
+          "explanation": "说自己会画什么，就说 I can draw 加上要画的东西。can 表示“我会、我能”。",
+          "exampleEn": "I can draw a cat.",
+          "exampleZh": "我会画一只猫。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2a_u2_p1",
+          "en": "Look at my picture!",
+          "zh": "看我的画！",
+          "note": "画完画，展示给朋友看"
+        },
+        {
+          "id": "g2a_u2_p2",
+          "en": "What a great picture!",
+          "zh": "多棒的一幅画啊！",
+          "note": "夸奖朋友的画"
+        },
+        {
+          "id": "g2a_u2_p3",
+          "en": "I like pink.",
+          "zh": "我喜欢粉色。",
+          "note": "说出自己喜欢的颜色"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2a_u2_q1",
+          "type": "choice",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "“红色”的英文是？",
+          "options": [
+            "green",
+            "blue",
+            "red"
+          ],
+          "answer": "red",
+          "explanation": "red 是红色。"
+        },
+        {
+          "id": "g2a_u2_q2",
+          "type": "choice",
+          "grammarId": "g2a_u2_g3",
+          "prompt": "—What colour is it? —It's ___.（黄色）",
+          "options": [
+            "draw",
+            "cat",
+            "yellow"
+          ],
+          "answer": "yellow",
+          "explanation": "回答颜色说 It's yellow。"
+        },
+        {
+          "id": "g2a_u2_q3",
+          "type": "choice",
+          "grammarId": "g2a_u2_g2",
+          "prompt": "“一朵粉色的花”怎么说？",
+          "options": [
+            "pink is flower",
+            "a pink flower",
+            "a flower pink"
+          ],
+          "answer": "a pink flower",
+          "explanation": "颜色放在东西前面：a pink flower。"
+        },
+        {
+          "id": "g2a_u2_q4",
+          "type": "choice",
+          "grammarId": "g2a_u2_g4",
+          "prompt": "“我会画一只狗”怎么说？",
+          "options": [
+            "I see a dog.",
+            "I can draw a dog.",
+            "It's a dog."
+          ],
+          "answer": "I can draw a dog.",
+          "explanation": "“我会画”是 I can draw。"
+        },
+        {
+          "id": "g2a_u2_q5",
+          "type": "choice",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "天空通常是什么颜色？It's ___.",
+          "options": [
+            "red",
+            "blue",
+            "black"
+          ],
+          "answer": "blue",
+          "explanation": "天空是蓝色的，blue。"
+        },
+        {
+          "id": "g2a_u2_q6",
+          "type": "choice",
+          "grammarId": "g2a_u2_g3",
+          "prompt": "想问“它是什么颜色”，应该说？",
+          "options": [
+            "What colour is it?",
+            "I can draw it.",
+            "How many is it?"
+          ],
+          "answer": "What colour is it?",
+          "explanation": "问颜色用 What colour is it?。"
+        },
+        {
+          "id": "g2a_u2_q7",
+          "type": "choice",
+          "grammarId": "g2a_u2_g2",
+          "prompt": "“绿色的树”怎么说？",
+          "options": [
+            "a tree green",
+            "a green tree",
+            "green is tree"
+          ],
+          "answer": "a green tree",
+          "explanation": "先说颜色 green，再说 tree。"
+        },
+        {
+          "id": "g2a_u2_q8",
+          "type": "choice",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "orange 既是橙子，也是哪种颜色？",
+          "options": [
+            "橙色",
+            "紫色",
+            "白色"
+          ],
+          "answer": "橙色",
+          "explanation": "orange 也是橙色。"
+        },
+        {
+          "id": "g2a_u2_q9",
+          "type": "choice",
+          "grammarId": "g2a_u2_g4",
+          "prompt": "I can ___ a house.（我会画一座房子。）",
+          "options": [
+            "draw",
+            "picture",
+            "colour"
+          ],
+          "answer": "draw",
+          "explanation": "I can draw 表示“我会画”。"
+        },
+        {
+          "id": "g2a_u2_q10",
+          "type": "choice",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "香蕉成熟时是黄色的：It's ___.",
+          "options": [
+            "green",
+            "pink",
+            "yellow"
+          ],
+          "answer": "yellow",
+          "explanation": "成熟的香蕉是 yellow。"
+        },
+        {
+          "id": "g2a_u2_q11",
+          "type": "choice",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "下面哪个词是颜色？",
+          "options": [
+            "apple",
+            "draw",
+            "purple"
+          ],
+          "answer": "purple",
+          "explanation": "purple 是紫色。"
+        },
+        {
+          "id": "g2a_u2_q12",
+          "type": "choice",
+          "grammarId": "g2a_u2_g2",
+          "prompt": "“白色的云”怎么说？",
+          "options": [
+            "a white cloud",
+            "a cloud white",
+            "white is cloud"
+          ],
+          "answer": "a white cloud",
+          "explanation": "颜色 white 放在 cloud 前面。"
+        },
+        {
+          "id": "g2a_u2_q13",
+          "type": "fill",
+          "grammarId": "g2a_u2_g4",
+          "prompt": "补全句子：I can ___ a bird.（我会画一只鸟。）",
+          "options": [],
+          "answer": "draw",
+          "explanation": "“画”是 draw。"
+        },
+        {
+          "id": "g2a_u2_q14",
+          "type": "fill",
+          "grammarId": "g2a_u2_g2",
+          "prompt": "补全句子：a ___ apple（一只红苹果）",
+          "options": [],
+          "answer": "red",
+          "explanation": "红色的英文是 red。"
+        },
+        {
+          "id": "g2a_u2_q15",
+          "type": "fill",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "写出颜色的英文：蓝色 = ___",
+          "options": [],
+          "answer": "blue",
+          "explanation": "蓝色的英文是 blue。"
+        },
+        {
+          "id": "g2a_u2_q16",
+          "type": "fill",
+          "grammarId": "g2a_u2_g3",
+          "prompt": "【挑战题】补全句子：What ___ is it?（它是什么颜色？）",
+          "options": [],
+          "answer": "colour",
+          "explanation": "问颜色说 What colour。"
+        },
+        {
+          "id": "g2a_u2_q17",
+          "type": "fill",
+          "grammarId": "g2a_u2_g1",
+          "prompt": "【挑战题】补全句子：It's ___ .（它是绿色的。）",
+          "options": [],
+          "answer": "green",
+          "explanation": "绿色的英文是 green。"
+        }
+      ]
+    },
+    {
+      "id": "g2a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#10B981",
+      "title": "Unit 3 Helpful hands 能干的小手",
+      "summary": "帮忙做家务，做个能干的小帮手",
+      "sentences": [
+        {
+          "id": "g2a_u3_s1",
+          "en": "I can help. Let me clean the table.",
+          "zh": "我来帮忙。让我擦桌子吧。",
+          "segments": [
+            {
+              "text": "I can help.",
+              "grammarId": "g2a_u3_g1"
+            },
+            {
+              "text": " Let me clean the table.",
+              "grammarId": "g2a_u3_g3"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u3_s2",
+          "en": "Let's sweep the floor together!",
+          "zh": "我们一起扫地吧！",
+          "segments": [
+            {
+              "text": "Let's sweep the floor",
+              "grammarId": "g2a_u3_g2"
+            },
+            {
+              "text": " together!",
+              "grammarId": "g2a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u3_s3",
+          "en": "Please wash the cups. Thank you!",
+          "zh": "请洗一下杯子。谢谢你！",
+          "segments": [
+            {
+              "text": "Please wash the cups.",
+              "grammarId": "g2a_u3_g4"
+            },
+            {
+              "text": " Thank you!",
+              "grammarId": "g2a_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2a_u3_g1",
+          "title": "I can help. 我来帮忙",
+          "tag": "句型精讲",
+          "explanation": "看到别人忙不过来，就说 I can help（我来帮忙）。can 后面加上要做的事，还能说 I can clean（我会打扫）。",
+          "exampleEn": "I can help you.",
+          "exampleZh": "我来帮你。"
+        },
+        {
+          "id": "g2a_u3_g2",
+          "title": "Let's ... 我们一起……吧",
+          "tag": "句型精讲",
+          "explanation": "邀请大家一起做事，就说 Let's 加上动作，比如 Let's clean（我们一起打扫吧）。句尾加上 together，就是“一起”的意思。",
+          "exampleEn": "Let's tidy up together!",
+          "exampleZh": "我们一起收拾吧！"
+        },
+        {
+          "id": "g2a_u3_g3",
+          "title": "Let me ... 让我来……",
+          "tag": "句型精讲",
+          "explanation": "想主动做一件事，就说 Let me 加上动作，比如 Let me sweep（让我来扫）。这是很能干的说法。",
+          "exampleEn": "Let me wash the dishes.",
+          "exampleZh": "让我来洗碗。"
+        },
+        {
+          "id": "g2a_u3_g4",
+          "title": "Please ... 请……",
+          "tag": "句型精讲",
+          "explanation": "请别人做事时，在句子前面加上 Please，会很有礼貌。别人帮了忙，要说 Thank you!（谢谢你！）",
+          "exampleEn": "Please open the door. Thank you!",
+          "exampleZh": "请开门。谢谢你！"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2a_u3_p1",
+          "en": "I can help!",
+          "zh": "我来帮忙！",
+          "note": "主动帮忙时大声说"
+        },
+        {
+          "id": "g2a_u3_p2",
+          "en": "Let's clean up!",
+          "zh": "我们一起收拾吧！",
+          "note": "邀请大家一起整理"
+        },
+        {
+          "id": "g2a_u3_p3",
+          "en": "Thank you for your help.",
+          "zh": "谢谢你的帮忙。",
+          "note": "别人帮忙后要感谢"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2a_u3_q1",
+          "type": "choice",
+          "grammarId": "g2a_u3_g1",
+          "prompt": "看到妈妈在忙，你想帮忙，应该说？",
+          "options": [
+            "How many?",
+            "I'm happy.",
+            "I can help."
+          ],
+          "answer": "I can help.",
+          "explanation": "“我来帮忙”是 I can help。"
+        },
+        {
+          "id": "g2a_u3_q2",
+          "type": "choice",
+          "grammarId": "g2a_u3_g2",
+          "prompt": "“我们一起扫地吧”怎么说？",
+          "options": [
+            "Please sweep me.",
+            "Let me sweep you.",
+            "Let's sweep the floor."
+          ],
+          "answer": "Let's sweep the floor.",
+          "explanation": "邀请一起做事用 Let's。"
+        },
+        {
+          "id": "g2a_u3_q3",
+          "type": "choice",
+          "grammarId": "g2a_u3_g3",
+          "prompt": "“让我来擦桌子”怎么说？",
+          "options": [
+            "Let's me clean.",
+            "I clean table me.",
+            "Let me clean the table."
+          ],
+          "answer": "Let me clean the table.",
+          "explanation": "主动做事说 Let me ...。"
+        },
+        {
+          "id": "g2a_u3_q4",
+          "type": "choice",
+          "grammarId": "g2a_u3_g4",
+          "prompt": "请别人开门，有礼貌的说法是？",
+          "options": [
+            "Door, please me.",
+            "Please open the door.",
+            "Open door now!"
+          ],
+          "answer": "Please open the door.",
+          "explanation": "句子前面加 Please 更有礼貌。"
+        },
+        {
+          "id": "g2a_u3_q5",
+          "type": "choice",
+          "grammarId": "g2a_u3_g4",
+          "prompt": "别人帮了你，你应该说？",
+          "options": [
+            "Thank you!",
+            "Bye!",
+            "Hello!"
+          ],
+          "answer": "Thank you!",
+          "explanation": "受人帮忙要说 Thank you!。"
+        },
+        {
+          "id": "g2a_u3_q6",
+          "type": "choice",
+          "grammarId": "g2a_u3_g1",
+          "prompt": "“我会洗杯子”怎么说？",
+          "options": [
+            "I can wash the cups.",
+            "I see the cups.",
+            "It's a cup."
+          ],
+          "answer": "I can wash the cups.",
+          "explanation": "can 后面加动作：I can wash ...。"
+        },
+        {
+          "id": "g2a_u3_q7",
+          "type": "choice",
+          "grammarId": "g2a_u3_g3",
+          "prompt": "clean 的意思是？",
+          "options": [
+            "打扫、擦干净",
+            "数数",
+            "画画"
+          ],
+          "answer": "打扫、擦干净",
+          "explanation": "clean 是打扫、擦干净。"
+        },
+        {
+          "id": "g2a_u3_q8",
+          "type": "choice",
+          "grammarId": "g2a_u3_g2",
+          "prompt": "Let's ___ up!（我们一起收拾吧！）",
+          "options": [
+            "letter",
+            "tidy",
+            "happy"
+          ],
+          "answer": "tidy",
+          "explanation": "tidy up 是收拾整理。"
+        },
+        {
+          "id": "g2a_u3_q9",
+          "type": "choice",
+          "grammarId": "g2a_u3_g2",
+          "prompt": "sweep the floor 的意思是？",
+          "options": [
+            "洗碗",
+            "扫地",
+            "擦窗"
+          ],
+          "answer": "扫地",
+          "explanation": "sweep the floor 是扫地。"
+        },
+        {
+          "id": "g2a_u3_q10",
+          "type": "choice",
+          "grammarId": "g2a_u3_g4",
+          "prompt": "“请洗一下手”怎么说？",
+          "options": [
+            "Wash hands please me.",
+            "Please wash your hands.",
+            "Hands wash please."
+          ],
+          "answer": "Please wash your hands.",
+          "explanation": "Please 放在句子最前面。"
+        },
+        {
+          "id": "g2a_u3_q11",
+          "type": "choice",
+          "grammarId": "g2a_u3_g1",
+          "prompt": "下面哪件事是帮忙做家务？",
+          "options": [
+            "sweep the floor",
+            "count to ten",
+            "draw a picture"
+          ],
+          "answer": "sweep the floor",
+          "explanation": "扫地是帮忙做家务。"
+        },
+        {
+          "id": "g2a_u3_q12",
+          "type": "choice",
+          "grammarId": "g2a_u3_g3",
+          "prompt": "Let me ___ the dishes.（让我来洗碗。）",
+          "options": [
+            "see",
+            "count",
+            "wash"
+          ],
+          "answer": "wash",
+          "explanation": "洗碗用 wash the dishes。"
+        },
+        {
+          "id": "g2a_u3_q13",
+          "type": "fill",
+          "grammarId": "g2a_u3_g1",
+          "prompt": "补全句子：I can ___ .（我来帮忙。）",
+          "options": [],
+          "answer": "help",
+          "explanation": "“帮忙”是 help。"
+        },
+        {
+          "id": "g2a_u3_q14",
+          "type": "fill",
+          "grammarId": "g2a_u3_g3",
+          "prompt": "补全句子：Let ___ clean the table.（让我来擦桌子。）",
+          "options": [],
+          "answer": "me",
+          "explanation": "“让我来”是 Let me。"
+        },
+        {
+          "id": "g2a_u3_q15",
+          "type": "fill",
+          "grammarId": "g2a_u3_g4",
+          "prompt": "补全句子：Thank ___!（谢谢你！）",
+          "options": [],
+          "answer": "you",
+          "explanation": "“谢谢你”是 Thank you!。"
+        },
+        {
+          "id": "g2a_u3_q16",
+          "type": "fill",
+          "grammarId": "g2a_u3_g4",
+          "prompt": "【挑战题】补全句子：___ wash the cups.（请洗一下杯子。）",
+          "options": [],
+          "answer": "Please",
+          "explanation": "请别人做事，前面加 Please。"
+        },
+        {
+          "id": "g2a_u3_q17",
+          "type": "fill",
+          "grammarId": "g2a_u3_g2",
+          "prompt": "【挑战题】补全句子：___ sweep the floor together!（我们一起扫地吧！）",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "邀请一起做事用 Let's。"
+        }
+      ]
+    },
+    {
+      "id": "g2a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#EC4899",
+      "title": "Unit 4 I'm happy! 我很开心！",
+      "summary": "说一说自己的心情，关心朋友的感受",
+      "sentences": [
+        {
+          "id": "g2a_u4_s1",
+          "en": "I'm happy today. I have a new friend.",
+          "zh": "我今天很开心。我交了一个新朋友。",
+          "segments": [
+            {
+              "text": "I'm happy today.",
+              "grammarId": "g2a_u4_g1"
+            },
+            {
+              "text": " I have a new friend.",
+              "grammarId": "g2a_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u4_s2",
+          "en": "Are you hungry? Yes, I'm hungry.",
+          "zh": "你饿了吗？是的，我饿了。",
+          "segments": [
+            {
+              "text": "Are you hungry?",
+              "grammarId": "g2a_u4_g2"
+            },
+            {
+              "text": " Yes, I'm hungry.",
+              "grammarId": "g2a_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u4_s3",
+          "en": "She is tired. He is sad.",
+          "zh": "她累了。他很难过。",
+          "segments": [
+            {
+              "text": "She is tired.",
+              "grammarId": "g2a_u4_g3"
+            },
+            {
+              "text": " He is sad.",
+              "grammarId": "g2a_u4_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2a_u4_g1",
+          "title": "I'm + 心情 我很……",
+          "tag": "句型精讲",
+          "explanation": "说自己的心情，就说 I'm 加上心情词：I'm happy（我很开心）、I'm sad（我很难过）、I'm hungry（我饿了）、I'm tired（我累了）。",
+          "exampleEn": "I'm happy!",
+          "exampleZh": "我很开心！"
+        },
+        {
+          "id": "g2a_u4_g2",
+          "title": "Are you ...? 你……吗？",
+          "tag": "句型精讲",
+          "explanation": "关心朋友，就问 Are you happy?（你开心吗？）回答 Yes, I am.（是的）或者 No, I'm not.（不，我不……）。",
+          "exampleEn": "Are you tired? Yes, I am.",
+          "exampleZh": "你累了吗？是的，我累了。"
+        },
+        {
+          "id": "g2a_u4_g3",
+          "title": "He is ... / She is ... 他/她很……",
+          "tag": "句型精讲",
+          "explanation": "说男孩的心情用 He is，说女孩的心情用 She is，后面加上心情词。",
+          "exampleEn": "She is happy. He is hungry.",
+          "exampleZh": "她很开心。他饿了。"
+        },
+        {
+          "id": "g2a_u4_g4",
+          "title": "心情词小集合",
+          "tag": "句型精讲",
+          "explanation": "happy 开心、sad 难过、angry 生气、hungry 饿、tired 累。心情不好时，可以告诉老师和朋友，他们会帮你。",
+          "exampleEn": "I'm angry. I need help.",
+          "exampleZh": "我很生气。我需要帮助。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2a_u4_p1",
+          "en": "I'm happy!",
+          "zh": "我很开心！",
+          "note": "开心的时候大声说出来"
+        },
+        {
+          "id": "g2a_u4_p2",
+          "en": "Are you OK?",
+          "zh": "你还好吗？",
+          "note": "关心朋友时问一问"
+        },
+        {
+          "id": "g2a_u4_p3",
+          "en": "Don't be sad.",
+          "zh": "别难过。",
+          "note": "安慰难过的朋友"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2a_u4_q1",
+          "type": "choice",
+          "grammarId": "g2a_u4_g1",
+          "prompt": "“我很开心”怎么说？",
+          "options": [
+            "I'm happy.",
+            "I happy am.",
+            "Happy I."
+          ],
+          "answer": "I'm happy.",
+          "explanation": "说心情用 I'm 加心情词。"
+        },
+        {
+          "id": "g2a_u4_q2",
+          "type": "choice",
+          "grammarId": "g2a_u4_g4",
+          "prompt": "hungry 的意思是？",
+          "options": [
+            "饿的",
+            "开心的",
+            "累的"
+          ],
+          "answer": "饿的",
+          "explanation": "hungry 是饿的。"
+        },
+        {
+          "id": "g2a_u4_q3",
+          "type": "choice",
+          "grammarId": "g2a_u4_g2",
+          "prompt": "关心朋友饿不饿，应该问？",
+          "options": [
+            "I see hungry.",
+            "Are you hungry?",
+            "How many hungry?"
+          ],
+          "answer": "Are you hungry?",
+          "explanation": "问“你……吗”用 Are you ...?。"
+        },
+        {
+          "id": "g2a_u4_q4",
+          "type": "choice",
+          "grammarId": "g2a_u4_g2",
+          "prompt": "—Are you tired? —Yes, ___.",
+          "options": [
+            "I am",
+            "I'm not",
+            "she is"
+          ],
+          "answer": "I am",
+          "explanation": "肯定回答：Yes, I am.。"
+        },
+        {
+          "id": "g2a_u4_q5",
+          "type": "choice",
+          "grammarId": "g2a_u4_g3",
+          "prompt": "“她很难过”怎么说？",
+          "options": [
+            "She is sad.",
+            "I is sad.",
+            "He is sad."
+          ],
+          "answer": "She is sad.",
+          "explanation": "说女孩用 She is。"
+        },
+        {
+          "id": "g2a_u4_q6",
+          "type": "choice",
+          "grammarId": "g2a_u4_g3",
+          "prompt": "“他累了”怎么说？",
+          "options": [
+            "I'm tired he.",
+            "She is tired.",
+            "He is tired."
+          ],
+          "answer": "He is tired.",
+          "explanation": "说男孩用 He is。"
+        },
+        {
+          "id": "g2a_u4_q7",
+          "type": "choice",
+          "grammarId": "g2a_u4_g4",
+          "prompt": "angry 的意思是？",
+          "options": [
+            "开心的",
+            "生气的",
+            "饿的"
+          ],
+          "answer": "生气的",
+          "explanation": "angry 是生气的。"
+        },
+        {
+          "id": "g2a_u4_q8",
+          "type": "choice",
+          "grammarId": "g2a_u4_g1",
+          "prompt": "肚子咕咕叫，你应该说？",
+          "options": [
+            "I'm a letter.",
+            "I'm hungry.",
+            "I'm happy."
+          ],
+          "answer": "I'm hungry.",
+          "explanation": "饿了就说 I'm hungry。"
+        },
+        {
+          "id": "g2a_u4_q9",
+          "type": "choice",
+          "grammarId": "g2a_u4_g1",
+          "prompt": "跑完步很累，你应该说？",
+          "options": [
+            "I can draw.",
+            "I'm tired.",
+            "I'm angry."
+          ],
+          "answer": "I'm tired.",
+          "explanation": "累了就说 I'm tired。"
+        },
+        {
+          "id": "g2a_u4_q10",
+          "type": "choice",
+          "grammarId": "g2a_u4_g4",
+          "prompt": "朋友哭了，安慰他可以说？",
+          "options": [
+            "How many?",
+            "Let's count.",
+            "Don't be sad."
+          ],
+          "answer": "Don't be sad.",
+          "explanation": "安慰朋友说 Don't be sad。"
+        },
+        {
+          "id": "g2a_u4_q11",
+          "type": "choice",
+          "grammarId": "g2a_u4_g2",
+          "prompt": "—Are you happy? —No, ___.",
+          "options": [
+            "she is",
+            "I am",
+            "I'm not"
+          ],
+          "answer": "I'm not",
+          "explanation": "否定回答：No, I'm not.。"
+        },
+        {
+          "id": "g2a_u4_q12",
+          "type": "choice",
+          "grammarId": "g2a_u4_g4",
+          "prompt": "下面哪个词是心情？",
+          "options": [
+            "sweep",
+            "table",
+            "sad"
+          ],
+          "answer": "sad",
+          "explanation": "sad 是难过，是心情词。"
+        },
+        {
+          "id": "g2a_u4_q13",
+          "type": "fill",
+          "grammarId": "g2a_u4_g2",
+          "prompt": "补全句子：___ you hungry?（你饿了吗？）",
+          "options": [],
+          "answer": "Are",
+          "explanation": "问“你……吗”用 Are you ...?。"
+        },
+        {
+          "id": "g2a_u4_q14",
+          "type": "fill",
+          "grammarId": "g2a_u4_g3",
+          "prompt": "补全句子：She ___ tired.（她累了。）",
+          "options": [],
+          "answer": "is",
+          "explanation": "She 后面用 is。"
+        },
+        {
+          "id": "g2a_u4_q15",
+          "type": "fill",
+          "grammarId": "g2a_u4_g4",
+          "prompt": "写出心情词：难过 = ___",
+          "options": [],
+          "answer": "sad",
+          "explanation": "难过的英文是 sad。"
+        },
+        {
+          "id": "g2a_u4_q16",
+          "type": "fill",
+          "grammarId": "g2a_u4_g1",
+          "prompt": "【挑战题】补全句子：I'm ___ .（我饿了。）",
+          "options": [],
+          "answer": "hungry",
+          "explanation": "饿的英文是 hungry。"
+        },
+        {
+          "id": "g2a_u4_q17",
+          "type": "fill",
+          "grammarId": "g2a_u4_g1",
+          "prompt": "【挑战题】补全句子：I'm ___ .（我很开心。）",
+          "options": [],
+          "answer": "happy",
+          "explanation": "开心的英文是 happy。"
+        }
+      ]
+    },
+    {
+      "id": "g2a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 5 Work time 做事时间",
+      "summary": "准备好工具，专心做事，按时完成",
+      "sentences": [
+        {
+          "id": "g2a_u5_s1",
+          "en": "It's time to work. I have my ruler and glue.",
+          "zh": "该做事了。我有尺子和胶水。",
+          "segments": [
+            {
+              "text": "It's time to work.",
+              "grammarId": "g2a_u5_g1"
+            },
+            {
+              "text": " I have my ruler and glue.",
+              "grammarId": "g2a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u5_s2",
+          "en": "Let's start. First, draw a line.",
+          "zh": "我们开始吧。首先，画一条线。",
+          "segments": [
+            {
+              "text": "Let's start.",
+              "grammarId": "g2a_u5_g3"
+            },
+            {
+              "text": " First, draw a line.",
+              "grammarId": "g2a_u5_g4"
+            }
+          ]
+        },
+        {
+          "id": "g2a_u5_s3",
+          "en": "Good work! It's time to tidy up.",
+          "zh": "做得好！该收拾了。",
+          "segments": [
+            {
+              "text": "Good work!",
+              "grammarId": "g2a_u5_g3"
+            },
+            {
+              "text": " It's time to tidy up.",
+              "grammarId": "g2a_u5_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2a_u5_g1",
+          "title": "It's time to ... 该……了",
+          "tag": "句型精讲",
+          "explanation": "到时间做一件事，就说 It's time to 加上动作，比如 It's time to work（该做事了）、It's time to read（该读书了）。",
+          "exampleEn": "It's time to eat.",
+          "exampleZh": "该吃饭了。"
+        },
+        {
+          "id": "g2a_u5_g2",
+          "title": "I have ... 我有……",
+          "tag": "句型精讲",
+          "explanation": "说自己有什么工具，就说 I have 加上东西，比如 I have a ruler（我有一把尺子）。做事前先检查工具齐不齐。",
+          "exampleEn": "I have paper and scissors.",
+          "exampleZh": "我有纸和剪刀。"
+        },
+        {
+          "id": "g2a_u5_g3",
+          "title": "Let's start / finish 开始 / 完成",
+          "tag": "句型精讲",
+          "explanation": "开始做事说 Let's start，做完了说 Let's finish。做得好，老师会说 Good work!（做得好！）",
+          "exampleEn": "Let's start now.",
+          "exampleZh": "我们现在开始吧。"
+        },
+        {
+          "id": "g2a_u5_g4",
+          "title": "First, ... 首先……",
+          "tag": "句型精讲",
+          "explanation": "做事一步一步来，先做的事前面加上 First（首先），比如 First, draw a line（首先，画一条线）。",
+          "exampleEn": "First, wash your hands.",
+          "exampleZh": "首先，洗洗手。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2a_u5_p1",
+          "en": "It's time to work.",
+          "zh": "该做事了。",
+          "note": "听到这句就坐好准备"
+        },
+        {
+          "id": "g2a_u5_p2",
+          "en": "Let's start!",
+          "zh": "我们开始吧！",
+          "note": "一起动手做事"
+        },
+        {
+          "id": "g2a_u5_p3",
+          "en": "Good work!",
+          "zh": "做得好！",
+          "note": "夸奖认真做事的自己和朋友"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2a_u5_q1",
+          "type": "choice",
+          "grammarId": "g2a_u5_g1",
+          "prompt": "“该做事了”怎么说？",
+          "options": [
+            "It's time to work.",
+            "I have work.",
+            "Work is happy."
+          ],
+          "answer": "It's time to work.",
+          "explanation": "“该……了”用 It's time to ...。"
+        },
+        {
+          "id": "g2a_u5_q2",
+          "type": "choice",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "“我有一把尺子”怎么说？",
+          "options": [
+            "I see ruler time.",
+            "Ruler is me.",
+            "I have a ruler."
+          ],
+          "answer": "I have a ruler.",
+          "explanation": "“我有……”用 I have ...。"
+        },
+        {
+          "id": "g2a_u5_q3",
+          "type": "choice",
+          "grammarId": "g2a_u5_g3",
+          "prompt": "开始做事时应该说？",
+          "options": [
+            "Let's count!",
+            "I'm sad.",
+            "Let's start!"
+          ],
+          "answer": "Let's start!",
+          "explanation": "开始做事说 Let's start!。"
+        },
+        {
+          "id": "g2a_u5_q4",
+          "type": "choice",
+          "grammarId": "g2a_u5_g4",
+          "prompt": "“首先，画一条线”怎么说？",
+          "options": [
+            "Line first draw me.",
+            "First, draw a line.",
+            "Draw first is line."
+          ],
+          "answer": "First, draw a line.",
+          "explanation": "先做的事前面加 First。"
+        },
+        {
+          "id": "g2a_u5_q5",
+          "type": "choice",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "ruler 的意思是？",
+          "options": [
+            "剪刀",
+            "尺子",
+            "胶水"
+          ],
+          "answer": "尺子",
+          "explanation": "ruler 是尺子。"
+        },
+        {
+          "id": "g2a_u5_q6",
+          "type": "choice",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "glue 的意思是？",
+          "options": [
+            "纸",
+            "胶水",
+            "桌子"
+          ],
+          "answer": "胶水",
+          "explanation": "glue 是胶水。"
+        },
+        {
+          "id": "g2a_u5_q7",
+          "type": "choice",
+          "grammarId": "g2a_u5_g1",
+          "prompt": "“该读书了”怎么说？",
+          "options": [
+            "It's time to read.",
+            "Read is time me.",
+            "I have a read."
+          ],
+          "answer": "It's time to read.",
+          "explanation": "It's time to 后面加动作 read。"
+        },
+        {
+          "id": "g2a_u5_q8",
+          "type": "choice",
+          "grammarId": "g2a_u5_g3",
+          "prompt": "做完了，想说“我们完成吧”，应该说？",
+          "options": [
+            "Let's start.",
+            "Let's finish.",
+            "First, finish me."
+          ],
+          "answer": "Let's finish.",
+          "explanation": "完成用 finish。"
+        },
+        {
+          "id": "g2a_u5_q9",
+          "type": "choice",
+          "grammarId": "g2a_u5_g3",
+          "prompt": "老师夸你做得好，会说？",
+          "options": [
+            "Good work!",
+            "How many?",
+            "Are you hungry?"
+          ],
+          "answer": "Good work!",
+          "explanation": "夸奖做事说 Good work!。"
+        },
+        {
+          "id": "g2a_u5_q10",
+          "type": "choice",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "scissors 的意思是？",
+          "options": [
+            "杯子",
+            "尺子",
+            "剪刀"
+          ],
+          "answer": "剪刀",
+          "explanation": "scissors 是剪刀。"
+        },
+        {
+          "id": "g2a_u5_q11",
+          "type": "choice",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "“我有纸和胶水”怎么说？",
+          "options": [
+            "I have paper and glue.",
+            "Paper have I glue.",
+            "It's paper glue."
+          ],
+          "answer": "I have paper and glue.",
+          "explanation": "I have 后面加工具，用 and 连接。"
+        },
+        {
+          "id": "g2a_u5_q12",
+          "type": "choice",
+          "grammarId": "g2a_u5_g4",
+          "prompt": "做事前先洗手：“首先，洗洗手”怎么说？",
+          "options": [
+            "Wash is first hands.",
+            "Hands first wash me.",
+            "First, wash your hands."
+          ],
+          "answer": "First, wash your hands.",
+          "explanation": "First 放在句子最前面。"
+        },
+        {
+          "id": "g2a_u5_q13",
+          "type": "fill",
+          "grammarId": "g2a_u5_g1",
+          "prompt": "补全句子：It's ___ to work.（该做事了。）",
+          "options": [],
+          "answer": "time",
+          "explanation": "“该……了”是 It's time to ...。"
+        },
+        {
+          "id": "g2a_u5_q14",
+          "type": "fill",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "补全句子：I ___ a ruler.（我有一把尺子。）",
+          "options": [],
+          "answer": "have",
+          "explanation": "“我有”是 I have。"
+        },
+        {
+          "id": "g2a_u5_q15",
+          "type": "fill",
+          "grammarId": "g2a_u5_g2",
+          "prompt": "写出工具的英文：胶水 = ___",
+          "options": [],
+          "answer": "glue",
+          "explanation": "胶水的英文是 glue。"
+        },
+        {
+          "id": "g2a_u5_q16",
+          "type": "fill",
+          "grammarId": "g2a_u5_g4",
+          "prompt": "【挑战题】补全句子：___, draw a line.（首先，画一条线。）",
+          "options": [],
+          "answer": "First",
+          "explanation": "首先是 First。"
+        },
+        {
+          "id": "g2a_u5_q17",
+          "type": "fill",
+          "grammarId": "g2a_u5_g3",
+          "prompt": "【挑战题】补全句子：Let's ___!（我们开始吧！）",
+          "options": [],
+          "answer": "start",
+          "explanation": "开始是 start。"
+        }
+      ]
+    },
+    {
+      "id": "g2a_r1",
+      "badgeTop": "R",
+      "badgeBottom": "★",
+      "accentHex": "#F97316",
+      "title": "Revision Happy time! 快乐时光（复习）",
+      "summary": "复习全册：数字、颜色、帮忙、心情和做事",
+      "sentences": [
+        {
+          "id": "g2a_r1_s1",
+          "en": "I see six red apples. I'm happy!",
+          "zh": "我看见六只红苹果。我很开心！",
+          "segments": [
+            {
+              "text": "I see six red apples.",
+              "grammarId": "g2a_r1_g1"
+            },
+            {
+              "text": " I'm happy!",
+              "grammarId": "g2a_r1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g2a_r1_s2",
+          "en": "Let's draw a great picture together!",
+          "zh": "我们一起画一幅很棒的画吧！",
+          "segments": [
+            {
+              "text": "Let's draw a great picture",
+              "grammarId": "g2a_r1_g2"
+            },
+            {
+              "text": " together!",
+              "grammarId": "g2a_r1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2a_r1_s3",
+          "en": "It's time to help. I can clean the table.",
+          "zh": "该帮忙了。我会擦桌子。",
+          "segments": [
+            {
+              "text": "It's time to help.",
+              "grammarId": "g2a_r1_g4"
+            },
+            {
+              "text": " I can clean the table.",
+              "grammarId": "g2a_r1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2a_r1_g1",
+          "title": "复习：数字和颜色",
+          "tag": "句型精讲",
+          "explanation": "数字加颜色加东西，就能说得很清楚，比如 six red apples（六只红苹果）。先说数字，再说颜色，最后说东西。",
+          "exampleEn": "I see three blue birds.",
+          "exampleZh": "我看见三只蓝色的鸟。"
+        },
+        {
+          "id": "g2a_r1_g2",
+          "title": "复习：Let's ... 我们一起……吧",
+          "tag": "句型精讲",
+          "explanation": "邀请朋友一起做事用 Let's：Let's draw（一起画画）、Let's clean（一起打扫）、Let's count（一起数数）。",
+          "exampleEn": "Let's play together!",
+          "exampleZh": "我们一起玩吧！"
+        },
+        {
+          "id": "g2a_r1_g3",
+          "title": "复习：I'm + 心情",
+          "tag": "句型精讲",
+          "explanation": "说心情用 I'm：I'm happy（开心）、I'm hungry（饿了）、I'm tired（累了）。关心朋友问 Are you OK?（你还好吗？）",
+          "exampleEn": "I'm happy today!",
+          "exampleZh": "我今天很开心！"
+        },
+        {
+          "id": "g2a_r1_g4",
+          "title": "复习：I can ... / It's time to ...",
+          "tag": "句型精讲",
+          "explanation": "会做的事说 I can，比如 I can help（我来帮忙）；到时间做事说 It's time to，比如 It's time to work（该做事了）。",
+          "exampleEn": "I can help. It's time to start.",
+          "exampleZh": "我来帮忙。该开始了。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2a_r1_p1",
+          "en": "Happy time!",
+          "zh": "快乐时光！",
+          "note": "复习课也要开开心心"
+        },
+        {
+          "id": "g2a_r1_p2",
+          "en": "I can do it!",
+          "zh": "我能做到！",
+          "note": "给自己加油打气"
+        },
+        {
+          "id": "g2a_r1_p3",
+          "en": "Let's play together!",
+          "zh": "我们一起玩吧！",
+          "note": "邀请朋友一起玩"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2a_r1_q1",
+          "type": "choice",
+          "grammarId": "g2a_r1_g1",
+          "prompt": "“六只红苹果”怎么说？",
+          "options": [
+            "six red apples",
+            "red six apples",
+            "apples red six"
+          ],
+          "answer": "six red apples",
+          "explanation": "先数字、再颜色、最后东西。"
+        },
+        {
+          "id": "g2a_r1_q2",
+          "type": "choice",
+          "grammarId": "g2a_r1_g2",
+          "prompt": "邀请朋友一起画画，应该说？",
+          "options": [
+            "Let's draw together!",
+            "Draw is happy.",
+            "I draw you."
+          ],
+          "answer": "Let's draw together!",
+          "explanation": "邀请一起做事用 Let's。"
+        },
+        {
+          "id": "g2a_r1_q3",
+          "type": "choice",
+          "grammarId": "g2a_r1_g3",
+          "prompt": "“我今天很开心”怎么说？",
+          "options": [
+            "Happy I today.",
+            "I see happy.",
+            "I'm happy today."
+          ],
+          "answer": "I'm happy today.",
+          "explanation": "说心情用 I'm happy。"
+        },
+        {
+          "id": "g2a_r1_q4",
+          "type": "choice",
+          "grammarId": "g2a_r1_g4",
+          "prompt": "“该帮忙了”怎么说？",
+          "options": [
+            "It's time to help.",
+            "Help is time me.",
+            "I have help."
+          ],
+          "answer": "It's time to help.",
+          "explanation": "“该……了”用 It's time to ...。"
+        },
+        {
+          "id": "g2a_r1_q5",
+          "type": "choice",
+          "grammarId": "g2a_r1_g1",
+          "prompt": "数字“7”的英文是？",
+          "options": [
+            "ten",
+            "seven",
+            "six"
+          ],
+          "answer": "seven",
+          "explanation": "seven 是 7。"
+        },
+        {
+          "id": "g2a_r1_q6",
+          "type": "choice",
+          "grammarId": "g2a_r1_g1",
+          "prompt": "“蓝色的”英文是？",
+          "options": [
+            "pink",
+            "blue",
+            "red"
+          ],
+          "answer": "blue",
+          "explanation": "blue 是蓝色的。"
+        },
+        {
+          "id": "g2a_r1_q7",
+          "type": "choice",
+          "grammarId": "g2a_r1_g4",
+          "prompt": "看到别人忙，你想帮忙，应该说？",
+          "options": [
+            "How many?",
+            "I'm tired.",
+            "I can help."
+          ],
+          "answer": "I can help.",
+          "explanation": "“我来帮忙”是 I can help。"
+        },
+        {
+          "id": "g2a_r1_q8",
+          "type": "choice",
+          "grammarId": "g2a_r1_g3",
+          "prompt": "肚子饿了，应该说？",
+          "options": [
+            "I'm happy.",
+            "I'm hungry.",
+            "I can draw."
+          ],
+          "answer": "I'm hungry.",
+          "explanation": "饿了说 I'm hungry。"
+        },
+        {
+          "id": "g2a_r1_q9",
+          "type": "choice",
+          "grammarId": "g2a_r1_g2",
+          "prompt": "“我们一起数数吧”怎么说？",
+          "options": [
+            "Count me together.",
+            "Let's count together!",
+            "I count you."
+          ],
+          "answer": "Let's count together!",
+          "explanation": "Let's count 是“一起数数吧”。"
+        },
+        {
+          "id": "g2a_r1_q10",
+          "type": "choice",
+          "grammarId": "g2a_r1_g1",
+          "prompt": "—How many cats? —___ cats.（四只）",
+          "options": [
+            "Fine",
+            "Letter",
+            "Four"
+          ],
+          "answer": "Four",
+          "explanation": "回答数量说数字 four。"
+        },
+        {
+          "id": "g2a_r1_q11",
+          "type": "choice",
+          "grammarId": "g2a_r1_g4",
+          "prompt": "“我会画一棵绿树”怎么说？",
+          "options": [
+            "Green tree is me.",
+            "I see green tree time.",
+            "I can draw a green tree."
+          ],
+          "answer": "I can draw a green tree.",
+          "explanation": "I can draw 加上要画的东西。"
+        },
+        {
+          "id": "g2a_r1_q12",
+          "type": "choice",
+          "grammarId": "g2a_r1_g3",
+          "prompt": "朋友难过，你关心他，应该问？",
+          "options": [
+            "Are you OK?",
+            "What colour?",
+            "How many?"
+          ],
+          "answer": "Are you OK?",
+          "explanation": "关心朋友问 Are you OK?。"
+        },
+        {
+          "id": "g2a_r1_q13",
+          "type": "fill",
+          "grammarId": "g2a_r1_g1",
+          "prompt": "补全句子：I see ___ red apples.（我看见六只红苹果。）",
+          "options": [],
+          "answer": "six",
+          "explanation": "6 的英文是 six。"
+        },
+        {
+          "id": "g2a_r1_q14",
+          "type": "fill",
+          "grammarId": "g2a_r1_g4",
+          "prompt": "补全句子：It's time ___ work.（该做事了。）",
+          "options": [],
+          "answer": "to",
+          "explanation": "It's time to 是固定说法。"
+        },
+        {
+          "id": "g2a_r1_q15",
+          "type": "fill",
+          "grammarId": "g2a_r1_g4",
+          "prompt": "补全句子：I ___ help.（我来帮忙。）",
+          "options": [],
+          "answer": "can",
+          "explanation": "“我能、我会”是 I can。"
+        },
+        {
+          "id": "g2a_r1_q16",
+          "type": "fill",
+          "grammarId": "g2a_r1_g2",
+          "prompt": "【挑战题】补全句子：___ play together!（我们一起玩吧！）",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "邀请一起做事用 Let's。"
+        },
+        {
+          "id": "g2a_r1_q17",
+          "type": "fill",
+          "grammarId": "g2a_r1_g3",
+          "prompt": "【挑战题】补全句子：I'm ___ today.（我今天很开心。）",
+          "options": [],
+          "answer": "happy",
+          "explanation": "开心的英文是 happy。"
+        }
+      ]
+    }
+  ]
+}

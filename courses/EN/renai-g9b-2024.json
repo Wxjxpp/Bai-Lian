@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "id": "renai-g9b-2024",
+  "title": "九年级下册 · 仁爱版",
+  "subtitle": "2024新版同步课程（占位版）：毕业季复习、被动语态与定语从句，单元标题待正式版确认",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g9b_u7",
+      "badgeTop": "U",
+      "badgeBottom": "7",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 7 Cherishing Our School Days 珍惜校园时光（占位标题）",
+      "summary": "待正式版确认：回望初中三年生活，复习现在完成时，谈经历、变化与收获",
+      "sentences": [
+        {
+          "id": "g9b_u7_s1",
+          "en": "I have studied at this school for nearly three years, and I have made many good friends here.",
+          "zh": "我在这所学校学习了近三年，在这里交到了许多好朋友。",
+          "segments": [
+            {
+              "text": "I have studied at this school for nearly three years,",
+              "grammarId": "g9b_u7_g2"
+            },
+            {
+              "text": " and I have made many good friends here.",
+              "grammarId": "g9b_u7_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9b_u7_s2",
+          "en": "We have already taken hundreds of photos, but we haven't written our graduation messages yet.",
+          "zh": "我们已经拍了数百张照片，但还没写毕业留言。",
+          "segments": [
+            {
+              "text": "We have already taken hundreds of photos,",
+              "grammarId": "g9b_u7_g3"
+            },
+            {
+              "text": " but we haven't written our graduation messages yet.",
+              "grammarId": "g9b_u7_g3"
+            }
+          ]
+        },
+        {
+          "id": "g9b_u7_s3",
+          "en": "Have you ever spoken in front of the whole school? Yes, I have spoken at the morning meeting twice.",
+          "zh": "你曾在全校师生面前讲过话吗？是的，我在晨会上讲过两次。",
+          "segments": [
+            {
+              "text": "Have you ever spoken in front of the whole school?",
+              "grammarId": "g9b_u7_g3"
+            },
+            {
+              "text": " Yes, I have spoken at the morning meeting twice.",
+              "grammarId": "g9b_u7_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9b_u7_g1",
+          "title": "现在完成时复习：have/has + 过去分词",
+          "tag": "语法精讲",
+          "explanation": "现在完成时表示过去发生的动作对现在造成的影响或结果，也可表示到目前为止的经历。结构：主语 + have/has + 过去分词。第三人称单数用 has，其余用 have。否定在 have/has 后加 not，疑问把 have/has 提到句首。注意它不能与 yesterday、last year 等明确的过去时间连用，那时要用一般过去时。",
+          "exampleEn": "She has finished her project. We haven't seen this film before.",
+          "exampleZh": "她已经完成了她的项目。我们以前没看过这部电影。"
+        },
+        {
+          "id": "g9b_u7_g2",
+          "title": "since 与 for：持续时间的表达",
+          "tag": "语法精讲",
+          "explanation": "现在完成时与 since、for 连用表示动作或状态持续到现在。for + 一段时间（for three years），since + 时间点或从句（since 2023 / since I came here）。问持续多久用 How long have you ...? 注意短暂性动词要换成延续性表达，如 buy → have，join → be in / be a member of。",
+          "exampleEn": "He has lived here since 2021. They have known each other for ten years.",
+          "exampleZh": "他自 2021 年起就住在这里。他们相识已有十年了。"
+        },
+        {
+          "id": "g9b_u7_g3",
+          "title": "already / yet / ever / never / just 的位置",
+          "tag": "语法精讲",
+          "explanation": "already（已经）用于肯定句，放在 have/has 与过去分词之间；yet（还、尚）用于否定句和疑问句，放在句末；ever（曾经）用于疑问句，never（从未）本身含否定意义，句子不再加 not；just（刚刚）放在 have/has 之后。记住口诀：already 肯定句中，yet 否疑句末。",
+          "exampleEn": "I have just cleaned the classroom. Have you ever tried Beijing duck?",
+          "exampleZh": "我刚刚打扫了教室。你吃过北京烤鸭吗？"
+        },
+        {
+          "id": "g9b_u7_g4",
+          "title": "have been to 与 have gone to 的区别",
+          "tag": "语法精讲",
+          "explanation": "have been to 表示“去过某地（已回来）”，强调经历；have gone to 表示“去了某地（还没回来）”，说话时人不在现场。问次数用 How many times have you been to ...?，回答 once / twice / three times。",
+          "exampleEn": "My father has gone to Shanghai on business. I have been there twice.",
+          "exampleZh": "我父亲去上海出差了（还没回来）。我去过那里两次。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9b_u7_p1",
+          "en": "look back on",
+          "zh": "回顾；回想",
+          "note": "look back on the past three years 回顾过去的三年"
+        },
+        {
+          "id": "g9b_u7_p2",
+          "en": "make progress",
+          "zh": "取得进步",
+          "note": "make great progress in English 在英语上取得很大进步"
+        },
+        {
+          "id": "g9b_u7_p3",
+          "en": "be proud of",
+          "zh": "为……感到自豪",
+          "note": "We are proud of our school. 我们为学校感到自豪"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9b_u7_q1",
+          "type": "choice",
+          "grammarId": "g9b_u7_g1",
+          "prompt": "She ___ her homework, so she can go out to play now.",
+          "options": [
+            "has finished",
+            "finishes",
+            "finish"
+          ],
+          "answer": "has finished",
+          "explanation": "动作对现在有影响（现在可以出去玩），用现在完成时；she 用 has。"
+        },
+        {
+          "id": "g9b_u7_q2",
+          "type": "choice",
+          "grammarId": "g9b_u7_g1",
+          "prompt": "— Have you read this novel? — Yes, I ___ it last summer.",
+          "options": [
+            "reads",
+            "read",
+            "have read"
+          ],
+          "answer": "read",
+          "explanation": "last summer 是明确的过去时间，要用一般过去时 read。"
+        },
+        {
+          "id": "g9b_u7_q3",
+          "type": "choice",
+          "grammarId": "g9b_u7_g2",
+          "prompt": "He ___ in this city since he was ten years old.",
+          "options": [
+            "has lived",
+            "lived",
+            "lives"
+          ],
+          "answer": "has lived",
+          "explanation": "since 引导的时间点与现在完成时连用。"
+        },
+        {
+          "id": "g9b_u7_q4",
+          "type": "choice",
+          "grammarId": "g9b_u7_g2",
+          "prompt": "— How long have you learned English? — ___ about six years.",
+          "options": [
+            "Since",
+            "For",
+            "In"
+          ],
+          "answer": "For",
+          "explanation": "six years 是一段时间，用 for。"
+        },
+        {
+          "id": "g9b_u7_q5",
+          "type": "choice",
+          "grammarId": "g9b_u7_g3",
+          "prompt": "We have ___ cleaned the classroom. It looks tidy now.",
+          "options": [
+            "yet",
+            "never",
+            "already"
+          ],
+          "answer": "already",
+          "explanation": "肯定句中表示“已经”用 already。"
+        },
+        {
+          "id": "g9b_u7_q6",
+          "type": "choice",
+          "grammarId": "g9b_u7_g3",
+          "prompt": "I haven't packed my schoolbag ___.",
+          "options": [
+            "already",
+            "ever",
+            "yet"
+          ],
+          "answer": "yet",
+          "explanation": "否定句句末用 yet。"
+        },
+        {
+          "id": "g9b_u7_q7",
+          "type": "choice",
+          "grammarId": "g9b_u7_g3",
+          "prompt": "He has ___ been late for school. He always arrives early.",
+          "options": [
+            "yet",
+            "never",
+            "ever"
+          ],
+          "answer": "never",
+          "explanation": "从未迟到用 never，句子本身不再加 not。"
+        },
+        {
+          "id": "g9b_u7_q8",
+          "type": "choice",
+          "grammarId": "g9b_u7_g4",
+          "prompt": "— Where is Mr. Chen? — He ___ to the library. He will be back soon.",
+          "options": [
+            "has been",
+            "has gone",
+            "have gone"
+          ],
+          "answer": "has gone",
+          "explanation": "人去了还没回来，用 has gone to。"
+        },
+        {
+          "id": "g9b_u7_q9",
+          "type": "choice",
+          "grammarId": "g9b_u7_g4",
+          "prompt": "I ___ to Beijing three times, and I still want to go again.",
+          "options": [
+            "go",
+            "have gone",
+            "have been"
+          ],
+          "answer": "have been",
+          "explanation": "强调去过三次的经历，用 have been to。"
+        },
+        {
+          "id": "g9b_u7_q10",
+          "type": "choice",
+          "grammarId": "g9b_u7_g2",
+          "prompt": "My brother ___ the football team for two years.",
+          "options": [
+            "has been in",
+            "joins",
+            "has joined"
+          ],
+          "answer": "has been in",
+          "explanation": "join 是短暂性动词，与 for 连用要换成 be in。"
+        },
+        {
+          "id": "g9b_u7_q11",
+          "type": "choice",
+          "grammarId": "g9b_u7_g3",
+          "prompt": "Listen! The bell has ___ rung.",
+          "options": [
+            "just",
+            "yet",
+            "ever"
+          ],
+          "answer": "just",
+          "explanation": "“刚刚”用 just，放在 has 之后；yet 用于否定/疑问句末。"
+        },
+        {
+          "id": "g9b_u7_q12",
+          "type": "choice",
+          "grammarId": "g9b_u7_g1",
+          "prompt": "The old photos ___ many sweet memories back to us.",
+          "options": [
+            "brings",
+            "has brought",
+            "have brought"
+          ],
+          "answer": "have brought",
+          "explanation": "主语 photos 是复数，用 have + 过去分词。"
+        },
+        {
+          "id": "g9b_u7_q13",
+          "type": "fill",
+          "grammarId": "g9b_u7_g2",
+          "prompt": "My grandparents have lived in the village ___ 1998.（填 since 或 for）",
+          "options": [],
+          "answer": "since",
+          "explanation": "1998 是时间点，用 since。"
+        },
+        {
+          "id": "g9b_u7_q14",
+          "type": "fill",
+          "grammarId": "g9b_u7_g3",
+          "prompt": "Have you ___ tried to write a poem in English?（填 ever 或 never）",
+          "options": [],
+          "answer": "ever",
+          "explanation": "疑问句中问“曾经”用 ever。"
+        },
+        {
+          "id": "g9b_u7_q15",
+          "type": "fill",
+          "grammarId": "g9b_u7_g1",
+          "prompt": "She has never ___ (speak) in public before.",
+          "options": [],
+          "answer": "spoken",
+          "explanation": "have/has 后用过去分词，speak 的过去分词是 spoken。"
+        },
+        {
+          "id": "g9b_u7_q16",
+          "type": "fill",
+          "grammarId": "g9b_u7_g1",
+          "prompt": "【挑战题】They ___ (visit) the science museum twice.",
+          "options": [],
+          "answer": "have visited",
+          "explanation": "twice 表示到目前为止的经历，用现在完成时 have visited。"
+        },
+        {
+          "id": "g9b_u7_q17",
+          "type": "fill",
+          "grammarId": "g9b_u7_g4",
+          "prompt": "【挑战题】— How many times ___ you ___ to the Great Wall? — Twice.（填 have been）",
+          "options": [],
+          "answer": "have been",
+          "explanation": "问去过几次用 have been to。"
+        }
+      ]
+    },
+    {
+      "id": "g9b_u8",
+      "badgeTop": "U",
+      "badgeBottom": "8",
+      "accentHex": "#F59E0B",
+      "title": "Unit 8 Building a Better Future 共创美好未来（占位标题）",
+      "summary": "待正式版确认：科技、环保与社会责任，复习被动语态，谈规则、发明与行动",
+      "sentences": [
+        {
+          "id": "g9b_u8_s1",
+          "en": "Our school library was built ten years ago, and thousands of books are borrowed every term.",
+          "zh": "我们学校的图书馆建于十年前，每学期有数千本书被借出。",
+          "segments": [
+            {
+              "text": "Our school library was built ten years ago,",
+              "grammarId": "g9b_u8_g1"
+            },
+            {
+              "text": " and thousands of books are borrowed every term.",
+              "grammarId": "g9b_u8_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9b_u8_s2",
+          "en": "More trees will be planted along the river, and the water should be kept clean.",
+          "zh": "河边将种更多的树，河水应该保持清洁。",
+          "segments": [
+            {
+              "text": "More trees will be planted along the river,",
+              "grammarId": "g9b_u8_g2"
+            },
+            {
+              "text": " and the water should be kept clean.",
+              "grammarId": "g9b_u8_g2"
+            }
+          ]
+        },
+        {
+          "id": "g9b_u8_s3",
+          "en": "This model bridge is made of recycled wood, and it was designed by students in our class.",
+          "zh": "这座模型桥是用回收木材做的，它是我们班学生设计的。",
+          "segments": [
+            {
+              "text": "This model bridge is made of recycled wood,",
+              "grammarId": "g9b_u8_g3"
+            },
+            {
+              "text": " and it was designed by students in our class.",
+              "grammarId": "g9b_u8_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9b_u8_g1",
+          "title": "被动语态复习：be + 过去分词",
+          "tag": "语法精讲",
+          "explanation": "当动作的承受者是句子主语，或不知道、不必说出动作执行者时，用被动语态：be + 过去分词，be 随时态和主语变化。一般现在时：am/is/are + done；一般过去时：was/were + done。需要说明执行者时用 by + 执行者。注意不及物动词（如 happen、take place）没有被动语态。",
+          "exampleEn": "English is spoken in many countries. The bridge was finished last year.",
+          "exampleZh": "许多国家说英语。这座桥去年完工了。"
+        },
+        {
+          "id": "g9b_u8_g2",
+          "title": "将来时与情态动词的被动语态",
+          "tag": "语法精讲",
+          "explanation": "一般将来时被动：will be + 过去分词；情态动词被动：can / should / must / may + be + 过去分词。记住 be 不能省：The work must be finished today. 否定在 will 或情态动词后加 not。",
+          "exampleEn": "A new sports hall will be built in our town. Waste must be sorted before it is thrown away.",
+          "exampleZh": "我们镇将建一座新的体育馆。垃圾在扔掉之前必须分类。"
+        },
+        {
+          "id": "g9b_u8_g3",
+          "title": "be made of / from / in 与 be known for",
+          "tag": "语法精讲",
+          "explanation": "be made of 表示用某种材料制成，看得出原材料；be made from 表示由某种材料制成，看不出原材料；be made in 表示产地。be known for 因……而闻名，be known as 作为……而闻名，be covered with 被……覆盖。",
+          "exampleEn": "The desk is made of wood. Paper is made from trees. This tea is known for its fresh taste.",
+          "exampleZh": "这张桌子是木头做的。纸是由树木制成的。这种茶以清新的味道闻名。"
+        },
+        {
+          "id": "g9b_u8_g4",
+          "title": "被动语态的疑问、否定与主动句转换",
+          "tag": "语法精讲",
+          "explanation": "被动句变疑问：把 be 动词提到句首；变否定：在 be 后加 not。主动句变被动句三步：宾语变主语，动词变 be + 过去分词，原主语变 by + 宾格。含双宾语的句子可把间接宾语或直接宾语作主语，如 I was given a dictionary。",
+          "exampleEn": "Was the window broken by the wind? We were told to arrive early.",
+          "exampleZh": "窗户是被风打破的吗？我们被告知要早到。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9b_u8_p1",
+          "en": "be made of",
+          "zh": "由……制成",
+          "note": "The kite is made of paper and bamboo. 风筝是用纸和竹子做的"
+        },
+        {
+          "id": "g9b_u8_p2",
+          "en": "take action",
+          "zh": "采取行动",
+          "note": "take action to protect the river 采取行动保护河流"
+        },
+        {
+          "id": "g9b_u8_p3",
+          "en": "make a difference",
+          "zh": "产生影响；起作用",
+          "note": "Small actions can make a big difference. 小行动能带来大改变"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9b_u8_q1",
+          "type": "choice",
+          "grammarId": "g9b_u8_g1",
+          "prompt": "The classroom ___ every day by the students on duty.",
+          "options": [
+            "cleans",
+            "cleaned",
+            "is cleaned"
+          ],
+          "answer": "is cleaned",
+          "explanation": "classroom 是动作承受者，every day 表经常性，用一般现在时被动。"
+        },
+        {
+          "id": "g9b_u8_q2",
+          "type": "choice",
+          "grammarId": "g9b_u8_g1",
+          "prompt": "The old temple ___ more than 300 years ago.",
+          "options": [
+            "is built",
+            "built",
+            "was built"
+          ],
+          "answer": "was built",
+          "explanation": "ago 表过去，用一般过去时被动 was built。"
+        },
+        {
+          "id": "g9b_u8_q3",
+          "type": "choice",
+          "grammarId": "g9b_u8_g2",
+          "prompt": "A new bridge ___ over the river next year.",
+          "options": [
+            "will be built",
+            "builds",
+            "will build"
+          ],
+          "answer": "will be built",
+          "explanation": "next year 表将来，bridge 是承受者，用 will be built。"
+        },
+        {
+          "id": "g9b_u8_q4",
+          "type": "choice",
+          "grammarId": "g9b_u8_g2",
+          "prompt": "Plastic bags ___ again and again to reduce waste.",
+          "options": [
+            "should be used",
+            "uses",
+            "should use"
+          ],
+          "answer": "should be used",
+          "explanation": "情态动词被动：should + be + 过去分词。"
+        },
+        {
+          "id": "g9b_u8_q5",
+          "type": "choice",
+          "grammarId": "g9b_u8_g3",
+          "prompt": "This kind of wine is made ___ grapes.",
+          "options": [
+            "in",
+            "from",
+            "of"
+          ],
+          "answer": "from",
+          "explanation": "看不出原材料（葡萄变成酒），用 be made from。"
+        },
+        {
+          "id": "g9b_u8_q6",
+          "type": "choice",
+          "grammarId": "g9b_u8_g3",
+          "prompt": "The mountain is covered ___ snow in winter.",
+          "options": [
+            "by",
+            "with",
+            "of"
+          ],
+          "answer": "with",
+          "explanation": "be covered with 表示被……覆盖。"
+        },
+        {
+          "id": "g9b_u8_q7",
+          "type": "choice",
+          "grammarId": "g9b_u8_g4",
+          "prompt": "— ___ the letter sent yesterday? — Yes, it was.",
+          "options": [
+            "Was",
+            "Is",
+            "Did"
+          ],
+          "answer": "Was",
+          "explanation": "被动句疑问把 be 提前，yesterday 用 Was。"
+        },
+        {
+          "id": "g9b_u8_q8",
+          "type": "choice",
+          "grammarId": "g9b_u8_g4",
+          "prompt": "The window ___ by the strong wind last night.",
+          "options": [
+            "didn't break",
+            "isn't break",
+            "wasn't broken"
+          ],
+          "answer": "wasn't broken",
+          "explanation": "window 是承受者，过去时被动否定用 wasn't broken。"
+        },
+        {
+          "id": "g9b_u8_q9",
+          "type": "choice",
+          "grammarId": "g9b_u8_g1",
+          "prompt": "Great changes ___ in our hometown in the past ten years.",
+          "options": [
+            "took place yesterday",
+            "have been taken place",
+            "have taken place"
+          ],
+          "answer": "have taken place",
+          "explanation": "take place 是不及物短语，没有被动语态。"
+        },
+        {
+          "id": "g9b_u8_q10",
+          "type": "choice",
+          "grammarId": "g9b_u8_g1",
+          "prompt": "Students ___ to hand in their projects on time.",
+          "options": [
+            "are asked",
+            "asking",
+            "ask"
+          ],
+          "answer": "are asked",
+          "explanation": "students 是被要求的一方，用被动 are asked to do。"
+        },
+        {
+          "id": "g9b_u8_q11",
+          "type": "choice",
+          "grammarId": "g9b_u8_g3",
+          "prompt": "The kite is made ___ paper, so it is very light.",
+          "options": [
+            "from",
+            "of",
+            "by"
+          ],
+          "answer": "of",
+          "explanation": "看得出原材料是纸，用 be made of。"
+        },
+        {
+          "id": "g9b_u8_q12",
+          "type": "choice",
+          "grammarId": "g9b_u8_g4",
+          "prompt": "I ___ a dictionary by my uncle on my birthday.",
+          "options": [
+            "gave",
+            "was given",
+            "give"
+          ],
+          "answer": "was given",
+          "explanation": "双宾语被动：间接宾语 I 作主语，用 was given。"
+        },
+        {
+          "id": "g9b_u8_q13",
+          "type": "fill",
+          "grammarId": "g9b_u8_g3",
+          "prompt": "Hangzhou is known ___ the West Lake.（填 for 或 as）",
+          "options": [],
+          "answer": "for",
+          "explanation": "be known for 因……而闻名。"
+        },
+        {
+          "id": "g9b_u8_q14",
+          "type": "fill",
+          "grammarId": "g9b_u8_g4",
+          "prompt": "We were ___ (tell) to keep quiet in the library.",
+          "options": [],
+          "answer": "told",
+          "explanation": "be + 过去分词，tell 的过去分词是 told。"
+        },
+        {
+          "id": "g9b_u8_q15",
+          "type": "fill",
+          "grammarId": "g9b_u8_g2",
+          "prompt": "More reading rooms will ___ (build) in villages.",
+          "options": [],
+          "answer": "be built",
+          "explanation": "will be + 过去分词，填 be built。"
+        },
+        {
+          "id": "g9b_u8_q16",
+          "type": "fill",
+          "grammarId": "g9b_u8_g2",
+          "prompt": "【挑战题】The report must ___ (finish) before Friday.",
+          "options": [],
+          "answer": "be finished",
+          "explanation": "must 后被动结构为 be + 过去分词，填 be finished。"
+        },
+        {
+          "id": "g9b_u8_q17",
+          "type": "fill",
+          "grammarId": "g9b_u8_g1",
+          "prompt": "【挑战题】The song ___ (sing) by our class at the school show yesterday.",
+          "options": [],
+          "answer": "was sung",
+          "explanation": "yesterday 表过去，sing 的过去分词是 sung，用 was sung。"
+        }
+      ]
+    },
+    {
+      "id": "g9b_u9",
+      "badgeTop": "U",
+      "badgeBottom": "9",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 9 Saying Goodbye, Dreaming Big 告别与梦想（占位标题）",
+      "summary": "待正式版确认：毕业季与未来规划，复习定语从句，表达感谢、祝福与梦想",
+      "sentences": [
+        {
+          "id": "g9b_u9_s1",
+          "en": "I will always remember the teachers who encouraged me when I wanted to give up.",
+          "zh": "我会永远记得那些在我想要放弃时鼓励我的老师们。",
+          "segments": [
+            {
+              "text": "I will always remember the teachers",
+              "grammarId": "g9b_u9_g1"
+            },
+            {
+              "text": " who encouraged me when I wanted to give up.",
+              "grammarId": "g9b_u9_g1"
+            }
+          ]
+        },
+        {
+          "id": "g9b_u9_s2",
+          "en": "This is the photo that we took on our first school trip, and it brings back the happiest memories.",
+          "zh": "这是我们第一次学校旅行时拍的照片，它唤起了最快乐的回忆。",
+          "segments": [
+            {
+              "text": "This is the photo that we took on our first school trip,",
+              "grammarId": "g9b_u9_g2"
+            },
+            {
+              "text": " and it brings back the happiest memories.",
+              "grammarId": "g9b_u9_g2"
+            }
+          ]
+        },
+        {
+          "id": "g9b_u9_s3",
+          "en": "After graduation, I hope to enter a good senior high school and keep chasing the dream that I have had for years.",
+          "zh": "毕业后，我希望能进入一所好的高中，继续追逐我多年的梦想。",
+          "segments": [
+            {
+              "text": "After graduation, I hope to enter a good senior high school",
+              "grammarId": "g9b_u9_g4"
+            },
+            {
+              "text": " and keep chasing the dream that I have had for years.",
+              "grammarId": "g9b_u9_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g9b_u9_g1",
+          "title": "定语从句复习（一）：who / whom / whose 指人",
+          "tag": "语法精讲",
+          "explanation": "定语从句修饰前面的名词（先行词）。先行词指人时，关系代词在从句中作主语用 who，作宾语用 whom（口语中也可用 who 或省略），表所属用 whose。注意从句的谓语动词要与先行词保持一致：the students who study hard are ...。",
+          "exampleEn": "The girl who sits next to me is my best friend. He is the writer whose books are loved by teenagers.",
+          "exampleZh": "坐在我旁边的女孩是我最好的朋友。他就是那位作品深受青少年喜爱的作家。"
+        },
+        {
+          "id": "g9b_u9_g2",
+          "title": "定语从句复习（二）：which / that 指物与省略",
+          "tag": "语法精讲",
+          "explanation": "先行词指物时用 which 或 that；指人指物都可用 that。关系代词在从句中作宾语时可以省略，如 the book (that) I borrowed。先行词被最高级、序数词、all、the only 等修饰时多用 that；介词后、非限制性定语从句中用 which，不用 that。",
+          "exampleEn": "This is the best film that I have ever seen. The house which stands by the lake is very old.",
+          "exampleZh": "这是我看过的最好的电影。湖边的那座房子很古老。"
+        },
+        {
+          "id": "g9b_u9_g3",
+          "title": "定语从句易错点：先行词与谓语一致",
+          "tag": "语法精讲",
+          "explanation": "判断从句谓语单复数看先行词：one of the students who are ...（先行词是 students，用复数）；the only one of the students who is ...（the only 修饰 one，用单数）。另外定语从句中不能再加代词重复宾语，如 the book that I bought it 是错的。",
+          "exampleEn": "She is one of the teachers who are popular with students.",
+          "exampleZh": "她是深受学生欢迎的老师之一。"
+        },
+        {
+          "id": "g9b_u9_g4",
+          "title": "毕业祝福与未来规划的表达",
+          "tag": "语法精讲",
+          "explanation": "谈计划：be going to do、will do、plan to do、hope to do（hope 后不能接宾语从句以外的 to do 时注意 hope sb. to do 是错误用法）。表达祝福：Wish you success! / All the best! / May your dreams come true! 期待：look forward to doing，to 是介词，后接动名词。",
+          "exampleEn": "I hope to study medicine in the future. We look forward to meeting again.",
+          "exampleZh": "我希望将来学医。我们期待再次相见。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g9b_u9_p1",
+          "en": "look forward to",
+          "zh": "期待",
+          "note": "look forward to hearing from you 期待你的来信（to 后接动名词）"
+        },
+        {
+          "id": "g9b_u9_p2",
+          "en": "keep in touch",
+          "zh": "保持联系",
+          "note": "Let's keep in touch after graduation. 毕业后让我们保持联系"
+        },
+        {
+          "id": "g9b_u9_p3",
+          "en": "all the best",
+          "zh": "一切顺利；万事如意",
+          "note": "All the best to you and your family! 祝你和家人一切顺利"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g9b_u9_q1",
+          "type": "choice",
+          "grammarId": "g9b_u9_g1",
+          "prompt": "The man ___ is standing at the gate is our headmaster.",
+          "options": [
+            "whom",
+            "which",
+            "who"
+          ],
+          "answer": "who",
+          "explanation": "先行词 man 指人且在从句中作主语，用 who。"
+        },
+        {
+          "id": "g9b_u9_q2",
+          "type": "choice",
+          "grammarId": "g9b_u9_g1",
+          "prompt": "Do you know the girl ___ hair is long and black?",
+          "options": [
+            "whose",
+            "which",
+            "who"
+          ],
+          "answer": "whose",
+          "explanation": "表示“她的头发”，所属关系用 whose。"
+        },
+        {
+          "id": "g9b_u9_q3",
+          "type": "choice",
+          "grammarId": "g9b_u9_g2",
+          "prompt": "The museum ___ we visited last week is famous for its old paintings.",
+          "options": [
+            "which",
+            "whose",
+            "who"
+          ],
+          "answer": "which",
+          "explanation": "先行词 museum 指物，用 which。"
+        },
+        {
+          "id": "g9b_u9_q4",
+          "type": "choice",
+          "grammarId": "g9b_u9_g2",
+          "prompt": "This is the most interesting story ___ I have ever read.",
+          "options": [
+            "which",
+            "that",
+            "who"
+          ],
+          "answer": "that",
+          "explanation": "先行词被最高级修饰，多用 that。"
+        },
+        {
+          "id": "g9b_u9_q5",
+          "type": "choice",
+          "grammarId": "g9b_u9_g3",
+          "prompt": "She is one of the students who ___ good at singing in our class.",
+          "options": [
+            "are",
+            "was",
+            "is"
+          ],
+          "answer": "are",
+          "explanation": "先行词是 students（复数），从句谓语用 are。"
+        },
+        {
+          "id": "g9b_u9_q6",
+          "type": "choice",
+          "grammarId": "g9b_u9_g3",
+          "prompt": "He is the only one of the boys who ___ the piano well.",
+          "options": [
+            "play",
+            "playing",
+            "plays"
+          ],
+          "answer": "plays",
+          "explanation": "the only one 强调 one（单数），谓语用 plays。"
+        },
+        {
+          "id": "g9b_u9_q7",
+          "type": "choice",
+          "grammarId": "g9b_u9_g4",
+          "prompt": "I hope ___ a doctor when I grow up.",
+          "options": [
+            "becoming",
+            "to become",
+            "become"
+          ],
+          "answer": "to become",
+          "explanation": "hope to do 表示希望做某事。"
+        },
+        {
+          "id": "g9b_u9_q8",
+          "type": "choice",
+          "grammarId": "g9b_u9_g4",
+          "prompt": "We are looking forward to ___ you again at the reunion.",
+          "options": [
+            "see",
+            "seeing",
+            "saw"
+          ],
+          "answer": "seeing",
+          "explanation": "look forward to 中 to 是介词，后接动名词 seeing。"
+        },
+        {
+          "id": "g9b_u9_q9",
+          "type": "choice",
+          "grammarId": "g9b_u9_g1",
+          "prompt": "The friends ___ helped me a lot will always stay in my heart.",
+          "options": [
+            "whose",
+            "which",
+            "who"
+          ],
+          "answer": "who",
+          "explanation": "先行词 friends 指人作主语，用 who。"
+        },
+        {
+          "id": "g9b_u9_q10",
+          "type": "choice",
+          "grammarId": "g9b_u9_g2",
+          "prompt": "I like the songs ___ are written by young musicians.",
+          "options": [
+            "that",
+            "whose",
+            "who"
+          ],
+          "answer": "that",
+          "explanation": "先行词 songs 指物，用 that。"
+        },
+        {
+          "id": "g9b_u9_q11",
+          "type": "choice",
+          "grammarId": "g9b_u9_g4",
+          "prompt": "— I'm going to a new school next term. — ___",
+          "options": [
+            "It doesn't matter.",
+            "Wish you success!",
+            "Never mind."
+          ],
+          "answer": "Wish you success!",
+          "explanation": "对方谈未来去向，应用祝福语回应。"
+        },
+        {
+          "id": "g9b_u9_q12",
+          "type": "choice",
+          "grammarId": "g9b_u9_g1",
+          "prompt": "Mr. Li is the volunteer ___ advice helped us a lot during the activity.",
+          "options": [
+            "which",
+            "who",
+            "whose"
+          ],
+          "answer": "whose",
+          "explanation": "“他的建议”，所属关系用 whose。"
+        },
+        {
+          "id": "g9b_u9_q13",
+          "type": "fill",
+          "grammarId": "g9b_u9_g1",
+          "prompt": "The teacher ___ we respect most is Miss Wang.（填 who 或 whom）",
+          "options": [],
+          "answer": "whom",
+          "explanation": "先行词指人且在从句中作 respect 的宾语，用 whom。"
+        },
+        {
+          "id": "g9b_u9_q14",
+          "type": "fill",
+          "grammarId": "g9b_u9_g3",
+          "prompt": "The book that I borrowed from the library is interesting.（判断：从句中能否再加 it？填“能”或“不能”）",
+          "options": [],
+          "answer": "不能",
+          "explanation": "关系代词 that 已作宾语，不能再加 it 重复。"
+        },
+        {
+          "id": "g9b_u9_q15",
+          "type": "fill",
+          "grammarId": "g9b_u9_g4",
+          "prompt": "May all your dreams ___ true!（填 come 或 comes）",
+          "options": [],
+          "answer": "come",
+          "explanation": "May 引导祝愿句，后接动词原形 come。"
+        },
+        {
+          "id": "g9b_u9_q16",
+          "type": "fill",
+          "grammarId": "g9b_u9_g2",
+          "prompt": "【挑战题】This is the classroom ___ we studied together for three years.（填 where 或 which）",
+          "options": [],
+          "answer": "where",
+          "explanation": "先行词是地点且从句缺状语，用 where。"
+        },
+        {
+          "id": "g9b_u9_q17",
+          "type": "fill",
+          "grammarId": "g9b_u9_g2",
+          "prompt": "【挑战题】The dictionary ___ I bought yesterday is very useful.（填 that 或 who）",
+          "options": [],
+          "answer": "that",
+          "explanation": "先行词 dictionary 指物，用 that（作宾语也可省略）。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2195 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g4a-2024",
+  "title": "四年级上册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：在家帮忙、朋友、社区、天气与季节",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g4a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F59E0B",
+      "title": "Unit 1 Helping at home 在家帮忙",
+      "summary": "介绍家人职业，学会说自己能帮家里做什么",
+      "sentences": [
+        {
+          "id": "g4a_u1_s1",
+          "en": "My mother is a doctor. She helps sick people.",
+          "zh": "我妈妈是一名医生。她帮助生病的人。",
+          "segments": [
+            {
+              "text": "My mother is a doctor.",
+              "grammarId": "g4a_u1_g1"
+            },
+            {
+              "text": " She helps sick people.",
+              "grammarId": "g4a_u1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u1_s2",
+          "en": "Can you wash the dishes? Yes, I can.",
+          "zh": "你能洗碗吗？是的，我能。",
+          "segments": [
+            {
+              "text": "Can you wash the dishes?",
+              "grammarId": "g4a_u1_g2"
+            },
+            {
+              "text": " Yes, I can.",
+              "grammarId": "g4a_u1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u1_s3",
+          "en": "His father is a driver, but her father is a cook.",
+          "zh": "他的爸爸是一名司机，但她的爸爸是一名厨师。",
+          "segments": [
+            {
+              "text": "His father is a driver,",
+              "grammarId": "g4a_u1_g3"
+            },
+            {
+              "text": " but her father is a cook.",
+              "grammarId": "g4a_u1_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_u1_g1",
+          "title": "What's your mother's job? 询问职业",
+          "tag": "语法精讲",
+          "explanation": "问职业用 What's + 某人的 + job? 回答用 He/She is a/an + 职业。职业前一般加 a，元音音素开头的职业（如 engineer）前加 an。",
+          "exampleEn": "What's your father's job? He's a teacher.",
+          "exampleZh": "你爸爸是做什么工作的？他是一名老师。"
+        },
+        {
+          "id": "g4a_u1_g2",
+          "title": "can / can't + 动词原形 表示能力",
+          "tag": "语法精讲",
+          "explanation": "can 表示“能、会”，后面直接跟动词原形，不加 to。否定是 can't。问句把 Can 放句首：Can you help me? 回答 Yes, I can. / No, I can't.",
+          "exampleEn": "I can sweep the floor, but I can't cook.",
+          "exampleZh": "我会扫地，但我不会做饭。"
+        },
+        {
+          "id": "g4a_u1_g3",
+          "title": "his / her 他的 / 她的",
+          "tag": "语法精讲",
+          "explanation": "his 用在男性或男孩的东西前，her 用在女性或女孩的东西前，后面都要跟名词，如 his book、her bag。注意不要和 he/she 混淆。",
+          "exampleEn": "This is his sister. That is her brother.",
+          "exampleZh": "这是他的妹妹。那是她的哥哥。"
+        },
+        {
+          "id": "g4a_u1_g4",
+          "title": "help at home 在家帮忙的表达",
+          "tag": "句型精讲",
+          "explanation": "在家帮忙可以说 help at home，具体事情用动词短语：wash the dishes 洗碗、sweep the floor 扫地、make the bed 铺床、water the plants 浇花。",
+          "exampleEn": "I often help at home. I water the plants.",
+          "exampleZh": "我经常在家帮忙。我给植物浇水。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_u1_p1",
+          "en": "wash the dishes",
+          "zh": "洗碗",
+          "note": "在家帮忙的高频短语"
+        },
+        {
+          "id": "g4a_u1_p2",
+          "en": "sweep the floor",
+          "zh": "扫地",
+          "note": "sweep 是“扫”的意思"
+        },
+        {
+          "id": "g4a_u1_p3",
+          "en": "make the bed",
+          "zh": "铺床",
+          "note": "起床后整理床铺"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_u1_q1",
+          "type": "choice",
+          "grammarId": "g4a_u1_g1",
+          "prompt": "— What's your mother's job? — ___",
+          "options": [
+            "She can cook.",
+            "She is fine.",
+            "She's a nurse."
+          ],
+          "answer": "She's a nurse.",
+          "explanation": "问职业，回答 She's a/an + 职业。"
+        },
+        {
+          "id": "g4a_u1_q2",
+          "type": "choice",
+          "grammarId": "g4a_u1_g1",
+          "prompt": "My father is ___ engineer.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": "an",
+          "explanation": "engineer 以元音音素开头，前面用 an。"
+        },
+        {
+          "id": "g4a_u1_q3",
+          "type": "choice",
+          "grammarId": "g4a_u1_g1",
+          "prompt": "“他是一名司机”正确的说法是？",
+          "options": [
+            "He's a driver.",
+            "He a driver is.",
+            "He is driver."
+          ],
+          "answer": "He's a driver.",
+          "explanation": "职业前要加 a：He's a driver."
+        },
+        {
+          "id": "g4a_u1_q4",
+          "type": "choice",
+          "grammarId": "g4a_u1_g2",
+          "prompt": "I ___ swim, but I can't dive.",
+          "options": [
+            "can",
+            "is",
+            "am"
+          ],
+          "answer": "can",
+          "explanation": "表示能力用 can + 动词原形。"
+        },
+        {
+          "id": "g4a_u1_q5",
+          "type": "choice",
+          "grammarId": "g4a_u1_g2",
+          "prompt": "— Can you make the bed? — ___",
+          "options": [
+            "Yes, I can.",
+            "Yes, I am.",
+            "Yes, I do."
+          ],
+          "answer": "Yes, I can.",
+          "explanation": "Can 开头的问句用 can 回答。"
+        },
+        {
+          "id": "g4a_u1_q6",
+          "type": "choice",
+          "grammarId": "g4a_u1_g2",
+          "prompt": "She can't ___ heavy boxes.",
+          "options": [
+            "carrying",
+            "carries",
+            "carry"
+          ],
+          "answer": "carry",
+          "explanation": "can't 后面跟动词原形 carry。"
+        },
+        {
+          "id": "g4a_u1_q7",
+          "type": "choice",
+          "grammarId": "g4a_u1_g3",
+          "prompt": "Tom has a bike. ___ bike is blue.",
+          "options": [
+            "His",
+            "He",
+            "Her"
+          ],
+          "answer": "His",
+          "explanation": "Tom 是男孩，用 His 表示“他的”。"
+        },
+        {
+          "id": "g4a_u1_q8",
+          "type": "choice",
+          "grammarId": "g4a_u1_g3",
+          "prompt": "This is Lily. ___ mother is a teacher.",
+          "options": [
+            "His",
+            "She",
+            "Her"
+          ],
+          "answer": "Her",
+          "explanation": "Lily 是女孩，用 Her 表示“她的”。"
+        },
+        {
+          "id": "g4a_u1_q9",
+          "type": "choice",
+          "grammarId": "g4a_u1_g4",
+          "prompt": "“洗碗”的英文是？",
+          "options": [
+            "sweep the floor",
+            "wash the dishes",
+            "make the bed"
+          ],
+          "answer": "wash the dishes",
+          "explanation": "wash the dishes 是洗碗。"
+        },
+        {
+          "id": "g4a_u1_q10",
+          "type": "choice",
+          "grammarId": "g4a_u1_g4",
+          "prompt": "I help at home. I often ___.",
+          "options": [
+            "plants water",
+            "water plant is",
+            "water the plants"
+          ],
+          "answer": "water the plants",
+          "explanation": "浇花用 water the plants。"
+        },
+        {
+          "id": "g4a_u1_q11",
+          "type": "choice",
+          "grammarId": "g4a_u1_g1",
+          "prompt": "doctor 的意思是？",
+          "options": [
+            "厨师",
+            "医生",
+            "司机"
+          ],
+          "answer": "医生",
+          "explanation": "doctor 是医生，driver 是司机，cook 是厨师。"
+        },
+        {
+          "id": "g4a_u1_q12",
+          "type": "choice",
+          "grammarId": "g4a_u1_g2",
+          "prompt": "哪个句子是正确的？",
+          "options": [
+            "I can to help you.",
+            "I can help you.",
+            "I can helps you."
+          ],
+          "answer": "I can help you.",
+          "explanation": "can 后直接跟动词原形，不加 to。"
+        },
+        {
+          "id": "g4a_u1_q13",
+          "type": "fill",
+          "grammarId": "g4a_u1_g1",
+          "prompt": "补全句子：What's your father's ___?（工作）",
+          "options": [],
+          "answer": "job",
+          "explanation": "问职业用 What's ... job?"
+        },
+        {
+          "id": "g4a_u1_q14",
+          "type": "fill",
+          "grammarId": "g4a_u1_g3",
+          "prompt": "补全句子：This is Mia. ___ father is a farmer.（她的）",
+          "options": [],
+          "answer": "Her",
+          "explanation": "Mia 是女孩，用 Her。"
+        },
+        {
+          "id": "g4a_u1_q15",
+          "type": "fill",
+          "grammarId": "g4a_u1_g4",
+          "prompt": "补全短语：sweep the ___（扫地）",
+          "options": [],
+          "answer": "floor",
+          "explanation": "扫地是 sweep the floor。"
+        },
+        {
+          "id": "g4a_u1_q16",
+          "type": "fill",
+          "grammarId": "g4a_u1_g1",
+          "prompt": "【挑战题】补全句子：She is a ___（护士）. She works in a hospital.",
+          "options": [],
+          "answer": "nurse",
+          "explanation": "在医院工作的护士是 nurse。"
+        },
+        {
+          "id": "g4a_u1_q17",
+          "type": "fill",
+          "grammarId": "g4a_u1_g2",
+          "prompt": "【挑战题】补全回答：— Can you cook? — No, I ___.",
+          "options": [],
+          "answer": "can't",
+          "explanation": "否定回答用 No, I can't."
+        }
+      ]
+    },
+    {
+      "id": "g4a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#10B981",
+      "title": "Unit 2 My friends 我的朋友",
+      "summary": "描述朋友的外貌和性格，区分 have 和 has",
+      "sentences": [
+        {
+          "id": "g4a_u2_s1",
+          "en": "What's she like? She is kind and helpful.",
+          "zh": "她是什么样的人？她善良又乐于助人。",
+          "segments": [
+            {
+              "text": "What's she like?",
+              "grammarId": "g4a_u2_g1"
+            },
+            {
+              "text": " She is kind and helpful.",
+              "grammarId": "g4a_u2_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u2_s2",
+          "en": "He has short hair and big eyes.",
+          "zh": "他留着短发，有一双大眼睛。",
+          "segments": [
+            {
+              "text": "He has short hair",
+              "grammarId": "g4a_u2_g3"
+            },
+            {
+              "text": " and big eyes.",
+              "grammarId": "g4a_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u2_s3",
+          "en": "My friend Amy is quiet, but she is very friendly.",
+          "zh": "我的朋友艾米很安静，但她非常友好。",
+          "segments": [
+            {
+              "text": "My friend Amy is quiet,",
+              "grammarId": "g4a_u2_g2"
+            },
+            {
+              "text": " but she is very friendly.",
+              "grammarId": "g4a_u2_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_u2_g1",
+          "title": "What's he/she like? 询问性格外貌",
+          "tag": "语法精讲",
+          "explanation": "问某人是什么样的人用 What's he/she like? 这里的 like 不是“喜欢”，回答用 He/She is + 形容词，如 kind、quiet、funny。",
+          "exampleEn": "What's he like? He's funny.",
+          "exampleZh": "他是什么样的人？他很幽默。"
+        },
+        {
+          "id": "g4a_u2_g2",
+          "title": "be + 形容词 描述性格",
+          "tag": "语法精讲",
+          "explanation": "描述性格用 be 动词加形容词：I am friendly. She is kind. 两个形容词并列时中间加 and，如 tall and strong。",
+          "exampleEn": "She is tall and strong.",
+          "exampleZh": "她又高又强壮。"
+        },
+        {
+          "id": "g4a_u2_g3",
+          "title": "have / has 的区分",
+          "tag": "语法精讲",
+          "explanation": "I/you/we/they 后面用 have，he/she/it 和单个人名后面用 has。如 I have long hair. He has short hair. 这是四年级最容易错的一点。",
+          "exampleEn": "They have a new friend. She has a red bag.",
+          "exampleZh": "他们有一个新朋友。她有一个红书包。"
+        },
+        {
+          "id": "g4a_u2_g4",
+          "title": "描述外貌：hair / eyes / tall / short",
+          "tag": "句型精讲",
+          "explanation": "说头发和眼睛用 have/has：long hair 长发、short hair 短发、big eyes 大眼睛。说身高用 be：He is tall. She is short.",
+          "exampleEn": "He is tall. He has black hair.",
+          "exampleZh": "他很高。他有一头黑发。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_u2_p1",
+          "en": "kind and helpful",
+          "zh": "善良又乐于助人",
+          "note": "描述性格的好词组"
+        },
+        {
+          "id": "g4a_u2_p2",
+          "en": "long hair",
+          "zh": "长发",
+          "note": "和 short hair 相对"
+        },
+        {
+          "id": "g4a_u2_p3",
+          "en": "good friend",
+          "zh": "好朋友",
+          "note": "介绍朋友时常用"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_u2_q1",
+          "type": "choice",
+          "grammarId": "g4a_u2_g1",
+          "prompt": "— What's he like? — ___",
+          "options": [
+            "He is friendly.",
+            "He is a student.",
+            "He likes apples."
+          ],
+          "answer": "He is friendly.",
+          "explanation": "What's he like? 问性格，回答 He is + 形容词。"
+        },
+        {
+          "id": "g4a_u2_q2",
+          "type": "choice",
+          "grammarId": "g4a_u2_g1",
+          "prompt": "What's she like? 中 like 的意思是？",
+          "options": [
+            "像……一样（问是什么样）",
+            "想要",
+            "喜欢"
+          ],
+          "answer": "像……一样（问是什么样）",
+          "explanation": "这里 like 表示“是什么样的”，不是喜欢。"
+        },
+        {
+          "id": "g4a_u2_q3",
+          "type": "choice",
+          "grammarId": "g4a_u2_g2",
+          "prompt": "She is ___ and helpful.",
+          "options": [
+            "kinds",
+            "kindly",
+            "kind"
+          ],
+          "answer": "kind",
+          "explanation": "be 后面跟形容词 kind。"
+        },
+        {
+          "id": "g4a_u2_q4",
+          "type": "choice",
+          "grammarId": "g4a_u2_g2",
+          "prompt": "He is tall ___ strong.",
+          "options": [
+            "but",
+            "and",
+            "or"
+          ],
+          "answer": "and",
+          "explanation": "两个形容词并列用 and 连接。"
+        },
+        {
+          "id": "g4a_u2_q5",
+          "type": "choice",
+          "grammarId": "g4a_u2_g3",
+          "prompt": "I ___ long hair.",
+          "options": [
+            "is",
+            "has",
+            "have"
+          ],
+          "answer": "have",
+          "explanation": "I 后面用 have。"
+        },
+        {
+          "id": "g4a_u2_q6",
+          "type": "choice",
+          "grammarId": "g4a_u2_g3",
+          "prompt": "She ___ a blue schoolbag.",
+          "options": [
+            "has",
+            "are",
+            "have"
+          ],
+          "answer": "has",
+          "explanation": "She 后面用 has。"
+        },
+        {
+          "id": "g4a_u2_q7",
+          "type": "choice",
+          "grammarId": "g4a_u2_g3",
+          "prompt": "They ___ two new friends.",
+          "options": [
+            "has",
+            "have",
+            "is"
+          ],
+          "answer": "have",
+          "explanation": "They 后面用 have。"
+        },
+        {
+          "id": "g4a_u2_q8",
+          "type": "choice",
+          "grammarId": "g4a_u2_g4",
+          "prompt": "“他留着短发”正确的说法是？",
+          "options": [
+            "He have short hair.",
+            "He has short hair.",
+            "He is short hair."
+          ],
+          "answer": "He has short hair.",
+          "explanation": "头发用 has，He 后面用 has。"
+        },
+        {
+          "id": "g4a_u2_q9",
+          "type": "choice",
+          "grammarId": "g4a_u2_g4",
+          "prompt": "She is ___.（她很安静）",
+          "options": [
+            "quite",
+            "quick",
+            "quiet"
+          ],
+          "answer": "quiet",
+          "explanation": "安静是 quiet，注意和 quite 区分。"
+        },
+        {
+          "id": "g4a_u2_q10",
+          "type": "choice",
+          "grammarId": "g4a_u2_g1",
+          "prompt": "问朋友性格，应该说？",
+          "options": [
+            "Where is she?",
+            "What does she like?",
+            "What's she like?"
+          ],
+          "answer": "What's she like?",
+          "explanation": "问性格用 What's she like?"
+        },
+        {
+          "id": "g4a_u2_q11",
+          "type": "choice",
+          "grammarId": "g4a_u2_g2",
+          "prompt": "funny 的意思是？",
+          "options": [
+            "幽默的",
+            "严肃的",
+            "安静的"
+          ],
+          "answer": "幽默的",
+          "explanation": "funny 是幽默的、好笑的。"
+        },
+        {
+          "id": "g4a_u2_q12",
+          "type": "choice",
+          "grammarId": "g4a_u2_g3",
+          "prompt": "哪个句子是正确的？",
+          "options": [
+            "He is big eyes.",
+            "He has big eyes.",
+            "He have big eyes."
+          ],
+          "answer": "He has big eyes.",
+          "explanation": "He 后面用 has 描述眼睛。"
+        },
+        {
+          "id": "g4a_u2_q13",
+          "type": "fill",
+          "grammarId": "g4a_u2_g3",
+          "prompt": "补全句子：Amy ___ long black hair.",
+          "options": [],
+          "answer": "has",
+          "explanation": "Amy 是单个人，用 has。"
+        },
+        {
+          "id": "g4a_u2_q14",
+          "type": "fill",
+          "grammarId": "g4a_u2_g1",
+          "prompt": "补全问句：What's ___ like?（他）",
+          "options": [],
+          "answer": "he",
+          "explanation": "问他是什么样的人：What's he like?"
+        },
+        {
+          "id": "g4a_u2_q15",
+          "type": "fill",
+          "grammarId": "g4a_u2_g4",
+          "prompt": "补全句子：She has ___ eyes.（大的）",
+          "options": [],
+          "answer": "big",
+          "explanation": "大眼睛是 big eyes。"
+        },
+        {
+          "id": "g4a_u2_q16",
+          "type": "fill",
+          "grammarId": "g4a_u2_g2",
+          "prompt": "【挑战题】补全句子：My friend is kind and ___.（乐于助人的）",
+          "options": [],
+          "answer": "helpful",
+          "explanation": "乐于助人是 helpful。"
+        },
+        {
+          "id": "g4a_u2_q17",
+          "type": "fill",
+          "grammarId": "g4a_u2_g3",
+          "prompt": "【挑战题】补全句子：We ___ a new classmate.",
+          "options": [],
+          "answer": "have",
+          "explanation": "We 后面用 have。"
+        }
+      ]
+    },
+    {
+      "id": "g4a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#3B82F6",
+      "title": "Unit 3 Places we live in 我们住的地方",
+      "summary": "介绍居住环境和房间，说清东西在哪里",
+      "sentences": [
+        {
+          "id": "g4a_u3_s1",
+          "en": "Where is my book? It's on the desk.",
+          "zh": "我的书在哪里？它在书桌上。",
+          "segments": [
+            {
+              "text": "Where is my book?",
+              "grammarId": "g4a_u3_g1"
+            },
+            {
+              "text": " It's on the desk.",
+              "grammarId": "g4a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u3_s2",
+          "en": "There is a garden near my house.",
+          "zh": "我家附近有一个花园。",
+          "segments": [
+            {
+              "text": "There is a garden",
+              "grammarId": "g4a_u3_g3"
+            },
+            {
+              "text": " near my house.",
+              "grammarId": "g4a_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u3_s3",
+          "en": "There are three bedrooms in our home.",
+          "zh": "我们家有三间卧室。",
+          "segments": [
+            {
+              "text": "There are three bedrooms",
+              "grammarId": "g4a_u3_g3"
+            },
+            {
+              "text": " in our home.",
+              "grammarId": "g4a_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_u3_g1",
+          "title": "Where is ...? 询问位置",
+          "tag": "语法精讲",
+          "explanation": "问单个东西在哪里用 Where is ...? 回答 It's + 位置。问多个东西用 Where are ...? 回答 They're + 位置。",
+          "exampleEn": "Where are my shoes? They're under the bed.",
+          "exampleZh": "我的鞋在哪里？它们在床底下。"
+        },
+        {
+          "id": "g4a_u3_g2",
+          "title": "in / on / near / under 方位介词",
+          "tag": "语法精讲",
+          "explanation": "in 在里面，on 在表面上，near 在附近，under 在下面。说位置时介词后面跟地点名词，如 in the room、on the table。",
+          "exampleEn": "The cat is under the chair.",
+          "exampleZh": "猫在椅子下面。"
+        },
+        {
+          "id": "g4a_u3_g3",
+          "title": "There is / There are 表示“有”",
+          "tag": "语法精讲",
+          "explanation": "表示某处有某物用 There be。后面是单数或不可数名词用 There is，复数用 There are。就近原则：There is a book and two pens on the desk.",
+          "exampleEn": "There are many trees in the park.",
+          "exampleZh": "公园里有许多树。"
+        },
+        {
+          "id": "g4a_u3_g4",
+          "title": "房间词汇：bedroom / kitchen / living room",
+          "tag": "句型精讲",
+          "explanation": "介绍家里房间：bedroom 卧室、kitchen 厨房、living room 客厅、bathroom 浴室。可以说 We have a big living room.",
+          "exampleEn": "Our kitchen is small but clean.",
+          "exampleZh": "我们的厨房小但干净。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_u3_p1",
+          "en": "living room",
+          "zh": "客厅",
+          "note": "家人一起活动的地方"
+        },
+        {
+          "id": "g4a_u3_p2",
+          "en": "near my house",
+          "zh": "在我家附近",
+          "note": "near 表示距离近"
+        },
+        {
+          "id": "g4a_u3_p3",
+          "en": "on the desk",
+          "zh": "在书桌上",
+          "note": "on 表示在表面上"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_u3_q1",
+          "type": "choice",
+          "grammarId": "g4a_u3_g1",
+          "prompt": "— Where is my pen? — ___",
+          "options": [
+            "Yes, it is.",
+            "It's in the pencil box.",
+            "It is a pen."
+          ],
+          "answer": "It's in the pencil box.",
+          "explanation": "问位置，回答 It's + 位置。"
+        },
+        {
+          "id": "g4a_u3_q2",
+          "type": "choice",
+          "grammarId": "g4a_u3_g1",
+          "prompt": "Where ___ my keys? They're on the table.",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "are",
+          "explanation": "keys 是复数，用 Where are。"
+        },
+        {
+          "id": "g4a_u3_q3",
+          "type": "choice",
+          "grammarId": "g4a_u3_g2",
+          "prompt": "The book is ___ the desk.（在书桌上）",
+          "options": [
+            "on",
+            "under",
+            "in"
+          ],
+          "answer": "on",
+          "explanation": "在表面上用 on。"
+        },
+        {
+          "id": "g4a_u3_q4",
+          "type": "choice",
+          "grammarId": "g4a_u3_g2",
+          "prompt": "The ball is ___ the bed.（在床底下）",
+          "options": [
+            "on",
+            "near",
+            "under"
+          ],
+          "answer": "under",
+          "explanation": "在下面用 under。"
+        },
+        {
+          "id": "g4a_u3_q5",
+          "type": "choice",
+          "grammarId": "g4a_u3_g2",
+          "prompt": "There is a shop ___ my school.（在学校附近）",
+          "options": [
+            "in",
+            "under",
+            "near"
+          ],
+          "answer": "near",
+          "explanation": "附近用 near。"
+        },
+        {
+          "id": "g4a_u3_q6",
+          "type": "choice",
+          "grammarId": "g4a_u3_g3",
+          "prompt": "There ___ a tree in front of the house.",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "is",
+          "explanation": "a tree 是单数，用 There is。"
+        },
+        {
+          "id": "g4a_u3_q7",
+          "type": "choice",
+          "grammarId": "g4a_u3_g3",
+          "prompt": "There ___ five rooms in my home.",
+          "options": [
+            "are",
+            "is",
+            "be"
+          ],
+          "answer": "are",
+          "explanation": "five rooms 是复数，用 There are。"
+        },
+        {
+          "id": "g4a_u3_q8",
+          "type": "choice",
+          "grammarId": "g4a_u3_g3",
+          "prompt": "哪个句子是正确的？",
+          "options": [
+            "There are a garden.",
+            "There is a garden.",
+            "There have a garden."
+          ],
+          "answer": "There is a garden.",
+          "explanation": "表示“有”用 There is/are，不用 have。"
+        },
+        {
+          "id": "g4a_u3_q9",
+          "type": "choice",
+          "grammarId": "g4a_u3_g4",
+          "prompt": "kitchen 的意思是？",
+          "options": [
+            "客厅",
+            "卧室",
+            "厨房"
+          ],
+          "answer": "厨房",
+          "explanation": "kitchen 是厨房。"
+        },
+        {
+          "id": "g4a_u3_q10",
+          "type": "choice",
+          "grammarId": "g4a_u3_g4",
+          "prompt": "我们睡觉的房间是？",
+          "options": [
+            "bathroom",
+            "bedroom",
+            "kitchen"
+          ],
+          "answer": "bedroom",
+          "explanation": "bedroom 是卧室。"
+        },
+        {
+          "id": "g4a_u3_q11",
+          "type": "choice",
+          "grammarId": "g4a_u3_g1",
+          "prompt": "— Where are the books? — ___",
+          "options": [
+            "They're on the shelf.",
+            "It is a book.",
+            "It's on the shelf."
+          ],
+          "answer": "They're on the shelf.",
+          "explanation": "复数 books 用 They're 回答。"
+        },
+        {
+          "id": "g4a_u3_q12",
+          "type": "choice",
+          "grammarId": "g4a_u3_g3",
+          "prompt": "There is a book and two pens on the desk. 这里用 is 是因为？",
+          "options": [
+            "pens 是单数",
+            "就近原则，靠近 a book",
+            "随便用的"
+          ],
+          "answer": "就近原则，靠近 a book",
+          "explanation": "There be 就近原则，看最靠近的名词。"
+        },
+        {
+          "id": "g4a_u3_q13",
+          "type": "fill",
+          "grammarId": "g4a_u3_g2",
+          "prompt": "补全句子：The cat is ___ the box.（在盒子里）",
+          "options": [],
+          "answer": "in",
+          "explanation": "在里面用 in。"
+        },
+        {
+          "id": "g4a_u3_q14",
+          "type": "fill",
+          "grammarId": "g4a_u3_g3",
+          "prompt": "补全句子：There ___ two bathrooms in our home.",
+          "options": [],
+          "answer": "are",
+          "explanation": "two bathrooms 是复数，用 are。"
+        },
+        {
+          "id": "g4a_u3_q15",
+          "type": "fill",
+          "grammarId": "g4a_u3_g3",
+          "prompt": "补全句子：There ___ a big park near my home.",
+          "options": [],
+          "answer": "is",
+          "explanation": "a big park 是单数，用 is。"
+        },
+        {
+          "id": "g4a_u3_q16",
+          "type": "fill",
+          "grammarId": "g4a_u3_g1",
+          "prompt": "【挑战题】补全问句：___ is my schoolbag?",
+          "options": [],
+          "answer": "Where",
+          "explanation": "问位置用 Where。"
+        },
+        {
+          "id": "g4a_u3_q17",
+          "type": "fill",
+          "grammarId": "g4a_u3_g4",
+          "prompt": "【挑战题】补全词组：living ___（客厅）",
+          "options": [],
+          "answer": "room",
+          "explanation": "客厅是 living room。"
+        }
+      ]
+    },
+    {
+      "id": "g4a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 4 Helping in the community 社区互助",
+      "summary": "认识社区场所，学会提建议和帮助邻居",
+      "sentences": [
+        {
+          "id": "g4a_u4_s1",
+          "en": "Let's clean the park together.",
+          "zh": "让我们一起打扫公园吧。",
+          "segments": [
+            {
+              "text": "Let's clean the park",
+              "grammarId": "g4a_u4_g1"
+            },
+            {
+              "text": " together.",
+              "grammarId": "g4a_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u4_s2",
+          "en": "We can help old people cross the street.",
+          "zh": "我们可以帮老人过马路。",
+          "segments": [
+            {
+              "text": "We can help old people",
+              "grammarId": "g4a_u4_g2"
+            },
+            {
+              "text": " cross the street.",
+              "grammarId": "g4a_u4_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u4_s3",
+          "en": "The library is on the second floor.",
+          "zh": "图书馆在二楼。",
+          "segments": [
+            {
+              "text": "The library is",
+              "grammarId": "g4a_u4_g3"
+            },
+            {
+              "text": " on the second floor.",
+              "grammarId": "g4a_u4_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_u4_g1",
+          "title": "Let's ... 提建议",
+          "tag": "语法精讲",
+          "explanation": "提议一起做某事用 Let's + 动词原形，Let's 是 Let us 的缩写。回答常用 Good idea! 或 OK!。注意 Let's 后面不能加 to。",
+          "exampleEn": "Let's visit the old people's home.",
+          "exampleZh": "让我们去探望养老院吧。"
+        },
+        {
+          "id": "g4a_u4_g2",
+          "title": "We can ... 表示我们可以做",
+          "tag": "语法精讲",
+          "explanation": "说我们能为社区做什么用 We can + 动词原形，如 We can plant trees. 否定 We can't ... 表示不能做。",
+          "exampleEn": "We can keep the community clean.",
+          "exampleZh": "我们可以保持社区干净。"
+        },
+        {
+          "id": "g4a_u4_g3",
+          "title": "on the first/second floor 楼层表达",
+          "tag": "语法精讲",
+          "explanation": "说第几层楼用 on the + 序数词 + floor：on the first floor 在一楼，on the second floor 在二楼。序数词 first、second、third 要记牢。",
+          "exampleEn": "The music room is on the third floor.",
+          "exampleZh": "音乐教室在三楼。"
+        },
+        {
+          "id": "g4a_u4_g4",
+          "title": "社区场所词汇",
+          "tag": "句型精讲",
+          "explanation": "社区里常见的场所：library 图书馆、hospital 医院、park 公园、shop 商店、community centre 社区中心。可以说 There is a library in our community.",
+          "exampleEn": "There is a small park in our community.",
+          "exampleZh": "我们社区有一个小公园。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_u4_p1",
+          "en": "help old people",
+          "zh": "帮助老人",
+          "note": "社区互助的常见表达"
+        },
+        {
+          "id": "g4a_u4_p2",
+          "en": "Good idea!",
+          "zh": "好主意！",
+          "note": "同意建议时说"
+        },
+        {
+          "id": "g4a_u4_p3",
+          "en": "keep ... clean",
+          "zh": "保持……干净",
+          "note": "keep 后面加形容词"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_u4_q1",
+          "type": "choice",
+          "grammarId": "g4a_u4_g1",
+          "prompt": "___ clean the classroom together.",
+          "options": [
+            "Let",
+            "Lets",
+            "Let's"
+          ],
+          "answer": "Let's",
+          "explanation": "提议一起做用 Let's + 动词原形。"
+        },
+        {
+          "id": "g4a_u4_q2",
+          "type": "choice",
+          "grammarId": "g4a_u4_g1",
+          "prompt": "— Let's plant trees. — ___",
+          "options": [
+            "It's sunny.",
+            "Good idea!",
+            "I'm fine."
+          ],
+          "answer": "Good idea!",
+          "explanation": "同意建议说 Good idea!"
+        },
+        {
+          "id": "g4a_u4_q3",
+          "type": "choice",
+          "grammarId": "g4a_u4_g1",
+          "prompt": "哪个句子是正确的？",
+          "options": [
+            "Let's go to the park.",
+            "Let's goes to the park.",
+            "Let's to go to the park."
+          ],
+          "answer": "Let's go to the park.",
+          "explanation": "Let's 后直接跟动词原形。"
+        },
+        {
+          "id": "g4a_u4_q4",
+          "type": "choice",
+          "grammarId": "g4a_u4_g2",
+          "prompt": "We can ___ the old man carry the bag.",
+          "options": [
+            "helps",
+            "helping",
+            "help"
+          ],
+          "answer": "help",
+          "explanation": "can 后面跟动词原形 help。"
+        },
+        {
+          "id": "g4a_u4_q5",
+          "type": "choice",
+          "grammarId": "g4a_u4_g2",
+          "prompt": "We ___ throw rubbish in the park.",
+          "options": [
+            "are",
+            "can",
+            "can't"
+          ],
+          "answer": "can't",
+          "explanation": "不能在公园扔垃圾，用 can't。"
+        },
+        {
+          "id": "g4a_u4_q6",
+          "type": "choice",
+          "grammarId": "g4a_u4_g3",
+          "prompt": "The library is on the ___ floor.（二楼）",
+          "options": [
+            "twice",
+            "second",
+            "two"
+          ],
+          "answer": "second",
+          "explanation": "楼层用序数词 second。"
+        },
+        {
+          "id": "g4a_u4_q7",
+          "type": "choice",
+          "grammarId": "g4a_u4_g3",
+          "prompt": "“在一楼”正确的说法是？",
+          "options": [
+            "in the first floor",
+            "on the first floor",
+            "at first floor"
+          ],
+          "answer": "on the first floor",
+          "explanation": "楼层前用 on the + 序数词 + floor。"
+        },
+        {
+          "id": "g4a_u4_q8",
+          "type": "choice",
+          "grammarId": "g4a_u4_g3",
+          "prompt": "third 的意思是？",
+          "options": [
+            "第三",
+            "第二",
+            "第一"
+          ],
+          "answer": "第三",
+          "explanation": "first 第一，second 第二，third 第三。"
+        },
+        {
+          "id": "g4a_u4_q9",
+          "type": "choice",
+          "grammarId": "g4a_u4_g4",
+          "prompt": "library 的意思是？",
+          "options": [
+            "医院",
+            "图书馆",
+            "商店"
+          ],
+          "answer": "图书馆",
+          "explanation": "library 是图书馆。"
+        },
+        {
+          "id": "g4a_u4_q10",
+          "type": "choice",
+          "grammarId": "g4a_u4_g4",
+          "prompt": "生病了要去？",
+          "options": [
+            "hospital",
+            "park",
+            "library"
+          ],
+          "answer": "hospital",
+          "explanation": "hospital 是医院。"
+        },
+        {
+          "id": "g4a_u4_q11",
+          "type": "choice",
+          "grammarId": "g4a_u4_g2",
+          "prompt": "We can keep our community ___.",
+          "options": [
+            "clean",
+            "cleans",
+            "cleaning"
+          ],
+          "answer": "clean",
+          "explanation": "keep + 名词 + 形容词，表示保持干净。"
+        },
+        {
+          "id": "g4a_u4_q12",
+          "type": "choice",
+          "grammarId": "g4a_u4_g4",
+          "prompt": "“帮助老人”的英文是？",
+          "options": [
+            "people old help",
+            "old help people",
+            "help old people"
+          ],
+          "answer": "help old people",
+          "explanation": "help old people 是帮助老人。"
+        },
+        {
+          "id": "g4a_u4_q13",
+          "type": "fill",
+          "grammarId": "g4a_u4_g1",
+          "prompt": "补全句子：___ help our neighbours.（让我们）",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "提建议用 Let's。"
+        },
+        {
+          "id": "g4a_u4_q14",
+          "type": "fill",
+          "grammarId": "g4a_u4_g2",
+          "prompt": "补全句子：We ___ plant more trees.（可以）",
+          "options": [],
+          "answer": "can",
+          "explanation": "We can + 动词原形。"
+        },
+        {
+          "id": "g4a_u4_q15",
+          "type": "fill",
+          "grammarId": "g4a_u4_g4",
+          "prompt": "补全句子：There is a ___ in our community.（公园）",
+          "options": [],
+          "answer": "park",
+          "explanation": "公园是 park。"
+        },
+        {
+          "id": "g4a_u4_q16",
+          "type": "fill",
+          "grammarId": "g4a_u4_g3",
+          "prompt": "【挑战题】补全序数词：one → first, two → ___",
+          "options": [],
+          "answer": "second",
+          "explanation": "two 的序数词是 second。"
+        },
+        {
+          "id": "g4a_u4_q17",
+          "type": "fill",
+          "grammarId": "g4a_u4_g3",
+          "prompt": "【挑战题】补全句子：The art room is on the ___ floor.（第一）",
+          "options": [],
+          "answer": "first",
+          "explanation": "一楼是 on the first floor。"
+        }
+      ]
+    },
+    {
+      "id": "g4a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#06B6D4",
+      "title": "Unit 5 The weather and us 天气与我们",
+      "summary": "谈论天气，知道不同天气穿什么、做什么",
+      "sentences": [
+        {
+          "id": "g4a_u5_s1",
+          "en": "What's the weather like today? It's sunny and warm.",
+          "zh": "今天天气怎么样？晴朗又温暖。",
+          "segments": [
+            {
+              "text": "What's the weather like today?",
+              "grammarId": "g4a_u5_g1"
+            },
+            {
+              "text": " It's sunny and warm.",
+              "grammarId": "g4a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u5_s2",
+          "en": "It's rainy. Take an umbrella with you.",
+          "zh": "下雨了。带上雨伞。",
+          "segments": [
+            {
+              "text": "It's rainy.",
+              "grammarId": "g4a_u5_g2"
+            },
+            {
+              "text": " Take an umbrella with you.",
+              "grammarId": "g4a_u5_g4"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u5_s3",
+          "en": "Can I wear my shorts? No, it's cold today.",
+          "zh": "我能穿短裤吗？不，今天很冷。",
+          "segments": [
+            {
+              "text": "Can I wear my shorts?",
+              "grammarId": "g4a_u5_g3"
+            },
+            {
+              "text": " No, it's cold today.",
+              "grammarId": "g4a_u5_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_u5_g1",
+          "title": "What's the weather like? 询问天气",
+          "tag": "语法精讲",
+          "explanation": "问天气用 What's the weather like? 也可以说 How is the weather? 回答用 It's + 天气形容词，如 It's sunny. 这里的 It 指天气。",
+          "exampleEn": "What's the weather like in Beijing? It's windy.",
+          "exampleZh": "北京天气怎么样？有风。"
+        },
+        {
+          "id": "g4a_u5_g2",
+          "title": "天气形容词 sunny / rainy / snowy / windy / cloudy",
+          "tag": "语法精讲",
+          "explanation": "天气词多由名词加 y 变来：sun→sunny 晴朗的，rain→rainy 下雨的，snow→snowy 下雪的，wind→windy 有风的，cloud→cloudy 多云的。注意 sunny、rainy 要双写或变 y。",
+          "exampleEn": "It's cloudy and cool today.",
+          "exampleZh": "今天多云，很凉爽。"
+        },
+        {
+          "id": "g4a_u5_g3",
+          "title": "Can I wear ...? 询问穿衣",
+          "tag": "语法精讲",
+          "explanation": "问能不能穿某件衣服用 Can I wear ...? 回答 Yes, you can. / No, you can't. wear 表示“穿着、戴着”，后面跟衣物。",
+          "exampleEn": "Can I wear my new coat? Yes, you can.",
+          "exampleZh": "我能穿我的新外套吗？可以。"
+        },
+        {
+          "id": "g4a_u5_g4",
+          "title": "天气与活动建议",
+          "tag": "句型精讲",
+          "explanation": "晴天可以 fly a kite 放风筝、have a picnic 野餐；雨天 take an umbrella 带伞；冷天 wear warm clothes 穿暖和的衣服。建议句可用动词原形开头。",
+          "exampleEn": "It's sunny. Let's fly a kite.",
+          "exampleZh": "天晴了。我们去放风筝吧。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_u5_p1",
+          "en": "take an umbrella",
+          "zh": "带雨伞",
+          "note": "雨天出门必备"
+        },
+        {
+          "id": "g4a_u5_p2",
+          "en": "fly a kite",
+          "zh": "放风筝",
+          "note": "晴天有风时好玩"
+        },
+        {
+          "id": "g4a_u5_p3",
+          "en": "wear warm clothes",
+          "zh": "穿暖和的衣服",
+          "note": "冷天这样说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_u5_q1",
+          "type": "choice",
+          "grammarId": "g4a_u5_g1",
+          "prompt": "— What's the weather like today? — ___",
+          "options": [
+            "It's sunny.",
+            "I like sunny.",
+            "Yes, it is."
+          ],
+          "answer": "It's sunny.",
+          "explanation": "问天气回答 It's + 天气形容词。"
+        },
+        {
+          "id": "g4a_u5_q2",
+          "type": "choice",
+          "grammarId": "g4a_u5_g1",
+          "prompt": "问天气还可以说？",
+          "options": [
+            "What is weather?",
+            "How is the weather?",
+            "Where is the weather?"
+          ],
+          "answer": "How is the weather?",
+          "explanation": "How is the weather? 也可以问天气。"
+        },
+        {
+          "id": "g4a_u5_q3",
+          "type": "choice",
+          "grammarId": "g4a_u5_g2",
+          "prompt": "It's ___ today. Take an umbrella.",
+          "options": [
+            "snowy",
+            "rainy",
+            "sunny"
+          ],
+          "answer": "rainy",
+          "explanation": "带伞说明下雨，用 rainy。"
+        },
+        {
+          "id": "g4a_u5_q4",
+          "type": "choice",
+          "grammarId": "g4a_u5_g2",
+          "prompt": "snow 的形容词形式是？",
+          "options": [
+            "snowy",
+            "snows",
+            "snowing"
+          ],
+          "answer": "snowy",
+          "explanation": "snow + y = snowy 下雪的。"
+        },
+        {
+          "id": "g4a_u5_q5",
+          "type": "choice",
+          "grammarId": "g4a_u5_g2",
+          "prompt": "It's ___ and cold.（有风的）",
+          "options": [
+            "wind",
+            "winds",
+            "windy"
+          ],
+          "answer": "windy",
+          "explanation": "有风的用形容词 windy。"
+        },
+        {
+          "id": "g4a_u5_q6",
+          "type": "choice",
+          "grammarId": "g4a_u5_g3",
+          "prompt": "— Can I wear my dress? — ___",
+          "options": [
+            "Yes, it is.",
+            "Yes, you can.",
+            "Yes, I am."
+          ],
+          "answer": "Yes, you can.",
+          "explanation": "Can I ...? 用 you can 回答。"
+        },
+        {
+          "id": "g4a_u5_q7",
+          "type": "choice",
+          "grammarId": "g4a_u5_g3",
+          "prompt": "Can I ___ my hat? It's sunny.",
+          "options": [
+            "wears",
+            "wearing",
+            "wear"
+          ],
+          "answer": "wear",
+          "explanation": "Can 后面跟动词原形 wear。"
+        },
+        {
+          "id": "g4a_u5_q8",
+          "type": "choice",
+          "grammarId": "g4a_u5_g3",
+          "prompt": "It's cold. You can't wear ___.",
+          "options": [
+            "warm clothes",
+            "shorts",
+            "a coat"
+          ],
+          "answer": "shorts",
+          "explanation": "冷天不能穿短裤 shorts。"
+        },
+        {
+          "id": "g4a_u5_q9",
+          "type": "choice",
+          "grammarId": "g4a_u5_g4",
+          "prompt": "“放风筝”的英文是？",
+          "options": [
+            "wear a kite",
+            "take a kite",
+            "fly a kite"
+          ],
+          "answer": "fly a kite",
+          "explanation": "放风筝是 fly a kite。"
+        },
+        {
+          "id": "g4a_u5_q10",
+          "type": "choice",
+          "grammarId": "g4a_u5_g4",
+          "prompt": "It's hot and sunny. We can ___.",
+          "options": [
+            "wear a coat",
+            "make a snowman",
+            "swim"
+          ],
+          "answer": "swim",
+          "explanation": "炎热晴天可以游泳。"
+        },
+        {
+          "id": "g4a_u5_q11",
+          "type": "choice",
+          "grammarId": "g4a_u5_g2",
+          "prompt": "cloudy 的意思是？",
+          "options": [
+            "多云的",
+            "晴朗的",
+            "下雪的"
+          ],
+          "answer": "多云的",
+          "explanation": "cloudy 是多云的。"
+        },
+        {
+          "id": "g4a_u5_q12",
+          "type": "choice",
+          "grammarId": "g4a_u5_g1",
+          "prompt": "It's rainy. 中 It 指的是？",
+          "options": [
+            "天气",
+            "雨伞",
+            "今天"
+          ],
+          "answer": "天气",
+          "explanation": "谈天气时 It 指天气情况。"
+        },
+        {
+          "id": "g4a_u5_q13",
+          "type": "fill",
+          "grammarId": "g4a_u5_g2",
+          "prompt": "补全句子：It's ___ today.（晴朗的）Let's have a picnic.",
+          "options": [],
+          "answer": "sunny",
+          "explanation": "晴朗的用 sunny。"
+        },
+        {
+          "id": "g4a_u5_q14",
+          "type": "fill",
+          "grammarId": "g4a_u5_g3",
+          "prompt": "补全问句：Can I ___ my new shoes?",
+          "options": [],
+          "answer": "wear",
+          "explanation": "穿鞋用 wear。"
+        },
+        {
+          "id": "g4a_u5_q15",
+          "type": "fill",
+          "grammarId": "g4a_u5_g2",
+          "prompt": "补全句子：It's ___ and white outside.（下雪的）",
+          "options": [],
+          "answer": "snowy",
+          "explanation": "下雪的用 snowy。"
+        },
+        {
+          "id": "g4a_u5_q16",
+          "type": "fill",
+          "grammarId": "g4a_u5_g4",
+          "prompt": "【挑战题】补全短语：take an ___（带雨伞）",
+          "options": [],
+          "answer": "umbrella",
+          "explanation": "雨伞是 umbrella，前面用 an。"
+        },
+        {
+          "id": "g4a_u5_q17",
+          "type": "fill",
+          "grammarId": "g4a_u5_g1",
+          "prompt": "【挑战题】补全问句：What's the ___ like today?",
+          "options": [],
+          "answer": "weather",
+          "explanation": "问天气：What's the weather like?"
+        }
+      ]
+    },
+    {
+      "id": "g4a_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#EC4899",
+      "title": "Unit 6 Changing for the seasons 季节变化",
+      "summary": "谈论四季和衣物归属，学会用 whose 提问",
+      "sentences": [
+        {
+          "id": "g4a_u6_s1",
+          "en": "Whose coat is this? It's mine.",
+          "zh": "这是谁的外套？是我的。",
+          "segments": [
+            {
+              "text": "Whose coat is this?",
+              "grammarId": "g4a_u6_g1"
+            },
+            {
+              "text": " It's mine.",
+              "grammarId": "g4a_u6_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u6_s2",
+          "en": "Which season do you like? I like spring.",
+          "zh": "你喜欢哪个季节？我喜欢春天。",
+          "segments": [
+            {
+              "text": "Which season do you like?",
+              "grammarId": "g4a_u6_g3"
+            },
+            {
+              "text": " I like spring.",
+              "grammarId": "g4a_u6_g3"
+            }
+          ]
+        },
+        {
+          "id": "g4a_u6_s3",
+          "en": "These gloves are your dad's. Put them on, please.",
+          "zh": "这副手套是你爸爸的。请戴上它们。",
+          "segments": [
+            {
+              "text": "These gloves are your dad's.",
+              "grammarId": "g4a_u6_g4"
+            },
+            {
+              "text": " Put them on, please.",
+              "grammarId": "g4a_u6_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_u6_g1",
+          "title": "Whose ... is this / are these? 询问归属",
+          "tag": "语法精讲",
+          "explanation": "问东西是谁的用 Whose。单数用 Whose ... is this? 复数用 Whose ... are these? 回答 It's mine/his/hers. 或 They're ...",
+          "exampleEn": "Whose shoes are these? They're hers.",
+          "exampleZh": "这是谁的鞋？是她的。"
+        },
+        {
+          "id": "g4a_u6_g2",
+          "title": "名词性物主代词 mine / yours / his / hers",
+          "tag": "语法精讲",
+          "explanation": "mine 我的、yours 你的、his 他的、hers 她的，后面不跟名词，可以单独作表语：It's mine. 不要和 my/your/her 混淆，它们后面必须跟名词。",
+          "exampleEn": "This bag is yours. That one is mine.",
+          "exampleZh": "这个书包是你的。那个是我的。"
+        },
+        {
+          "id": "g4a_u6_g3",
+          "title": "Which season do you like? 谈论季节喜好",
+          "tag": "语法精讲",
+          "explanation": "问喜欢哪个季节用 Which season do you like? 回答 I like spring/summer/autumn/winter. 还可以加理由：because it's warm.",
+          "exampleEn": "Which season do you like? I like autumn because it's cool.",
+          "exampleZh": "你喜欢哪个季节？我喜欢秋天，因为很凉爽。"
+        },
+        {
+          "id": "g4a_u6_g4",
+          "title": "名词所有格 's 表示“某人的”",
+          "tag": "语法精讲",
+          "explanation": "人名或称呼后面加 's 表示“某人的”：your dad's 你爸爸的、Mia's 米娅的。后面可以跟名词，也可以单独用：It's your dad's.",
+          "exampleEn": "This is Mia's scarf.",
+          "exampleZh": "这是米娅的围巾。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_u6_p1",
+          "en": "put on",
+          "zh": "穿上、戴上",
+          "note": "和 wear 区分：put on 是动作"
+        },
+        {
+          "id": "g4a_u6_p2",
+          "en": "in spring",
+          "zh": "在春天",
+          "note": "季节前用介词 in"
+        },
+        {
+          "id": "g4a_u6_p3",
+          "en": "warm coat",
+          "zh": "暖和的外套",
+          "note": "冬天穿"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_u6_q1",
+          "type": "choice",
+          "grammarId": "g4a_u6_g1",
+          "prompt": "— Whose hat is this? — ___",
+          "options": [
+            "It's a hat.",
+            "It's red.",
+            "It's mine."
+          ],
+          "answer": "It's mine.",
+          "explanation": "问归属，回答 It's mine。"
+        },
+        {
+          "id": "g4a_u6_q2",
+          "type": "choice",
+          "grammarId": "g4a_u6_g1",
+          "prompt": "Whose gloves ___ these?",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "are",
+          "explanation": "gloves 是复数，用 are。"
+        },
+        {
+          "id": "g4a_u6_q3",
+          "type": "choice",
+          "grammarId": "g4a_u6_g2",
+          "prompt": "This scarf is ___.（我的）",
+          "options": [
+            "me",
+            "my",
+            "mine"
+          ],
+          "answer": "mine",
+          "explanation": "后面不跟名词，用 mine。"
+        },
+        {
+          "id": "g4a_u6_q4",
+          "type": "choice",
+          "grammarId": "g4a_u6_g2",
+          "prompt": "That is ___ book.（她的）",
+          "options": [
+            "her",
+            "hers",
+            "she"
+          ],
+          "answer": "her",
+          "explanation": "her 后面跟名词 book，用 her。"
+        },
+        {
+          "id": "g4a_u6_q5",
+          "type": "choice",
+          "grammarId": "g4a_u6_g2",
+          "prompt": "These shoes are ___.（她的）",
+          "options": [
+            "her",
+            "she",
+            "hers"
+          ],
+          "answer": "hers",
+          "explanation": "单独作表语用 hers。"
+        },
+        {
+          "id": "g4a_u6_q6",
+          "type": "choice",
+          "grammarId": "g4a_u6_g3",
+          "prompt": "— Which season do you like? — ___",
+          "options": [
+            "It's winter.",
+            "I like winter.",
+            "In winter."
+          ],
+          "answer": "I like winter.",
+          "explanation": "问喜欢哪个季节，回答 I like ..."
+        },
+        {
+          "id": "g4a_u6_q7",
+          "type": "choice",
+          "grammarId": "g4a_u6_g3",
+          "prompt": "春天是？",
+          "options": [
+            "autumn",
+            "spring",
+            "summer"
+          ],
+          "answer": "spring",
+          "explanation": "spring 春天，summer 夏天，autumn 秋天。"
+        },
+        {
+          "id": "g4a_u6_q8",
+          "type": "choice",
+          "grammarId": "g4a_u6_g3",
+          "prompt": "I like summer ___ I can swim.",
+          "options": [
+            "or",
+            "because",
+            "but"
+          ],
+          "answer": "because",
+          "explanation": "说明理由用 because。"
+        },
+        {
+          "id": "g4a_u6_q9",
+          "type": "choice",
+          "grammarId": "g4a_u6_g4",
+          "prompt": "This is ___ coat.（爸爸的）",
+          "options": [
+            "dad's",
+            "dads",
+            "dad"
+          ],
+          "answer": "dad's",
+          "explanation": "表示“爸爸的”用 dad's。"
+        },
+        {
+          "id": "g4a_u6_q10",
+          "type": "choice",
+          "grammarId": "g4a_u6_g4",
+          "prompt": "It's Mia's. 的意思是？",
+          "options": [
+            "米娅在这里。",
+            "这是米娅。",
+            "这是米娅的。"
+          ],
+          "answer": "这是米娅的。",
+          "explanation": "Mia's 表示米娅的（东西）。"
+        },
+        {
+          "id": "g4a_u6_q11",
+          "type": "choice",
+          "grammarId": "g4a_u6_g1",
+          "prompt": "问“这是谁的书包”应该说？",
+          "options": [
+            "Whose schoolbag is this?",
+            "Who schoolbag is this?",
+            "What schoolbag is this?"
+          ],
+          "answer": "Whose schoolbag is this?",
+          "explanation": "问归属用 Whose。"
+        },
+        {
+          "id": "g4a_u6_q12",
+          "type": "choice",
+          "grammarId": "g4a_u6_g3",
+          "prompt": "冬天我们穿什么？",
+          "options": [
+            "shorts",
+            "a warm coat",
+            "a dress"
+          ],
+          "answer": "a warm coat",
+          "explanation": "冬天穿暖和的外套。"
+        },
+        {
+          "id": "g4a_u6_q13",
+          "type": "fill",
+          "grammarId": "g4a_u6_g1",
+          "prompt": "补全问句：___ coat is this?（谁的）",
+          "options": [],
+          "answer": "Whose",
+          "explanation": "问归属用 Whose。"
+        },
+        {
+          "id": "g4a_u6_q14",
+          "type": "fill",
+          "grammarId": "g4a_u6_g2",
+          "prompt": "补全句子：This hat is ___.（你的）",
+          "options": [],
+          "answer": "yours",
+          "explanation": "单独用 yours。"
+        },
+        {
+          "id": "g4a_u6_q15",
+          "type": "fill",
+          "grammarId": "g4a_u6_g4",
+          "prompt": "补全句子：These are Mum___ gloves.（妈妈的）",
+          "options": [],
+          "answer": "'s",
+          "explanation": "名词所有格加 's。"
+        },
+        {
+          "id": "g4a_u6_q16",
+          "type": "fill",
+          "grammarId": "g4a_u6_g3",
+          "prompt": "【挑战题】补全句子：I like ___ because it's hot.（夏天）",
+          "options": [],
+          "answer": "summer",
+          "explanation": "热的季节是 summer。"
+        },
+        {
+          "id": "g4a_u6_q17",
+          "type": "fill",
+          "grammarId": "g4a_u6_g3",
+          "prompt": "【挑战题】补全短语：in ___（在冬天）",
+          "options": [],
+          "answer": "winter",
+          "explanation": "冬天是 winter，季节前用 in。"
+        }
+      ]
+    },
+    {
+      "id": "g4a_r1",
+      "badgeTop": "R",
+      "badgeBottom": "★",
+      "accentHex": "#F97316",
+      "title": "Revision Let's help! 复习：让我们帮忙吧",
+      "summary": "综合复习全册：提建议、表能力、请求许可",
+      "sentences": [
+        {
+          "id": "g4a_r1_s1",
+          "en": "Let's help our neighbours this weekend.",
+          "zh": "这个周末让我们帮助邻居吧。",
+          "segments": [
+            {
+              "text": "Let's help our neighbours",
+              "grammarId": "g4a_r1_g1"
+            },
+            {
+              "text": " this weekend.",
+              "grammarId": "g4a_r1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g4a_r1_s2",
+          "en": "We can clean the park and plant flowers.",
+          "zh": "我们可以打扫公园、种花。",
+          "segments": [
+            {
+              "text": "We can clean the park",
+              "grammarId": "g4a_r1_g2"
+            },
+            {
+              "text": " and plant flowers.",
+              "grammarId": "g4a_r1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g4a_r1_s3",
+          "en": "Can I join you? Yes, of course.",
+          "zh": "我能加入你们吗？当然可以。",
+          "segments": [
+            {
+              "text": "Can I join you?",
+              "grammarId": "g4a_r1_g3"
+            },
+            {
+              "text": " Yes, of course.",
+              "grammarId": "g4a_r1_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g4a_r1_g1",
+          "title": "Let's ... 综合提建议",
+          "tag": "语法精讲",
+          "explanation": "复习提建议：Let's + 动词原形。同意说 Good idea! 不同意可以说 Sorry, I can't. 注意 Let's 后不加 to。",
+          "exampleEn": "Let's visit Grandma together. Good idea!",
+          "exampleZh": "让我们一起去看奶奶吧。好主意！"
+        },
+        {
+          "id": "g4a_r1_g2",
+          "title": "We can / can't ... 我们能与不能",
+          "tag": "语法精讲",
+          "explanation": "We can + 动词原形表示我们能做的事，如 We can help old people. We can't ... 表示不能做的事，如 We can't throw rubbish here.",
+          "exampleEn": "We can keep the park clean.",
+          "exampleZh": "我们可以保持公园干净。"
+        },
+        {
+          "id": "g4a_r1_g3",
+          "title": "Can I ...? 请求许可",
+          "tag": "语法精讲",
+          "explanation": "请求许可或询问能否做某事用 Can I + 动词原形? 回答 Yes, you can. / Of course. 或 No, you can't. 语气礼貌时可加 please。",
+          "exampleEn": "Can I help you? Yes, please.",
+          "exampleZh": "我能帮你吗？好的，请吧。"
+        },
+        {
+          "id": "g4a_r1_g4",
+          "title": "全册核心句型回顾",
+          "tag": "句型精讲",
+          "explanation": "本册重点：问职业 What's your mother's job? 问性格 What's she like? 问位置 Where is ...? 问天气 What's the weather like? 问归属 Whose ... is this? 复习时注意每个问句的回答方式。",
+          "exampleEn": "Whose book is this? It's hers.",
+          "exampleZh": "这是谁的书？是她的。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g4a_r1_p1",
+          "en": "join us",
+          "zh": "加入我们",
+          "note": "邀请别人一起活动"
+        },
+        {
+          "id": "g4a_r1_p2",
+          "en": "of course",
+          "zh": "当然",
+          "note": "肯定回答时用"
+        },
+        {
+          "id": "g4a_r1_p3",
+          "en": "this weekend",
+          "zh": "这个周末",
+          "note": "计划活动时用"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g4a_r1_q1",
+          "type": "choice",
+          "grammarId": "g4a_r1_g1",
+          "prompt": "___ help the old people.",
+          "options": [
+            "Let",
+            "Lets",
+            "Let's"
+          ],
+          "answer": "Let's",
+          "explanation": "提建议用 Let's。"
+        },
+        {
+          "id": "g4a_r1_q2",
+          "type": "choice",
+          "grammarId": "g4a_r1_g1",
+          "prompt": "— Let's clean the community. — ___",
+          "options": [
+            "She is kind.",
+            "It's mine.",
+            "Good idea!"
+          ],
+          "answer": "Good idea!",
+          "explanation": "同意建议说 Good idea!"
+        },
+        {
+          "id": "g4a_r1_q3",
+          "type": "choice",
+          "grammarId": "g4a_r1_g2",
+          "prompt": "We can ___ trees in spring.",
+          "options": [
+            "planting",
+            "plant",
+            "plants"
+          ],
+          "answer": "plant",
+          "explanation": "can 后跟动词原形 plant。"
+        },
+        {
+          "id": "g4a_r1_q4",
+          "type": "choice",
+          "grammarId": "g4a_r1_g2",
+          "prompt": "We ___ throw rubbish on the ground.",
+          "options": [
+            "can't",
+            "are",
+            "can"
+          ],
+          "answer": "can't",
+          "explanation": "不能乱扔垃圾，用 can't。"
+        },
+        {
+          "id": "g4a_r1_q5",
+          "type": "choice",
+          "grammarId": "g4a_r1_g3",
+          "prompt": "— Can I join you? — ___",
+          "options": [
+            "Yes, it is.",
+            "Yes, of course.",
+            "Yes, I am."
+          ],
+          "answer": "Yes, of course.",
+          "explanation": "Can I ...? 可以用 Of course 回答。"
+        },
+        {
+          "id": "g4a_r1_q6",
+          "type": "choice",
+          "grammarId": "g4a_r1_g3",
+          "prompt": "Can I ___ you?（帮你）",
+          "options": [
+            "help",
+            "helping",
+            "helps"
+          ],
+          "answer": "help",
+          "explanation": "Can I 后跟动词原形 help。"
+        },
+        {
+          "id": "g4a_r1_q7",
+          "type": "choice",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "— What's your father's job? — ___",
+          "options": [
+            "He's a farmer.",
+            "It's sunny.",
+            "He is kind."
+          ],
+          "answer": "He's a farmer.",
+          "explanation": "问职业回答 He's a + 职业。"
+        },
+        {
+          "id": "g4a_r1_q8",
+          "type": "choice",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "— What's she like? — ___",
+          "options": [
+            "She is in the kitchen.",
+            "She has long hair and is friendly.",
+            "She likes apples."
+          ],
+          "answer": "She has long hair and is friendly.",
+          "explanation": "问性格外貌，用 has 和 be + 形容词回答。"
+        },
+        {
+          "id": "g4a_r1_q9",
+          "type": "choice",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "— Where is the library? — ___",
+          "options": [
+            "It's rainy.",
+            "It's mine.",
+            "It's on the second floor."
+          ],
+          "answer": "It's on the second floor.",
+          "explanation": "问位置回答 It's + 位置。"
+        },
+        {
+          "id": "g4a_r1_q10",
+          "type": "choice",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "— What's the weather like? — ___",
+          "options": [
+            "It's windy.",
+            "I like winter.",
+            "It's hers."
+          ],
+          "answer": "It's windy.",
+          "explanation": "问天气回答 It's + 天气形容词。"
+        },
+        {
+          "id": "g4a_r1_q11",
+          "type": "choice",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "— Whose coat is this? — ___",
+          "options": [
+            "It's cold.",
+            "It's his.",
+            "He is tall."
+          ],
+          "answer": "It's his.",
+          "explanation": "问归属回答 It's his。"
+        },
+        {
+          "id": "g4a_r1_q12",
+          "type": "choice",
+          "grammarId": "g4a_r1_g2",
+          "prompt": "哪个句子是正确的？",
+          "options": [
+            "We can helps neighbours.",
+            "We can to help neighbours.",
+            "We can help neighbours."
+          ],
+          "answer": "We can help neighbours.",
+          "explanation": "can 后直接跟动词原形。"
+        },
+        {
+          "id": "g4a_r1_q13",
+          "type": "fill",
+          "grammarId": "g4a_r1_g2",
+          "prompt": "补全句子：We ___ keep our school clean.（可以）",
+          "options": [],
+          "answer": "can",
+          "explanation": "We can + 动词原形。"
+        },
+        {
+          "id": "g4a_r1_q14",
+          "type": "fill",
+          "grammarId": "g4a_r1_g3",
+          "prompt": "补全回答：— Can I go with you? — Yes, you ___.",
+          "options": [],
+          "answer": "can",
+          "explanation": "肯定回答 Yes, you can."
+        },
+        {
+          "id": "g4a_r1_q15",
+          "type": "fill",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "补全句子：There ___ a park near my home.",
+          "options": [],
+          "answer": "is",
+          "explanation": "a park 是单数，用 There is。"
+        },
+        {
+          "id": "g4a_r1_q16",
+          "type": "fill",
+          "grammarId": "g4a_r1_g1",
+          "prompt": "【挑战题】补全句子：___ plant flowers together.",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "提建议用 Let's。"
+        },
+        {
+          "id": "g4a_r1_q17",
+          "type": "fill",
+          "grammarId": "g4a_r1_g4",
+          "prompt": "【挑战题】补全问句：___ season do you like?（哪个）",
+          "options": [],
+          "answer": "Which",
+          "explanation": "问喜欢哪个季节用 Which。"
+        }
+      ]
+    }
+  ]
+}

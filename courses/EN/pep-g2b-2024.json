@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "id": "pep-g2b-2024",
+  "title": "二年级下册 · 人教版PEP",
+  "subtitle": "2024新版同步课程：衣物、安全、运动、公园与合作游戏",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g2b_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 1 Put on my coat! 穿上我的外套",
+      "summary": "认识衣物，会说穿上、脱下，根据冷热选衣服",
+      "sentences": [
+        {
+          "id": "g2b_u1_s1",
+          "en": "It's cold. Put on your coat.",
+          "zh": "天冷了。穿上你的外套。",
+          "segments": [
+            {
+              "text": "It's cold.",
+              "grammarId": "g2b_u1_g3"
+            },
+            {
+              "text": " Put on your coat.",
+              "grammarId": "g2b_u1_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u1_s2",
+          "en": "Take off your hat. It's hot.",
+          "zh": "脱下你的帽子。天很热。",
+          "segments": [
+            {
+              "text": "Take off your hat.",
+              "grammarId": "g2b_u1_g2"
+            },
+            {
+              "text": " It's hot.",
+              "grammarId": "g2b_u1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u1_s3",
+          "en": "This is my dress. I like it.",
+          "zh": "这是我的连衣裙。我喜欢它。",
+          "segments": [
+            {
+              "text": "This is my dress.",
+              "grammarId": "g2b_u1_g4"
+            },
+            {
+              "text": " I like it.",
+              "grammarId": "g2b_u1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2b_u1_g1",
+          "title": "Put on ... 穿上……",
+          "tag": "句型精讲",
+          "explanation": "穿衣服、戴帽子时说 Put on 加衣物名称，如 Put on your coat.（穿上你的外套。）",
+          "exampleEn": "Put on your shoes.",
+          "exampleZh": "穿上你的鞋子。"
+        },
+        {
+          "id": "g2b_u1_g2",
+          "title": "Take off ... 脱下……",
+          "tag": "句型精讲",
+          "explanation": "脱衣服、摘帽子时说 Take off 加衣物名称，和 Put on 正好相反。",
+          "exampleEn": "Take off your cap.",
+          "exampleZh": "脱下你的鸭舌帽。"
+        },
+        {
+          "id": "g2b_u1_g3",
+          "title": "It's cold. / It's hot. 天冷 / 天热",
+          "tag": "句型精讲",
+          "explanation": "说天气冷热用 It's cold.（天冷。）或 It's hot.（天热。），再决定穿什么。",
+          "exampleEn": "It's cold today.",
+          "exampleZh": "今天天冷。"
+        },
+        {
+          "id": "g2b_u1_g4",
+          "title": "my / your + 衣物 我的 / 你的",
+          "tag": "句型精讲",
+          "explanation": "my 是“我的”，your 是“你的”，后面加衣物：my coat 我的外套，your hat 你的帽子。",
+          "exampleEn": "This is your shirt.",
+          "exampleZh": "这是你的衬衫。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2b_u1_p1",
+          "en": "Put on your coat.",
+          "zh": "穿上你的外套。",
+          "note": "天冷出门时妈妈常说"
+        },
+        {
+          "id": "g2b_u1_p2",
+          "en": "Take off your shoes.",
+          "zh": "脱下你的鞋子。",
+          "note": "进屋换鞋时说"
+        },
+        {
+          "id": "g2b_u1_p3",
+          "en": "I like my dress.",
+          "zh": "我喜欢我的连衣裙。",
+          "note": "夸自己的衣服时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2b_u1_q1",
+          "type": "choice",
+          "grammarId": "g2b_u1_g1",
+          "prompt": "天冷了，妈妈让你穿外套，她会说什么？",
+          "options": [
+            "Take off your coat.",
+            "It's hot.",
+            "Put on your coat."
+          ],
+          "answer": "Put on your coat.",
+          "explanation": "穿上外套说 Put on your coat.。"
+        },
+        {
+          "id": "g2b_u1_q2",
+          "type": "choice",
+          "grammarId": "g2b_u1_g1",
+          "prompt": "Put on your shoes. 的意思是？",
+          "options": [
+            "这是你的鞋子。",
+            "脱下你的鞋子。",
+            "穿上你的鞋子。"
+          ],
+          "answer": "穿上你的鞋子。",
+          "explanation": "Put on 是“穿上”。"
+        },
+        {
+          "id": "g2b_u1_q3",
+          "type": "choice",
+          "grammarId": "g2b_u1_g2",
+          "prompt": "进屋要脱鞋，应该说什么？",
+          "options": [
+            "Put on your shoes.",
+            "I like shoes.",
+            "Take off your shoes."
+          ],
+          "answer": "Take off your shoes.",
+          "explanation": "脱下鞋子说 Take off your shoes.。"
+        },
+        {
+          "id": "g2b_u1_q4",
+          "type": "choice",
+          "grammarId": "g2b_u1_g2",
+          "prompt": "Take off 的意思是？",
+          "options": [
+            "脱下",
+            "喜欢",
+            "穿上"
+          ],
+          "answer": "脱下",
+          "explanation": "Take off 是“脱下、摘下”。"
+        },
+        {
+          "id": "g2b_u1_q5",
+          "type": "choice",
+          "grammarId": "g2b_u1_g3",
+          "prompt": "It's cold. 的意思是？",
+          "options": [
+            "天很热。",
+            "天冷了。",
+            "下雨了。"
+          ],
+          "answer": "天冷了。",
+          "explanation": "cold 是“冷的”。"
+        },
+        {
+          "id": "g2b_u1_q6",
+          "type": "choice",
+          "grammarId": "g2b_u1_g3",
+          "prompt": "大太阳天很热，应该说？",
+          "options": [
+            "It's hot.",
+            "Put on your coat.",
+            "It's cold."
+          ],
+          "answer": "It's hot.",
+          "explanation": "天热说 It's hot.。"
+        },
+        {
+          "id": "g2b_u1_q7",
+          "type": "choice",
+          "grammarId": "g2b_u1_g4",
+          "prompt": "my coat 的意思是？",
+          "options": [
+            "我的外套",
+            "他的外套",
+            "你的外套"
+          ],
+          "answer": "我的外套",
+          "explanation": "my 是“我的”。"
+        },
+        {
+          "id": "g2b_u1_q8",
+          "type": "choice",
+          "grammarId": "g2b_u1_g4",
+          "prompt": "“这是你的帽子。”应该说？",
+          "options": [
+            "I like your hat.",
+            "This is your hat.",
+            "This is my hat."
+          ],
+          "answer": "This is your hat.",
+          "explanation": "your 是“你的”。"
+        },
+        {
+          "id": "g2b_u1_q9",
+          "type": "choice",
+          "grammarId": "g2b_u1_g1",
+          "prompt": "coat 的意思是？",
+          "options": [
+            "帽子",
+            "外套",
+            "裙子"
+          ],
+          "answer": "外套",
+          "explanation": "coat 是“外套、大衣”。"
+        },
+        {
+          "id": "g2b_u1_q10",
+          "type": "choice",
+          "grammarId": "g2b_u1_g1",
+          "prompt": "hat 和 cap 都是什么？",
+          "options": [
+            "帽子",
+            "鞋子",
+            "袜子"
+          ],
+          "answer": "帽子",
+          "explanation": "hat 和 cap 都是帽子。"
+        },
+        {
+          "id": "g2b_u1_q11",
+          "type": "choice",
+          "grammarId": "g2b_u1_g4",
+          "prompt": "dress 的意思是？",
+          "options": [
+            "衬衫",
+            "连衣裙",
+            "裤子"
+          ],
+          "answer": "连衣裙",
+          "explanation": "dress 是“连衣裙”。"
+        },
+        {
+          "id": "g2b_u1_q12",
+          "type": "choice",
+          "grammarId": "g2b_u1_g3",
+          "prompt": "天冷时应该穿什么？",
+          "options": [
+            "shorts",
+            "a T-shirt",
+            "a coat"
+          ],
+          "answer": "a coat",
+          "explanation": "天冷穿外套 coat。"
+        },
+        {
+          "id": "g2b_u1_q13",
+          "type": "fill",
+          "grammarId": "g2b_u1_g1",
+          "prompt": "补全句子：___ on your coat.（穿上你的外套。）",
+          "options": [],
+          "answer": "Put",
+          "explanation": "穿上说 Put on。"
+        },
+        {
+          "id": "g2b_u1_q14",
+          "type": "fill",
+          "grammarId": "g2b_u1_g2",
+          "prompt": "补全句子：Take ___ your hat.（脱下你的帽子。）",
+          "options": [],
+          "answer": "off",
+          "explanation": "脱下说 Take off。"
+        },
+        {
+          "id": "g2b_u1_q15",
+          "type": "fill",
+          "grammarId": "g2b_u1_g4",
+          "prompt": "补全句子：This is ___ dress.（这是我的连衣裙。）",
+          "options": [],
+          "answer": "my",
+          "explanation": "“我的”用 my。"
+        },
+        {
+          "id": "g2b_u1_q16",
+          "type": "fill",
+          "grammarId": "g2b_u1_g1",
+          "prompt": "【挑战题】写出“鞋子”的英文：___",
+          "options": [],
+          "answer": "shoes",
+          "explanation": "鞋子是 shoes。"
+        },
+        {
+          "id": "g2b_u1_q17",
+          "type": "fill",
+          "grammarId": "g2b_u1_g3",
+          "prompt": "【挑战题】补全句子：It's ___.（天冷了。）",
+          "options": [],
+          "answer": "cold",
+          "explanation": "冷是 cold。"
+        }
+      ]
+    },
+    {
+      "id": "g2b_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#F59E0B",
+      "title": "Unit 2 Play safely 安全地玩",
+      "summary": "学会安全规则：不要跑、小心、停下来看一看",
+      "sentences": [
+        {
+          "id": "g2b_u2_s1",
+          "en": "Don't run. Walk slowly.",
+          "zh": "不要跑。慢慢走。",
+          "segments": [
+            {
+              "text": "Don't run.",
+              "grammarId": "g2b_u2_g1"
+            },
+            {
+              "text": " Walk slowly.",
+              "grammarId": "g2b_u2_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u2_s2",
+          "en": "Be careful! Hold on tight.",
+          "zh": "小心！抓紧了。",
+          "segments": [
+            {
+              "text": "Be careful!",
+              "grammarId": "g2b_u2_g2"
+            },
+            {
+              "text": " Hold on tight.",
+              "grammarId": "g2b_u2_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u2_s3",
+          "en": "Stop and look. Then go.",
+          "zh": "停下来看一看。然后再走。",
+          "segments": [
+            {
+              "text": "Stop and look.",
+              "grammarId": "g2b_u2_g3"
+            },
+            {
+              "text": " Then go.",
+              "grammarId": "g2b_u2_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2b_u2_g1",
+          "title": "Don't ... 不要……",
+          "tag": "句型精讲",
+          "explanation": "提醒别人不要做某事，在动作词前面加 Don't，如 Don't run.（不要跑。）Don't push.（不要推。）",
+          "exampleEn": "Don't climb the tree.",
+          "exampleZh": "不要爬树。"
+        },
+        {
+          "id": "g2b_u2_g2",
+          "title": "Be careful! 小心！",
+          "tag": "句型精讲",
+          "explanation": "有危险时大声提醒 Be careful!，玩滑梯、秋千时抓紧说 Hold on tight.",
+          "exampleEn": "Be careful! Hold on!",
+          "exampleZh": "小心！抓紧！"
+        },
+        {
+          "id": "g2b_u2_g3",
+          "title": "Stop and look. 停下来看一看",
+          "tag": "句型精讲",
+          "explanation": "过马路先 Stop and look.（停下来看一看），安全了再 Then go.（然后再走。）",
+          "exampleEn": "Stop and look. Then go.",
+          "exampleZh": "停下来看一看。然后再走。"
+        },
+        {
+          "id": "g2b_u2_g4",
+          "title": "Play safely. 安全地玩",
+          "tag": "句型精讲",
+          "explanation": "safely 是“安全地”，玩耍时记住 Play safely.，不推人、不抢玩具。",
+          "exampleEn": "Let's play safely.",
+          "exampleZh": "我们安全地玩吧。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2b_u2_p1",
+          "en": "Don't run!",
+          "zh": "不要跑！",
+          "note": "在教室和走廊里提醒同学"
+        },
+        {
+          "id": "g2b_u2_p2",
+          "en": "Be careful!",
+          "zh": "小心！",
+          "note": "看到危险时马上提醒"
+        },
+        {
+          "id": "g2b_u2_p3",
+          "en": "Walk slowly.",
+          "zh": "慢慢走。",
+          "note": "下楼梯时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2b_u2_q1",
+          "type": "choice",
+          "grammarId": "g2b_u2_g1",
+          "prompt": "在走廊里不能跑，应该说什么？",
+          "options": [
+            "Don't run.",
+            "Run fast!",
+            "Let's run."
+          ],
+          "answer": "Don't run.",
+          "explanation": "不要跑说 Don't run.。"
+        },
+        {
+          "id": "g2b_u2_q2",
+          "type": "choice",
+          "grammarId": "g2b_u2_g1",
+          "prompt": "Don't push. 的意思是？",
+          "options": [
+            "快推。",
+            "不要跑。",
+            "不要推人。"
+          ],
+          "answer": "不要推人。",
+          "explanation": "push 是“推”，Don't push 不要推。"
+        },
+        {
+          "id": "g2b_u2_q3",
+          "type": "choice",
+          "grammarId": "g2b_u2_g2",
+          "prompt": "玩秋千时要抓紧，应该说？",
+          "options": [
+            "Close your eyes.",
+            "Hold on tight.",
+            "Let go!"
+          ],
+          "answer": "Hold on tight.",
+          "explanation": "抓紧说 Hold on tight.。"
+        },
+        {
+          "id": "g2b_u2_q4",
+          "type": "choice",
+          "grammarId": "g2b_u2_g2",
+          "prompt": "Be careful! 的意思是？",
+          "options": [
+            "快一点！",
+            "小心！",
+            "真好玩！"
+          ],
+          "answer": "小心！",
+          "explanation": "Be careful 是“小心”。"
+        },
+        {
+          "id": "g2b_u2_q5",
+          "type": "choice",
+          "grammarId": "g2b_u2_g3",
+          "prompt": "过马路之前先做什么？",
+          "options": [
+            "Run fast.",
+            "Stop and look.",
+            "Close your eyes."
+          ],
+          "answer": "Stop and look.",
+          "explanation": "先停下来看一看。"
+        },
+        {
+          "id": "g2b_u2_q6",
+          "type": "choice",
+          "grammarId": "g2b_u2_g3",
+          "prompt": "Then go. 的意思是？",
+          "options": [
+            "然后再走。",
+            "慢慢跑。",
+            "不要走。"
+          ],
+          "answer": "然后再走。",
+          "explanation": "Then go 是“然后再走”。"
+        },
+        {
+          "id": "g2b_u2_q7",
+          "type": "choice",
+          "grammarId": "g2b_u2_g4",
+          "prompt": "Play safely. 的意思是？",
+          "options": [
+            "大声地玩。",
+            "一个人玩。",
+            "安全地玩。"
+          ],
+          "answer": "安全地玩。",
+          "explanation": "safely 是“安全地”。"
+        },
+        {
+          "id": "g2b_u2_q8",
+          "type": "choice",
+          "grammarId": "g2b_u2_g4",
+          "prompt": "下面哪件事是安全的？",
+          "options": [
+            "排队玩滑梯",
+            "在楼梯上跳",
+            "推同学"
+          ],
+          "answer": "排队玩滑梯",
+          "explanation": "排队玩才安全。"
+        },
+        {
+          "id": "g2b_u2_q9",
+          "type": "choice",
+          "grammarId": "g2b_u2_g1",
+          "prompt": "Walk slowly. 的意思是？",
+          "options": [
+            "停下来。",
+            "慢慢走。",
+            "快快跑。"
+          ],
+          "answer": "慢慢走。",
+          "explanation": "slowly 是“慢慢地”。"
+        },
+        {
+          "id": "g2b_u2_q10",
+          "type": "choice",
+          "grammarId": "g2b_u2_g2",
+          "prompt": "同学站在高处很危险，你应该说？",
+          "options": [
+            "Be careful!",
+            "Good job!",
+            "Let's play!"
+          ],
+          "answer": "Be careful!",
+          "explanation": "有危险提醒 Be careful!。"
+        },
+        {
+          "id": "g2b_u2_q11",
+          "type": "choice",
+          "grammarId": "g2b_u2_g3",
+          "prompt": "红灯亮了，应该怎么做？",
+          "options": [
+            "Run.",
+            "Go.",
+            "Stop."
+          ],
+          "answer": "Stop.",
+          "explanation": "红灯停，Stop。"
+        },
+        {
+          "id": "g2b_u2_q12",
+          "type": "choice",
+          "grammarId": "g2b_u2_g4",
+          "prompt": "safely 的意思是？",
+          "options": [
+            "安静地",
+            "开心地",
+            "安全地"
+          ],
+          "answer": "安全地",
+          "explanation": "safely 是“安全地”。"
+        },
+        {
+          "id": "g2b_u2_q13",
+          "type": "fill",
+          "grammarId": "g2b_u2_g1",
+          "prompt": "补全句子：___ run.（不要跑。）",
+          "options": [],
+          "answer": "Don't",
+          "explanation": "不要做某事用 Don't。"
+        },
+        {
+          "id": "g2b_u2_q14",
+          "type": "fill",
+          "grammarId": "g2b_u2_g3",
+          "prompt": "补全句子：Stop and ___.（停下来看一看。）",
+          "options": [],
+          "answer": "look",
+          "explanation": "看一看是 look。"
+        },
+        {
+          "id": "g2b_u2_q15",
+          "type": "fill",
+          "grammarId": "g2b_u2_g1",
+          "prompt": "写出“走”的英文：___",
+          "options": [],
+          "answer": "walk",
+          "explanation": "走是 walk。"
+        },
+        {
+          "id": "g2b_u2_q16",
+          "type": "fill",
+          "grammarId": "g2b_u2_g2",
+          "prompt": "【挑战题】补全句子：Be ___!（小心！）",
+          "options": [],
+          "answer": "careful",
+          "explanation": "小心是 Be careful。"
+        },
+        {
+          "id": "g2b_u2_q17",
+          "type": "fill",
+          "grammarId": "g2b_u2_g4",
+          "prompt": "【挑战题】补全句子：Play ___.（安全地玩。）",
+          "options": [],
+          "answer": "safely",
+          "explanation": "安全地是 safely。"
+        }
+      ]
+    },
+    {
+      "id": "g2b_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#10B981",
+      "title": "Unit 3 I can do it! 我能做到！",
+      "summary": "说说自己会做的运动，敢于尝试、不怕失败",
+      "sentences": [
+        {
+          "id": "g2b_u3_s1",
+          "en": "I can jump rope. I can run fast.",
+          "zh": "我会跳绳。我能跑得很快。",
+          "segments": [
+            {
+              "text": "I can jump rope.",
+              "grammarId": "g2b_u3_g1"
+            },
+            {
+              "text": " I can run fast.",
+              "grammarId": "g2b_u3_g1"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u3_s2",
+          "en": "Can you swim? Yes, I can.",
+          "zh": "你会游泳吗？是的，我会。",
+          "segments": [
+            {
+              "text": "Can you swim?",
+              "grammarId": "g2b_u3_g2"
+            },
+            {
+              "text": " Yes, I can.",
+              "grammarId": "g2b_u3_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u3_s3",
+          "en": "I can't bounce a ball. Let me try again.",
+          "zh": "我不会拍球。让我再试一次。",
+          "segments": [
+            {
+              "text": "I can't bounce a ball.",
+              "grammarId": "g2b_u3_g3"
+            },
+            {
+              "text": " Let me try again.",
+              "grammarId": "g2b_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2b_u3_g1",
+          "title": "I can ... 我会……",
+          "tag": "句型精讲",
+          "explanation": "会做某事说 I can 加动作，如 I can jump.（我会跳。）I can swim.（我会游泳。）",
+          "exampleEn": "I can bounce a ball.",
+          "exampleZh": "我会拍球。"
+        },
+        {
+          "id": "g2b_u3_g2",
+          "title": "Can you ...? 你会……吗？",
+          "tag": "句型精讲",
+          "explanation": "问别人会不会，用 Can you 加动作，回答 Yes, I can. 或 No, I can't.",
+          "exampleEn": "Can you run fast? Yes, I can.",
+          "exampleZh": "你能跑得快吗？是的，我能。"
+        },
+        {
+          "id": "g2b_u3_g3",
+          "title": "I can't ... 我还不会……",
+          "tag": "句型精讲",
+          "explanation": "还不会做某事说 I can't，不要怕，说出来再练习就会了。",
+          "exampleEn": "I can't swim.",
+          "exampleZh": "我还不会游泳。"
+        },
+        {
+          "id": "g2b_u3_g4",
+          "title": "Let me try again. 让我再试一次",
+          "tag": "句型精讲",
+          "explanation": "失败了不放弃，说 Let me try again.，朋友做到了夸他 Good job!",
+          "exampleEn": "I can do it! Good job!",
+          "exampleZh": "我能做到！做得好！"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2b_u3_p1",
+          "en": "I can do it!",
+          "zh": "我能做到！",
+          "note": "给自己加油时说"
+        },
+        {
+          "id": "g2b_u3_p2",
+          "en": "Let me try.",
+          "zh": "让我试试。",
+          "note": "想尝试新运动时说"
+        },
+        {
+          "id": "g2b_u3_p3",
+          "en": "Good job!",
+          "zh": "做得好！",
+          "note": "夸奖朋友时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2b_u3_q1",
+          "type": "choice",
+          "grammarId": "g2b_u3_g1",
+          "prompt": "“我会跳绳。”应该说？",
+          "options": [
+            "Can you jump rope?",
+            "I can't jump rope.",
+            "I can jump rope."
+          ],
+          "answer": "I can jump rope.",
+          "explanation": "会做某事用 I can。"
+        },
+        {
+          "id": "g2b_u3_q2",
+          "type": "choice",
+          "grammarId": "g2b_u3_g1",
+          "prompt": "I can swim. 的意思是？",
+          "options": [
+            "你会游泳吗？",
+            "我不会游泳。",
+            "我会游泳。"
+          ],
+          "answer": "我会游泳。",
+          "explanation": "swim 是“游泳”。"
+        },
+        {
+          "id": "g2b_u3_q3",
+          "type": "choice",
+          "grammarId": "g2b_u3_g2",
+          "prompt": "问朋友“你会跑步吗？”，应该说？",
+          "options": [
+            "Can you run?",
+            "Run fast!",
+            "I can run."
+          ],
+          "answer": "Can you run?",
+          "explanation": "问会不会用 Can you ...?"
+        },
+        {
+          "id": "g2b_u3_q4",
+          "type": "choice",
+          "grammarId": "g2b_u3_g2",
+          "prompt": "Can you jump? 回答“是的，我会。”应该说？",
+          "options": [
+            "Good job!",
+            "Yes, I can.",
+            "No, I can't."
+          ],
+          "answer": "Yes, I can.",
+          "explanation": "肯定回答 Yes, I can.。"
+        },
+        {
+          "id": "g2b_u3_q5",
+          "type": "choice",
+          "grammarId": "g2b_u3_g3",
+          "prompt": "I can't bounce a ball. 的意思是？",
+          "options": [
+            "我会拍球。",
+            "你会拍球吗？",
+            "我还不会拍球。"
+          ],
+          "answer": "我还不会拍球。",
+          "explanation": "can't 是“不会、不能”。"
+        },
+        {
+          "id": "g2b_u3_q6",
+          "type": "choice",
+          "grammarId": "g2b_u3_g3",
+          "prompt": "还不会游泳，应该说？",
+          "options": [
+            "I can swim.",
+            "I can't swim.",
+            "Can you swim?"
+          ],
+          "answer": "I can't swim.",
+          "explanation": "还不会用 I can't。"
+        },
+        {
+          "id": "g2b_u3_q7",
+          "type": "choice",
+          "grammarId": "g2b_u3_g4",
+          "prompt": "没做好想再试一次，应该说？",
+          "options": [
+            "Let me try again.",
+            "Don't run.",
+            "I give up."
+          ],
+          "answer": "Let me try again.",
+          "explanation": "再试一次说 Let me try again.。"
+        },
+        {
+          "id": "g2b_u3_q8",
+          "type": "choice",
+          "grammarId": "g2b_u3_g4",
+          "prompt": "朋友跳绳成功了，夸他说什么？",
+          "options": [
+            "Sorry!",
+            "Good job!",
+            "Be careful!"
+          ],
+          "answer": "Good job!",
+          "explanation": "夸人说 Good job!。"
+        },
+        {
+          "id": "g2b_u3_q9",
+          "type": "choice",
+          "grammarId": "g2b_u3_g1",
+          "prompt": "jump 的意思是？",
+          "options": [
+            "跳",
+            "游泳",
+            "跑"
+          ],
+          "answer": "跳",
+          "explanation": "jump 是“跳”。"
+        },
+        {
+          "id": "g2b_u3_q10",
+          "type": "choice",
+          "grammarId": "g2b_u3_g1",
+          "prompt": "run fast 的意思是？",
+          "options": [
+            "跳得高",
+            "慢慢走",
+            "跑得快"
+          ],
+          "answer": "跑得快",
+          "explanation": "run fast 是“跑得快”。"
+        },
+        {
+          "id": "g2b_u3_q11",
+          "type": "choice",
+          "grammarId": "g2b_u3_g2",
+          "prompt": "Can you swim? 回答“不，我不会。”应该说？",
+          "options": [
+            "I can do it!",
+            "No, I can't.",
+            "Yes, I can."
+          ],
+          "answer": "No, I can't.",
+          "explanation": "否定回答 No, I can't.。"
+        },
+        {
+          "id": "g2b_u3_q12",
+          "type": "choice",
+          "grammarId": "g2b_u3_g4",
+          "prompt": "I can do it! 是在什么时候说的？",
+          "options": [
+            "给自己加油时",
+            "睡觉时",
+            "吃饭时"
+          ],
+          "answer": "给自己加油时",
+          "explanation": "I can do it 是给自己打气。"
+        },
+        {
+          "id": "g2b_u3_q13",
+          "type": "fill",
+          "grammarId": "g2b_u3_g1",
+          "prompt": "补全句子：I ___ jump.（我会跳。）",
+          "options": [],
+          "answer": "can",
+          "explanation": "会做某事用 can。"
+        },
+        {
+          "id": "g2b_u3_q14",
+          "type": "fill",
+          "grammarId": "g2b_u3_g2",
+          "prompt": "补全问句：___ you swim?（你会游泳吗？）",
+          "options": [],
+          "answer": "Can",
+          "explanation": "问句开头用 Can。"
+        },
+        {
+          "id": "g2b_u3_q15",
+          "type": "fill",
+          "grammarId": "g2b_u3_g4",
+          "prompt": "补全句子：Let me ___ again.（让我再试一次。）",
+          "options": [],
+          "answer": "try",
+          "explanation": "试一试是 try。"
+        },
+        {
+          "id": "g2b_u3_q16",
+          "type": "fill",
+          "grammarId": "g2b_u3_g3",
+          "prompt": "【挑战题】补全句子：I ___ swim.（我还不会游泳。）",
+          "options": [],
+          "answer": "can't",
+          "explanation": "还不会用 can't。"
+        },
+        {
+          "id": "g2b_u3_q17",
+          "type": "fill",
+          "grammarId": "g2b_u3_g1",
+          "prompt": "【挑战题】写出“游泳”的英文：___",
+          "options": [],
+          "answer": "swim",
+          "explanation": "游泳是 swim。"
+        }
+      ]
+    },
+    {
+      "id": "g2b_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#8B5CF6",
+      "title": "Unit 4 Let's design a park! 设计一个公园吧",
+      "summary": "认识公园里的景物，会说公园里有什么",
+      "sentences": [
+        {
+          "id": "g2b_u4_s1",
+          "en": "There is a big tree in the park.",
+          "zh": "公园里有一棵大树。",
+          "segments": [
+            {
+              "text": "There is a big tree",
+              "grammarId": "g2b_u4_g1"
+            },
+            {
+              "text": " in the park.",
+              "grammarId": "g2b_u4_g4"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u4_s2",
+          "en": "There are flowers and grass.",
+          "zh": "有花和草。",
+          "segments": [
+            {
+              "text": "There are flowers",
+              "grammarId": "g2b_u4_g2"
+            },
+            {
+              "text": " and grass.",
+              "grammarId": "g2b_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u4_s3",
+          "en": "Let's draw a lake. Good idea!",
+          "zh": "我们画一个湖吧。好主意！",
+          "segments": [
+            {
+              "text": "Let's draw a lake.",
+              "grammarId": "g2b_u4_g3"
+            },
+            {
+              "text": " Good idea!",
+              "grammarId": "g2b_u4_g3"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2b_u4_g1",
+          "title": "There is a ... 有一个……",
+          "tag": "句型精讲",
+          "explanation": "说某处有一个东西用 There is a 加名称，如 There is a tree.（有一棵树。）",
+          "exampleEn": "There is a lake in the park.",
+          "exampleZh": "公园里有一个湖。"
+        },
+        {
+          "id": "g2b_u4_g2",
+          "title": "There are ... 有很多……",
+          "tag": "句型精讲",
+          "explanation": "东西不止一个时用 There are，如 There are flowers.（有很多花。）",
+          "exampleEn": "There are trees and flowers.",
+          "exampleZh": "有很多树和花。"
+        },
+        {
+          "id": "g2b_u4_g3",
+          "title": "Let's draw ... 我们画……吧",
+          "tag": "句型精讲",
+          "explanation": "提议一起做事用 Let's 加动作，如 Let's draw a park.（我们画一个公园吧。）",
+          "exampleEn": "Let's draw a big tree.",
+          "exampleZh": "我们画一棵大树吧。"
+        },
+        {
+          "id": "g2b_u4_g4",
+          "title": "in the park 在公园里",
+          "tag": "句型精讲",
+          "explanation": "in 是“在……里面”，in the park 就是“在公园里”。",
+          "exampleEn": "I play in the park.",
+          "exampleZh": "我在公园里玩。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2b_u4_p1",
+          "en": "Let's design a park!",
+          "zh": "我们设计一个公园吧！",
+          "note": "开始画公园时说"
+        },
+        {
+          "id": "g2b_u4_p2",
+          "en": "Good idea!",
+          "zh": "好主意！",
+          "note": "赞同朋友的想法时说"
+        },
+        {
+          "id": "g2b_u4_p3",
+          "en": "I like the park.",
+          "zh": "我喜欢这个公园。",
+          "note": "夸公园漂亮时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2b_u4_q1",
+          "type": "choice",
+          "grammarId": "g2b_u4_g1",
+          "prompt": "“公园里有一棵树。”应该说？",
+          "options": [
+            "I am a tree.",
+            "There is a tree in the park.",
+            "There are a tree in the park."
+          ],
+          "answer": "There is a tree in the park.",
+          "explanation": "一个东西用 There is a。"
+        },
+        {
+          "id": "g2b_u4_q2",
+          "type": "choice",
+          "grammarId": "g2b_u4_g1",
+          "prompt": "There is a lake. 的意思是？",
+          "options": [
+            "有很多湖。",
+            "有一个湖。",
+            "我喜欢湖。"
+          ],
+          "answer": "有一个湖。",
+          "explanation": "lake 是“湖”。"
+        },
+        {
+          "id": "g2b_u4_q3",
+          "type": "choice",
+          "grammarId": "g2b_u4_g2",
+          "prompt": "“有很多花。”应该说？",
+          "options": [
+            "This is flowers.",
+            "There are flowers.",
+            "There is flowers."
+          ],
+          "answer": "There are flowers.",
+          "explanation": "很多东西用 There are。"
+        },
+        {
+          "id": "g2b_u4_q4",
+          "type": "choice",
+          "grammarId": "g2b_u4_g2",
+          "prompt": "There are trees. 的意思是？",
+          "options": [
+            "有一棵树。",
+            "这是树。",
+            "有很多树。"
+          ],
+          "answer": "有很多树。",
+          "explanation": "trees 是很多棵树，用 are。"
+        },
+        {
+          "id": "g2b_u4_q5",
+          "type": "choice",
+          "grammarId": "g2b_u4_g3",
+          "prompt": "提议“我们画一个公园吧”，应该说？",
+          "options": [
+            "Draw a park, please.",
+            "I draw a park.",
+            "Let's draw a park."
+          ],
+          "answer": "Let's draw a park.",
+          "explanation": "提议一起做用 Let's。"
+        },
+        {
+          "id": "g2b_u4_q6",
+          "type": "choice",
+          "grammarId": "g2b_u4_g3",
+          "prompt": "Good idea! 的意思是？",
+          "options": [
+            "再见！",
+            "小心！",
+            "好主意！"
+          ],
+          "answer": "好主意！",
+          "explanation": "Good idea 是“好主意”。"
+        },
+        {
+          "id": "g2b_u4_q7",
+          "type": "choice",
+          "grammarId": "g2b_u4_g4",
+          "prompt": "in the park 的意思是？",
+          "options": [
+            "在家里",
+            "在学校里",
+            "在公园里"
+          ],
+          "answer": "在公园里",
+          "explanation": "park 是“公园”。"
+        },
+        {
+          "id": "g2b_u4_q8",
+          "type": "choice",
+          "grammarId": "g2b_u4_g4",
+          "prompt": "I play in the park. 的意思是？",
+          "options": [
+            "我在公园里玩。",
+            "我喜欢公园。",
+            "我在家里玩。"
+          ],
+          "answer": "我在公园里玩。",
+          "explanation": "play 是“玩”。"
+        },
+        {
+          "id": "g2b_u4_q9",
+          "type": "choice",
+          "grammarId": "g2b_u4_g1",
+          "prompt": "tree 的意思是？",
+          "options": [
+            "树",
+            "草",
+            "花"
+          ],
+          "answer": "树",
+          "explanation": "tree 是“树”。"
+        },
+        {
+          "id": "g2b_u4_q10",
+          "type": "choice",
+          "grammarId": "g2b_u4_g2",
+          "prompt": "flower 的意思是？",
+          "options": [
+            "花",
+            "草",
+            "湖"
+          ],
+          "answer": "花",
+          "explanation": "flower 是“花”。"
+        },
+        {
+          "id": "g2b_u4_q11",
+          "type": "choice",
+          "grammarId": "g2b_u4_g2",
+          "prompt": "grass 的意思是？",
+          "options": [
+            "花",
+            "草",
+            "树"
+          ],
+          "answer": "草",
+          "explanation": "grass 是“草”。"
+        },
+        {
+          "id": "g2b_u4_q12",
+          "type": "choice",
+          "grammarId": "g2b_u4_g3",
+          "prompt": "draw 的意思是？",
+          "options": [
+            "画",
+            "跑",
+            "唱"
+          ],
+          "answer": "画",
+          "explanation": "draw 是“画”。"
+        },
+        {
+          "id": "g2b_u4_q13",
+          "type": "fill",
+          "grammarId": "g2b_u4_g1",
+          "prompt": "补全句子：There ___ a tree.（有一棵树。）",
+          "options": [],
+          "answer": "is",
+          "explanation": "一个东西用 is。"
+        },
+        {
+          "id": "g2b_u4_q14",
+          "type": "fill",
+          "grammarId": "g2b_u4_g2",
+          "prompt": "补全句子：There ___ flowers.（有很多花。）",
+          "options": [],
+          "answer": "are",
+          "explanation": "很多东西用 are。"
+        },
+        {
+          "id": "g2b_u4_q15",
+          "type": "fill",
+          "grammarId": "g2b_u4_g4",
+          "prompt": "补全句子：I play ___ the park.（我在公园里玩。）",
+          "options": [],
+          "answer": "in",
+          "explanation": "在里面用 in。"
+        },
+        {
+          "id": "g2b_u4_q16",
+          "type": "fill",
+          "grammarId": "g2b_u4_g3",
+          "prompt": "【挑战题】补全句子：___ draw a lake.（我们画一个湖吧。）",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "提议一起做用 Let's。"
+        },
+        {
+          "id": "g2b_u4_q17",
+          "type": "fill",
+          "grammarId": "g2b_u4_g1",
+          "prompt": "【挑战题】写出“公园”的英文：___",
+          "options": [],
+          "answer": "park",
+          "explanation": "公园是 park。"
+        }
+      ]
+    },
+    {
+      "id": "g2b_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#EC4899",
+      "title": "Unit 5 Let's play together! 一起玩吧",
+      "summary": "邀请朋友一起游戏，学会轮流和合作",
+      "sentences": [
+        {
+          "id": "g2b_u5_s1",
+          "en": "Let's play together!",
+          "zh": "我们一起玩吧！",
+          "segments": [
+            {
+              "text": "Let's play",
+              "grammarId": "g2b_u5_g1"
+            },
+            {
+              "text": " together!",
+              "grammarId": "g2b_u5_g3"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u5_s2",
+          "en": "My turn. Then your turn.",
+          "zh": "轮到我了。然后轮到你。",
+          "segments": [
+            {
+              "text": "My turn.",
+              "grammarId": "g2b_u5_g2"
+            },
+            {
+              "text": " Then your turn.",
+              "grammarId": "g2b_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2b_u5_s3",
+          "en": "Come and play with us. We can share.",
+          "zh": "来和我们一起玩吧。我们可以分享。",
+          "segments": [
+            {
+              "text": "Come and play with us.",
+              "grammarId": "g2b_u5_g3"
+            },
+            {
+              "text": " We can share.",
+              "grammarId": "g2b_u5_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2b_u5_g1",
+          "title": "Let's play ... 我们玩……吧",
+          "tag": "句型精讲",
+          "explanation": "邀请朋友玩游戏说 Let's play 加游戏名，如 Let's play hide-and-seek.（我们玩捉迷藏吧。）",
+          "exampleEn": "Let's play ball.",
+          "exampleZh": "我们玩球吧。"
+        },
+        {
+          "id": "g2b_u5_g2",
+          "title": "My turn. / Your turn. 轮到我 / 轮到你",
+          "tag": "句型精讲",
+          "explanation": "轮流玩时说 My turn.（轮到我了。）Your turn.（轮到你了。），不争不抢。",
+          "exampleEn": "Your turn now.",
+          "exampleZh": "现在轮到你了。"
+        },
+        {
+          "id": "g2b_u5_g3",
+          "title": "together 一起",
+          "tag": "句型精讲",
+          "explanation": "together 是“一起”，Let's play together! 就是“我们一起玩吧！”",
+          "exampleEn": "We sing together.",
+          "exampleZh": "我们一起唱歌。"
+        },
+        {
+          "id": "g2b_u5_g4",
+          "title": "We can share. 我们可以分享",
+          "tag": "句型精讲",
+          "explanation": "share 是“分享”，玩具和朋友一起玩，说 We can share.",
+          "exampleEn": "Let's share the ball.",
+          "exampleZh": "我们一起玩这个球吧。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2b_u5_p1",
+          "en": "Come and play with us!",
+          "zh": "来和我们一起玩吧！",
+          "note": "邀请新朋友加入时说"
+        },
+        {
+          "id": "g2b_u5_p2",
+          "en": "Your turn.",
+          "zh": "轮到你了。",
+          "note": "轮流游戏时说"
+        },
+        {
+          "id": "g2b_u5_p3",
+          "en": "We are friends.",
+          "zh": "我们是朋友。",
+          "note": "和朋友一起玩时说"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2b_u5_q1",
+          "type": "choice",
+          "grammarId": "g2b_u5_g1",
+          "prompt": "邀请朋友玩球，应该说？",
+          "options": [
+            "Play ball alone.",
+            "Let's play ball.",
+            "I play ball."
+          ],
+          "answer": "Let's play ball.",
+          "explanation": "邀请一起玩用 Let's play。"
+        },
+        {
+          "id": "g2b_u5_q2",
+          "type": "choice",
+          "grammarId": "g2b_u5_g1",
+          "prompt": "Let's play together! 的意思是？",
+          "options": [
+            "不要玩了。",
+            "我一个人玩。",
+            "我们一起玩吧！"
+          ],
+          "answer": "我们一起玩吧！",
+          "explanation": "together 是“一起”。"
+        },
+        {
+          "id": "g2b_u5_q3",
+          "type": "choice",
+          "grammarId": "g2b_u5_g2",
+          "prompt": "轮到你玩了，朋友会说？",
+          "options": [
+            "My turn.",
+            "Your turn.",
+            "Good job!"
+          ],
+          "answer": "Your turn.",
+          "explanation": "轮到你说 Your turn.。"
+        },
+        {
+          "id": "g2b_u5_q4",
+          "type": "choice",
+          "grammarId": "g2b_u5_g2",
+          "prompt": "My turn. 的意思是？",
+          "options": [
+            "游戏结束了。",
+            "轮到我了。",
+            "轮到你了。"
+          ],
+          "answer": "轮到我了。",
+          "explanation": "My turn 是“轮到我”。"
+        },
+        {
+          "id": "g2b_u5_q5",
+          "type": "choice",
+          "grammarId": "g2b_u5_g3",
+          "prompt": "together 的意思是？",
+          "options": [
+            "慢慢地",
+            "一个人",
+            "一起"
+          ],
+          "answer": "一起",
+          "explanation": "together 是“一起”。"
+        },
+        {
+          "id": "g2b_u5_q6",
+          "type": "choice",
+          "grammarId": "g2b_u5_g3",
+          "prompt": "We sing together. 的意思是？",
+          "options": [
+            "我唱歌。",
+            "他们唱歌。",
+            "我们一起唱歌。"
+          ],
+          "answer": "我们一起唱歌。",
+          "explanation": "We 是“我们”，together 是一起。"
+        },
+        {
+          "id": "g2b_u5_q7",
+          "type": "choice",
+          "grammarId": "g2b_u5_g4",
+          "prompt": "We can share. 的意思是？",
+          "options": [
+            "我们可以分享。",
+            "我们是朋友。",
+            "我们不能玩。"
+          ],
+          "answer": "我们可以分享。",
+          "explanation": "share 是“分享”。"
+        },
+        {
+          "id": "g2b_u5_q8",
+          "type": "choice",
+          "grammarId": "g2b_u5_g4",
+          "prompt": "只有一个球时，怎么做最好？",
+          "options": [
+            "和朋友分享",
+            "把球藏起来",
+            "自己独占"
+          ],
+          "answer": "和朋友分享",
+          "explanation": "分享玩具，We can share.。"
+        },
+        {
+          "id": "g2b_u5_q9",
+          "type": "choice",
+          "grammarId": "g2b_u5_g1",
+          "prompt": "play 的意思是？",
+          "options": [
+            "玩",
+            "睡",
+            "吃"
+          ],
+          "answer": "玩",
+          "explanation": "play 是“玩”。"
+        },
+        {
+          "id": "g2b_u5_q10",
+          "type": "choice",
+          "grammarId": "g2b_u5_g3",
+          "prompt": "Come and play with us! 是在做什么？",
+          "options": [
+            "邀请朋友一起玩",
+            "提醒小心",
+            "说再见"
+          ],
+          "answer": "邀请朋友一起玩",
+          "explanation": "这是邀请朋友加入游戏。"
+        },
+        {
+          "id": "g2b_u5_q11",
+          "type": "choice",
+          "grammarId": "g2b_u5_g2",
+          "prompt": "玩游戏时应该怎么做？",
+          "options": [
+            "抢玩具",
+            "推朋友",
+            "轮流玩"
+          ],
+          "answer": "轮流玩",
+          "explanation": "轮流玩，My turn, your turn.。"
+        },
+        {
+          "id": "g2b_u5_q12",
+          "type": "choice",
+          "grammarId": "g2b_u5_g4",
+          "prompt": "share 的意思是？",
+          "options": [
+            "藏起来",
+            "分享",
+            "扔掉"
+          ],
+          "answer": "分享",
+          "explanation": "share 是“分享”。"
+        },
+        {
+          "id": "g2b_u5_q13",
+          "type": "fill",
+          "grammarId": "g2b_u5_g1",
+          "prompt": "补全句子：___ play ball.（我们玩球吧。）",
+          "options": [],
+          "answer": "Let's",
+          "explanation": "邀请一起做用 Let's。"
+        },
+        {
+          "id": "g2b_u5_q14",
+          "type": "fill",
+          "grammarId": "g2b_u5_g2",
+          "prompt": "补全句子：My ___.（轮到我了。）",
+          "options": [],
+          "answer": "turn",
+          "explanation": "轮到我是 My turn。"
+        },
+        {
+          "id": "g2b_u5_q15",
+          "type": "fill",
+          "grammarId": "g2b_u5_g4",
+          "prompt": "补全句子：We can ___.（我们可以分享。）",
+          "options": [],
+          "answer": "share",
+          "explanation": "分享是 share。"
+        },
+        {
+          "id": "g2b_u5_q16",
+          "type": "fill",
+          "grammarId": "g2b_u5_g3",
+          "prompt": "【挑战题】补全句子：Let's play ___.（我们一起玩吧。）",
+          "options": [],
+          "answer": "together",
+          "explanation": "一起是 together。"
+        },
+        {
+          "id": "g2b_u5_q17",
+          "type": "fill",
+          "grammarId": "g2b_u5_g1",
+          "prompt": "【挑战题】写出“朋友”的英文：___",
+          "options": [],
+          "answer": "friend",
+          "explanation": "朋友是 friend。"
+        }
+      ]
+    },
+    {
+      "id": "g2b_r1",
+      "badgeTop": "R",
+      "badgeBottom": "R",
+      "accentHex": "#06B6D4",
+      "title": "Revision Summer camp 夏令营（复习）",
+      "summary": "在夏令营场景里复习全册：衣物、安全、运动、公园与合作",
+      "sentences": [
+        {
+          "id": "g2b_r1_s1",
+          "en": "Put on your cap. Let's go to the park.",
+          "zh": "戴上你的帽子。我们去公园吧。",
+          "segments": [
+            {
+              "text": "Put on your cap.",
+              "grammarId": "g2b_r1_g1"
+            },
+            {
+              "text": " Let's go to the park.",
+              "grammarId": "g2b_r1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g2b_r1_s2",
+          "en": "Don't run. Be careful!",
+          "zh": "不要跑。小心！",
+          "segments": [
+            {
+              "text": "Don't run.",
+              "grammarId": "g2b_r1_g2"
+            },
+            {
+              "text": " Be careful!",
+              "grammarId": "g2b_r1_g2"
+            }
+          ]
+        },
+        {
+          "id": "g2b_r1_s3",
+          "en": "I can swim. Let's play together!",
+          "zh": "我会游泳。我们一起玩吧！",
+          "segments": [
+            {
+              "text": "I can swim.",
+              "grammarId": "g2b_r1_g3"
+            },
+            {
+              "text": " Let's play together!",
+              "grammarId": "g2b_r1_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g2b_r1_g1",
+          "title": "Put on / Take off 复习穿脱",
+          "tag": "句型精讲",
+          "explanation": "天热戴帽子 Put on your cap.，进帐篷脱鞋 Take off your shoes.，别忘了哦。",
+          "exampleEn": "Take off your coat. It's hot.",
+          "exampleZh": "脱下你的外套。天很热。"
+        },
+        {
+          "id": "g2b_r1_g2",
+          "title": "Don't ... / Be careful! 复习安全",
+          "tag": "句型精讲",
+          "explanation": "夏令营里 Don't run.（不要跑。），玩水时 Be careful!（小心！）",
+          "exampleEn": "Don't push. Play safely.",
+          "exampleZh": "不要推人。安全地玩。"
+        },
+        {
+          "id": "g2b_r1_g3",
+          "title": "I can ... 复习我会做",
+          "tag": "句型精讲",
+          "explanation": "夏令营学会了新本领，大声说 I can swim! I can jump rope!",
+          "exampleEn": "I can bounce a ball now.",
+          "exampleZh": "我现在会拍球了。"
+        },
+        {
+          "id": "g2b_r1_g4",
+          "title": "Let's ... / There is ... 复习提议与公园",
+          "tag": "句型精讲",
+          "explanation": "提议用 Let's play together!，说公园里有什么用 There is a lake.",
+          "exampleEn": "There are flowers in the park.",
+          "exampleZh": "公园里有很多花。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g2b_r1_p1",
+          "en": "Summer camp is fun!",
+          "zh": "夏令营真好玩！",
+          "note": "夸夏令营有趣时说"
+        },
+        {
+          "id": "g2b_r1_p2",
+          "en": "Let's go!",
+          "zh": "我们走吧！",
+          "note": "出发时说"
+        },
+        {
+          "id": "g2b_r1_p3",
+          "en": "We are great!",
+          "zh": "我们真棒！",
+          "note": "全册学完给自己点赞"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g2b_r1_q1",
+          "type": "choice",
+          "grammarId": "g2b_r1_g1",
+          "prompt": "太阳很晒，出门前应该说？",
+          "options": [
+            "Take off your cap.",
+            "Put on your cap.",
+            "It's cold."
+          ],
+          "answer": "Put on your cap.",
+          "explanation": "戴上帽子说 Put on your cap.。"
+        },
+        {
+          "id": "g2b_r1_q2",
+          "type": "choice",
+          "grammarId": "g2b_r1_g1",
+          "prompt": "Take off your coat. It's hot. 的意思是？",
+          "options": [
+            "穿上外套，天冷。",
+            "脱下外套，天热。",
+            "这是你的外套。"
+          ],
+          "answer": "脱下外套，天热。",
+          "explanation": "Take off 脱下，hot 热。"
+        },
+        {
+          "id": "g2b_r1_q3",
+          "type": "choice",
+          "grammarId": "g2b_r1_g2",
+          "prompt": "在营地里追跑打闹，老师会说？",
+          "options": [
+            "Run fast!",
+            "Let's run.",
+            "Don't run."
+          ],
+          "answer": "Don't run.",
+          "explanation": "不要跑说 Don't run.。"
+        },
+        {
+          "id": "g2b_r1_q4",
+          "type": "choice",
+          "grammarId": "g2b_r1_g2",
+          "prompt": "玩水时要提醒朋友什么？",
+          "options": [
+            "Be careful!",
+            "Good idea!",
+            "Your turn."
+          ],
+          "answer": "Be careful!",
+          "explanation": "有危险提醒 Be careful!。"
+        },
+        {
+          "id": "g2b_r1_q5",
+          "type": "choice",
+          "grammarId": "g2b_r1_g3",
+          "prompt": "学会游泳了，应该自豪地说？",
+          "options": [
+            "I can't swim.",
+            "Can you swim?",
+            "I can swim!"
+          ],
+          "answer": "I can swim!",
+          "explanation": "会做某事用 I can。"
+        },
+        {
+          "id": "g2b_r1_q6",
+          "type": "choice",
+          "grammarId": "g2b_r1_g3",
+          "prompt": "Can you jump rope? 回答“是的，我会。”",
+          "options": [
+            "No, I can't.",
+            "Yes, I can.",
+            "Let me try."
+          ],
+          "answer": "Yes, I can.",
+          "explanation": "肯定回答 Yes, I can.。"
+        },
+        {
+          "id": "g2b_r1_q7",
+          "type": "choice",
+          "grammarId": "g2b_r1_g4",
+          "prompt": "邀请朋友一起玩，应该说？",
+          "options": [
+            "Let's play together!",
+            "Don't play.",
+            "I play alone."
+          ],
+          "answer": "Let's play together!",
+          "explanation": "一起玩说 Let's play together!。"
+        },
+        {
+          "id": "g2b_r1_q8",
+          "type": "choice",
+          "grammarId": "g2b_r1_g4",
+          "prompt": "“公园里有一个湖。”应该说？",
+          "options": [
+            "There is a lake in the park.",
+            "I am a lake.",
+            "There are a lake in the park."
+          ],
+          "answer": "There is a lake in the park.",
+          "explanation": "一个东西用 There is a。"
+        },
+        {
+          "id": "g2b_r1_q9",
+          "type": "choice",
+          "grammarId": "g2b_r1_g1",
+          "prompt": "cap 的意思是？",
+          "options": [
+            "外套",
+            "鸭舌帽",
+            "鞋子"
+          ],
+          "answer": "鸭舌帽",
+          "explanation": "cap 是“鸭舌帽”。"
+        },
+        {
+          "id": "g2b_r1_q10",
+          "type": "choice",
+          "grammarId": "g2b_r1_g2",
+          "prompt": "Play safely. 的意思是？",
+          "options": [
+            "安全地玩。",
+            "大声地玩。",
+            "一个人玩。"
+          ],
+          "answer": "安全地玩。",
+          "explanation": "safely 是“安全地”。"
+        },
+        {
+          "id": "g2b_r1_q11",
+          "type": "choice",
+          "grammarId": "g2b_r1_g3",
+          "prompt": "没做好再试一次，应该说？",
+          "options": [
+            "I give up.",
+            "Don't try.",
+            "Let me try again."
+          ],
+          "answer": "Let me try again.",
+          "explanation": "再试一次说 Let me try again.。"
+        },
+        {
+          "id": "g2b_r1_q12",
+          "type": "choice",
+          "grammarId": "g2b_r1_g4",
+          "prompt": "Your turn. 的意思是？",
+          "options": [
+            "游戏开始了。",
+            "轮到我了。",
+            "轮到你了。"
+          ],
+          "answer": "轮到你了。",
+          "explanation": "Your turn 是“轮到你”。"
+        },
+        {
+          "id": "g2b_r1_q13",
+          "type": "fill",
+          "grammarId": "g2b_r1_g1",
+          "prompt": "补全句子：Put ___ your cap.（戴上你的帽子。）",
+          "options": [],
+          "answer": "on",
+          "explanation": "穿戴说 Put on。"
+        },
+        {
+          "id": "g2b_r1_q14",
+          "type": "fill",
+          "grammarId": "g2b_r1_g3",
+          "prompt": "补全句子：I ___ do it!（我能做到！）",
+          "options": [],
+          "answer": "can",
+          "explanation": "能做到用 can。"
+        },
+        {
+          "id": "g2b_r1_q15",
+          "type": "fill",
+          "grammarId": "g2b_r1_g4",
+          "prompt": "补全句子：There ___ flowers.（有很多花。）",
+          "options": [],
+          "answer": "are",
+          "explanation": "很多东西用 are。"
+        },
+        {
+          "id": "g2b_r1_q16",
+          "type": "fill",
+          "grammarId": "g2b_r1_g4",
+          "prompt": "【挑战题】补全句子：Let's play ___.（我们一起玩吧。）",
+          "options": [],
+          "answer": "together",
+          "explanation": "一起是 together。"
+        },
+        {
+          "id": "g2b_r1_q17",
+          "type": "fill",
+          "grammarId": "g2b_r1_g2",
+          "prompt": "【挑战题】补全句子：___ push.（不要推人。）",
+          "options": [],
+          "answer": "Don't",
+          "explanation": "不要做某事用 Don't。"
+        }
+      ]
+    }
+  ]
+}
