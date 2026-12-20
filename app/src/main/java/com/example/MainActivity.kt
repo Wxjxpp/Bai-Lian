@@ -131,6 +131,7 @@ private fun BailianApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var topBanner by remember { mutableStateOf<TopBannerState?>(null) }
     var showSplash by remember { mutableStateOf(true) }
+    var isSplashWiping by remember { mutableStateOf(false) }
 
     val ttsController = remember(context) { EnglishTtsController(context) }
     val ttsState by ttsController.state.collectAsStateWithLifecycle()
@@ -217,8 +218,8 @@ private fun BailianApp(
     }
 
     LaunchedEffect(Unit) {
-        delay(850L)
-        showSplash = false
+        delay(800L)
+        isSplashWiping = true
     }
 
     LaunchedEffect(topBanner?.id) {
@@ -276,7 +277,7 @@ private fun BailianApp(
         )
     }
 
-    val dockVisible = !state.isLoading && !showSplash && state.route in setOf(
+    val dockVisible = !state.isLoading && state.route in setOf(
         ActiveRoute.DECK,
         ActiveRoute.MOZUI,
         ActiveRoute.MINE
@@ -528,13 +529,12 @@ private fun BailianApp(
             )
         }
 
-        AnimatedVisibility(
-            visible = showSplash,
-            enter = fadeIn(tween(100)),
-            exit = fadeOut(tween(360)),
-            modifier = Modifier.zIndex(200f)
-        ) {
-            SplashScreen()
+        if (showSplash) {
+            SplashScreen(
+                isWipingOut = isSplashWiping,
+                onWipeFinished = { showSplash = false },
+                modifier = Modifier.zIndex(200f)
+            )
         }
 
         // Top floating color-coded toast banner
