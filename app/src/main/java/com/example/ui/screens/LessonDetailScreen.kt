@@ -49,20 +49,18 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.SlowMotionVideo
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Replay
+import androidx.compose.material.icons.rounded.SlowMotionVideo
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -365,7 +363,7 @@ fun LessonDetailScreen(
                     modifier = Modifier.testTag("detail_back_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = stringResource(R.string.cd_back_to_deck),
                         tint = InkSecondary
                     )
@@ -389,7 +387,7 @@ fun LessonDetailScreen(
                         modifier = Modifier.testTag("open_phrases_sheet_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.MenuBook,
+                            imageVector = Icons.Rounded.MenuBook,
                             contentDescription = "拓展表达",
                             tint = InkSecondary
                         )
@@ -402,7 +400,7 @@ fun LessonDetailScreen(
                         modifier = Modifier.testTag("open_notes_sheet_button")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.EditNote,
+                            imageVector = Icons.Rounded.EditNote,
                             contentDescription = stringResource(R.string.label_my_notes),
                             tint = if (noteDraft.isNotBlank()) accent else InkSecondary
                         )
@@ -424,7 +422,7 @@ fun LessonDetailScreen(
                     modifier = Modifier.testTag("detail_bookmark_button")
                 ) {
                     Icon(
-                        imageVector = if (unit.isBookmarked) Icons.Default.Bookmark else Icons.Outlined.BookmarkBorder,
+                        imageVector = if (unit.isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                         contentDescription = stringResource(R.string.cd_toggle_bookmark),
                         tint = if (unit.isBookmarked) BookmarkGold else InkSecondary
                     )
@@ -578,19 +576,13 @@ fun LessonDetailScreen(
                                             )
                                         }
                                         is EvaluationResult.AcceptedWithTypos -> {
-                                            val typoTip = buildString {
-                                                append("拼写有小瑕疵，已算答对（标蓝字母需留意")
-                                                if (eval.missingCount > 0) append("，另有 ${eval.missingCount} 个字母遗漏")
-                                                append("）")
-                                            }
                                             recordResult(
                                                 QuizFeedbackState.Checked(
                                                     isCorrect = true,
                                                     answer = eval.matchedAnswer,
                                                     explanation = quiz.explanation,
                                                     typoIndices = eval.typoIndices,
-                                                    missingCount = eval.missingCount,
-                                                    aiNote = typoTip
+                                                    missingCount = eval.missingCount
                                                 )
                                             )
                                         }
@@ -603,7 +595,7 @@ fun LessonDetailScreen(
                                                         prompt = quiz.prompt,
                                                         zhTranslation = quiz.zh,
                                                         acceptedAnswers = eval.acceptedAnswers,
-                                                        userAnswer = fillText.trim()
+                                                        userAnswer = candidateInput.trim()
                                                     )
                                                     isAiJudging = false
                                                     when (verdict) {
@@ -698,7 +690,7 @@ fun LessonDetailScreen(
             onDismissRequest = { showNotesSheet = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = CardWhite,
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -712,17 +704,12 @@ fun LessonDetailScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Default.EditNote, contentDescription = null, tint = accent)
+                    Icon(Icons.Rounded.EditNote, contentDescription = null, tint = accent)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.label_my_notes),
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = "自动保存",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = InkTertiary
                     )
                 }
                 OutlinedTextField(
@@ -730,7 +717,7 @@ fun LessonDetailScreen(
                     onValueChange = { noteDraft = it },
                     placeholder = { Text(stringResource(R.string.hint_note_input)) },
                     minLines = 4,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(22.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = accent,
                         unfocusedBorderColor = HairlineDivider,
@@ -750,7 +737,7 @@ fun LessonDetailScreen(
             onDismissRequest = { showPhrasesSheet = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = CardWhite,
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -761,7 +748,7 @@ fun LessonDetailScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "本单元拓展表达",
+                    text = "拓展表达",
                     style = MaterialTheme.typography.titleLarge
                 )
                 LazyColumn(
@@ -787,7 +774,7 @@ fun LessonDetailScreen(
             onDismissRequest = { showExitConfirmSheet = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = CardWhite,
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -796,7 +783,7 @@ fun LessonDetailScreen(
                     .padding(horizontal = 24.dp)
                     .padding(bottom = 26.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -806,26 +793,20 @@ fun LessonDetailScreen(
                         .background(BookmarkGoldSoft)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.ErrorOutline,
+                        imageVector = Icons.Rounded.ErrorOutline,
                         contentDescription = null,
                         tint = BookmarkGold,
                         modifier = Modifier.size(30.dp)
                     )
                 }
                 Text(
-                    text = "确定要退出当前学习吗？",
+                    text = "退出当前学习？",
                     fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = InkPrimary,
                     textAlign = TextAlign.Center
                 )
-                Text(
-                    text = "本次答题进度将不会保留，学完后即可解锁下一单元。",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = InkSecondary,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Button(
                     onClick = { showExitConfirmSheet = false },
                     shape = RoundedCornerShape(50),
@@ -905,13 +886,13 @@ private fun StudyStepView(
             }
 
             Surface(
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(34.dp),
                 color = CardWhite,
                 shadowElevation = 2.dp,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier.padding(22.dp),
+                    modifier = Modifier.padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     AnnotatedSentenceText(
@@ -937,7 +918,7 @@ private fun StudyStepView(
                     ) {
                         TtsPillButton(
                             label = if (isSpeakingNormal) "停止" else "朗读",
-                            icon = if (isSpeakingNormal) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            icon = if (isSpeakingNormal) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                             active = isSpeakingNormal,
                             accent = accent,
                             onClick = { onSpeak(sentence.en, false, normalId) },
@@ -945,7 +926,7 @@ private fun StudyStepView(
                         )
                         TtsPillButton(
                             label = if (isSpeakingSlow) "停止" else "慢速 0.7×",
-                            icon = if (isSpeakingSlow) Icons.Default.Stop else Icons.Default.SlowMotionVideo,
+                            icon = if (isSpeakingSlow) Icons.Rounded.Stop else Icons.Rounded.SlowMotionVideo,
                             active = isSpeakingSlow,
                             accent = accent,
                             onClick = { onSpeak(sentence.en, true, slowId) },
@@ -957,23 +938,13 @@ private fun StudyStepView(
 
             if (grammarPoints.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "核心语法",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = InkPrimary
-                        )
-                        Text(
-                            text = stringResource(R.string.hint_tap_grammar),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = InkTertiary
-                        )
-                    }
+                    Text(
+                        text = "核心语法",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = InkPrimary,
+                        modifier = Modifier.padding(horizontal = 2.dp)
+                    )
 
                     Row(
                         modifier = Modifier
@@ -1087,9 +1058,9 @@ private fun WordStudyStepView(
             ) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(accent.copy(alpha = 0.12f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .padding(horizontal = 12.dp, vertical = 5.dp)
                 ) {
                     Text(
                         text = "新单词",
@@ -1107,7 +1078,7 @@ private fun WordStudyStepView(
             }
 
             Surface(
-                shape = RoundedCornerShape(26.dp),
+                shape = RoundedCornerShape(36.dp),
                 color = CardWhite,
                 shadowElevation = 3.dp,
                 border = BorderStroke(1.dp, HairlineDivider),
@@ -1148,9 +1119,9 @@ private fun WordStudyStepView(
                                 if (wordItem.pos.isNotBlank()) {
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(10.dp))
                                             .background(CardSubtleSurface)
-                                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                                            .padding(horizontal = 8.dp, vertical = 3.dp)
                                     ) {
                                         Text(
                                             text = wordItem.pos,
@@ -1171,7 +1142,7 @@ private fun WordStudyStepView(
                                 .testTag("speak_word_${wordItem.id}")
                         ) {
                             Icon(
-                                imageVector = if (isSpeakingWord) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                                imageVector = if (isSpeakingWord) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                                 contentDescription = "朗读单词",
                                 tint = accent
                             )
@@ -1189,12 +1160,12 @@ private fun WordStudyStepView(
 
                     if (wordItem.exampleEn.isNotBlank()) {
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(24.dp),
                             color = CardSubtleSurface,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -1219,7 +1190,7 @@ private fun WordStudyStepView(
                                 }
                                 IconButton(onClick = { onSpeak(wordItem.exampleEn, false, speakExId) }) {
                                     Icon(
-                                        imageVector = if (isSpeakingEx) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                                        imageVector = if (isSpeakingEx) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                                         contentDescription = "朗读例句",
                                         tint = accent
                                     )
@@ -1290,7 +1261,7 @@ private fun OrderWordBankCard(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (!zhPrompt.isNullOrBlank()) {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(30.dp),
                 color = CardWhite,
                 shadowElevation = 2.dp,
                 modifier = Modifier.fillMaxWidth()
@@ -1301,14 +1272,14 @@ private fun OrderWordBankCard(
                     lineHeight = 27.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = InkPrimary,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)
+                    modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp)
                 )
             }
         }
 
         // Answer assembly tray
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(30.dp),
             color = CardWhite,
             border = BorderStroke(
                 width = if (isChecked) 1.8.dp else 1.2.dp,
@@ -1321,20 +1292,15 @@ private fun OrderWordBankCard(
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 108.dp)
+                .heightIn(min = 104.dp)
                 .testTag("order_answer_tray")
         ) {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (selectedIndices.isEmpty()) {
-                    Text(
-                        text = "点击下方单词卡片组成句子",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = InkTertiary,
-                        modifier = Modifier.padding(vertical = 12.dp)
-                    )
+                    Spacer(modifier = Modifier.height(48.dp))
                 } else {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1345,7 +1311,7 @@ private fun OrderWordBankCard(
                             val word = wordBank.getOrNull(bankIdx).orEmpty()
                             Surface(
                                 onClick = { if (!isChecked) onRemoveWord(pos) },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(18.dp),
                                 color = when {
                                     isChecked && isCorrect -> SuccessGreenSoft
                                     isChecked && !isCorrect -> ErrorRedSoft
@@ -1365,7 +1331,7 @@ private fun OrderWordBankCard(
                             ) {
                                 Box(
                                     contentAlignment = Alignment.Center,
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
+                                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 9.dp)
                                 ) {
                                     Text(
                                         text = word,
@@ -1391,7 +1357,7 @@ private fun OrderWordBankCard(
                     ) {
                         TtsPillButton(
                             label = if (isSpeaking) "停止" else "听整句",
-                            icon = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            icon = if (isSpeaking) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                             active = isSpeaking,
                             accent = accent,
                             onClick = { onSpeak(primaryAnswer, false, speakId) },
@@ -1416,7 +1382,7 @@ private fun OrderWordBankCard(
                 Surface(
                     onClick = { if (!isChecked && !used) onAddWord(idx) },
                     enabled = !isChecked && !used,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = if (used) Color(0xFFE7EAEE) else CardWhite,
                     shadowElevation = if (used) 0.dp else 2.dp,
                     border = BorderStroke(
@@ -1552,7 +1518,7 @@ private fun QuizStepView(
                             modifier = Modifier.padding(horizontal = 2.dp)
                         )
                         Surface(
-                            shape = RoundedCornerShape(22.dp),
+                            shape = RoundedCornerShape(30.dp),
                             color = CardWhite,
                             shadowElevation = 2.dp,
                             modifier = Modifier.fillMaxWidth()
@@ -1565,7 +1531,7 @@ private fun QuizStepView(
                                     lineHeight = 34.sp
                                 ),
                                 color = InkPrimary,
-                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)
+                                modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)
                             )
                         }
                     }
@@ -1604,7 +1570,7 @@ private fun QuizStepView(
                         val letter = ('A' + idx).toString()
 
                         Surface(
-                            shape = RoundedCornerShape(18.dp),
+                            shape = RoundedCornerShape(26.dp),
                             color = bg,
                             border = BorderStroke(
                                 if (picked || (isChecked && isCorrectOption)) 2.dp else 1.2.dp,
@@ -1612,12 +1578,12 @@ private fun QuizStepView(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(18.dp))
+                                .clip(RoundedCornerShape(26.dp))
                                 .clickable(enabled = !isChecked) { onSelectOption(option) }
                                 .testTag("quiz_option_$idx")
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                                modifier = Modifier.padding(horizontal = 18.dp, vertical = 17.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
@@ -1649,14 +1615,14 @@ private fun QuizStepView(
                                 )
                                 if (isChecked && isCorrectOption) {
                                     Icon(
-                                        imageVector = Icons.Default.Check,
+                                        imageVector = Icons.Rounded.Check,
                                         contentDescription = "正确答案",
                                         tint = SuccessGreen,
                                         modifier = Modifier.size(20.dp)
                                     )
                                 } else if (isChecked && picked && !isCorrectNow) {
                                     Icon(
-                                        imageVector = Icons.Default.Close,
+                                        imageVector = Icons.Rounded.Close,
                                         contentDescription = "选择错误",
                                         tint = ErrorRed,
                                         modifier = Modifier.size(20.dp)
@@ -1735,7 +1701,7 @@ private fun QuizStepView(
                     Surface(
                         color = panelBg,
                         shadowElevation = 10.dp,
-                        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                        shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -1749,17 +1715,17 @@ private fun QuizStepView(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (snap.isCorrect) Icons.Default.CheckCircle else Icons.Default.ErrorOutline,
+                                    imageVector = if (snap.isCorrect) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline,
                                     contentDescription = null,
                                     tint = statusColor,
                                     modifier = Modifier.size(28.dp)
                                 )
                                 Text(
                                     text = when {
-                                        snap.isCorrect && snap.typoIndices.isNotEmpty() -> "答对了，拼写可再留意"
-                                        snap.isCorrect && snap.usedAi -> "AI 判定：回答正确！"
-                                        snap.isCorrect -> "太棒了，回答正确！"
-                                        else -> "回答有误，已加入错题重练"
+                                        snap.isCorrect && snap.typoIndices.isNotEmpty() -> "答对了，注意拼写"
+                                        snap.isCorrect && snap.usedAi -> "AI 判定：回答正确"
+                                        snap.isCorrect -> "回答正确"
+                                        else -> "回答有误"
                                     },
                                     fontSize = 22.sp,
                                     lineHeight = 28.sp,
@@ -1778,7 +1744,7 @@ private fun QuizStepView(
                             }
                             if (!snap.aiNote.isNullOrBlank()) {
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(18.dp),
                                     color = if (snap.typoIndices.isNotEmpty() || snap.missingCount > 0) {
                                         ActionBlueSoft
                                     } else {
@@ -1854,7 +1820,7 @@ private fun RetryIntroView(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Replay,
+                imageVector = Icons.Rounded.Replay,
                 contentDescription = null,
                 tint = BookmarkGold,
                 modifier = Modifier.size(42.dp)
@@ -1862,16 +1828,9 @@ private fun RetryIntroView(
         }
         Spacer(modifier = Modifier.height(22.dp))
         Text(
-            text = "来巩固刚才的错题！",
+            text = "错题重练（$wrongCount 题）",
             style = MaterialTheme.typography.headlineSmall,
             color = InkPrimary,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = "刚才有 $wrongCount 道题答错了，再练一遍并全部答对即可通关本单元。",
-            style = MaterialTheme.typography.bodyLarge,
-            color = InkSecondary,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(34.dp))
@@ -1885,7 +1844,7 @@ private fun RetryIntroView(
                 .testTag("start_retry_round_button")
         ) {
             Text(
-                text = "开始错题重练（$wrongCount 题）",
+                text = "开始",
                 style = MaterialTheme.typography.labelLarge,
                 color = Color.White,
                 fontWeight = FontWeight.Bold
@@ -1921,7 +1880,7 @@ private fun LessonSummaryView(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.CheckCircle,
+                imageVector = Icons.Rounded.CheckCircle,
                 contentDescription = null,
                 tint = SuccessGreen,
                 modifier = Modifier.size(48.dp)
@@ -1929,7 +1888,7 @@ private fun LessonSummaryView(
         }
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = if (isReviewMode) "复习完成，记忆更牢固！" else "太棒了，本单元已通关！",
+            text = if (isReviewMode) "复习完成" else "单元已通关",
             style = MaterialTheme.typography.headlineSmall,
             color = InkPrimary,
             textAlign = TextAlign.Center
@@ -1973,7 +1932,7 @@ private fun LessonSummaryView(
                 .testTag("summary_complete_button")
         ) {
             Text(
-                text = if (unit.isCompleted || isReviewMode) "返回选课台" else "完成打卡并解锁下一单元",
+                text = if (unit.isCompleted || isReviewMode) "返回" else "完成并解锁下一单元",
                 style = MaterialTheme.typography.labelLarge,
                 color = Color.White,
                 fontWeight = FontWeight.Bold
@@ -2009,7 +1968,7 @@ private fun SummaryStatCard(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(26.dp),
         color = CardWhite,
         border = BorderStroke(1.dp, color.copy(alpha = 0.25f)),
         modifier = modifier
@@ -2045,7 +2004,7 @@ private fun GrammarDetailCard(
     val isSpeaking = ttsState.activeUtteranceId == exId
 
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(28.dp),
         color = CardWhite,
         border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
         modifier = Modifier.fillMaxWidth()
@@ -2060,9 +2019,9 @@ private fun GrammarDetailCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(accent.copy(alpha = 0.12f))
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = grammar.tag,
@@ -2087,9 +2046,9 @@ private fun GrammarDetailCard(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(CardSubtleSurface)
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
@@ -2109,7 +2068,7 @@ private fun GrammarDetailCard(
                     }
                     IconButton(onClick = { onSpeak(grammar.exampleEn, false, exId) }) {
                         Icon(
-                            imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            imageVector = if (isSpeaking) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                             contentDescription = stringResource(R.string.cd_speak_normal),
                             tint = accent
                         )
@@ -2130,7 +2089,7 @@ private fun PhraseRowCard(
     val speakId = "phrase_${phrase.id}"
     val isSpeaking = ttsState.activeUtteranceId == speakId
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(24.dp),
         color = CardSubtleSurface,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -2163,7 +2122,7 @@ private fun PhraseRowCard(
             }
             IconButton(onClick = { onSpeak(phrase.en, false, speakId) }) {
                 Icon(
-                    imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                    imageVector = if (isSpeaking) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                     contentDescription = stringResource(R.string.cd_speak_normal),
                     tint = accent
                 )
@@ -2381,7 +2340,7 @@ private fun InlineFillBlankCard(
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(32.dp),
             color = CardWhite,
             shadowElevation = if (isFocused && !isChecked) 5.dp else 2.dp,
             border = BorderStroke(
@@ -2402,7 +2361,7 @@ private fun InlineFillBlankCard(
                 }
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 22.dp, vertical = 22.dp),
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 FlowRow(
@@ -2501,7 +2460,7 @@ private fun InlineFillBlankCard(
                     ) {
                         if (!isCorrect || hasTypos) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(14.dp),
                                 color = if (hasTypos) ActionBlueSoft else SuccessGreenSoft
                             ) {
                                 Text(
@@ -2509,7 +2468,7 @@ private fun InlineFillBlankCard(
                                     style = MaterialTheme.typography.labelLarge,
                                     color = if (hasTypos) ActionBlue else SuccessGreen,
                                     fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
                             }
                         } else {
@@ -2518,7 +2477,7 @@ private fun InlineFillBlankCard(
 
                         TtsPillButton(
                             label = if (isSpeaking) "停止" else "听整句",
-                            icon = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            icon = if (isSpeaking) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
                             active = isSpeaking,
                             accent = accent,
                             onClick = { onSpeak(completedSentence, false, speakId) },

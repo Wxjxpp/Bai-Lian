@@ -28,12 +28,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -114,12 +114,7 @@ fun UnitListScreen(
     )
 
     val accent = remember(course.entity.id, units.firstOrNull()?.accentHex) {
-        when (course.entity.id) {
-            "pep-primary-english" -> Color(0xFF0E7A6D)
-            "renai-junior-english" -> Color(0xFF2B5EA7)
-            "word-sentence-builder" -> Color(0xFFB35C3E)
-            else -> parseAccentColor(units.firstOrNull()?.accentHex ?: "#0084FF")
-        }
+        collectionAccent(course, units)
     }
     val progress = if (course.totalUnits > 0) {
         course.completedUnits.toFloat() / course.totalUnits.toFloat()
@@ -146,7 +141,6 @@ fun UnitListScreen(
                     .navigationBarsPadding(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Glasmio-inspired restrained compact top bar: fixed solid back circle + compact pinned title
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -162,19 +156,18 @@ fun UnitListScreen(
                     ) {
                         FloatingCircleButton(
                             onClick = onBack,
-                            contentDescription = "返回单元集",
+                            contentDescription = "返回",
                             testTag = "unit_list_back_button",
                             surfaceColor = CardWhite
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = null,
                                 tint = InkPrimary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
 
-                        // Compact centered title fades in cleanly only when scrolled (Glasmio pattern)
                         Text(
                             text = course.entity.title,
                             fontSize = 17.sp,
@@ -188,7 +181,6 @@ fun UnitListScreen(
                                 .alpha(pinnedTitleAlpha)
                         )
 
-                        // Minimal completion counter on trailing edge
                         Text(
                             text = "${course.completedUnits}/${course.totalUnits}",
                             style = MaterialTheme.typography.labelLarge,
@@ -198,7 +190,6 @@ fun UnitListScreen(
                         )
                     }
 
-                    // Hairline progress indicator anchored right under the top bar
                     LinearProgressIndicator(
                         progress = { progress },
                         color = if (progress >= 1f) SuccessGreen else accent,
@@ -213,7 +204,6 @@ fun UnitListScreen(
                     )
                 }
 
-                // Scrollable list starting with a restrained, modest Glasmio-style title block
                 LazyColumn(
                     state = listState,
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
@@ -224,32 +214,18 @@ fun UnitListScreen(
                         .testTag("unit_list_lazy_column")
                 ) {
                     item(key = "course_header_title") {
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        Text(
+                            text = course.entity.title,
+                            fontSize = 22.sp,
+                            lineHeight = 28.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = InkPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 4.dp, vertical = 4.dp)
-                        ) {
-                            Text(
-                                text = course.entity.title,
-                                fontSize = 22.sp,
-                                lineHeight = 28.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = InkPrimary,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            if (course.entity.subtitle.isNotBlank()) {
-                                Text(
-                                    text = course.entity.subtitle,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = InkSecondary,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(2.dp))
+                                .padding(horizontal = 4.dp, vertical = 6.dp)
+                        )
                     }
 
                     itemsIndexed(
@@ -316,7 +292,7 @@ private fun FlatUnitCard(
     with(sharedTransitionScope) {
         Surface(
             onClick = onClick,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(30.dp),
             color = CardWhite,
             shadowElevation = if (isNextRecommended) 5.dp else 2.dp,
             border = BorderStroke(borderWidth, borderColor),
@@ -333,34 +309,33 @@ private fun FlatUnitCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp)
+                    .padding(horizontal = 18.dp, vertical = 18.dp)
                     .alpha(if (unlocked) 1f else 0.62f),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                // Unit badge tile
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .size(52.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .size(54.dp)
+                        .clip(RoundedCornerShape(20.dp))
                         .background(
                             when {
                                 unit.isCompleted -> SuccessGreenSoft
                                 unlocked -> displayAccent.copy(alpha = 0.14f)
-                                else -> Color(0xFFF1F5F9)
+                                else -> Color(0xFFF1F3F8)
                             }
                         )
                 ) {
                     when {
                         unit.isCompleted -> Icon(
-                            imageVector = Icons.Default.CheckCircle,
+                            imageVector = Icons.Rounded.CheckCircle,
                             contentDescription = "已完成",
                             tint = SuccessGreen,
                             modifier = Modifier.size(26.dp)
                         )
                         !unlocked -> Icon(
-                            imageVector = Icons.Default.Lock,
+                            imageVector = Icons.Rounded.Lock,
                             contentDescription = "未解锁",
                             tint = InkSecondary,
                             modifier = Modifier.size(22.dp)
@@ -384,7 +359,6 @@ private fun FlatUnitCard(
                     }
                 }
 
-                // Middle content
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -404,7 +378,7 @@ private fun FlatUnitCard(
                         )
                         if (unit.isBookmarked) {
                             Icon(
-                                imageVector = Icons.Default.Bookmark,
+                                imageVector = Icons.Rounded.Bookmark,
                                 contentDescription = "已收藏",
                                 tint = BookmarkGold,
                                 modifier = Modifier.size(16.dp)
@@ -417,14 +391,6 @@ private fun FlatUnitCard(
                             text = previewSentence,
                             fontFamily = EditorialSerifFamily,
                             fontSize = 14.sp,
-                            color = InkSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    } else if (unit.summary.isNotBlank()) {
-                        Text(
-                            text = unit.summary,
-                            style = MaterialTheme.typography.bodySmall,
                             color = InkSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -451,7 +417,6 @@ private fun FlatUnitCard(
                     }
                 }
 
-                // Right compact action indicator
                 when {
                     !unlocked -> Unit
                     unit.isCompleted -> Box(
@@ -466,7 +431,7 @@ private fun FlatUnitCard(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Replay,
+                                imageVector = Icons.Rounded.Replay,
                                 contentDescription = "复习",
                                 tint = displayAccent,
                                 modifier = Modifier.size(14.dp)
@@ -487,8 +452,8 @@ private fun FlatUnitCard(
                             .background(displayAccent)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "开始学习",
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = "开始",
                             tint = Color.White,
                             modifier = Modifier.size(18.dp)
                         )
@@ -501,8 +466,8 @@ private fun FlatUnitCard(
                             .background(ActionBlueSoft)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "进入单元",
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = "进入",
                             tint = ActionBlue,
                             modifier = Modifier.size(16.dp)
                         )

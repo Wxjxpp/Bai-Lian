@@ -22,11 +22,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -116,7 +116,7 @@ fun SavedAndNotesScreen(
                     modifier = Modifier.testTag("saved_back_button")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.cd_back_to_deck),
                         tint = InkPrimary
                     )
@@ -131,10 +131,10 @@ fun SavedAndNotesScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("搜索单元标题、课程或笔记内容") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = InkTertiary) },
+                placeholder = { Text("搜索") },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = InkTertiary) },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(26.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = ActionBlue,
                     unfocusedBorderColor = HairlineDivider,
@@ -197,14 +197,14 @@ fun SavedAndNotesScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Icon(
-                            imageVector = if (selectedTab == 0) Icons.Default.Bookmark else Icons.Default.EditNote,
+                            imageVector = if (selectedTab == 0) Icons.Rounded.Bookmark else Icons.Rounded.EditNote,
                             contentDescription = null,
                             tint = InkTertiary.copy(alpha = 0.6f),
                             modifier = Modifier.size(44.dp)
                         )
                         Text(
                             text = if (searchQuery.isNotBlank()) {
-                                "没有找到匹配内容"
+                                "无匹配"
                             } else if (selectedTab == 0) {
                                 stringResource(R.string.empty_saved)
                             } else {
@@ -226,22 +226,22 @@ fun SavedAndNotesScreen(
                         items(displayed, key = { "${it.courseId}::${it.id}" }) { unit ->
                             val accent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
                             Surface(
-                                shape = RoundedCornerShape(18.dp),
+                                shape = RoundedCornerShape(28.dp),
                                 color = CardWhite,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(18.dp))
+                                    .clip(RoundedCornerShape(28.dp))
                                     .clickable { onOpenUnit(unit) }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(16.dp),
+                                    modifier = Modifier.padding(18.dp),
                                     verticalAlignment = Alignment.Top
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(RoundedCornerShape(16.dp))
                                             .background(accent)
-                                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                                            .padding(horizontal = 11.dp, vertical = 7.dp)
                                     ) {
                                         Text(
                                             text = "${unit.badgeTop}${unit.badgeBottom}",
@@ -266,8 +266,8 @@ fun SavedAndNotesScreen(
                                             )
                                             if (unit.isCompleted) {
                                                 Icon(
-                                                    imageVector = Icons.Default.CheckCircle,
-                                                    contentDescription = "已打卡",
+                                                    imageVector = Icons.Rounded.CheckCircle,
+                                                    contentDescription = "已完成",
                                                     tint = SuccessGreen,
                                                     modifier = Modifier.size(16.dp)
                                                 )
@@ -275,7 +275,7 @@ fun SavedAndNotesScreen(
                                             if (unit.isBookmarked) {
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Icon(
-                                                    imageVector = Icons.Default.Bookmark,
+                                                    imageVector = Icons.Rounded.Bookmark,
                                                     contentDescription = "已收藏",
                                                     tint = BookmarkGold,
                                                     modifier = Modifier.size(16.dp)
@@ -297,9 +297,9 @@ fun SavedAndNotesScreen(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .padding(top = 4.dp)
-                                                    .clip(RoundedCornerShape(10.dp))
+                                                    .clip(RoundedCornerShape(16.dp))
                                                     .background(CardSubtleSurface)
-                                                    .padding(10.dp)
+                                                    .padding(12.dp)
                                             )
                                         } else if (unit.summary.isNotBlank()) {
                                             Text(

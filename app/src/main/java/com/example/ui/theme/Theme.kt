@@ -25,9 +25,9 @@ private val BailianLightColorScheme = lightColorScheme(
     onSurface = InkPrimary,
     surfaceVariant = CardSubtleSurface,
     onSurfaceVariant = InkSecondary,
-    inverseSurface = Color(0xFF1E2631),
+    inverseSurface = Color(0xFF1F2330),
     inverseOnSurface = Color.White,
-    inversePrimary = Color(0xFF7CC0FF),
+    inversePrimary = Color(0xFFB7C4F4),
     outline = HairlineDivider,
     outlineVariant = PaperBackgroundTint,
     error = ErrorRed,
@@ -37,10 +37,11 @@ private val BailianLightColorScheme = lightColorScheme(
 )
 
 val AppShapes = Shapes(
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(32.dp)
+    extraSmall = RoundedCornerShape(14.dp),
+    small = RoundedCornerShape(20.dp),
+    medium = RoundedCornerShape(28.dp),
+    large = RoundedCornerShape(36.dp),
+    extraLarge = RoundedCornerShape(44.dp)
 )
 
 @Composable

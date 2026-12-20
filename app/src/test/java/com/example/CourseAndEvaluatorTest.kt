@@ -1,11 +1,13 @@
 package com.example
 
+import com.example.ai.SmartRecognitionConfig
 import com.example.data.CourseJsonParser
 import com.example.data.ParseCourseResult
 import com.example.data.QuizJson
 import com.example.quiz.AnswerEvaluator
 import com.example.quiz.EvaluationResult
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -89,5 +91,26 @@ class CourseAndEvaluatorTest {
         assertEquals(1, course.units.first().words.size)
         assertEquals("u1_w1", course.units.first().words.first().id)
         assertEquals("order", course.units.first().quizzes.first().type)
+    }
+
+    @Test
+    fun `smart recognition config resolves shared and overridden credentials`() {
+        val config = SmartRecognitionConfig(
+            baseUrl = "https://api.example.com/v1",
+            apiKey = "sk-shared",
+            judgeEnabled = true,
+            sttEnabled = true,
+            ttsEnabled = false,
+            sttBaseUrl = "https://stt.custom.local/v1",
+            sttApiKey = "sk-stt-only"
+        )
+        assertTrue(config.isJudgeConfigured)
+        assertTrue(config.isSttConfigured)
+        assertFalse(config.isTtsConfigured)
+        assertEquals(2, config.activeModuleCount)
+        assertEquals("https://api.example.com/v1", config.resolvedJudgeBaseUrl())
+        assertEquals("sk-shared", config.resolvedJudgeApiKey())
+        assertEquals("https://stt.custom.local/v1", config.resolvedSttBaseUrl())
+        assertEquals("sk-stt-only", config.resolvedSttApiKey())
     }
 }

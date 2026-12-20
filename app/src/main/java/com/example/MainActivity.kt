@@ -1,9 +1,6 @@
 package com.example
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -37,9 +34,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,19 +61,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.data.CourseTemplateAndSeed
+import com.example.ai.OpenAiTtsResult
+import com.example.ai.SmartRecognitionConfig
+import com.example.ai.VoiceAudioPlayer
 import com.example.tts.EnglishTtsController
 import com.example.ui.ActiveRoute
 import com.example.ui.BailianViewModel
 import com.example.ui.ToastTone
-import com.example.ui.components.AiSettingsSheet
+import com.example.ui.components.BottomTab
 import com.example.ui.components.CatalogDownloadSheet
 import com.example.ui.components.CourseLibrarySheet
-import com.example.ui.components.ImportAndTemplateSheet
-import com.example.ui.components.SettingsSheet
+import com.example.ui.components.FloatingExpressiveDock
+import com.example.ui.components.ImportCourseSheet
 import com.example.ui.screens.CourseDeckScreen
 import com.example.ui.screens.LessonDetailScreen
+import com.example.ui.screens.MineScreen
+import com.example.ui.screens.MoZuiScreen
 import com.example.ui.screens.SavedAndNotesScreen
+import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.SplashScreen
 import com.example.ui.screens.UnitListScreen
 import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.BailianTheme
@@ -83,7 +87,10 @@ import com.example.ui.theme.ErrorRed
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.PaperBackground
 import com.example.ui.theme.SuccessGreen
+import com.example.ui.theme.parseAccentColor
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private data class TopBannerState(
     val text: String,
@@ -120,24 +127,98 @@ private fun BailianApp(
     viewModel: BailianViewModel = viewModel()
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var topBanner by remember { mutableStateOf<TopBannerState?>(null) }
+    var showSplash by remember { mutableStateOf(true) }
 
     val ttsController = remember(context) { EnglishTtsController(context) }
     val ttsState by ttsController.state.collectAsStateWithLifecycle()
+    val voiceAudioPlayer = remember { VoiceAudioPlayer() }
+    var activeOpenAiUtteranceId by remember { mutableStateOf<String?>(null) }
+    var openAiTtsJob by remember { mutableStateOf<Job?>(null) }
+
+    val effectiveTtsState = remember(ttsState, activeOpenAiUtteranceId) {
+        ttsState.copy(activeUtteranceId = activeOpenAiUtteranceId ?: ttsState.activeUtteranceId)
+    }
 
     val ttsUnavailableMsg = context.getString(R.string.toast_tts_unavailable)
-    val templateCopiedMsg = context.getString(R.string.toast_template_copied)
 
     val showTtsSettingsBanner: () -> Unit = remember(context, ttsUnavailableMsg) {
         {
             topBanner = TopBannerState(
                 text = ttsUnavailableMsg,
                 tone = ToastTone.ERROR,
-                actionLabel = "去设置",
+                actionLabel = "设置",
                 onAction = { EnglishTtsController.openTtsSettings(context) }
             )
         }
+    }
+
+    fun stopAllSpeech() {
+        openAiTtsJob?.cancel()
+        openAiTtsJob = null
+        activeOpenAiUtteranceId = null
+        voiceAudioPlayer.stop()
+        ttsController.stop()
+    }
+
+    fun speakText(
+        text: String,
+        slow: Boolean,
+        utteranceId: String,
+        configOverride: SmartRecognitionConfig? = null
+    ) {
+        if (activeOpenAiUtteranceId == utteranceId) {
+            stopAllSpeech()
+            return
+        }
+        val cfg = configOverride ?: state.smartConfig
+        if (cfg.isTtsConfigured) {
+            openAiTtsJob?.cancel()
+            voiceAudioPlayer.stop()
+            ttsController.stop()
+            activeOpenAiUtteranceId = utteranceId
+            openAiTtsJob = scope.launch {
+                when (val res = viewModel.openAiSpeechClient.synthesizeSpeech(cfg, text, slow, context.cacheDir)) {
+                    is OpenAiTtsResult.Success -> {
+                        voiceAudioPlayer.playFile(
+                            file = res.audioFile,
+                            onComplete = {
+                                if (activeOpenAiUtteranceId == utteranceId) {
+                                    activeOpenAiUtteranceId = null
+                                }
+                            },
+                            onError = {
+                                if (activeOpenAiUtteranceId == utteranceId) {
+                                    activeOpenAiUtteranceId = null
+                                }
+                                if (!ttsController.speak(text, slow, utteranceId)) {
+                                    showTtsSettingsBanner()
+                                }
+                            }
+                        )
+                    }
+                    is OpenAiTtsResult.Error -> {
+                        if (activeOpenAiUtteranceId == utteranceId) {
+                            activeOpenAiUtteranceId = null
+                        }
+                        topBanner = TopBannerState(text = res.message, tone = ToastTone.ERROR)
+                    }
+                }
+            }
+        } else {
+            openAiTtsJob?.cancel()
+            activeOpenAiUtteranceId = null
+            voiceAudioPlayer.stop()
+            val ok = ttsController.speak(text, slow, utteranceId)
+            if (!ok) showTtsSettingsBanner()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        delay(850L)
+        showSplash = false
     }
 
     LaunchedEffect(topBanner?.id) {
@@ -148,17 +229,21 @@ private fun BailianApp(
         }
     }
 
-    DisposableEffect(ttsController, showTtsSettingsBanner) {
+    DisposableEffect(ttsController, voiceAudioPlayer, showTtsSettingsBanner) {
         ttsController.setOnUnavailableListener(showTtsSettingsBanner)
         onDispose {
             ttsController.setOnUnavailableListener(null)
             ttsController.shutdown()
+            voiceAudioPlayer.stop()
         }
     }
 
     LaunchedEffect(state.route) {
-        if (state.route != ActiveRoute.DETAIL) {
-            ttsController.stop()
+        if (state.route != ActiveRoute.DETAIL &&
+            state.route != ActiveRoute.MOZUI &&
+            state.route != ActiveRoute.SETTINGS
+        ) {
+            stopAllSpeech()
         }
     }
 
@@ -191,6 +276,21 @@ private fun BailianApp(
         )
     }
 
+    val dockVisible = !state.isLoading && !showSplash && state.route in setOf(
+        ActiveRoute.DECK,
+        ActiveRoute.MOZUI,
+        ActiveRoute.MINE
+    )
+    val selectedDockTab = when (state.route) {
+        ActiveRoute.MOZUI -> BottomTab.MOZUI
+        ActiveRoute.MINE -> BottomTab.MINE
+        else -> BottomTab.HOME
+    }
+    val firstUnitAccentHex = state.activeCourseUnits.firstOrNull()?.accentHex
+    val activeAccent = remember(firstUnitAccentHex) {
+        parseAccentColor(firstUnitAccentHex ?: "#475891")
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -214,12 +314,14 @@ private fun BailianApp(
                                 fadeIn(animationSpec = tween(220)) togetherWith fadeOut(animationSpec = tween(180))
                             targetState == ActiveRoute.DETAIL || initialState == ActiveRoute.DETAIL ->
                                 fadeIn(tween(180)) togetherWith fadeOut(tween(160))
-                            targetState == ActiveRoute.SAVED ->
+                            targetState == ActiveRoute.SAVED || targetState == ActiveRoute.SETTINGS ->
                                 (slideInHorizontally(initialOffsetX = { it / 2 }) + fadeIn()) togetherWith
                                     fadeOut(tween(140))
-                            else ->
+                            initialState == ActiveRoute.SAVED || initialState == ActiveRoute.SETTINGS ->
                                 fadeIn(tween(160)) togetherWith
                                     (slideOutHorizontally(targetOffsetX = { it / 2 }) + fadeOut())
+                            else ->
+                                fadeIn(tween(200)) togetherWith fadeOut(tween(160))
                         }
                     },
                     label = "root_navigation_transition"
@@ -236,8 +338,60 @@ private fun BailianApp(
                                 onCollectionSelected = viewModel::selectCollectionIdOnly,
                                 onOpenCourseSheet = { viewModel.setCourseSheetVisible(true) },
                                 onOpenSavedScreen = viewModel::openSavedAndNotes,
-                                onOpenSettingsSheet = { viewModel.setSettingsSheetVisible(true) },
+                                onOpenSettings = viewModel::openSettings,
                                 onEnterCollection = { course -> viewModel.openUnitList(course.entity.id) }
+                            )
+                        }
+
+                        ActiveRoute.MOZUI -> {
+                            MoZuiScreen(
+                                activeCourse = state.activeCourse,
+                                units = state.activeCourseUnits,
+                                ttsState = effectiveTtsState,
+                                smartConfig = state.smartConfig,
+                                speechClient = viewModel.openAiSpeechClient,
+                                onSpeak = { text, slow, id -> speakText(text, slow, id) },
+                                onOpenCourseLibrary = { viewModel.setCourseSheetVisible(true) },
+                                onOpenSettings = viewModel::openSettings,
+                                onShowErrorBanner = { msg ->
+                                    topBanner = TopBannerState(text = msg, tone = ToastTone.ERROR)
+                                }
+                            )
+                        }
+
+                        ActiveRoute.MINE -> {
+                            MineScreen(
+                                courseCount = state.courses.size,
+                                completedUnitCount = state.allUnits.count { it.isCompleted },
+                                bookmarkedCount = state.bookmarkedUnits.size,
+                                notedCount = state.notedUnits.size,
+                                smartConfig = state.smartConfig,
+                                onOpenCourseLibrary = { viewModel.setCourseSheetVisible(true) },
+                                onOpenSavedNotes = viewModel::openSavedAndNotes,
+                                onOpenSettings = viewModel::openSettings
+                            )
+                        }
+
+                        ActiveRoute.SETTINGS -> {
+                            SettingsScreen(
+                                initialConfig = state.smartConfig,
+                                isTestingAi = state.isTestingAi,
+                                aiTestFeedback = state.aiTestFeedback,
+                                onBack = viewModel::closeSettings,
+                                onSaveSmartConfig = viewModel::saveSmartConfig,
+                                onTestAiConnection = viewModel::testAiConnection,
+                                onTestTts = { cfg ->
+                                    speakText(
+                                        text = "Hello, welcome to Bailian.",
+                                        slow = false,
+                                        utteranceId = "settings_tts_test",
+                                        configOverride = cfg
+                                    )
+                                },
+                                onOpenSystemTtsSettings = {
+                                    EnglishTtsController.openTtsSettings(context)
+                                },
+                                onOpenCourseLibrary = { viewModel.setCourseSheetVisible(true) }
                             )
                         }
 
@@ -254,7 +408,7 @@ private fun BailianApp(
                                     onLockedUnitClick = { _, prev ->
                                         val prevLabel = prev?.let { "${it.badgeTop}${it.badgeBottom}" } ?: "上一单元"
                                         topBanner = TopBannerState(
-                                            text = "请先完成 $prevLabel 后解锁本单元",
+                                            text = "请先完成 $prevLabel 后解锁",
                                             tone = ToastTone.ERROR
                                         )
                                     }
@@ -270,7 +424,7 @@ private fun BailianApp(
                                     onCollectionSelected = viewModel::selectCollectionIdOnly,
                                     onOpenCourseSheet = { viewModel.setCourseSheetVisible(true) },
                                     onOpenSavedScreen = viewModel::openSavedAndNotes,
-                                    onOpenSettingsSheet = { viewModel.setSettingsSheetVisible(true) },
+                                    onOpenSettings = viewModel::openSettings,
                                     onEnterCollection = { course -> viewModel.openUnitList(course.entity.id) }
                                 )
                             }
@@ -281,18 +435,15 @@ private fun BailianApp(
                                 LessonDetailScreen(
                                     unit = unit,
                                     isReviewMode = state.isReviewMode,
-                                    ttsState = ttsState,
-                                    aiConfig = state.aiConfig,
+                                    ttsState = effectiveTtsState,
+                                    aiConfig = state.smartConfig.toAiJudgeConfig(),
                                     aiJudgeClient = viewModel.openAiJudgeClient,
                                     onBack = viewModel::closeLessonDetail,
                                     onToggleBookmark = { viewModel.toggleUnitBookmarked(unit) },
                                     onToggleComplete = { viewModel.toggleUnitCompleted(unit) },
                                     onMarkCompleted = { viewModel.markUnitCompleted(unit) },
                                     onSaveNote = { note -> viewModel.saveNote(unit, note) },
-                                    onSpeak = { text, slow, id ->
-                                        val ok = ttsController.speak(text, slow, id)
-                                        if (!ok) showTtsSettingsBanner()
-                                    },
+                                    onSpeak = { text, slow, id -> speakText(text, slow, id) },
                                     onRecordQuizScore = { score, total ->
                                         viewModel.recordQuizResult(unit, score, total)
                                     },
@@ -306,7 +457,7 @@ private fun BailianApp(
                             SavedAndNotesScreen(
                                 bookmarkedUnits = state.bookmarkedUnits,
                                 notedUnits = state.notedUnits,
-                                onBack = viewModel::navigateBackToDeck,
+                                onBack = viewModel::closeSavedAndNotes,
                                 onOpenUnit = { unit -> viewModel.openLessonDetail(unit) }
                             )
                         }
@@ -315,34 +466,24 @@ private fun BailianApp(
             }
         }
 
-        if (state.showSettingsSheet) {
-            SettingsSheet(
-                aiConfig = state.aiConfig,
-                onImportLocalJson = {
-                    viewModel.setSettingsSheetVisible(false)
-                    launchCoursePicker()
-                },
-                onOpenCatalogPicker = viewModel::openCatalogSheet,
-                onOpenTemplate = {
-                    viewModel.setSettingsSheetVisible(false)
-                    viewModel.setImportSheetVisible(true, initialTab = 1)
-                },
-                onOpenCourseLibrary = {
-                    viewModel.setSettingsSheetVisible(false)
-                    viewModel.setCourseSheetVisible(true)
-                },
-                onOpenAiSettings = {
-                    viewModel.setSettingsSheetVisible(false)
-                    viewModel.setAiSettingsSheetVisible(true)
-                },
-                onTestTts = {
-                    val ok = ttsController.speak("Hello! Welcome to Bai Lian English.", false, "tts_test")
-                    if (!ok) showTtsSettingsBanner()
-                },
-                onOpenTtsSettings = {
-                    EnglishTtsController.openTtsSettings(context)
-                },
-                onDismiss = { viewModel.setSettingsSheetVisible(false) }
+        AnimatedVisibility(
+            visible = dockVisible,
+            enter = slideInVertically(
+                initialOffsetY = { it },
+                animationSpec = spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow)
+            ) + fadeIn(tween(180)),
+            exit = slideOutVertically(
+                targetOffsetY = { it },
+                animationSpec = tween(160)
+            ) + fadeOut(tween(140)),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .zIndex(50f)
+        ) {
+            FloatingExpressiveDock(
+                selectedTab = selectedDockTab,
+                onSelectTab = viewModel::selectBottomTab,
+                accentColor = activeAccent
             )
         }
 
@@ -363,53 +504,40 @@ private fun BailianApp(
             )
         }
 
-        if (state.showAiSettingsSheet) {
-            AiSettingsSheet(
-                initialConfig = state.aiConfig,
-                isTesting = state.isTestingAi,
-                testFeedback = state.aiTestFeedback,
-                onSave = viewModel::saveAiConfig,
-                onTestConnection = viewModel::testAiConnection,
-                onDismiss = { viewModel.setAiSettingsSheetVisible(false) }
-            )
-        }
-
         if (state.showCourseSheet) {
             CourseLibrarySheet(
                 courses = state.courses,
                 activeCourseId = state.activeCourse?.entity?.id,
-                // Switch course back to Home collection carousel (单元集), NOT directly into unit list
                 onSelectCourse = { id -> viewModel.selectCourse(id, openUnits = false) },
                 onDeleteCourse = viewModel::deleteCourse,
                 onRestoreBundled = viewModel::restoreBundledCourse,
                 onOpenImport = {
                     viewModel.setCourseSheetVisible(false)
-                    viewModel.setImportSheetVisible(true, initialTab = 0)
+                    viewModel.setImportSheetVisible(true)
                 },
                 onDismiss = { viewModel.setCourseSheetVisible(false) }
             )
         }
 
         if (state.showImportSheet) {
-            ImportAndTemplateSheet(
-                selectedTab = state.importTabIndex,
+            ImportCourseSheet(
                 localImportError = state.localImportError,
-                onSelectTab = viewModel::setImportTab,
-                onPickLocalFile = {
-                    launchCoursePicker()
-                },
-                onCopyTemplate = {
-                    copyToClipboard(context, "百练 JSON 模板", CourseTemplateAndSeed.TEMPLATE_JSON)
-                    viewModel.emitMessage(templateCopiedMsg, ToastTone.SUCCESS)
-                },
-                onShareTemplate = {
-                    shareText(context, "百练社区课程 JSON 模板", CourseTemplateAndSeed.TEMPLATE_JSON)
-                },
+                onDownloadOnlineCourses = viewModel::openCatalogSheet,
+                onPickLocalFile = launchCoursePicker,
                 onDismiss = { viewModel.setImportSheetVisible(false) }
             )
         }
 
-        // Top floating color-coded toast banner (Green = success, Red = error, Ink = info)
+        AnimatedVisibility(
+            visible = showSplash,
+            enter = fadeIn(tween(100)),
+            exit = fadeOut(tween(360)),
+            modifier = Modifier.zIndex(200f)
+        ) {
+            SplashScreen()
+        }
+
+        // Top floating color-coded toast banner
         AnimatedVisibility(
             visible = topBanner != null,
             enter = slideInVertically(
@@ -422,7 +550,7 @@ private fun BailianApp(
             ) + fadeOut(tween(150)),
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .zIndex(100f)
+                .zIndex(220f)
                 .statusBarsPadding()
                 .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
@@ -434,9 +562,9 @@ private fun BailianApp(
                     ToastTone.INFO -> InkPrimary
                 }
                 val icon = when (banner.tone) {
-                    ToastTone.SUCCESS -> Icons.Default.CheckCircle
-                    ToastTone.ERROR -> Icons.Default.ErrorOutline
-                    ToastTone.INFO -> Icons.Default.Info
+                    ToastTone.SUCCESS -> Icons.Rounded.CheckCircle
+                    ToastTone.ERROR -> Icons.Rounded.ErrorOutline
+                    ToastTone.INFO -> Icons.Rounded.Info
                 }
                 Surface(
                     shape = RoundedCornerShape(50),
@@ -489,11 +617,6 @@ private fun BailianApp(
     }
 }
 
-private fun copyToClipboard(context: Context, label: String, text: String) {
-    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    cm.setPrimaryClip(ClipData.newPlainText(label, text))
-}
-
 private fun resolveDocumentDisplayName(context: Context, uri: android.net.Uri): String? {
     return runCatching {
         context.contentResolver.query(
@@ -506,13 +629,4 @@ private fun resolveDocumentDisplayName(context: Context, uri: android.net.Uri): 
             if (cursor.moveToFirst()) cursor.getString(0) else null
         }
     }.getOrNull() ?: uri.lastPathSegment
-}
-
-private fun shareText(context: Context, subject: String, text: String) {
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_SUBJECT, subject)
-        putExtra(Intent.EXTRA_TEXT, text)
-    }
-    context.startActivity(Intent.createChooser(intent, subject))
 }

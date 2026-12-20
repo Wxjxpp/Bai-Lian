@@ -2,34 +2,37 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Editorial Paper Minimalism tokens aligned with the user's card deck screenshot
-val PaperBackground = Color(0xFFF3F6F9)
-val PaperBackgroundTint = Color(0xFFE9EFF5)
+// Restrained Android 17 / Gemini-inspired palette (muted slate-cobalt & soft parchment)
+val PaperBackground = Color(0xFFF3F4F8)
+val PaperBackgroundTint = Color(0xFFE7E9F2)
 val CardWhite = Color(0xFFFFFFFF)
-val CardSubtleSurface = Color(0xFFF7F9FC)
+val CardSubtleSurface = Color(0xFFF6F7FB)
 
-val ActionBlue = Color(0xFF0084FF)
-val ActionBluePressed = Color(0xFF006ED6)
-val ActionBlueSoft = Color(0xFFE3F2FF)
+val ActionBlue = Color(0xFF475891)
+val ActionBluePressed = Color(0xFF354476)
+val ActionBlueSoft = Color(0xFFE9ECF7)
 
-val AccentTeal = Color(0xFF008CB3)
-val AccentTealSoft = Color(0xFFE0F4F9)
-val AccentDeepBlue = Color(0xFF0A56A6)
+val AccentTeal = Color(0xFF3C6E71)
+val AccentTealSoft = Color(0xFFE4EFF0)
+val AccentDeepBlue = Color(0xFF5D5C8D)
 
-val InkPrimary = Color(0xFF141A22)
-val InkSecondary = Color(0xFF5E6B7A)
-val InkTertiary = Color(0xFF8A96A5)
-val HairlineDivider = Color(0xFFE3E8EE)
+val GeminiIndigo = Color(0xFF4E5E99)
+val GeminiVioletSoft = Color(0xFFEDEAF6)
 
-val SuccessGreen = Color(0xFF10B981)
-val SuccessGreenSoft = Color(0xFFE6F8F2)
-val ErrorRed = Color(0xFFE11D48)
-val ErrorRedSoft = Color(0xFFFFEDF1)
-val BookmarkGold = Color(0xFFF59E0B)
-val BookmarkGoldSoft = Color(0xFFFEF3C7)
+val InkPrimary = Color(0xFF171A23)
+val InkSecondary = Color(0xFF5A6274)
+val InkTertiary = Color(0xFF8C94A6)
+val HairlineDivider = Color(0xFFE2E5EE)
+
+val SuccessGreen = Color(0xFF218C62)
+val SuccessGreenSoft = Color(0xFFE5F4EC)
+val ErrorRed = Color(0xFFC93B54)
+val ErrorRedSoft = Color(0xFFFCEBEE)
+val BookmarkGold = Color(0xFFC98722)
+val BookmarkGoldSoft = Color(0xFFFDF3DF)
 
 /**
- * Safely parses a "#RRGGBB" hex string into a Compose Color, falling back to AccentTeal.
+ * Safely parses a "#RRGGBB" hex string into a Compose Color, falling back to ActionBlue.
  */
 fun parseAccentColor(hex: String): Color {
     return try {
@@ -38,9 +41,9 @@ fun parseAccentColor(hex: String): Color {
         when (cleaned.length) {
             6 -> Color(0xFF000000L or value)
             8 -> Color(value)
-            else -> AccentTeal
+            else -> ActionBlue
         }
     } catch (_: Exception) {
-        AccentTeal
+        ActionBlue
     }
 }

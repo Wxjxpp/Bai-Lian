@@ -4,10 +4,12 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.ai.AiJudgeConfig
 import com.example.ai.AiJudgeResult
 import com.example.ai.AiJudgeSettingsStore
 import com.example.ai.OpenAiJudgeClient
+import com.example.ai.OpenAiSpeechClient
+import com.example.ai.SmartRecognitionConfig
+import com.example.ui.components.BottomTab
 import com.example.data.AppDatabase
 import com.example.data.CatalogCourseEntry
 import com.example.data.CatalogListResult
@@ -45,7 +47,10 @@ enum class ActiveRoute {
     DECK,
     UNIT_LIST,
     DETAIL,
-    SAVED
+    SAVED,
+    MOZUI,
+    MINE,
+    SETTINGS
 }
 
 enum class ToastTone {
@@ -68,11 +73,11 @@ data class BailianUiState(
     val selectedUnitIndex: Int = 0,
     val route: ActiveRoute = ActiveRoute.DECK,
     val previousRouteBeforeDetail: ActiveRoute = ActiveRoute.UNIT_LIST,
+    val previousRouteBeforeSettings: ActiveRoute = ActiveRoute.DECK,
+    val previousRouteBeforeSaved: ActiveRoute = ActiveRoute.DECK,
     val expandedUnitKey: String? = null, // "$courseId::$unitId"
     val isReviewMode: Boolean = false,
     val showCourseSheet: Boolean = false,
-    val showSettingsSheet: Boolean = false,
-    val showAiSettingsSheet: Boolean = false,
     val showImportSheet: Boolean = false,
     val showCatalogSheet: Boolean = false,
     val isLoadingCatalog: Boolean = false,
@@ -81,11 +86,10 @@ data class BailianUiState(
     val selectedCatalogPaths: Set<String> = emptySet(),
     val isDownloadingCatalog: Boolean = false,
     val downloadProgressText: String? = null,
-    val importTabIndex: Int = 0, // 0=导入, 1=模板
     val urlInput: String = "",
     val urlImportState: ImportPreviewState = ImportPreviewState.Idle,
     val localImportError: String? = null,
-    val aiConfig: AiJudgeConfig = AiJudgeConfig(),
+    val smartConfig: SmartRecognitionConfig = SmartRecognitionConfig(),
     val isTestingAi: Boolean = false,
     val aiTestFeedback: Pair<Boolean, String>? = null
 ) {
@@ -133,8 +137,9 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         CourseRepository(AppDatabase.getInstance(application).courseDao(), application)
     private val aiStore: AiJudgeSettingsStore = AiJudgeSettingsStore(application)
     val openAiJudgeClient: OpenAiJudgeClient = OpenAiJudgeClient()
+    val openAiSpeechClient: OpenAiSpeechClient = OpenAiSpeechClient()
 
-    private val _uiState = MutableStateFlow(BailianUiState(aiConfig = aiStore.load()))
+    private val _uiState = MutableStateFlow(BailianUiState(smartConfig = aiStore.loadSmartConfig()))
     val uiState: StateFlow<BailianUiState> = _uiState.asStateFlow()
 
     private val _messages = MutableSharedFlow<ToastMessage>(extraBufferCapacity = 4)
@@ -270,8 +275,55 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun selectBottomTab(tab: BottomTab) {
+        val target = when (tab) {
+            BottomTab.HOME -> ActiveRoute.DECK
+            BottomTab.MOZUI -> ActiveRoute.MOZUI
+            BottomTab.MINE -> ActiveRoute.MINE
+        }
+        _uiState.update { it.copy(route = target) }
+    }
+
+    fun openSettings() {
+        _uiState.update { state ->
+            val prev = if (state.route == ActiveRoute.SETTINGS) {
+                state.previousRouteBeforeSettings
+            } else {
+                state.route
+            }
+            state.copy(
+                previousRouteBeforeSettings = prev,
+                route = ActiveRoute.SETTINGS,
+                aiTestFeedback = null
+            )
+        }
+    }
+
+    fun closeSettings() {
+        _uiState.update { state ->
+            state.copy(
+                route = state.previousRouteBeforeSettings,
+                aiTestFeedback = null
+            )
+        }
+    }
+
     fun openSavedAndNotes() {
-        _uiState.update { it.copy(route = ActiveRoute.SAVED) }
+        _uiState.update { state ->
+            val prev = if (state.route == ActiveRoute.SAVED) {
+                state.previousRouteBeforeSaved
+            } else {
+                state.route
+            }
+            state.copy(
+                previousRouteBeforeSaved = prev,
+                route = ActiveRoute.SAVED
+            )
+        }
+    }
+
+    fun closeSavedAndNotes() {
+        _uiState.update { it.copy(route = it.previousRouteBeforeSaved) }
     }
 
     fun navigateBackToDeck() {
@@ -282,40 +334,28 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(showCourseSheet = visible) }
     }
 
-    fun setSettingsSheetVisible(visible: Boolean) {
-        _uiState.update { it.copy(showSettingsSheet = visible) }
-    }
-
-    fun setAiSettingsSheetVisible(visible: Boolean) {
+    fun saveSmartConfig(config: SmartRecognitionConfig) {
+        aiStore.saveSmartConfig(config)
         _uiState.update {
             it.copy(
-                showAiSettingsSheet = visible,
-                aiTestFeedback = if (!visible) null else it.aiTestFeedback
-            )
-        }
-    }
-
-    fun saveAiConfig(config: AiJudgeConfig) {
-        aiStore.save(config)
-        _uiState.update {
-            it.copy(
-                aiConfig = config,
-                showAiSettingsSheet = false,
+                smartConfig = config,
                 aiTestFeedback = null
             )
         }
+        val activeCount = config.activeModuleCount
         when {
-            config.isConfigured -> emitMessage("已保存并启用 AI 语义判题（${config.model}）", ToastTone.SUCCESS)
-            config.enabled -> emitMessage("已保存，但请补全 Base URL / API Key / 模型名", ToastTone.ERROR)
-            else -> emitMessage("已关闭 AI 语义判题", ToastTone.INFO)
+            activeCount > 0 -> emitMessage("已保存智能识别（$activeCount 项已启用）", ToastTone.SUCCESS)
+            config.judgeEnabled || config.sttEnabled || config.ttsEnabled ->
+                emitMessage("已保存，请补全 API Key / Base URL 与模型", ToastTone.ERROR)
+            else -> emitMessage("已保存设置", ToastTone.INFO)
         }
     }
 
-    fun testAiConnection(config: AiJudgeConfig) {
+    fun testAiConnection(config: SmartRecognitionConfig) {
         if (_uiState.value.isTestingAi) return
         viewModelScope.launch {
             _uiState.update { it.copy(isTestingAi = true, aiTestFeedback = null) }
-            val result = openAiJudgeClient.testConnection(config)
+            val result = openAiJudgeClient.testConnection(config.toAiJudgeConfig())
             val feedback = when (result) {
                 is AiJudgeResult.Verdict -> true to result.reason
                 is AiJudgeResult.Error -> false to result.message
@@ -324,23 +364,24 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun setImportSheetVisible(visible: Boolean, initialTab: Int = 0) {
+    fun setImportSheetVisible(visible: Boolean) {
         _uiState.update {
             it.copy(
                 showImportSheet = visible,
-                importTabIndex = if (visible) initialTab else it.importTabIndex,
                 localImportError = if (!visible) null else it.localImportError,
                 urlImportState = if (!visible) ImportPreviewState.Idle else it.urlImportState
             )
         }
     }
 
-    fun setImportTab(index: Int) {
-        _uiState.update { it.copy(importTabIndex = index) }
-    }
-
     fun openCatalogSheet() {
-        _uiState.update { it.copy(showCatalogSheet = true, showSettingsSheet = false) }
+        _uiState.update {
+            it.copy(
+                showCatalogSheet = true,
+                showImportSheet = false,
+                showCourseSheet = false
+            )
+        }
         if (_uiState.value.catalogEntries.isEmpty() && !_uiState.value.isLoadingCatalog) {
             refreshCatalogEntries()
         }
@@ -494,7 +535,6 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                             selectedCourseId = targetCourse.id,
                             selectedUnitIndex = 0,
                             showImportSheet = false,
-                            showSettingsSheet = false,
                             localImportError = null,
                             route = ActiveRoute.DECK
                         )
@@ -528,7 +568,6 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
                             selectedCourseId = result.course.id,
                             selectedUnitIndex = 0,
                             showImportSheet = false,
-                            showSettingsSheet = false,
                             localImportError = null,
                             route = ActiveRoute.DECK
                         )
