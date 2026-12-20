@@ -10,59 +10,76 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.compose.runtime.staticCompositionLocalOf
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.min
 import kotlin.math.sin
 
 internal data class ToneSegment(
     val frequencyHz: Double,
+    val startMs: Int,
     val durationMs: Int,
-    val gapAfterMs: Int = 0,
-    val harmonicMix: Double = 0.22,
-    val gain: Double = 0.58
+    val attackMs: Int = 14,
+    val releaseMs: Int = 45,
+    val harmonicMix: Double = 0.08,
+    val gain: Double = 0.16
 )
 
 enum class FeedbackCue(
     val vibrationTimings: LongArray,
     val vibrationAmplitudes: IntArray
 ) {
-    /** Entering a course collection or unit lesson: crisp short snap + warm medium hold. */
+    /** Entering course unit list or unit card: soothing gentle swell + calm hold. */
     ENTER_COURSE(
-        vibrationTimings = longArrayOf(0L, 26L, 38L, 76L),
-        vibrationAmplitudes = intArrayOf(0, 170, 0, 230)
+        vibrationTimings = longArrayOf(0L, 18L, 45L, 58L),
+        vibrationAmplitudes = intArrayOf(0, 85, 0, 130)
     ),
 
-    /** Advancing to the next step/question: short double tactile tap. */
+    /** Answering correctly on Check: bright energetic short-short-strong upward burst. */
+    ANSWER_CORRECT(
+        vibrationTimings = longArrayOf(0L, 18L, 28L, 24L, 34L, 78L),
+        vibrationAmplitudes = intArrayOf(0, 135, 0, 175, 0, 225)
+    ),
+
+    /** Answering incorrectly on Check: low grounded long-short downward thud. */
+    ANSWER_WRONG(
+        vibrationTimings = longArrayOf(0L, 110L, 48L, 36L),
+        vibrationAmplitudes = intArrayOf(0, 185, 0, 135)
+    ),
+
+    /** Advancing to next card/question: delicate feather-light tactile tick. */
     NEXT_QUESTION(
-        vibrationTimings = longArrayOf(0L, 20L, 28L, 36L),
-        vibrationAmplitudes = intArrayOf(0, 155, 0, 200)
+        vibrationTimings = longArrayOf(0L, 14L, 24L, 24L),
+        vibrationAmplitudes = intArrayOf(0, 85, 0, 115)
     ),
 
-    /** Normal unit study completion: short-short-long rising celebration. */
+    /** Normal unit study completion: celebratory short-short-long cadence. */
     LESSON_COMPLETE(
-        vibrationTimings = longArrayOf(0L, 32L, 36L, 48L, 42L, 165L),
-        vibrationAmplitudes = intArrayOf(0, 180, 0, 215, 0, 255)
+        vibrationTimings = longArrayOf(0L, 24L, 34L, 38L, 42L, 145L),
+        vibrationAmplitudes = intArrayOf(0, 135, 0, 175, 0, 225)
     ),
 
-    /** Mid-lesson exit confirmation prompt: long hold + short trailing warning tap. */
+    /** Mid-lesson exit confirmation prompt: calm long-short nudge. */
     EXIT_PROMPT(
-        vibrationTimings = longArrayOf(0L, 115L, 46L, 30L),
-        vibrationAmplitudes = intArrayOf(0, 210, 0, 145)
+        vibrationTimings = longArrayOf(0L, 85L, 45L, 24L),
+        vibrationAmplitudes = intArrayOf(0, 155, 0, 105)
     ),
 
-    /** Review passed (error rate <= 40%): triumphant short-short-medium-long pulse. */
+    /** Review passed (error rate <= 40%): uplifting short-medium-long celebration. */
     REVIEW_PASS(
-        vibrationTimings = longArrayOf(0L, 32L, 30L, 46L, 34L, 72L, 42L, 190L),
-        vibrationAmplitudes = intArrayOf(0, 175, 0, 205, 0, 235, 0, 255)
+        vibrationTimings = longArrayOf(0L, 24L, 28L, 40L, 32L, 62L, 38L, 160L),
+        vibrationAmplitudes = intArrayOf(0, 140, 0, 170, 0, 200, 0, 235)
     ),
 
-    /** Review failed (error rate > 40%): heavy double-long rejection + short tail. */
+    /** Review failed (error rate > 40%): deep double-long + short tail. */
     REVIEW_FAIL(
-        vibrationTimings = longArrayOf(0L, 185L, 60L, 225L, 45L, 35L),
-        vibrationAmplitudes = intArrayOf(0, 235, 0, 255, 0, 155)
+        vibrationTimings = longArrayOf(0L, 145L, 55L, 175L, 45L, 32L),
+        vibrationAmplitudes = intArrayOf(0, 195, 0, 220, 0, 130)
     )
 }
 
@@ -70,73 +87,109 @@ internal object FeedbackToneSynth {
     const val SAMPLE_RATE = 44_100
 
     fun segmentsFor(cue: FeedbackCue): List<ToneSegment> = when (cue) {
+        // Soothing, warm, airy major chord bloom for entering unit list / courses
         FeedbackCue.ENTER_COURSE -> listOf(
-            ToneSegment(frequencyHz = 523.25, durationMs = 68, gapAfterMs = 12, harmonicMix = 0.20, gain = 0.50),
-            ToneSegment(frequencyHz = 783.99, durationMs = 135, gapAfterMs = 0, harmonicMix = 0.26, gain = 0.58)
+            ToneSegment(frequencyHz = 523.25, startMs = 0, durationMs = 230, attackMs = 28, releaseMs = 95, harmonicMix = 0.06, gain = 0.14),
+            ToneSegment(frequencyHz = 659.25, startMs = 90, durationMs = 250, attackMs = 28, releaseMs = 105, harmonicMix = 0.06, gain = 0.13),
+            ToneSegment(frequencyHz = 783.99, startMs = 185, durationMs = 320, attackMs = 30, releaseMs = 140, harmonicMix = 0.08, gain = 0.13)
         )
 
+        // Spirited, uplifting ascending D-major fanfare for correct answers
+        FeedbackCue.ANSWER_CORRECT -> listOf(
+            ToneSegment(frequencyHz = 587.33, startMs = 0, durationMs = 110, attackMs = 8, releaseMs = 42, harmonicMix = 0.09, gain = 0.21),
+            ToneSegment(frequencyHz = 739.99, startMs = 58, durationMs = 115, attackMs = 8, releaseMs = 45, harmonicMix = 0.09, gain = 0.22),
+            ToneSegment(frequencyHz = 880.00, startMs = 116, durationMs = 130, attackMs = 8, releaseMs = 50, harmonicMix = 0.10, gain = 0.22),
+            ToneSegment(frequencyHz = 1174.66, startMs = 176, durationMs = 270, attackMs = 10, releaseMs = 130, harmonicMix = 0.12, gain = 0.21)
+        )
+
+        // Mellow, low-pitched, descending cadence for wrong answers (non-harsh)
+        FeedbackCue.ANSWER_WRONG -> listOf(
+            ToneSegment(frequencyHz = 293.66, startMs = 0, durationMs = 165, attackMs = 14, releaseMs = 70, harmonicMix = 0.05, gain = 0.19),
+            ToneSegment(frequencyHz = 220.00, startMs = 115, durationMs = 255, attackMs = 16, releaseMs = 115, harmonicMix = 0.04, gain = 0.21)
+        )
+
+        // Subtle, whisper-quiet light tap for moving to the next question/card
         FeedbackCue.NEXT_QUESTION -> listOf(
-            ToneSegment(frequencyHz = 659.25, durationMs = 52, gapAfterMs = 10, harmonicMix = 0.22, gain = 0.45),
-            ToneSegment(frequencyHz = 880.00, durationMs = 66, gapAfterMs = 0, harmonicMix = 0.18, gain = 0.48)
+            ToneSegment(frequencyHz = 523.25, startMs = 0, durationMs = 58, attackMs = 7, releaseMs = 28, harmonicMix = 0.03, gain = 0.10),
+            ToneSegment(frequencyHz = 783.99, startMs = 36, durationMs = 68, attackMs = 7, releaseMs = 34, harmonicMix = 0.03, gain = 0.09)
         )
 
+        // Warm celebratory ascending arpeggio on unit study completion
         FeedbackCue.LESSON_COMPLETE -> listOf(
-            ToneSegment(frequencyHz = 523.25, durationMs = 75, gapAfterMs = 10, harmonicMix = 0.24, gain = 0.50),
-            ToneSegment(frequencyHz = 659.25, durationMs = 75, gapAfterMs = 10, harmonicMix = 0.24, gain = 0.54),
-            ToneSegment(frequencyHz = 783.99, durationMs = 85, gapAfterMs = 10, harmonicMix = 0.26, gain = 0.58),
-            ToneSegment(frequencyHz = 1046.50, durationMs = 210, gapAfterMs = 0, harmonicMix = 0.30, gain = 0.62)
+            ToneSegment(frequencyHz = 523.25, startMs = 0, durationMs = 130, attackMs = 10, releaseMs = 50, harmonicMix = 0.07, gain = 0.18),
+            ToneSegment(frequencyHz = 659.25, startMs = 72, durationMs = 135, attackMs = 10, releaseMs = 50, harmonicMix = 0.08, gain = 0.19),
+            ToneSegment(frequencyHz = 783.99, startMs = 144, durationMs = 150, attackMs = 10, releaseMs = 55, harmonicMix = 0.09, gain = 0.20),
+            ToneSegment(frequencyHz = 1046.50, startMs = 220, durationMs = 310, attackMs = 12, releaseMs = 145, harmonicMix = 0.10, gain = 0.20)
         )
 
+        // Gentle, calm downward nudge when exit confirmation sheet opens
         FeedbackCue.EXIT_PROMPT -> listOf(
-            ToneSegment(frequencyHz = 440.00, durationMs = 85, gapAfterMs = 18, harmonicMix = 0.18, gain = 0.46),
-            ToneSegment(frequencyHz = 329.63, durationMs = 145, gapAfterMs = 0, harmonicMix = 0.15, gain = 0.50)
+            ToneSegment(frequencyHz = 440.00, startMs = 0, durationMs = 120, attackMs = 16, releaseMs = 55, harmonicMix = 0.04, gain = 0.13),
+            ToneSegment(frequencyHz = 369.99, startMs = 88, durationMs = 185, attackMs = 18, releaseMs = 85, harmonicMix = 0.04, gain = 0.14)
         )
 
+        // Inspiring, bright triumphant cadence when review passes (<= 40% wrong)
         FeedbackCue.REVIEW_PASS -> listOf(
-            ToneSegment(frequencyHz = 587.33, durationMs = 72, gapAfterMs = 10, harmonicMix = 0.24, gain = 0.50),
-            ToneSegment(frequencyHz = 739.99, durationMs = 72, gapAfterMs = 10, harmonicMix = 0.25, gain = 0.54),
-            ToneSegment(frequencyHz = 880.00, durationMs = 85, gapAfterMs = 12, harmonicMix = 0.28, gain = 0.58),
-            ToneSegment(frequencyHz = 1174.66, durationMs = 240, gapAfterMs = 0, harmonicMix = 0.32, gain = 0.64)
+            ToneSegment(frequencyHz = 392.00, startMs = 0, durationMs = 120, attackMs = 10, releaseMs = 45, harmonicMix = 0.07, gain = 0.18),
+            ToneSegment(frequencyHz = 493.88, startMs = 65, durationMs = 125, attackMs = 10, releaseMs = 45, harmonicMix = 0.08, gain = 0.19),
+            ToneSegment(frequencyHz = 587.33, startMs = 130, durationMs = 135, attackMs = 10, releaseMs = 50, harmonicMix = 0.09, gain = 0.20),
+            ToneSegment(frequencyHz = 783.99, startMs = 198, durationMs = 155, attackMs = 10, releaseMs = 60, harmonicMix = 0.10, gain = 0.21),
+            ToneSegment(frequencyHz = 987.77, startMs = 270, durationMs = 310, attackMs = 12, releaseMs = 150, harmonicMix = 0.11, gain = 0.20)
         )
 
+        // Deep, gentle downward 3-note cadence when review fails (> 40% wrong)
         FeedbackCue.REVIEW_FAIL -> listOf(
-            ToneSegment(frequencyHz = 349.23, durationMs = 115, gapAfterMs = 22, harmonicMix = 0.28, gain = 0.55),
-            ToneSegment(frequencyHz = 293.66, durationMs = 125, gapAfterMs = 22, harmonicMix = 0.30, gain = 0.58),
-            ToneSegment(frequencyHz = 220.00, durationMs = 220, gapAfterMs = 0, harmonicMix = 0.34, gain = 0.62)
+            ToneSegment(frequencyHz = 349.23, startMs = 0, durationMs = 155, attackMs = 16, releaseMs = 65, harmonicMix = 0.05, gain = 0.17),
+            ToneSegment(frequencyHz = 293.66, startMs = 115, durationMs = 165, attackMs = 16, releaseMs = 70, harmonicMix = 0.04, gain = 0.18),
+            ToneSegment(frequencyHz = 220.00, startMs = 235, durationMs = 270, attackMs = 18, releaseMs = 125, harmonicMix = 0.04, gain = 0.19)
         )
     }
 
     fun synthesizePcm(cue: FeedbackCue): ShortArray {
         val segments = segmentsFor(cue)
-        val totalMs = segments.sumOf { it.durationMs + it.gapAfterMs }.coerceAtLeast(20)
+        val totalMs = segments.maxOfOrNull { it.startMs + it.durationMs }?.coerceAtLeast(24) ?: 24
         val totalSamples = (SAMPLE_RATE * totalMs) / 1000
-        val out = ShortArray(totalSamples)
-        var cursor = 0
+        val mixBuffer = DoubleArray(totalSamples)
 
         for (seg in segments) {
-            val toneSamples = (SAMPLE_RATE * seg.durationMs) / 1000
-            val gapSamples = (SAMPLE_RATE * seg.gapAfterMs) / 1000
-            val attackSamples = min((SAMPLE_RATE * 6) / 1000, toneSamples / 4).coerceAtLeast(1)
+            val startSample = (SAMPLE_RATE * seg.startMs) / 1000
+            val toneSamples = ((SAMPLE_RATE * seg.durationMs) / 1000).coerceAtLeast(1)
+            val attackSamples = min((SAMPLE_RATE * seg.attackMs) / 1000, toneSamples / 2).coerceAtLeast(1)
+            val releaseSamples = min((SAMPLE_RATE * seg.releaseMs) / 1000, toneSamples / 2).coerceAtLeast(1)
 
             for (i in 0 until toneSamples) {
-                if (cursor + i >= out.size) break
+                val idx = startSample + i
+                if (idx >= mixBuffer.size) break
+
                 val t = i.toDouble() / SAMPLE_RATE.toDouble()
                 val progress = i.toDouble() / toneSamples.toDouble()
-                val attack = if (i < attackSamples) i.toDouble() / attackSamples.toDouble() else 1.0
-                val decay = exp(-3.4 * progress)
-                val envelope = attack * decay
+
+                val attack = if (i < attackSamples) {
+                    0.5 * (1.0 - cos(PI * i.toDouble() / attackSamples.toDouble()))
+                } else {
+                    1.0
+                }
+                val rem = toneSamples - 1 - i
+                val release = if (rem < releaseSamples) {
+                    0.5 * (1.0 - cos(PI * rem.toDouble() / releaseSamples.toDouble()))
+                } else {
+                    1.0
+                }
+                val decay = exp(-2.5 * progress)
+                val envelope = attack * decay * release
 
                 val fundamental = sin(2.0 * PI * seg.frequencyHz * t)
                 val harmonic2 = sin(2.0 * PI * (seg.frequencyHz * 2.0) * t) * seg.harmonicMix
-                val harmonic3 = sin(2.0 * PI * (seg.frequencyHz * 3.0) * t) * (seg.harmonicMix * 0.28)
-                val mixed = (fundamental + harmonic2 + harmonic3) / (1.0 + seg.harmonicMix * 1.28)
+                val mixed = (fundamental + harmonic2) / (1.0 + seg.harmonicMix)
 
-                val sampleVal = (mixed * envelope * seg.gain * Short.MAX_VALUE)
-                    .toInt()
-                    .coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
-                out[cursor + i] = sampleVal.toShort()
+                mixBuffer[idx] += mixed * envelope * seg.gain
             }
-            cursor += toneSamples + gapSamples
+        }
+
+        val out = ShortArray(totalSamples)
+        for (i in 0 until totalSamples) {
+            val clamped = mixBuffer[i].coerceIn(-0.92, 0.92)
+            out[i] = (clamped * Short.MAX_VALUE).toInt().toShort()
         }
         return out
     }
@@ -144,8 +197,9 @@ internal object FeedbackToneSynth {
 
 class AppFeedbackController(context: Context) {
     private val appContext = context.applicationContext
-    private val executor: ExecutorService = Executors.newSingleThreadExecutor()
+    private val scheduler: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor()
     private val pcmCache = ConcurrentHashMap<FeedbackCue, ShortArray>()
+    private val playSequence = AtomicLong(0L)
 
     @Volatile
     private var activeTrack: AudioTrack? = null
@@ -167,8 +221,9 @@ class AppFeedbackController(context: Context) {
 
     fun play(cue: FeedbackCue) {
         if (released) return
+        val seq = playSequence.incrementAndGet()
         triggerVibration(cue)
-        triggerSound(cue)
+        triggerSound(cue, seq)
     }
 
     private fun triggerVibration(cue: FeedbackCue) {
@@ -189,9 +244,10 @@ class AppFeedbackController(context: Context) {
         }
     }
 
-    private fun triggerSound(cue: FeedbackCue) {
-        if (released || executor.isShutdown) return
-        executor.execute {
+    private fun triggerSound(cue: FeedbackCue, seq: Long) {
+        if (released || scheduler.isShutdown) return
+        scheduler.execute {
+            if (released || seq != playSequence.get()) return@execute
             runCatching {
                 val samples = pcmCache.getOrPut(cue) { FeedbackToneSynth.synthesizePcm(cue) }
                 if (samples.isEmpty()) return@runCatching
@@ -224,17 +280,23 @@ class AppFeedbackController(context: Context) {
                 activeTrack = track
 
                 track.write(samples, 0, samples.size)
+                track.setVolume(0.55f)
                 track.play()
 
                 val durationMs = (samples.size * 1000L) / FeedbackToneSynth.SAMPLE_RATE
-                Thread.sleep(durationMs + 45L)
-                if (activeTrack === track) {
-                    activeTrack = null
-                }
-                runCatching {
-                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                    track.release()
-                }
+                scheduler.schedule(
+                    {
+                        if (activeTrack === track) {
+                            activeTrack = null
+                        }
+                        runCatching {
+                            if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+                            track.release()
+                        }
+                    },
+                    durationMs + 90L,
+                    TimeUnit.MILLISECONDS
+                )
             }
         }
     }
@@ -247,7 +309,7 @@ class AppFeedbackController(context: Context) {
                 track.release()
             }
             activeTrack = null
-            executor.shutdownNow()
+            scheduler.shutdownNow()
         }
     }
 }

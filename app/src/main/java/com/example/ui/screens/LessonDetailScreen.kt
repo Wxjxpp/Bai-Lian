@@ -491,7 +491,13 @@ fun LessonDetailScreen(
                                 hasSentencesAfter = totalSentences > 0,
                                 hasQuizAfter = totalQuizzes > 0,
                                 onContinue = {
-                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
+                                    val transitionsDirectlyToSummary =
+                                        currentPhase.wordIndex == totalWords - 1 &&
+                                            totalSentences == 0 &&
+                                            totalQuizzes == 0
+                                    if (!transitionsDirectlyToSummary) {
+                                        feedback?.play(FeedbackCue.NEXT_QUESTION)
+                                    }
                                     wordCursor += 1
                                     resetQuestionInput()
                                 }
@@ -516,7 +522,12 @@ fun LessonDetailScreen(
                                 isLastStudy = currentPhase.sentenceIndex == totalSentences - 1,
                                 hasQuizAfter = totalQuizzes > 0,
                                 onContinue = {
-                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
+                                    val transitionsDirectlyToSummary =
+                                        currentPhase.sentenceIndex == totalSentences - 1 &&
+                                            totalQuizzes == 0
+                                    if (!transitionsDirectlyToSummary) {
+                                        feedback?.play(FeedbackCue.NEXT_QUESTION)
+                                    }
                                     studyCursor += 1
                                     resetQuestionInput()
                                 }
@@ -580,6 +591,10 @@ fun LessonDetailScreen(
                                         } else if (inRetryRound) {
                                             totalRetryAttempts += 1
                                         }
+                                        feedback?.play(
+                                            if (checked.isCorrect) FeedbackCue.ANSWER_CORRECT
+                                            else FeedbackCue.ANSWER_WRONG
+                                        )
                                     }
 
                                     if (quiz.type == "choice") {
@@ -666,9 +681,12 @@ fun LessonDetailScreen(
                                     }
                                 },
                                 onNextAfterFeedback = {
-                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
                                     val checked = feedbackState as? QuizFeedbackState.Checked
                                     val wasCorrect = checked?.isCorrect == true
+                                    val willEnterSummary = quizQueue.size <= 1 && retryQueue.isEmpty() && wasCorrect
+                                    if (!willEnterSummary) {
+                                        feedback?.play(FeedbackCue.NEXT_QUESTION)
+                                    }
                                     if (quizQueue.isNotEmpty()) {
                                         val finished = quizQueue.removeAt(0)
                                         if (wasCorrect) {

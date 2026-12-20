@@ -130,13 +130,24 @@ class CourseAndEvaluatorTest {
     }
 
     @Test
-    fun `feedback cues synthesize non-empty pcm audio and valid vibration waveforms`() {
+    fun `feedback cues synthesize non-empty gentle pcm audio and distinct pitch contours`() {
         FeedbackCue.entries.forEach { cue ->
             assertEquals(cue.vibrationTimings.size, cue.vibrationAmplitudes.size)
             assertTrue(cue.vibrationTimings.size >= 4)
             val pcm = FeedbackToneSynth.synthesizePcm(cue)
             assertTrue("Expected non-empty PCM for $cue", pcm.isNotEmpty())
             assertTrue("Expected non-silent PCM for $cue", pcm.any { it != 0.toShort() })
+            val peak = pcm.maxOf { kotlin.math.abs(it.toInt()) }
+            assertTrue(
+                "Expected gentle non-loud peak for $cue, got $peak",
+                peak <= (Short.MAX_VALUE * 0.48).toInt()
+            )
         }
+
+        val correctFreqs = FeedbackToneSynth.segmentsFor(FeedbackCue.ANSWER_CORRECT).map { it.frequencyHz }
+        val wrongFreqs = FeedbackToneSynth.segmentsFor(FeedbackCue.ANSWER_WRONG).map { it.frequencyHz }
+        assertTrue(correctFreqs.last() > correctFreqs.first())
+        assertTrue(wrongFreqs.last() < wrongFreqs.first())
+        assertTrue(wrongFreqs.max() < correctFreqs.min())
     }
 }
