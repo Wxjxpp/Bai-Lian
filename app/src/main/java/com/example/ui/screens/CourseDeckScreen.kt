@@ -72,10 +72,11 @@ import androidx.compose.ui.zIndex
 import com.example.R
 import com.example.data.CourseOverview
 import com.example.data.UnitItem
+import com.example.feedback.FeedbackCue
+import com.example.feedback.LocalAppFeedback
 import com.example.ui.components.HyperOsAmbientBackground
 import com.example.ui.components.SolidLiquidPillButton
 import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
 import com.example.ui.theme.CardWhite
 import com.example.ui.theme.EditorialSerifFamily
 import com.example.ui.theme.HairlineDivider
@@ -134,11 +135,13 @@ fun CourseDeckScreen(
             }
     }
 
+    val feedback = LocalAppFeedback.current
+    val monetPrimary = MaterialTheme.colorScheme.primary
     val safeCurrentIdx = if (courses.isEmpty()) 0 else pagerState.currentPage.coerceIn(0, courses.lastIndex)
     val activeCourse = courses.getOrNull(safeCurrentIdx)
     val activeUnits = activeCourse?.let { unitsByCourse[it.entity.id].orEmpty() }.orEmpty()
-    val rawActiveAccent = remember(activeCourse?.entity?.id, activeUnits.firstOrNull()?.accentHex) {
-        if (activeCourse != null) collectionAccent(activeCourse, activeUnits) else ActionBlue
+    val rawActiveAccent = remember(activeCourse?.entity?.id, activeUnits.firstOrNull()?.accentHex, monetPrimary) {
+        if (activeCourse != null) collectionAccent(activeCourse, activeUnits, fallbackPrimary = monetPrimary) else monetPrimary
     }
     val animatedActiveAccent by animateColorAsState(
         targetValue = rawActiveAccent,
@@ -150,7 +153,7 @@ fun CourseDeckScreen(
 
     Box(modifier = modifier.fillMaxSize()) {
         HyperOsAmbientBackground(
-            accentColor = rawActiveAccent,
+            accentColor = monetPrimary,
             modifier = Modifier
                 .fillMaxSize()
                 .layerBackdrop(layerBackdrop)
@@ -274,8 +277,8 @@ fun CourseDeckScreen(
                 ) { page ->
                     val course = courses[page]
                     val courseUnits = unitsByCourse[course.entity.id].orEmpty()
-                    val accent = remember(course.entity.id, courseUnits.firstOrNull()?.accentHex) {
-                        collectionAccent(course, courseUnits)
+                    val accent = remember(course.entity.id, courseUnits.firstOrNull()?.accentHex, monetPrimary) {
+                        collectionAccent(course, courseUnits, fallbackPrimary = monetPrimary)
                     }
                     val pageOffset = ((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction)
                     val absOffset = pageOffset.absoluteValue.coerceIn(0f, 1.5f)
@@ -297,6 +300,7 @@ fun CourseDeckScreen(
                             isCenter = isCenterPage,
                             onCardClick = {
                                 if (isCenterPage) {
+                                    feedback?.play(FeedbackCue.ENTER_COURSE)
                                     onEnterCollection(course)
                                 } else {
                                     pagerScope.launch { pagerState.animateScrollToPage(page) }
@@ -369,7 +373,7 @@ fun CourseDeckScreen(
                 ) {
                     courses.forEachIndexed { index, item ->
                         val isCurrent = index == pagerState.currentPage
-                        val itemAccent = collectionAccent(item, unitsByCourse[item.entity.id].orEmpty())
+                        val itemAccent = collectionAccent(item, unitsByCourse[item.entity.id].orEmpty(), fallbackPrimary = monetPrimary)
                         val dotColor = if (isCurrent) itemAccent else InkTertiary.copy(alpha = 0.30f)
                         Box(
                             contentAlignment = Alignment.Center,
@@ -397,15 +401,19 @@ fun CourseDeckScreen(
     }
 }
 
-internal fun collectionAccent(course: CourseOverview, units: List<UnitItem>): Color {
+internal fun collectionAccent(
+    course: CourseOverview,
+    units: List<UnitItem>,
+    fallbackPrimary: Color = ActionBlue
+): Color {
     return when {
         course.entity.id == "pep-primary-english" -> Color(0xFF3A7872)
-        course.entity.id == "renai-junior-english" -> Color(0xFF475891)
+        course.entity.id == "renai-junior-english" -> fallbackPrimary
         course.entity.id == "word-sentence-builder" -> Color(0xFF9C5D49)
         course.entity.language.equals("RU", ignoreCase = true) -> Color(0xFF66538A)
         course.entity.language.equals("HK", ignoreCase = true) -> Color(0xFF9B6D38)
         units.isNotEmpty() -> parseAccentColor(units.first().accentHex)
-        else -> ActionBlue
+        else -> fallbackPrimary
     }
 }
 
@@ -593,13 +601,13 @@ private fun EmptyDeckPlaceholder(
                 modifier = Modifier
                     .size(58.dp)
                     .clip(CircleShape)
-                    .background(ActionBlueSoft),
+                    .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Rounded.BookmarkBorder,
                     contentDescription = null,
-                    tint = ActionBlue,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -610,7 +618,7 @@ private fun EmptyDeckPlaceholder(
             Surface(
                 onClick = onOpenCourseLibrary,
                 shape = RoundedCornerShape(50),
-                color = ActionBlue,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.testTag("empty_library_button")
             ) {
                 Text(

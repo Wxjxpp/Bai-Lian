@@ -143,8 +143,12 @@ fun SettingsScreen(
         ttsApiKey = ttsApiKey.trim()
     )
 
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
+    val monetBackground = MaterialTheme.colorScheme.background
+
     Surface(
-        color = PaperBackground,
+        color = monetBackground,
         modifier = modifier.fillMaxSize()
     ) {
         Column(
@@ -187,7 +191,7 @@ fun SettingsScreen(
                 Button(
                     onClick = { onSaveSmartConfig(draft) },
                     shape = RoundedCornerShape(50),
-                    colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = monetPrimary),
                     modifier = Modifier
                         .height(48.dp)
                         .testTag("settings_save_smart_button")
@@ -225,12 +229,12 @@ fun SettingsScreen(
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(RoundedCornerShape(14.dp))
-                                    .background(GeminiVioletSoft)
+                                    .background(MaterialTheme.colorScheme.tertiaryContainer)
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.AutoAwesome,
                                     contentDescription = null,
-                                    tint = GeminiIndigo,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
@@ -244,13 +248,13 @@ fun SettingsScreen(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(50))
-                                    .background(ActionBlueSoft)
+                                    .background(monetPrimarySoft)
                                     .padding(horizontal = 10.dp, vertical = 4.dp)
                             ) {
                                 Text(
                                     text = "OpenAI",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = ActionBlue,
+                                    color = monetPrimary,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
@@ -348,10 +352,10 @@ fun SettingsScreen(
                                         Surface(
                                             onClick = { ttsVoice = voice },
                                             shape = RoundedCornerShape(50),
-                                            color = if (selected) ActionBlue else CardSubtleSurface,
+                                            color = if (selected) monetPrimary else CardSubtleSurface,
                                             border = BorderStroke(
                                                 1.dp,
-                                                if (selected) ActionBlue else HairlineDivider
+                                                if (selected) monetPrimary else HairlineDivider
                                             )
                                         ) {
                                             Text(
@@ -400,7 +404,7 @@ fun SettingsScreen(
                             ) {
                                 if (isTestingAi) {
                                     CircularProgressIndicator(
-                                        color = ActionBlue,
+                                        color = monetPrimary,
                                         strokeWidth = 2.dp,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -476,7 +480,7 @@ private fun SmartCapabilityBlock(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (checked) ActionBlue else InkTertiary,
+                tint = if (checked) MaterialTheme.colorScheme.primary else InkTertiary,
                 modifier = Modifier.size(21.dp)
             )
             Text(
@@ -498,7 +502,7 @@ private fun SmartCapabilityBlock(
                 onCheckedChange = onCheckedChange,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = ActionBlue
+                    checkedTrackColor = MaterialTheme.colorScheme.primary
                 ),
                 modifier = Modifier.testTag(switchTag)
             )
@@ -571,7 +575,7 @@ private fun SettingsField(
         },
         shape = RoundedCornerShape(22.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = ActionBlue,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = HairlineDivider,
             focusedContainerColor = CardSubtleSurface,
             unfocusedContainerColor = CardSubtleSurface
@@ -609,12 +613,12 @@ private fun SettingsLinkCard(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(ActionBlueSoft)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = ActionBlue,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
                 )
             }

@@ -42,14 +42,15 @@ fun HyperOsAmbientBackground(
         label = "ambient_accent"
     )
 
-    // Restrained retro tones: blend card hue into muted parchment / slate paper so it never glares
-    val basePaper = Color(0xFFDDE1E4)
-    val warmStone = Color(0xFFE6E3DC)
+    val themeSurface = androidx.compose.material3.MaterialTheme.colorScheme.background
+    val themeContainer = androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer
+    val basePaper = remember(themeSurface) { lerp(Color(0xFFDDE1E4), themeSurface, 0.55f) }
+    val warmStone = remember(themeContainer) { lerp(Color(0xFFE6E3DC), themeContainer, 0.40f) }
     val coolSlate = Color(0xFFC8CFD6)
     val deepShadow = Color(0xFF9AA6B2)
 
-    val color0 = remember(animatedAccent) { lerp(warmStone, animatedAccent, 0.16f) }
-    val color1 = remember(animatedAccent) { lerp(basePaper, animatedAccent, 0.28f) }
+    val color0 = remember(animatedAccent, warmStone) { lerp(warmStone, animatedAccent, 0.16f) }
+    val color1 = remember(animatedAccent, basePaper) { lerp(basePaper, animatedAccent, 0.28f) }
     val color2 = remember(animatedAccent) { lerp(coolSlate, animatedAccent, 0.22f) }
     val color3 = remember(animatedAccent) { lerp(deepShadow, animatedAccent, 0.30f) }
 

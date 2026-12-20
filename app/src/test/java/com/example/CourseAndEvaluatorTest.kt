@@ -4,8 +4,11 @@ import com.example.ai.SmartRecognitionConfig
 import com.example.data.CourseJsonParser
 import com.example.data.ParseCourseResult
 import com.example.data.QuizJson
+import com.example.feedback.FeedbackCue
+import com.example.feedback.FeedbackToneSynth
 import com.example.quiz.AnswerEvaluator
 import com.example.quiz.EvaluationResult
+import com.example.quiz.ReviewPassEvaluator
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -112,5 +115,28 @@ class CourseAndEvaluatorTest {
         assertEquals("sk-shared", config.resolvedJudgeApiKey())
         assertEquals("https://stt.custom.local/v1", config.resolvedSttBaseUrl())
         assertEquals("sk-stt-only", config.resolvedSttApiKey())
+    }
+
+    @Test
+    fun `review pass evaluator rejects strictly over 40 percent wrong`() {
+        assertTrue(ReviewPassEvaluator.isReviewPassed(firstRoundCorrect = 5, totalQuizzes = 5))
+        assertTrue(ReviewPassEvaluator.isReviewPassed(firstRoundCorrect = 3, totalQuizzes = 5)) // 40% wrong passes
+        assertFalse(ReviewPassEvaluator.isReviewPassed(firstRoundCorrect = 2, totalQuizzes = 5)) // 60% wrong rejected
+        assertTrue(ReviewPassEvaluator.isReviewPassed(firstRoundCorrect = 6, totalQuizzes = 10)) // 40% wrong passes
+        assertFalse(ReviewPassEvaluator.isReviewPassed(firstRoundCorrect = 5, totalQuizzes = 10)) // 50% wrong rejected
+        assertTrue(ReviewPassEvaluator.isReviewPassed(firstRoundCorrect = 0, totalQuizzes = 0))
+        assertEquals(40, ReviewPassEvaluator.errorRatePercent(firstRoundCorrect = 6, totalQuizzes = 10))
+        assertEquals(60, ReviewPassEvaluator.errorRatePercent(firstRoundCorrect = 2, totalQuizzes = 5))
+    }
+
+    @Test
+    fun `feedback cues synthesize non-empty pcm audio and valid vibration waveforms`() {
+        FeedbackCue.entries.forEach { cue ->
+            assertEquals(cue.vibrationTimings.size, cue.vibrationAmplitudes.size)
+            assertTrue(cue.vibrationTimings.size >= 4)
+            val pcm = FeedbackToneSynth.synthesizePcm(cue)
+            assertTrue("Expected non-empty PCM for $cue", pcm.isNotEmpty())
+            assertTrue("Expected non-silent PCM for $cue", pcm.any { it != 0.toShort() })
+        }
     }
 }

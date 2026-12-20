@@ -225,7 +225,7 @@ fun FloatingExpressiveDock(
                             .fillMaxHeight()
                             .scale(pillScale)
                             .clip(RoundedCornerShape(50))
-                            .background(ActionBlueSoft)
+                            .background(MaterialTheme.colorScheme.primaryContainer)
                     )
 
                     Row(

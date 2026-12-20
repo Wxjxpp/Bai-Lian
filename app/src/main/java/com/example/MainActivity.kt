@@ -43,6 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,6 +65,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ai.OpenAiTtsResult
 import com.example.ai.SmartRecognitionConfig
 import com.example.ai.VoiceAudioPlayer
+import com.example.feedback.AppFeedbackController
+import com.example.feedback.FeedbackCue
+import com.example.feedback.LocalAppFeedback
 import com.example.tts.EnglishTtsController
 import com.example.ui.ActiveRoute
 import com.example.ui.BailianViewModel
@@ -81,13 +85,10 @@ import com.example.ui.screens.SavedAndNotesScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SplashScreen
 import com.example.ui.screens.UnitListScreen
-import com.example.ui.theme.ActionBlue
 import com.example.ui.theme.BailianTheme
 import com.example.ui.theme.ErrorRed
 import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.PaperBackground
 import com.example.ui.theme.SuccessGreen
-import com.example.ui.theme.parseAccentColor
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -132,6 +133,11 @@ private fun BailianApp(
     var topBanner by remember { mutableStateOf<TopBannerState?>(null) }
     var showSplash by remember { mutableStateOf(true) }
     var isSplashWiping by remember { mutableStateOf(false) }
+
+    val feedbackController = remember(context) { AppFeedbackController(context) }
+    DisposableEffect(feedbackController) {
+        onDispose { feedbackController.release() }
+    }
 
     val ttsController = remember(context) { EnglishTtsController(context) }
     val ttsState by ttsController.state.collectAsStateWithLifecycle()
@@ -287,22 +293,21 @@ private fun BailianApp(
         ActiveRoute.MINE -> BottomTab.MINE
         else -> BottomTab.HOME
     }
-    val firstUnitAccentHex = state.activeCourseUnits.firstOrNull()?.accentHex
-    val activeAccent = remember(firstUnitAccentHex) {
-        parseAccentColor(firstUnitAccentHex ?: "#475891")
-    }
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetBackground = MaterialTheme.colorScheme.background
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(PaperBackground)
-    ) {
-        if (state.isLoading) {
-            CircularProgressIndicator(
-                color = ActionBlue,
-                modifier = Modifier.align(Alignment.Center)
-            )
-        } else {
+    CompositionLocalProvider(LocalAppFeedback provides feedbackController) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(monetBackground)
+        ) {
+            if (state.isLoading) {
+                CircularProgressIndicator(
+                    color = monetPrimary,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            } else {
             SharedTransitionLayout {
                 AnimatedContent(
                     targetState = state.route,
@@ -412,7 +417,13 @@ private fun BailianApp(
                                             text = "请先完成 $prevLabel 后解锁",
                                             tone = ToastTone.ERROR
                                         )
-                                    }
+                                    },
+                                    justReviewedUnitKey = state.justReviewedUnitKey,
+                                    savedScrollPosition = state.unitListScrollPositions[activeCourse.entity.id],
+                                    onSaveScrollPosition = { idx, offset ->
+                                        viewModel.saveUnitListScrollPosition(activeCourse.entity.id, idx, offset)
+                                    },
+                                    onConsumeJustReviewed = viewModel::consumeJustReviewedUnit
                                 )
                             } else {
                                 CourseDeckScreen(
@@ -443,6 +454,7 @@ private fun BailianApp(
                                     onToggleBookmark = { viewModel.toggleUnitBookmarked(unit) },
                                     onToggleComplete = { viewModel.toggleUnitCompleted(unit) },
                                     onMarkCompleted = { viewModel.markUnitCompleted(unit) },
+                                    onMarkReviewed = { viewModel.markUnitReviewed(unit) },
                                     onSaveNote = { note -> viewModel.saveNote(unit, note) },
                                     onSpeak = { text, slow, id -> speakText(text, slow, id) },
                                     onRecordQuizScore = { score, total ->
@@ -459,7 +471,10 @@ private fun BailianApp(
                                 bookmarkedUnits = state.bookmarkedUnits,
                                 notedUnits = state.notedUnits,
                                 onBack = viewModel::closeSavedAndNotes,
-                                onOpenUnit = { unit -> viewModel.openLessonDetail(unit) }
+                                onOpenUnit = { unit ->
+                                    feedbackController.play(FeedbackCue.ENTER_COURSE)
+                                    viewModel.openLessonDetail(unit)
+                                }
                             )
                         }
                     }
@@ -484,7 +499,7 @@ private fun BailianApp(
             FloatingExpressiveDock(
                 selectedTab = selectedDockTab,
                 onSelectTab = viewModel::selectBottomTab,
-                accentColor = activeAccent
+                accentColor = monetPrimary
             )
         }
 
@@ -613,6 +628,7 @@ private fun BailianApp(
                     }
                 }
             }
+        }
         }
     }
 }

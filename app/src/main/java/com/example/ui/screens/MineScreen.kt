@@ -71,10 +71,14 @@ fun MineScreen(
     modifier: Modifier = Modifier
 ) {
     val layerBackdrop = rememberLayerBackdrop()
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
+    val monetTertiary = MaterialTheme.colorScheme.tertiary
+    val monetTertiarySoft = MaterialTheme.colorScheme.tertiaryContainer
 
     Box(modifier = modifier.fillMaxSize()) {
         HyperOsAmbientBackground(
-            accentColor = GeminiIndigo,
+            accentColor = monetPrimary,
             modifier = Modifier
                 .fillMaxSize()
                 .layerBackdrop(layerBackdrop)
@@ -142,8 +146,8 @@ fun MineScreen(
                         icon = Icons.AutoMirrored.Rounded.LibraryBooks,
                         value = courseCount.toString(),
                         label = "课程数",
-                        tint = ActionBlue,
-                        tintBg = ActionBlueSoft,
+                        tint = monetPrimary,
+                        tintBg = monetPrimarySoft,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -175,8 +179,8 @@ fun MineScreen(
                     icon = Icons.AutoMirrored.Rounded.LibraryBooks,
                     title = "课程库",
                     badge = "$courseCount 套",
-                    tint = ActionBlue,
-                    tintBg = ActionBlueSoft,
+                    tint = monetPrimary,
+                    tintBg = monetPrimarySoft,
                     backdrop = layerBackdrop,
                     onClick = onOpenCourseLibrary,
                     testTag = "mine_course_library_row"
@@ -195,8 +199,8 @@ fun MineScreen(
                     icon = Icons.Rounded.AutoAwesome,
                     title = "智能识别",
                     badge = if (smartConfig.activeModuleCount > 0) "${smartConfig.activeModuleCount}/3" else "未配置",
-                    tint = GeminiIndigo,
-                    tintBg = GeminiVioletSoft,
+                    tint = monetTertiary,
+                    tintBg = monetTertiarySoft,
                     backdrop = layerBackdrop,
                     onClick = onOpenSettings,
                     testTag = "mine_smart_recognition_row"

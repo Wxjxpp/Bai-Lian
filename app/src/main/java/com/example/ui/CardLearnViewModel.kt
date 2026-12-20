@@ -91,7 +91,9 @@ data class BailianUiState(
     val localImportError: String? = null,
     val smartConfig: SmartRecognitionConfig = SmartRecognitionConfig(),
     val isTestingAi: Boolean = false,
-    val aiTestFeedback: Pair<Boolean, String>? = null
+    val aiTestFeedback: Pair<Boolean, String>? = null,
+    val justReviewedUnitKey: String? = null,
+    val unitListScrollPositions: Map<String, Pair<Int, Int>> = emptyMap()
 ) {
     val activeCourse: CourseOverview?
         get() = courses.firstOrNull { it.entity.id == selectedCourseId } ?: courses.firstOrNull()
@@ -502,6 +504,32 @@ class BailianViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             repository.setUnitCompleted(unit.courseId, unit.id, true)
             emitMessage("打卡成功，已解锁下一单元", ToastTone.SUCCESS)
+        }
+    }
+
+    fun markUnitReviewed(unit: UnitItem) {
+        val key = "${unit.courseId}::${unit.id}"
+        viewModelScope.launch {
+            repository.setUnitReviewed(unit.courseId, unit.id, true)
+        }
+        _uiState.update { it.copy(justReviewedUnitKey = key) }
+    }
+
+    fun consumeJustReviewedUnit(unitKey: String) {
+        _uiState.update { state ->
+            if (state.justReviewedUnitKey == unitKey) {
+                state.copy(justReviewedUnitKey = null)
+            } else {
+                state
+            }
+        }
+    }
+
+    fun saveUnitListScrollPosition(courseId: String, firstIndex: Int, firstOffset: Int) {
+        _uiState.update { state ->
+            state.copy(
+                unitListScrollPositions = state.unitListScrollPositions + (courseId to (firstIndex to firstOffset))
+            )
         }
     }
 

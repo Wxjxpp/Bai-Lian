@@ -4,7 +4,16 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -13,7 +22,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -41,25 +49,33 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import com.example.data.CourseOverview
 import com.example.data.UnitItem
+import com.example.feedback.FeedbackCue
+import com.example.feedback.LocalAppFeedback
 import com.example.ui.isUnitUnlocked
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
 import com.example.ui.theme.BookmarkGold
 import com.example.ui.theme.CardSubtleSurface
 import com.example.ui.theme.CardWhite
@@ -68,10 +84,17 @@ import com.example.ui.theme.HairlineDivider
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.PaperBackground
 import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.SuccessGreenSoft
 import com.example.ui.theme.parseAccentColor
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private val ReviewedGraySurface = Color(0xFFE7E9EF)
+private val ReviewedGrayBorder = Color(0xFFD0D4DF)
+private val ReviewedGrayBadgeBg = Color(0xFFD9DCE5)
+private val ReviewedGrayInk = Color(0xFF646C7E)
+private val ReviewedGraySubInk = Color(0xFF7D8596)
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -83,17 +106,123 @@ fun UnitListScreen(
     onBack: () -> Unit,
     onOpenUnit: (UnitItem) -> Unit,
     onLockedUnitClick: (UnitItem, UnitItem?) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    justReviewedUnitKey: String? = null,
+    savedScrollPosition: Pair<Int, Int>? = null,
+    onSaveScrollPosition: (Int, Int) -> Unit = { _, _ -> },
+    onConsumeJustReviewed: (String) -> Unit = {}
 ) {
     BackHandler(onBack = onBack)
 
-    val listState = rememberLazyListState()
-    val nextRecommendedIdx = remember(units) {
-        units.indexOfFirst { !it.isCompleted }.takeIf { it >= 0 } ?: 0
+    val feedback = LocalAppFeedback.current
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetBackground = MaterialTheme.colorScheme.background
+
+    val canonicalUnits = remember(units) { units.sortedBy { it.orderIndex } }
+    val unlockedMap = remember(canonicalUnits) {
+        canonicalUnits.mapIndexed { idx, item ->
+            "${item.courseId}::${item.id}" to isUnitUnlocked(canonicalUnits, idx)
+        }.toMap()
     }
-    LaunchedEffect(course.entity.id, units.size) {
-        if (nextRecommendedIdx > 1) {
-            listState.scrollToItem((nextRecommendedIdx - 1).coerceAtLeast(0))
+    val prevUnitMap = remember(canonicalUnits) {
+        canonicalUnits.mapIndexed { idx, item ->
+            "${item.courseId}::${item.id}" to canonicalUnits.getOrNull(idx - 1)
+        }.toMap()
+    }
+    val nextRecommendedKey = remember(canonicalUnits) {
+        canonicalUnits.firstOrNull { !it.isCompleted }?.let { "${it.courseId}::${it.id}" }
+    }
+
+    // Choreography states for a newly passed review unit
+    var activeAnimatingKey by remember { mutableStateOf<String?>(null) }
+    var showFlowingRainbow by remember { mutableStateOf(false) }
+    var sinkMovedToBottom by remember { mutableStateOf(false) }
+    var settleToGray by remember { mutableStateOf(false) }
+    val sinkBounceScale = remember { Animatable(1f) }
+
+    LaunchedEffect(justReviewedUnitKey) {
+        val key = justReviewedUnitKey ?: return@LaunchedEffect
+        activeAnimatingKey = key
+        showFlowingRainbow = false
+        sinkMovedToBottom = false
+        settleToGray = false
+        sinkBounceScale.snapTo(1f)
+
+        // Stage 1: brief beat for navigation settle -> fade into flowing colorful background
+        delay(170L)
+        showFlowingRainbow = true
+        delay(950L)
+
+        // Stage 2: bouncy scale-up, then drop to bottom while other units shift up (no camera follow!)
+        launch {
+            sinkBounceScale.animateTo(
+                targetValue = 1.075f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessMediumLow
+                )
+            )
+        }
+        delay(140L)
+        sinkMovedToBottom = true
+
+        // Stage 3: settle scale back to 1f & transition card color to gray at bottom
+        delay(340L)
+        settleToGray = true
+        launch {
+            sinkBounceScale.animateTo(
+                targetValue = 1f,
+                animationSpec = spring(
+                    dampingRatio = 0.68f,
+                    stiffness = Spring.StiffnessLow
+                )
+            )
+        }
+
+        delay(620L)
+        onConsumeJustReviewed(key)
+        activeAnimatingKey = null
+        showFlowingRainbow = false
+        sinkMovedToBottom = false
+        settleToGray = false
+    }
+
+    val displayUnits = remember(canonicalUnits, activeAnimatingKey, sinkMovedToBottom) {
+        val unreviewedOrAnimatingTop = mutableListOf<UnitItem>()
+        val settledBottom = mutableListOf<UnitItem>()
+        for (item in canonicalUnits) {
+            val key = "${item.courseId}::${item.id}"
+            val putAtBottom = if (key == activeAnimatingKey) sinkMovedToBottom else item.isReviewed
+            if (putAtBottom) {
+                settledBottom.add(item)
+            } else {
+                unreviewedOrAnimatingTop.add(item)
+            }
+        }
+        unreviewedOrAnimatingTop + settledBottom
+    }
+
+    // Restore saved scroll position so returning from review NEVER triggers camera follow
+    val initialIndex = remember(course.entity.id) {
+        savedScrollPosition?.first ?: run {
+            val recPos = displayUnits.indexOfFirst { "${it.courseId}::${it.id}" == nextRecommendedKey }
+            if (recPos > 1) (recPos - 1).coerceAtLeast(0) else 0
+        }
+    }
+    val initialOffset = remember(course.entity.id) {
+        savedScrollPosition?.second ?: 0
+    }
+    val listState = rememberLazyListState(
+        initialFirstVisibleItemIndex = initialIndex,
+        initialFirstVisibleItemScrollOffset = initialOffset
+    )
+
+    DisposableEffect(course.entity.id) {
+        onDispose {
+            onSaveScrollPosition(
+                listState.firstVisibleItemIndex,
+                listState.firstVisibleItemScrollOffset
+            )
         }
     }
 
@@ -113,8 +242,8 @@ fun UnitListScreen(
         label = "glasmio_header_divider"
     )
 
-    val accent = remember(course.entity.id, units.firstOrNull()?.accentHex) {
-        collectionAccent(course, units)
+    val accent = remember(course.entity.id, canonicalUnits.firstOrNull()?.accentHex, monetPrimary) {
+        collectionAccent(course, canonicalUnits, fallbackPrimary = monetPrimary)
     }
     val progress = if (course.totalUnits > 0) {
         course.completedUnits.toFloat() / course.totalUnits.toFloat()
@@ -124,7 +253,7 @@ fun UnitListScreen(
 
     with(sharedTransitionScope) {
         Surface(
-            color = PaperBackground,
+            color = monetBackground,
             shape = RoundedCornerShape(0.dp),
             modifier = modifier
                 .fillMaxSize()
@@ -144,7 +273,7 @@ fun UnitListScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(PaperBackground)
+                        .background(monetBackground)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -229,27 +358,58 @@ fun UnitListScreen(
                     }
 
                     itemsIndexed(
-                        items = units,
+                        items = displayUnits,
                         key = { _, item -> "${item.courseId}::${item.id}" }
                     ) { index, unit ->
-                        val unlocked = isUnitUnlocked(units, index)
-                        val prevUnit = units.getOrNull(index - 1)
-                        val isNextRecommended = unlocked && !unit.isCompleted && index == nextRecommendedIdx
+                        val unitKey = "${unit.courseId}::${unit.id}"
+                        val unlocked = unlockedMap[unitKey] == true
+                        val prevUnit = prevUnitMap[unitKey]
+                        val isNextRecommended = unlocked && !unit.isCompleted && unitKey == nextRecommendedKey
+                        val isAnimatingCard = unitKey == activeAnimatingKey
+
+                        val cardRainbowAlpha by animateFloatAsState(
+                            targetValue = if (isAnimatingCard && showFlowingRainbow && !settleToGray) 1f else 0f,
+                            animationSpec = tween(durationMillis = 420),
+                            label = "review_rainbow_alpha_$unitKey"
+                        )
+                        val isSettledGray = when {
+                            isAnimatingCard -> settleToGray
+                            else -> unit.isReviewed
+                        }
+
                         FlatUnitCard(
                             unit = unit,
                             unlocked = unlocked,
                             isNextRecommended = isNextRecommended,
+                            isSettledGray = isSettledGray,
+                            rainbowOverlayAlpha = cardRainbowAlpha,
+                            bounceScale = if (isAnimatingCard) sinkBounceScale.value else 1f,
                             displayAccentOverride = accent,
                             sharedTransitionScope = sharedTransitionScope,
                             animatedVisibilityScope = animatedVisibilityScope,
                             onClick = {
                                 if (unlocked) {
+                                    onSaveScrollPosition(
+                                        listState.firstVisibleItemIndex,
+                                        listState.firstVisibleItemScrollOffset
+                                    )
+                                    feedback?.play(FeedbackCue.ENTER_COURSE)
                                     onOpenUnit(unit)
                                 } else {
                                     onLockedUnitClick(unit, prevUnit)
                                 }
                             },
-                            modifier = Modifier.testTag("unit_list_item_$index")
+                            modifier = Modifier
+                                .zIndex(if (isAnimatingCard) 20f else 0f)
+                                .animateItem(
+                                    fadeInSpec = tween(durationMillis = 220),
+                                    fadeOutSpec = tween(durationMillis = 220),
+                                    placementSpec = spring(
+                                        dampingRatio = 0.72f,
+                                        stiffness = 190f
+                                    )
+                                )
+                                .testTag("unit_list_item_$index")
                         )
                     }
                 }
@@ -264,24 +424,51 @@ private fun FlatUnitCard(
     unit: UnitItem,
     unlocked: Boolean,
     isNextRecommended: Boolean,
+    isSettledGray: Boolean,
+    rainbowOverlayAlpha: Float,
+    bounceScale: Float,
     displayAccentOverride: Color,
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedVisibilityScope,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
+
     val rawAccent = remember(unit.accentHex, displayAccentOverride) {
         if (unit.accentHex.isNotBlank()) parseAccentColor(unit.accentHex) else displayAccentOverride
     }
-    val displayAccent = if (unlocked) rawAccent else Color(0xFF94A3B8)
+    val displayAccent = when {
+        isSettledGray -> ReviewedGrayInk
+        unlocked -> rawAccent
+        else -> Color(0xFF94A3B8)
+    }
     val previewSentence = unit.sentences.firstOrNull()?.en.orEmpty()
 
-    val borderColor = when {
-        isNextRecommended -> displayAccent
-        unit.isCompleted -> SuccessGreen.copy(alpha = 0.4f)
-        else -> HairlineDivider
+    val targetCardColor = if (isSettledGray) ReviewedGraySurface else CardWhite
+    val animatedCardColor by animateColorAsState(
+        targetValue = targetCardColor,
+        animationSpec = tween(durationMillis = 480),
+        label = "unit_card_bg_${unit.id}"
+    )
+
+    val borderColor by animateColorAsState(
+        targetValue = when {
+            rainbowOverlayAlpha > 0.15f -> Color.White.copy(alpha = 0.85f)
+            isSettledGray -> ReviewedGrayBorder
+            isNextRecommended -> displayAccent
+            unit.isCompleted -> SuccessGreen.copy(alpha = 0.4f)
+            else -> HairlineDivider
+        },
+        animationSpec = tween(durationMillis = 360),
+        label = "unit_card_border_${unit.id}"
+    )
+    val borderWidth = when {
+        rainbowOverlayAlpha > 0.15f -> 1.8.dp
+        isNextRecommended -> 1.6.dp
+        else -> 1.dp
     }
-    val borderWidth = if (isNextRecommended) 1.6.dp else 1.dp
 
     val statsLabel = buildString {
         if (unit.words.isNotEmpty()) append("${unit.words.size} 词  ")
@@ -289,15 +476,53 @@ private fun FlatUnitCard(
         append("${unit.quizzes.size} 题")
     }
 
+    val infiniteTransition = rememberInfiniteTransition(label = "flowing_card_rainbow")
+    val flowPhase by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1600, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "rainbow_flow_phase"
+    )
+
+    val isRainbowActive = rainbowOverlayAlpha > 0.25f
+    val titleColor = when {
+        isRainbowActive -> Color(0xFF141821)
+        isSettledGray -> ReviewedGrayInk
+        else -> InkPrimary
+    }
+    val subtitleColor = when {
+        isRainbowActive -> Color(0xFF283044)
+        isSettledGray -> ReviewedGraySubInk
+        else -> InkSecondary
+    }
+    val metaColor = when {
+        isRainbowActive -> Color(0xFF394256)
+        isSettledGray -> ReviewedGraySubInk
+        else -> InkTertiary
+    }
+
     with(sharedTransitionScope) {
         Surface(
             onClick = onClick,
             shape = RoundedCornerShape(30.dp),
-            color = CardWhite,
-            shadowElevation = if (isNextRecommended) 5.dp else 2.dp,
+            color = animatedCardColor,
+            shadowElevation = when {
+                bounceScale > 1.01f -> 14.dp
+                rainbowOverlayAlpha > 0.1f -> 8.dp
+                isSettledGray -> 0.dp
+                isNextRecommended -> 5.dp
+                else -> 2.dp
+            },
             border = BorderStroke(borderWidth, borderColor),
             modifier = modifier
                 .fillMaxWidth()
+                .graphicsLayer {
+                    scaleX = bounceScale
+                    scaleY = bounceScale
+                }
                 .sharedBounds(
                     sharedContentState = rememberSharedContentState(
                         key = "unit_card_${unit.courseId}::${unit.id}"
@@ -306,171 +531,211 @@ private fun FlatUnitCard(
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds
                 )
         ) {
-            Row(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 18.dp)
-                    .alpha(if (unlocked) 1f else 0.62f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    .drawBehind {
+                        if (rainbowOverlayAlpha > 0.005f) {
+                            val w = size.width
+                            val h = size.height
+                            val shift = (flowPhase * w * 1.4f)
+                            val flowingColors = listOf(
+                                Color(0xFFFFB5C5),
+                                Color(0xFFFFD59E),
+                                Color(0xFFA7F3D0),
+                                Color(0xFF93C5FD),
+                                Color(0xFFC4B5FD),
+                                Color(0xFFFFB5C5),
+                                Color(0xFFFFD59E)
+                            )
+                            drawRect(
+                                brush = Brush.linearGradient(
+                                    colors = flowingColors,
+                                    start = Offset(-w + shift, 0f),
+                                    end = Offset(w + shift, h)
+                                ),
+                                alpha = rainbowOverlayAlpha
+                            )
+                        }
+                    }
             ) {
-                Box(
-                    contentAlignment = Alignment.Center,
+                Row(
                     modifier = Modifier
-                        .size(54.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(
-                            when {
-                                unit.isCompleted -> SuccessGreenSoft
-                                unlocked -> displayAccent.copy(alpha = 0.14f)
-                                else -> Color(0xFFF1F3F8)
-                            }
-                        )
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 18.dp)
+                        .alpha(if (unlocked) 1f else 0.62f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    when {
-                        unit.isCompleted -> Icon(
-                            imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = "已完成",
-                            tint = SuccessGreen,
-                            modifier = Modifier.size(26.dp)
-                        )
-                        !unlocked -> Icon(
-                            imageVector = Icons.Rounded.Lock,
-                            contentDescription = "未解锁",
-                            tint = InkSecondary,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = unit.badgeTop,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = displayAccent,
-                                fontWeight = FontWeight.Bold,
-                                lineHeight = 12.sp
-                            )
-                            Text(
-                                text = unit.badgeBottom,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = displayAccent,
-                                fontWeight = FontWeight.ExtraBold,
-                                lineHeight = 18.sp
-                            )
-                        }
-                    }
-                }
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = unit.title,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = InkPrimary,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
-                        if (unit.isBookmarked) {
-                            Icon(
-                                imageVector = Icons.Rounded.Bookmark,
-                                contentDescription = "已收藏",
-                                tint = BookmarkGold,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-
-                    if (previewSentence.isNotBlank()) {
-                        Text(
-                            text = previewSentence,
-                            fontFamily = EditorialSerifFamily,
-                            fontSize = 14.sp,
-                            color = InkSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = statsLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = InkTertiary
-                        )
-                        if (unit.isCompleted && unit.bestQuizScore != null && unit.totalQuizCount > 0) {
-                            Text(
-                                text = "最佳 ${unit.bestQuizScore}/${unit.totalQuizCount}",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = SuccessGreen,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
-                }
-
-                when {
-                    !unlocked -> Unit
-                    unit.isCompleted -> Box(
+                    Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(CardSubtleSurface)
-                            .padding(horizontal = 12.dp, vertical = 7.dp)
+                            .size(54.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(
+                                when {
+                                    isRainbowActive -> Color.White.copy(alpha = 0.72f)
+                                    isSettledGray -> ReviewedGrayBadgeBg
+                                    unit.isCompleted -> SuccessGreenSoft
+                                    unlocked -> displayAccent.copy(alpha = 0.14f)
+                                    else -> Color(0xFFF1F3F8)
+                                }
+                            )
+                    ) {
+                        when {
+                            unit.isCompleted -> Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = "已完成",
+                                tint = when {
+                                    isSettledGray -> ReviewedGrayInk
+                                    else -> SuccessGreen
+                                },
+                                modifier = Modifier.size(26.dp)
+                            )
+                            !unlocked -> Icon(
+                                imageVector = Icons.Rounded.Lock,
+                                contentDescription = "未解锁",
+                                tint = InkSecondary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = unit.badgeTop,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = displayAccent,
+                                    fontWeight = FontWeight.Bold,
+                                    lineHeight = 12.sp
+                                )
+                                Text(
+                                    text = unit.badgeBottom,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = displayAccent,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    lineHeight = 18.sp
+                                )
+                            }
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Replay,
-                                contentDescription = "复习",
-                                tint = displayAccent,
-                                modifier = Modifier.size(14.dp)
-                            )
                             Text(
-                                text = "复习",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = displayAccent,
-                                fontWeight = FontWeight.Bold
+                                text = unit.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = titleColor,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            if (unit.isBookmarked) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Bookmark,
+                                    contentDescription = "已收藏",
+                                    tint = if (isSettledGray) ReviewedGraySubInk else BookmarkGold,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+
+                        if (previewSentence.isNotBlank()) {
+                            Text(
+                                text = previewSentence,
+                                fontFamily = EditorialSerifFamily,
+                                fontSize = 14.sp,
+                                color = subtitleColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = statsLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = metaColor
+                            )
+                            if (unit.isCompleted && unit.bestQuizScore != null && unit.totalQuizCount > 0) {
+                                Text(
+                                    text = "最佳 ${unit.bestQuizScore}/${unit.totalQuizCount}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (isSettledGray) ReviewedGraySubInk else SuccessGreen,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
                     }
-                    isNextRecommended -> Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(displayAccent)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = "开始",
-                            tint = Color.White,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                    else -> Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .size(34.dp)
-                            .clip(CircleShape)
-                            .background(ActionBlueSoft)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = "进入",
-                            tint = ActionBlue,
-                            modifier = Modifier.size(16.dp)
-                        )
+
+                    when {
+                        !unlocked -> Unit
+                        unit.isCompleted -> Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(
+                                    when {
+                                        isRainbowActive -> Color.White.copy(alpha = 0.78f)
+                                        isSettledGray -> ReviewedGrayBadgeBg
+                                        else -> CardSubtleSurface
+                                    }
+                                )
+                                .padding(horizontal = 12.dp, vertical = 7.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Replay,
+                                    contentDescription = "复习",
+                                    tint = if (isRainbowActive) monetPrimary else displayAccent,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Text(
+                                    text = "复习",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (isRainbowActive) monetPrimary else displayAccent,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                        isNextRecommended -> Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(displayAccent)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = "开始",
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        else -> Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .background(monetPrimarySoft)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = "进入",
+                                tint = monetPrimary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
                     }
                 }
             }

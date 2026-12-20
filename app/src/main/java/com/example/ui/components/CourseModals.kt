@@ -129,7 +129,7 @@ fun CatalogDownloadSheet(
                             .height(180.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = ActionBlue, strokeWidth = 2.5.dp)
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, strokeWidth = 2.5.dp)
                     }
                 }
                 !errorMessage.isNullOrBlank() -> {
@@ -165,6 +165,8 @@ fun CatalogDownloadSheet(
                     }
                 }
                 else -> {
+                    val monetPrimary = MaterialTheme.colorScheme.primary
+                    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -179,7 +181,7 @@ fun CatalogDownloadSheet(
                         Text(
                             text = if (allSelected) "取消全选" else "全选",
                             style = MaterialTheme.typography.labelLarge,
-                            color = ActionBlue,
+                            color = monetPrimary,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(14.dp))
@@ -198,10 +200,10 @@ fun CatalogDownloadSheet(
                             val isSelected = entry.path in selectedPaths
                             Surface(
                                 shape = RoundedCornerShape(24.dp),
-                                color = if (isSelected) ActionBlueSoft.copy(alpha = 0.6f) else CardSubtleSurface,
+                                color = if (isSelected) monetPrimarySoft.copy(alpha = 0.6f) else CardSubtleSurface,
                                 border = BorderStroke(
                                     width = if (isSelected) 1.4.dp else 1.dp,
-                                    color = if (isSelected) ActionBlue else HairlineDivider
+                                    color = if (isSelected) monetPrimary else HairlineDivider
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -220,7 +222,7 @@ fun CatalogDownloadSheet(
                                         checked = isSelected,
                                         onCheckedChange = { if (!isDownloading) onToggleSelect(entry.path) },
                                         enabled = !isDownloading,
-                                        colors = CheckboxDefaults.colors(checkedColor = ActionBlue)
+                                        colors = CheckboxDefaults.colors(checkedColor = monetPrimary)
                                     )
                                     Row(
                                         modifier = Modifier.weight(1f),
@@ -230,13 +232,13 @@ fun CatalogDownloadSheet(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(10.dp))
-                                                .background(ActionBlue.copy(alpha = 0.12f))
+                                                .background(monetPrimary.copy(alpha = 0.12f))
                                                 .padding(horizontal = 7.dp, vertical = 3.dp)
                                         ) {
                                             Text(
                                                 text = entry.language,
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = ActionBlue,
+                                                color = monetPrimary,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
@@ -271,7 +273,7 @@ fun CatalogDownloadSheet(
                     if (isDownloading && !progressText.isNullOrBlank()) {
                         Surface(
                             shape = RoundedCornerShape(20.dp),
-                            color = ActionBlueSoft.copy(alpha = 0.7f),
+                            color = monetPrimarySoft.copy(alpha = 0.7f),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
@@ -280,14 +282,14 @@ fun CatalogDownloadSheet(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 CircularProgressIndicator(
-                                    color = ActionBlue,
+                                    color = monetPrimary,
                                     strokeWidth = 2.dp,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
                                     text = progressText,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = ActionBlue,
+                                    color = monetPrimary,
                                     fontWeight = FontWeight.Medium
                                 )
                             }
@@ -298,7 +300,7 @@ fun CatalogDownloadSheet(
                         onClick = onDownloadSelected,
                         enabled = selectedPaths.isNotEmpty() && !isDownloading,
                         shape = RoundedCornerShape(50),
-                        colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = monetPrimary),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(54.dp)
@@ -398,10 +400,10 @@ fun CourseLibrarySheet(
                         }
                         Surface(
                             shape = RoundedCornerShape(26.dp),
-                            color = if (isActive) ActionBlueSoft.copy(alpha = 0.7f) else CardSubtleSurface,
+                            color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f) else CardSubtleSurface,
                             border = BorderStroke(
                                 1.2.dp,
-                                if (isActive) ActionBlue else HairlineDivider
+                                if (isActive) MaterialTheme.colorScheme.primary else HairlineDivider
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -438,7 +440,7 @@ fun CourseLibrarySheet(
                                         Icon(
                                             imageVector = Icons.Rounded.CheckCircle,
                                             contentDescription = "当前",
-                                            tint = ActionBlue,
+                                            tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(20.dp)
                                         )
                                     }
@@ -459,7 +461,7 @@ fun CourseLibrarySheet(
                                 ) {
                                     LinearProgressIndicator(
                                         progress = { progress },
-                                        color = if (progress >= 1f) SuccessGreen else ActionBlue,
+                                        color = if (progress >= 1f) SuccessGreen else MaterialTheme.colorScheme.primary,
                                         trackColor = HairlineDivider,
                                         modifier = Modifier
                                             .weight(1f)
@@ -538,12 +540,12 @@ fun ImportCourseSheet(
                         modifier = Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(16.dp))
-                            .background(ActionBlueSoft)
+                            .background(MaterialTheme.colorScheme.primaryContainer)
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.CloudDownload,
                             contentDescription = null,
-                            tint = ActionBlue,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -582,12 +584,12 @@ fun ImportCourseSheet(
                         modifier = Modifier
                             .size(44.dp)
                             .clip(RoundedCornerShape(16.dp))
-                            .background(ActionBlueSoft)
+                            .background(MaterialTheme.colorScheme.primaryContainer)
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.FileOpen,
                             contentDescription = null,
-                            tint = ActionBlue,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -616,12 +618,12 @@ fun ImportCourseSheet(
 @Composable
 private fun SourceBadge(source: CourseSource) {
     val bg = when (source) {
-        CourseSource.BUNDLED -> ActionBlueSoft
+        CourseSource.BUNDLED -> MaterialTheme.colorScheme.primaryContainer
         CourseSource.LOCAL -> SuccessGreenSoft
         CourseSource.URL -> Color(0xFFFEF3C7)
     }
     val fg = when (source) {
-        CourseSource.BUNDLED -> ActionBlue
+        CourseSource.BUNDLED -> MaterialTheme.colorScheme.primary
         CourseSource.LOCAL -> SuccessGreen
         CourseSource.URL -> Color(0xFFB45309)
     }

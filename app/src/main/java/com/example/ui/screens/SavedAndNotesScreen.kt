@@ -136,7 +136,7 @@ fun SavedAndNotesScreen(
                 singleLine = true,
                 shape = RoundedCornerShape(26.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = ActionBlue,
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = HairlineDivider,
                     focusedContainerColor = CardSubtleSurface,
                     unfocusedContainerColor = CardSubtleSurface
@@ -154,14 +154,15 @@ fun SavedAndNotesScreen(
                 "${stringResource(R.string.label_saved_tab)} (${bookmarkedUnits.size})",
                 "${stringResource(R.string.label_notes_tab)} (${notedUnits.size})"
             )
+            val monetPrimary = MaterialTheme.colorScheme.primary
             TabRow(
                 selectedTabIndex = selectedTab,
                 containerColor = CardWhite,
-                contentColor = ActionBlue,
+                contentColor = monetPrimary,
                 indicator = { tabPositions ->
                     TabRowDefaults.SecondaryIndicator(
                         modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                        color = ActionBlue
+                        color = monetPrimary
                     )
                 },
                 divider = { HorizontalDivider(color = HairlineDivider) },
@@ -175,7 +176,7 @@ fun SavedAndNotesScreen(
                             Text(
                                 text = title,
                                 style = MaterialTheme.typography.labelLarge,
-                                color = if (selectedTab == idx) ActionBlue else InkSecondary
+                                color = if (selectedTab == idx) monetPrimary else InkSecondary
                             )
                         }
                     )
@@ -186,7 +187,7 @@ fun SavedAndNotesScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(PaperBackground),
+                    .background(MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.TopCenter
             ) {
                 if (displayed.isEmpty()) {

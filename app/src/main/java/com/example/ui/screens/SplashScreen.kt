@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,14 +36,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.theme.AccentTeal
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
 import com.example.ui.theme.CardWhite
 import com.example.ui.theme.EditorialSerifFamily
-import com.example.ui.theme.GeminiIndigo
 import com.example.ui.theme.InkPrimary
-import com.example.ui.theme.PaperBackground
 
 /**
  * Placeholder Gemini-inspired splash screen with a diagonal glass-wipe exit transition
@@ -134,12 +130,18 @@ fun SplashScreen(
             }
             .background(
                 Brush.radialGradient(
-                    colors = listOf(ActionBlueSoft, PaperBackground),
+                    colors = listOf(
+                        MaterialTheme.colorScheme.primaryContainer,
+                        MaterialTheme.colorScheme.background
+                    ),
                     radius = 980f
                 )
             )
             .testTag("splash_screen")
     ) {
+        val primaryColor = MaterialTheme.colorScheme.primary
+        val secondaryColor = MaterialTheme.colorScheme.secondary
+        val tertiaryColor = MaterialTheme.colorScheme.tertiary
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
@@ -170,7 +172,7 @@ fun SplashScreen(
                         drawPath(
                             path = starPath,
                             brush = Brush.linearGradient(
-                                colors = listOf(ActionBlue, GeminiIndigo, AccentTeal),
+                                colors = listOf(primaryColor, tertiaryColor, secondaryColor),
                                 start = Offset(0f, 0f),
                                 end = Offset(size.width, size.height)
                             )

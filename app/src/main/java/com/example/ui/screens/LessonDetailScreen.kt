@@ -125,12 +125,13 @@ import com.example.data.QuizJson
 import com.example.data.SentenceJson
 import com.example.data.UnitItem
 import com.example.data.WordJson
+import com.example.feedback.FeedbackCue
+import com.example.feedback.LocalAppFeedback
 import com.example.quiz.AnswerEvaluator
 import com.example.quiz.EvaluationResult
+import com.example.quiz.ReviewPassEvaluator
 import com.example.tts.TtsUiState
 import com.example.ui.components.AnnotatedSentenceText
-import com.example.ui.theme.ActionBlue
-import com.example.ui.theme.ActionBlueSoft
 import com.example.ui.theme.BookmarkGold
 import com.example.ui.theme.BookmarkGoldSoft
 import com.example.ui.theme.CardSubtleSurface
@@ -142,7 +143,6 @@ import com.example.ui.theme.HairlineDivider
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.InkTertiary
-import com.example.ui.theme.PaperBackground
 import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.SuccessGreenSoft
 import com.example.ui.theme.parseAccentColor
@@ -186,6 +186,7 @@ fun LessonDetailScreen(
     onToggleBookmark: () -> Unit,
     onToggleComplete: () -> Unit,
     onMarkCompleted: () -> Unit,
+    onMarkReviewed: () -> Unit = {},
     onSaveNote: (String) -> Unit,
     onSpeak: (text: String, slow: Boolean, utteranceId: String) -> Unit,
     onRecordQuizScore: (score: Int, total: Int) -> Unit,
@@ -193,7 +194,12 @@ fun LessonDetailScreen(
     sharedTransitionScope: SharedTransitionScope? = null,
     animatedVisibilityScope: AnimatedVisibilityScope? = null
 ) {
-    val accent = remember(unit.accentHex) { parseAccentColor(unit.accentHex) }
+    val feedback = LocalAppFeedback.current
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetBackground = MaterialTheme.colorScheme.background
+    val accent = remember(unit.accentHex, monetPrimary) {
+        if (unit.accentHex.isNotBlank()) parseAccentColor(unit.accentHex) else monetPrimary
+    }
     val keyboardController = LocalSoftwareKeyboardController.current
     val coroutineScope = rememberCoroutineScope()
 
@@ -209,6 +215,12 @@ fun LessonDetailScreen(
     var showNotesSheet by remember { mutableStateOf(false) }
     var showPhrasesSheet by remember { mutableStateOf(false) }
     var showExitConfirmSheet by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showExitConfirmSheet) {
+        if (showExitConfirmSheet) {
+            feedback?.play(FeedbackCue.EXIT_PROMPT)
+        }
+    }
 
     // Sequential lesson state machine: ALWAYS New Words -> Grammar/Sentences -> Quizzes
     val totalWords = if (isReviewMode) 0 else unit.words.size
@@ -230,6 +242,7 @@ fun LessonDetailScreen(
     var totalRetryAttempts by remember(unit.courseId, unit.id, isReviewMode) { mutableIntStateOf(0) }
     var masteredCount by remember(unit.courseId, unit.id, isReviewMode) { mutableIntStateOf(0) }
     var scoreRecorded by remember(unit.courseId, unit.id, isReviewMode) { mutableStateOf(false) }
+    var completionCuePlayed by remember(unit.courseId, unit.id, isReviewMode) { mutableStateOf(false) }
 
     // Current quiz interaction state using immutable QuizFeedbackState
     var selectedOption by remember { mutableStateOf<String?>(null) }
@@ -259,6 +272,7 @@ fun LessonDetailScreen(
         totalRetryAttempts = 0
         masteredCount = 0
         scoreRecorded = false
+        completionCuePlayed = false
         resetQuestionInput()
     }
 
@@ -281,6 +295,8 @@ fun LessonDetailScreen(
             selectedOrderIndices.isNotEmpty()
         )
 
+    val reviewPassed = ReviewPassEvaluator.isReviewPassed(firstRoundCorrectIds.size, totalQuizzes)
+
     val performExit: () -> Unit = {
         if (noteDraft != unit.userNote) onSaveNote(noteDraft)
         showExitConfirmSheet = false
@@ -292,15 +308,31 @@ fun LessonDetailScreen(
             keyboardController?.hide()
             showExitConfirmSheet = true
         } else {
+            if (phase is LessonPhase.Summary && isReviewMode && reviewPassed) {
+                onMarkReviewed()
+            } else if (phase is LessonPhase.Summary && !isReviewMode) {
+                onMarkCompleted()
+            }
             performExit()
         }
     }
     BackHandler(onBack = requestBack)
 
     LaunchedEffect(phase) {
-        if (phase is LessonPhase.Summary && !scoreRecorded && totalQuizzes > 0) {
-            scoreRecorded = true
-            onRecordQuizScore(firstRoundCorrectIds.size, totalQuizzes)
+        if (phase is LessonPhase.Summary) {
+            if (!scoreRecorded && totalQuizzes > 0) {
+                scoreRecorded = true
+                onRecordQuizScore(firstRoundCorrectIds.size, totalQuizzes)
+            }
+            if (!completionCuePlayed) {
+                completionCuePlayed = true
+                val cue = when {
+                    !isReviewMode -> FeedbackCue.LESSON_COMPLETE
+                    reviewPassed -> FeedbackCue.REVIEW_PASS
+                    else -> FeedbackCue.REVIEW_FAIL
+                }
+                feedback?.play(cue)
+            }
         }
     }
 
@@ -339,7 +371,7 @@ fun LessonDetailScreen(
     }
 
     Surface(
-        color = PaperBackground,
+        color = monetBackground,
         modifier = containerModifier
     ) {
         Column(
@@ -459,6 +491,7 @@ fun LessonDetailScreen(
                                 hasSentencesAfter = totalSentences > 0,
                                 hasQuizAfter = totalQuizzes > 0,
                                 onContinue = {
+                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
                                     wordCursor += 1
                                     resetQuestionInput()
                                 }
@@ -483,6 +516,7 @@ fun LessonDetailScreen(
                                 isLastStudy = currentPhase.sentenceIndex == totalSentences - 1,
                                 hasQuizAfter = totalQuizzes > 0,
                                 onContinue = {
+                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
                                     studyCursor += 1
                                     resetQuestionInput()
                                 }
@@ -632,6 +666,7 @@ fun LessonDetailScreen(
                                     }
                                 },
                                 onNextAfterFeedback = {
+                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
                                     val checked = feedbackState as? QuizFeedbackState.Checked
                                     val wasCorrect = checked?.isCorrect == true
                                     if (quizQueue.isNotEmpty()) {
@@ -654,6 +689,7 @@ fun LessonDetailScreen(
                             RetryIntroView(
                                 wrongCount = currentPhase.wrongCount,
                                 onStartRetry = {
+                                    feedback?.play(FeedbackCue.NEXT_QUESTION)
                                     quizQueue.addAll(retryQueue)
                                     retryQueue.clear()
                                     inRetryRound = true
@@ -667,12 +703,19 @@ fun LessonDetailScreen(
                             LessonSummaryView(
                                 unit = unit,
                                 isReviewMode = isReviewMode,
+                                reviewPassed = reviewPassed,
                                 accent = accent,
                                 firstRoundCorrect = firstRoundCorrectIds.size,
                                 totalQuizzes = totalQuizzes,
                                 retryAttempts = totalRetryAttempts,
                                 onCompleteAndBack = {
-                                    onMarkCompleted()
+                                    if (isReviewMode) {
+                                        if (reviewPassed) {
+                                            onMarkReviewed()
+                                        }
+                                    } else {
+                                        onMarkCompleted()
+                                    }
                                     performExit()
                                 },
                                 onRestart = { restartLesson() },
@@ -1746,7 +1789,7 @@ private fun QuizStepView(
                                 Surface(
                                     shape = RoundedCornerShape(18.dp),
                                     color = if (snap.typoIndices.isNotEmpty() || snap.missingCount > 0) {
-                                        ActionBlueSoft
+                                        MaterialTheme.colorScheme.primaryContainer
                                     } else {
                                         Color.White.copy(alpha = 0.72f)
                                     },
@@ -1758,7 +1801,7 @@ private fun QuizStepView(
                                         lineHeight = 22.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = if (snap.typoIndices.isNotEmpty() || snap.missingCount > 0) {
-                                            ActionBlue
+                                            MaterialTheme.colorScheme.primary
                                         } else {
                                             InkPrimary
                                         },
@@ -1857,6 +1900,7 @@ private fun RetryIntroView(
 private fun LessonSummaryView(
     unit: UnitItem,
     isReviewMode: Boolean,
+    reviewPassed: Boolean,
     accent: Color,
     firstRoundCorrect: Int,
     totalQuizzes: Int,
@@ -1865,6 +1909,12 @@ private fun LessonSummaryView(
     onRestart: () -> Unit,
     onOpenNotes: () -> Unit
 ) {
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val reviewFailed = isReviewMode && !reviewPassed
+    val errorPercent = remember(firstRoundCorrect, totalQuizzes) {
+        ReviewPassEvaluator.errorRatePercent(firstRoundCorrect, totalQuizzes)
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -1876,21 +1926,25 @@ private fun LessonSummaryView(
             modifier = Modifier
                 .size(88.dp)
                 .clip(CircleShape)
-                .background(SuccessGreenSoft),
+                .background(if (reviewFailed) ErrorRedSoft else SuccessGreenSoft),
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Rounded.CheckCircle,
+                imageVector = if (reviewFailed) Icons.Rounded.ErrorOutline else Icons.Rounded.CheckCircle,
                 contentDescription = null,
-                tint = SuccessGreen,
+                tint = if (reviewFailed) ErrorRed else SuccessGreen,
                 modifier = Modifier.size(48.dp)
             )
         }
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = if (isReviewMode) "复习完成" else "单元已通关",
+            text = when {
+                reviewFailed -> "复习未通过"
+                isReviewMode -> "复习合格"
+                else -> "单元已通关"
+            },
             style = MaterialTheme.typography.headlineSmall,
-            color = InkPrimary,
+            color = if (reviewFailed) ErrorRed else InkPrimary,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(6.dp))
@@ -1909,52 +1963,103 @@ private fun LessonSummaryView(
                 SummaryStatCard(
                     label = "首次答对",
                     value = "$firstRoundCorrect / $totalQuizzes",
-                    color = accent,
+                    color = if (reviewFailed) ErrorRed else accent,
                     modifier = Modifier.weight(1f)
                 )
-                SummaryStatCard(
-                    label = "错题重练",
-                    value = if (retryAttempts == 0) "一次全对" else "$retryAttempts 次",
-                    color = if (retryAttempts == 0) SuccessGreen else BookmarkGold,
-                    modifier = Modifier.weight(1f)
-                )
+                if (isReviewMode) {
+                    SummaryStatCard(
+                        label = "错误率",
+                        value = "$errorPercent%",
+                        color = if (reviewFailed) ErrorRed else SuccessGreen,
+                        modifier = Modifier.weight(1f)
+                    )
+                } else {
+                    SummaryStatCard(
+                        label = "错题重练",
+                        value = if (retryAttempts == 0) "一次全对" else "$retryAttempts 次",
+                        color = if (retryAttempts == 0) SuccessGreen else BookmarkGold,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
 
         Spacer(modifier = Modifier.height(30.dp))
-        Button(
-            onClick = onCompleteAndBack,
-            shape = RoundedCornerShape(50),
-            colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(54.dp)
-                .testTag("summary_complete_button")
-        ) {
-            Text(
-                text = if (unit.isCompleted || isReviewMode) "返回" else "完成并解锁下一单元",
-                style = MaterialTheme.typography.labelLarge,
-                color = Color.White,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        Spacer(modifier = Modifier.height(10.dp))
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            OutlinedButton(
+        if (reviewFailed) {
+            Button(
                 onClick = onRestart,
                 shape = RoundedCornerShape(50),
-                modifier = Modifier.weight(1f).height(48.dp)
+                colors = ButtonDefaults.buttonColors(containerColor = ErrorRed),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+                    .testTag("summary_retry_review_button")
             ) {
-                Text("再练一遍")
+                Text(
+                    text = "再复习一遍",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
             }
-            TextButton(
-                onClick = onOpenNotes,
-                modifier = Modifier.weight(1f).height(48.dp)
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text("写学习笔记", color = accent)
+                OutlinedButton(
+                    onClick = onCompleteAndBack,
+                    shape = RoundedCornerShape(50),
+                    modifier = Modifier.weight(1f).height(48.dp).testTag("summary_complete_button")
+                ) {
+                    Text("返回")
+                }
+                TextButton(
+                    onClick = onOpenNotes,
+                    modifier = Modifier.weight(1f).height(48.dp)
+                ) {
+                    Text("写学习笔记", color = accent)
+                }
+            }
+        } else {
+            Button(
+                onClick = onCompleteAndBack,
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(containerColor = monetPrimary),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+                    .testTag("summary_complete_button")
+            ) {
+                Text(
+                    text = when {
+                        isReviewMode -> "完成复习"
+                        unit.isCompleted -> "返回"
+                        else -> "完成并解锁下一单元"
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedButton(
+                    onClick = onRestart,
+                    shape = RoundedCornerShape(50),
+                    modifier = Modifier.weight(1f).height(48.dp)
+                ) {
+                    Text("再练一遍")
+                }
+                TextButton(
+                    onClick = onOpenNotes,
+                    modifier = Modifier.weight(1f).height(48.dp)
+                ) {
+                    Text("写学习笔记", color = accent)
+                }
             }
         }
     }
@@ -2297,10 +2402,12 @@ private fun InlineFillBlankCard(
         (charCount * 14 + 24).coerceIn(68, 240).dp
     }
 
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
     val hasTypos = isChecked && isCorrect && (typoIndices.isNotEmpty() || missingCount > 0)
 
     val underlineColor = when {
-        hasTypos -> ActionBlue
+        hasTypos -> monetPrimary
         isChecked && isCorrect -> SuccessGreen
         isChecked && !isCorrect -> ErrorRed
         isFocused -> accent
@@ -2312,9 +2419,9 @@ private fun InlineFillBlankCard(
         else -> accent
     }
 
-    val typoVisualTransformation = remember(isChecked, typoIndices) {
+    val typoVisualTransformation = remember(isChecked, typoIndices, monetPrimary) {
         if (isChecked && typoIndices.isNotEmpty()) {
-            TypoHighlightVisualTransformation(typoIndices, ActionBlue)
+            TypoHighlightVisualTransformation(typoIndices, monetPrimary)
         } else {
             VisualTransformation.None
         }
@@ -2346,7 +2453,7 @@ private fun InlineFillBlankCard(
             border = BorderStroke(
                 width = if (isFocused && !isChecked) 1.5.dp else 1.dp,
                 color = when {
-                    hasTypos -> ActionBlue.copy(alpha = 0.55f)
+                    hasTypos -> monetPrimary.copy(alpha = 0.55f)
                     isChecked && isCorrect -> SuccessGreen.copy(alpha = 0.55f)
                     isChecked && !isCorrect -> ErrorRed.copy(alpha = 0.55f)
                     isFocused -> accent.copy(alpha = 0.65f)
@@ -2461,12 +2568,12 @@ private fun InlineFillBlankCard(
                         if (!isCorrect || hasTypos) {
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
-                                color = if (hasTypos) ActionBlueSoft else SuccessGreenSoft
+                                color = if (hasTypos) monetPrimarySoft else SuccessGreenSoft
                             ) {
                                 Text(
                                     text = "标准：$primaryAnswer",
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = if (hasTypos) ActionBlue else SuccessGreen,
+                                    color = if (hasTypos) monetPrimary else SuccessGreen,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )

@@ -144,8 +144,10 @@ fun MoZuiScreen(
     val safeIndex = if (prompts.isEmpty()) 0 else cursor.coerceIn(0, prompts.lastIndex)
     val current = prompts.getOrNull(safeIndex)
 
-    val rawAccent = remember(current?.accentHex) {
-        parseAccentColor(current?.accentHex ?: "#475891")
+    val monetPrimary = MaterialTheme.colorScheme.primary
+    val monetPrimarySoft = MaterialTheme.colorScheme.primaryContainer
+    val rawAccent = remember(current?.accentHex, monetPrimary) {
+        if (!current?.accentHex.isNullOrBlank()) parseAccentColor(current!!.accentHex) else monetPrimary
     }
     val accent by animateColorAsState(
         targetValue = rawAccent,
@@ -362,12 +364,12 @@ fun MoZuiScreen(
                                 modifier = Modifier
                                     .size(64.dp)
                                     .clip(CircleShape)
-                                    .background(ActionBlueSoft)
+                                    .background(monetPrimarySoft)
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.GraphicEq,
                                     contentDescription = null,
-                                    tint = ActionBlue,
+                                    tint = monetPrimary,
                                     modifier = Modifier.size(30.dp)
                                 )
                             }
@@ -379,7 +381,7 @@ fun MoZuiScreen(
                             Button(
                                 onClick = onOpenCourseLibrary,
                                 shape = RoundedCornerShape(50),
-                                colors = ButtonDefaults.buttonColors(containerColor = ActionBlue),
+                                colors = ButtonDefaults.buttonColors(containerColor = monetPrimary),
                                 modifier = Modifier.height(50.dp)
                             ) {
                                 Text("选择课程", color = Color.White, fontWeight = FontWeight.Bold)
@@ -676,7 +678,7 @@ fun MoZuiScreen(
                             Text(
                                 text = "智能识别",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = ActionBlue,
+                                color = monetPrimary,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
                             )
