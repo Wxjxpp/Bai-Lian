@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": 1,
+  "id": "renai-g7a-2024",
+  "title": "七年级上册 · 仁爱版",
+  "subtitle": "2024新版同步课程：交朋友、家人、校园生活、自然与节日",
+  "author": "百练社区",
+  "language": "en",
+  "version": "1.0.1",
+  "units": [
+    {
+      "id": "g7a_u1",
+      "badgeTop": "U",
+      "badgeBottom": "1",
+      "accentHex": "#F97316",
+      "title": "Unit 1 Let's Be Friends! 让我们交朋友",
+      "summary": "问候与自我介绍，认识新朋友，学会描述朋友",
+      "sentences": [
+        {
+          "id": "g7a_u1_s1",
+          "en": "Hi, I'm Lin Tao. I'm in Class Three, Grade Seven.",
+          "zh": "嗨，我是林涛。我在七年级三班。",
+          "segments": [
+            {
+              "text": "Hi, I'm Lin Tao.",
+              "grammarId": "g7a_u1_g2"
+            },
+            {
+              "text": " I'm in Class Three, Grade Seven.",
+              "grammarId": "g7a_u1_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u1_s2",
+          "en": "She is my new friend. She is kind and helpful.",
+          "zh": "她是我的新朋友。她善良又乐于助人。",
+          "segments": [
+            {
+              "text": "She is my new friend.",
+              "grammarId": "g7a_u1_g1"
+            },
+            {
+              "text": " She is kind and helpful.",
+              "grammarId": "g7a_u1_g4"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u1_s3",
+          "en": "What's your name? My name is Anna. We are good friends now.",
+          "zh": "你叫什么名字？我叫安娜。我们现在是好朋友了。",
+          "segments": [
+            {
+              "text": "What's your name?",
+              "grammarId": "g7a_u1_g3"
+            },
+            {
+              "text": " My name is Anna.",
+              "grammarId": "g7a_u1_g3"
+            },
+            {
+              "text": " We are good friends now.",
+              "grammarId": "g7a_u1_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7a_u1_g1",
+          "title": "人称代词主格 I / you / he / she / it / we / they",
+          "tag": "语法精讲",
+          "explanation": "人称代词主格放在动词前作主语：I 我、you 你/你们、he 他、she 她、it 它、we 我们、they 他们。注意 I 永远大写，he 指男性、she 指女性、it 指事物或动物。",
+          "exampleEn": "He is my classmate. They are in Class One.",
+          "exampleZh": "他是我的同班同学。他们在一班。"
+        },
+        {
+          "id": "g7a_u1_g2",
+          "title": "一般现在时（Ⅰ）：be 动词 am / is / are",
+          "tag": "语法精讲",
+          "explanation": "be 动词随主语变化：I 用 am，he/she/it 和单数名词用 is，you/we/they 和复数名词用 are。否定在 be 后加 not，疑问把 be 提到句首：Are you a new student?",
+          "exampleEn": "I am from China. She is not shy. Are they your friends?",
+          "exampleZh": "我来自中国。她不害羞。他们是你的朋友吗？"
+        },
+        {
+          "id": "g7a_u1_g3",
+          "title": "问名字、班级和年龄",
+          "tag": "句型精讲",
+          "explanation": "问名字：What's your name? 问班级：Which class are you in? 回答 I'm in Class Three, Grade Seven. 问年龄：How old are you? 回答 I'm thirteen.",
+          "exampleEn": "Which class are you in? I'm in Class Two, Grade Seven.",
+          "exampleZh": "你在哪一班？我在七年级二班。"
+        },
+        {
+          "id": "g7a_u1_g4",
+          "title": "描述朋友：be + 形容词",
+          "tag": "句型精讲",
+          "explanation": "描述人的外貌和性格用“主语 + be + 形容词”：tall 高的、thin 瘦的、kind 善良的、helpful 乐于助人的、friendly 友好的。两个形容词之间用 and 连接。",
+          "exampleEn": "My friend is tall and friendly.",
+          "exampleZh": "我的朋友个子高，人也友好。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7a_u1_p1",
+          "en": "make friends",
+          "zh": "交朋友",
+          "note": "make friends with sb. 和某人交朋友"
+        },
+        {
+          "id": "g7a_u1_p2",
+          "en": "be from",
+          "zh": "来自",
+          "note": "I am from Fujian. 我来自福建"
+        },
+        {
+          "id": "g7a_u1_p3",
+          "en": "good friends",
+          "zh": "好朋友",
+          "note": "We are good friends. 我们是好朋友"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7a_u1_q1",
+          "type": "choice",
+          "grammarId": "g7a_u1_g1",
+          "prompt": "___ am a student in Grade Seven.",
+          "options": [
+            "I",
+            "My",
+            "Me"
+          ],
+          "answer": "I",
+          "explanation": "主格代词作主语，“我”用 I。"
+        },
+        {
+          "id": "g7a_u1_q2",
+          "type": "choice",
+          "grammarId": "g7a_u1_g1",
+          "prompt": "Tom is my friend. ___ is tall and kind.",
+          "options": [
+            "Him",
+            "His",
+            "He"
+          ],
+          "answer": "He",
+          "explanation": "指 Tom 用主格 he 作主语。"
+        },
+        {
+          "id": "g7a_u1_q3",
+          "type": "choice",
+          "grammarId": "g7a_u1_g1",
+          "prompt": "My sister and I are in the same class. ___ help each other.",
+          "options": [
+            "We",
+            "Us",
+            "Our"
+          ],
+          "answer": "We",
+          "explanation": "“我和姐姐”是 we，作主语用主格。"
+        },
+        {
+          "id": "g7a_u1_q4",
+          "type": "choice",
+          "grammarId": "g7a_u1_g2",
+          "prompt": "I ___ from Fujian.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": "am",
+          "explanation": "I 后面用 am。"
+        },
+        {
+          "id": "g7a_u1_q5",
+          "type": "choice",
+          "grammarId": "g7a_u1_g2",
+          "prompt": "They ___ in Class Two.",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": "are",
+          "explanation": "they 是复数，用 are。"
+        },
+        {
+          "id": "g7a_u1_q6",
+          "type": "choice",
+          "grammarId": "g7a_u1_g2",
+          "prompt": "___ you a new student?",
+          "options": [
+            "Is",
+            "Are",
+            "Do"
+          ],
+          "answer": "Are",
+          "explanation": "you 的 be 动词是 are，疑问句提前。"
+        },
+        {
+          "id": "g7a_u1_q7",
+          "type": "choice",
+          "grammarId": "g7a_u1_g3",
+          "prompt": "— What's your name? — ___",
+          "options": [
+            "I am fine.",
+            "I'm thirteen.",
+            "My name is Anna."
+          ],
+          "answer": "My name is Anna.",
+          "explanation": "问名字，回答 My name is ...。"
+        },
+        {
+          "id": "g7a_u1_q8",
+          "type": "choice",
+          "grammarId": "g7a_u1_g3",
+          "prompt": "— How old are you? — ___",
+          "options": [
+            "I'm in Class One.",
+            "I'm fine, thanks.",
+            "I'm thirteen."
+          ],
+          "answer": "I'm thirteen.",
+          "explanation": "问年龄，回答岁数。"
+        },
+        {
+          "id": "g7a_u1_q9",
+          "type": "choice",
+          "grammarId": "g7a_u1_g3",
+          "prompt": "— Which class are you in? — ___",
+          "options": [
+            "I am from China.",
+            "Class Four, Grade Seven.",
+            "Thirteen years old."
+          ],
+          "answer": "Class Four, Grade Seven.",
+          "explanation": "问班级，回答几年级几班。"
+        },
+        {
+          "id": "g7a_u1_q10",
+          "type": "choice",
+          "grammarId": "g7a_u1_g4",
+          "prompt": "My friend is ___. She often helps me.",
+          "options": [
+            "kindly",
+            "kindness",
+            "kind"
+          ],
+          "answer": "kind",
+          "explanation": "be 后用形容词 kind。"
+        },
+        {
+          "id": "g7a_u1_q11",
+          "type": "choice",
+          "grammarId": "g7a_u1_g4",
+          "prompt": "She is tall and ___.（瘦的）",
+          "options": [
+            "thin",
+            "thins",
+            "thinly"
+          ],
+          "answer": "thin",
+          "explanation": "描述外貌用形容词 thin。"
+        },
+        {
+          "id": "g7a_u1_q12",
+          "type": "choice",
+          "grammarId": "g7a_u1_g4",
+          "prompt": "“他乐于助人”正确的说法是？",
+          "options": [
+            "He helpful is.",
+            "He is helpful.",
+            "He is help."
+          ],
+          "answer": "He is helpful.",
+          "explanation": "be + 形容词 helpful。"
+        },
+        {
+          "id": "g7a_u1_q13",
+          "type": "fill",
+          "grammarId": "g7a_u1_g1",
+          "prompt": "This is a cat. ___ is very cute.（填主格代词）",
+          "options": [],
+          "answer": "It",
+          "explanation": "指动物 it，句首大写。"
+        },
+        {
+          "id": "g7a_u1_q14",
+          "type": "fill",
+          "grammarId": "g7a_u1_g2",
+          "prompt": "She ___ my English teacher.（填 be 动词）",
+          "options": [],
+          "answer": "is",
+          "explanation": "she 用 is。"
+        },
+        {
+          "id": "g7a_u1_q15",
+          "type": "fill",
+          "grammarId": "g7a_u1_g2",
+          "prompt": "We ___ good friends now.（填 be 动词）",
+          "options": [],
+          "answer": "are",
+          "explanation": "we 用 are。"
+        },
+        {
+          "id": "g7a_u1_q16",
+          "type": "fill",
+          "grammarId": "g7a_u1_g4",
+          "prompt": "【挑战题】Anna is ___（乐于助人的）and friendly.",
+          "options": [],
+          "answer": "helpful",
+          "explanation": "helpful 表示乐于助人。"
+        },
+        {
+          "id": "g7a_u1_q17",
+          "type": "fill",
+          "grammarId": "g7a_u1_g3",
+          "prompt": "【挑战题】— ___ your name? — I'm Mike.",
+          "options": [],
+          "answer": "What's",
+          "explanation": "问名字用 What's your name?"
+        }
+      ]
+    },
+    {
+      "id": "g7a_u2",
+      "badgeTop": "U",
+      "badgeBottom": "2",
+      "accentHex": "#0EA5E9",
+      "title": "Unit 2 Meet My Family! 认识我的家人",
+      "summary": "介绍家庭成员和职业，学会谈论家人日常",
+      "sentences": [
+        {
+          "id": "g7a_u2_s1",
+          "en": "This is my family photo. These are my parents.",
+          "zh": "这是我的全家福照片。这两位是我的父母。",
+          "segments": [
+            {
+              "text": "This is my family photo.",
+              "grammarId": "g7a_u2_g4"
+            },
+            {
+              "text": " These are my parents.",
+              "grammarId": "g7a_u2_g4"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u2_s2",
+          "en": "My father is a cook. He works in a hotel.",
+          "zh": "我爸爸是一名厨师。他在一家酒店工作。",
+          "segments": [
+            {
+              "text": "My father is a cook.",
+              "grammarId": "g7a_u2_g3"
+            },
+            {
+              "text": " He works in a hotel.",
+              "grammarId": "g7a_u2_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u2_s3",
+          "en": "My mother teaches English. She loves her students.",
+          "zh": "我妈妈教英语。她爱她的学生们。",
+          "segments": [
+            {
+              "text": "My mother teaches English.",
+              "grammarId": "g7a_u2_g2"
+            },
+            {
+              "text": " She loves her students.",
+              "grammarId": "g7a_u2_g1"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7a_u2_g1",
+          "title": "形容词性物主代词 my / your / his / her / our / their",
+          "tag": "语法精讲",
+          "explanation": "形容词性物主代词后面必须跟名词，表示“谁的”：my 我的、your 你的、his 他的、her 她的、its 它的、our 我们的、their 他们的。如 her bag 她的包，不能只说 her。",
+          "exampleEn": "This is her sister. Their house is big.",
+          "exampleZh": "这是她的姐姐。他们的房子很大。"
+        },
+        {
+          "id": "g7a_u2_g2",
+          "title": "一般现在时（Ⅱ）：实义动词与第三人称单数",
+          "tag": "语法精讲",
+          "explanation": "主语是 he/she/it 或单数名词时，动词加 -s/-es：works、teaches、watches。主语是 I/you/we/they 时用动词原形。否定用 don't/doesn't + 动词原形。",
+          "exampleEn": "He plays football after school. They live in a small town.",
+          "exampleZh": "他放学后踢足球。他们住在一个小镇上。"
+        },
+        {
+          "id": "g7a_u2_g3",
+          "title": "询问职业：What does ... do?",
+          "tag": "句型精讲",
+          "explanation": "问职业：What does your father do? 或 What's your father's job? 回答 He is a/an + 职业。元音音素开头的职业前用 an，如 an engineer、一名工程师。",
+          "exampleEn": "What does your mother do? She is a doctor.",
+          "exampleZh": "你妈妈是做什么的？她是一名医生。"
+        },
+        {
+          "id": "g7a_u2_g4",
+          "title": "介绍家人：This is ... / These are ...",
+          "tag": "句型精讲",
+          "explanation": "介绍一个人用 This is my brother. 介绍多个人用 These are my parents. 家人词汇：father/mother、brother/sister、grandparents 祖父母、cousin 表（堂）兄弟姐妹。",
+          "exampleEn": "These are my grandparents. They are kind.",
+          "exampleZh": "这两位是我的祖父母。他们很慈祥。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7a_u2_p1",
+          "en": "family photo",
+          "zh": "全家福照片",
+          "note": "This is my family photo. 这是我的全家福"
+        },
+        {
+          "id": "g7a_u2_p2",
+          "en": "after school",
+          "zh": "放学后",
+          "note": "He plays basketball after school."
+        },
+        {
+          "id": "g7a_u2_p3",
+          "en": "look after",
+          "zh": "照顾",
+          "note": "She looks after her little sister."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7a_u2_q1",
+          "type": "choice",
+          "grammarId": "g7a_u2_g1",
+          "prompt": "This is ___ sister. Her name is Lily.",
+          "options": [
+            "me",
+            "I",
+            "my"
+          ],
+          "answer": "my",
+          "explanation": "名词 sister 前用形容词性物主代词 my。"
+        },
+        {
+          "id": "g7a_u2_q2",
+          "type": "choice",
+          "grammarId": "g7a_u2_g1",
+          "prompt": "___ mother is a nurse.（她的）",
+          "options": [
+            "She",
+            "Her",
+            "Hers"
+          ],
+          "answer": "Her",
+          "explanation": "名词前用 her，表示“她的”。"
+        },
+        {
+          "id": "g7a_u2_q3",
+          "type": "choice",
+          "grammarId": "g7a_u2_g1",
+          "prompt": "They love ___ dog very much.",
+          "options": [
+            "their",
+            "they",
+            "them"
+          ],
+          "answer": "their",
+          "explanation": "dog 前用 their，表示“他们的”。"
+        },
+        {
+          "id": "g7a_u2_q4",
+          "type": "choice",
+          "grammarId": "g7a_u2_g2",
+          "prompt": "He ___ football after school every day.",
+          "options": [
+            "playing",
+            "play",
+            "plays"
+          ],
+          "answer": "plays",
+          "explanation": "主语 he 是第三人称单数，动词加 -s。"
+        },
+        {
+          "id": "g7a_u2_q5",
+          "type": "choice",
+          "grammarId": "g7a_u2_g2",
+          "prompt": "She ___ TV in the evening.",
+          "options": [
+            "watches",
+            "watchs",
+            "watch"
+          ],
+          "answer": "watches",
+          "explanation": "以 -ch 结尾加 -es：watches。"
+        },
+        {
+          "id": "g7a_u2_q6",
+          "type": "choice",
+          "grammarId": "g7a_u2_g2",
+          "prompt": "They ___ in a big city.",
+          "options": [
+            "live",
+            "lives",
+            "living"
+          ],
+          "answer": "live",
+          "explanation": "主语 they 用动词原形。"
+        },
+        {
+          "id": "g7a_u2_q7",
+          "type": "choice",
+          "grammarId": "g7a_u2_g2",
+          "prompt": "He doesn't ___ meat.",
+          "options": [
+            "eating",
+            "eats",
+            "eat"
+          ],
+          "answer": "eat",
+          "explanation": "doesn't 后跟动词原形。"
+        },
+        {
+          "id": "g7a_u2_q8",
+          "type": "choice",
+          "grammarId": "g7a_u2_g3",
+          "prompt": "— What does your mother do? — ___",
+          "options": [
+            "She is a doctor.",
+            "She is fine.",
+            "She is at home."
+          ],
+          "answer": "She is a doctor.",
+          "explanation": "问职业，回答 She is a/an + 职业。"
+        },
+        {
+          "id": "g7a_u2_q9",
+          "type": "choice",
+          "grammarId": "g7a_u2_g3",
+          "prompt": "My uncle is ___ engineer.",
+          "options": [
+            "the",
+            "an",
+            "a"
+          ],
+          "answer": "an",
+          "explanation": "engineer 以元音音素开头，用 an。"
+        },
+        {
+          "id": "g7a_u2_q10",
+          "type": "choice",
+          "grammarId": "g7a_u2_g4",
+          "prompt": "These ___ my grandparents.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "are",
+          "explanation": "these 是复数，用 are。"
+        },
+        {
+          "id": "g7a_u2_q11",
+          "type": "choice",
+          "grammarId": "g7a_u2_g4",
+          "prompt": "介绍你的哥哥，正确的说法是？",
+          "options": [
+            "These is my brother.",
+            "This are my brother.",
+            "This is my brother."
+          ],
+          "answer": "This is my brother.",
+          "explanation": "介绍一个人用 This is ...。"
+        },
+        {
+          "id": "g7a_u2_q12",
+          "type": "choice",
+          "grammarId": "g7a_u2_g4",
+          "prompt": "My father's sister is my ___.",
+          "options": [
+            "uncle",
+            "aunt",
+            "cousin"
+          ],
+          "answer": "aunt",
+          "explanation": "父亲的姐妹是 aunt（姑姑）。"
+        },
+        {
+          "id": "g7a_u2_q13",
+          "type": "fill",
+          "grammarId": "g7a_u2_g1",
+          "prompt": "This is ___ classroom.（我们的）",
+          "options": [],
+          "answer": "our",
+          "explanation": "名词前用 our。"
+        },
+        {
+          "id": "g7a_u2_q14",
+          "type": "fill",
+          "grammarId": "g7a_u2_g2",
+          "prompt": "My brother ___（read）books every evening.",
+          "options": [],
+          "answer": "reads",
+          "explanation": "主语是单数，read 加 -s。"
+        },
+        {
+          "id": "g7a_u2_q15",
+          "type": "fill",
+          "grammarId": "g7a_u2_g4",
+          "prompt": "___ are my cousins. They are twins.",
+          "options": [],
+          "answer": "These",
+          "explanation": "介绍多个人用 These are ...。"
+        },
+        {
+          "id": "g7a_u2_q16",
+          "type": "fill",
+          "grammarId": "g7a_u2_g2",
+          "prompt": "【挑战题】She ___（teach）English in our school.",
+          "options": [],
+          "answer": "teaches",
+          "explanation": "teach 以 -ch 结尾，三单加 -es。"
+        },
+        {
+          "id": "g7a_u2_q17",
+          "type": "fill",
+          "grammarId": "g7a_u2_g3",
+          "prompt": "【挑战题】My aunt is a ___（医生）in a hospital.",
+          "options": [],
+          "answer": "doctor",
+          "explanation": "doctor 是医生。"
+        }
+      ]
+    },
+    {
+      "id": "g7a_u3",
+      "badgeTop": "U",
+      "badgeBottom": "3",
+      "accentHex": "#22C55E",
+      "title": "Unit 3 Our Colorful School Life 我们多彩的校园生活",
+      "summary": "谈论科目和课表，介绍校园设施，学会失物招领",
+      "sentences": [
+        {
+          "id": "g7a_u3_s1",
+          "en": "There are forty students in our class. We study many subjects.",
+          "zh": "我们班有四十名学生。我们学习很多科目。",
+          "segments": [
+            {
+              "text": "There are forty students in our class.",
+              "grammarId": "g7a_u3_g2"
+            },
+            {
+              "text": " We study many subjects.",
+              "grammarId": "g7a_u3_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u3_s2",
+          "en": "My favorite subject is geography. It is interesting.",
+          "zh": "我最喜欢的科目是地理。它很有趣。",
+          "segments": [
+            {
+              "text": "My favorite subject is geography.",
+              "grammarId": "g7a_u3_g3"
+            },
+            {
+              "text": " It is interesting.",
+              "grammarId": "g7a_u3_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u3_s3",
+          "en": "Excuse me, is this your notebook? I found it in the library.",
+          "zh": "打扰一下，这是你的笔记本吗？我在图书馆捡到的。",
+          "segments": [
+            {
+              "text": "Excuse me, is this your notebook?",
+              "grammarId": "g7a_u3_g4"
+            },
+            {
+              "text": " I found it in the library.",
+              "grammarId": "g7a_u3_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7a_u3_g1",
+          "title": "可数名词的复数形式",
+          "tag": "语法精讲",
+          "explanation": "多数名词加 -s：books、students；以 -s/-x/-ch/-sh 结尾加 -es：boxes、watches；辅音字母 + y 结尾变 y 为 i 加 -es：cities。不规则：child→children、man→men、foot→feet。",
+          "exampleEn": "There are two boxes on the desk. The children are happy.",
+          "exampleZh": "桌子上有两个盒子。孩子们很开心。"
+        },
+        {
+          "id": "g7a_u3_g2",
+          "title": "There be 句型：某处有某物",
+          "tag": "语法精讲",
+          "explanation": "There is + 单数名词，There are + 复数名词。be 动词与最近的名词保持一致（就近原则）。疑问：Is there a gym in your school? 回答 Yes, there is. / No, there isn't.",
+          "exampleEn": "There is a library in our school. There are many trees near it.",
+          "exampleZh": "我们学校有一座图书馆。图书馆附近有很多树。"
+        },
+        {
+          "id": "g7a_u3_g3",
+          "title": "科目与课表：favorite subject / on Monday",
+          "tag": "句型精讲",
+          "explanation": "科目：Chinese 语文、math 数学、English 英语、geography 地理、history 历史、biology 生物。问最喜欢的科目：What's your favorite subject? 星期前用介词 on：on Monday。",
+          "exampleEn": "We have math on Monday morning.",
+          "exampleZh": "我们星期一上午有数学课。"
+        },
+        {
+          "id": "g7a_u3_g4",
+          "title": "失物招领：Is this your ...? / lost and found",
+          "tag": "句型精讲",
+          "explanation": "捡到东西找失主：Excuse me, is this your pen? 丢了东西求助：I lost my schoolbag. 学校的失物招领处叫 lost and found。问归属也可以用 Whose ... is this?",
+          "exampleEn": "Whose ruler is this? I found it under the desk.",
+          "exampleZh": "这是谁的尺子？我在桌子下面捡到的。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7a_u3_p1",
+          "en": "lost and found",
+          "zh": "失物招领处",
+          "note": "Go to the lost and found. 去失物招领处"
+        },
+        {
+          "id": "g7a_u3_p2",
+          "en": "favorite subject",
+          "zh": "最喜欢的科目",
+          "note": "My favorite subject is English."
+        },
+        {
+          "id": "g7a_u3_p3",
+          "en": "school life",
+          "zh": "校园生活",
+          "note": "Our school life is colorful."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7a_u3_q1",
+          "type": "choice",
+          "grammarId": "g7a_u3_g1",
+          "prompt": "There are two ___ on the desk.",
+          "options": [
+            "boxes",
+            "boxs",
+            "box"
+          ],
+          "answer": "boxes",
+          "explanation": "box 以 -x 结尾，复数加 -es。"
+        },
+        {
+          "id": "g7a_u3_q2",
+          "type": "choice",
+          "grammarId": "g7a_u3_g1",
+          "prompt": "The ___ are playing in the park.（孩子们）",
+          "options": [
+            "childs",
+            "children",
+            "child"
+          ],
+          "answer": "children",
+          "explanation": "child 的复数是不规则的 children。"
+        },
+        {
+          "id": "g7a_u3_q3",
+          "type": "choice",
+          "grammarId": "g7a_u3_g1",
+          "prompt": "I have three ___ in my schoolbag.",
+          "options": [
+            "watchs",
+            "watch",
+            "watches"
+          ],
+          "answer": "watches",
+          "explanation": "watch 以 -ch 结尾，加 -es。"
+        },
+        {
+          "id": "g7a_u3_q4",
+          "type": "choice",
+          "grammarId": "g7a_u3_g2",
+          "prompt": "There ___ a library in our school.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": "is",
+          "explanation": "a library 是单数，用 is。"
+        },
+        {
+          "id": "g7a_u3_q5",
+          "type": "choice",
+          "grammarId": "g7a_u3_g2",
+          "prompt": "There ___ some trees near the classroom.",
+          "options": [
+            "is",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanation": "some trees 是复数，用 are。"
+        },
+        {
+          "id": "g7a_u3_q6",
+          "type": "choice",
+          "grammarId": "g7a_u3_g2",
+          "prompt": "— Is there a gym in your school? — ___",
+          "options": [
+            "Yes, there is.",
+            "Yes, it is.",
+            "Yes, there are."
+          ],
+          "answer": "Yes, there is.",
+          "explanation": "There be 疑问句用 there 回答。"
+        },
+        {
+          "id": "g7a_u3_q7",
+          "type": "choice",
+          "grammarId": "g7a_u3_g3",
+          "prompt": "— What's your favorite subject? — ___",
+          "options": [
+            "Geography.",
+            "In the library.",
+            "On Monday."
+          ],
+          "answer": "Geography.",
+          "explanation": "问最喜欢的科目，回答科目名。"
+        },
+        {
+          "id": "g7a_u3_q8",
+          "type": "choice",
+          "grammarId": "g7a_u3_g3",
+          "prompt": "We have English ___ Monday morning.",
+          "options": [
+            "at",
+            "on",
+            "in"
+          ],
+          "answer": "on",
+          "explanation": "具体星期前用 on。"
+        },
+        {
+          "id": "g7a_u3_q9",
+          "type": "choice",
+          "grammarId": "g7a_u3_g3",
+          "prompt": "“数学”用英语怎么说？",
+          "options": [
+            "music",
+            "map",
+            "math"
+          ],
+          "answer": "math",
+          "explanation": "math 是数学。"
+        },
+        {
+          "id": "g7a_u3_q10",
+          "type": "choice",
+          "grammarId": "g7a_u3_g4",
+          "prompt": "— Is this your ruler? — ___",
+          "options": [
+            "Yes, there is.",
+            "Yes, I am.",
+            "Yes, it is."
+          ],
+          "answer": "Yes, it is.",
+          "explanation": "Is this ...? 用 it 回答。"
+        },
+        {
+          "id": "g7a_u3_q11",
+          "type": "choice",
+          "grammarId": "g7a_u3_g4",
+          "prompt": "___ pen is this? I found it in the classroom.",
+          "options": [
+            "Who",
+            "Whose",
+            "What"
+          ],
+          "answer": "Whose",
+          "explanation": "问归属用 Whose。"
+        },
+        {
+          "id": "g7a_u3_q12",
+          "type": "choice",
+          "grammarId": "g7a_u3_g4",
+          "prompt": "I lost my keys. I can go to the ___.",
+          "options": [
+            "library",
+            "playground",
+            "lost and found"
+          ],
+          "answer": "lost and found",
+          "explanation": "丢东西去失物招领处 lost and found。"
+        },
+        {
+          "id": "g7a_u3_q13",
+          "type": "fill",
+          "grammarId": "g7a_u3_g1",
+          "prompt": "There are many ___（city）in China.",
+          "options": [],
+          "answer": "cities",
+          "explanation": "辅音字母 + y 结尾，变 y 为 i 加 -es。"
+        },
+        {
+          "id": "g7a_u3_q14",
+          "type": "fill",
+          "grammarId": "g7a_u3_g2",
+          "prompt": "There ___ two computer rooms in the building.",
+          "options": [],
+          "answer": "are",
+          "explanation": "two computer rooms 是复数，用 are。"
+        },
+        {
+          "id": "g7a_u3_q15",
+          "type": "fill",
+          "grammarId": "g7a_u3_g4",
+          "prompt": "Excuse me, is this ___ notebook?（你的）",
+          "options": [],
+          "answer": "your",
+          "explanation": "名词前用 your。"
+        },
+        {
+          "id": "g7a_u3_q16",
+          "type": "fill",
+          "grammarId": "g7a_u3_g3",
+          "prompt": "【挑战题】My favorite subject is ___（地理）.",
+          "options": [],
+          "answer": "geography",
+          "explanation": "geography 是地理。"
+        },
+        {
+          "id": "g7a_u3_q17",
+          "type": "fill",
+          "grammarId": "g7a_u3_g1",
+          "prompt": "【挑战题】There are forty ___（student）in our class.",
+          "options": [],
+          "answer": "students",
+          "explanation": "forty 后跟复数 students。"
+        }
+      ]
+    },
+    {
+      "id": "g7a_u4",
+      "badgeTop": "U",
+      "badgeBottom": "4",
+      "accentHex": "#EAB308",
+      "title": "Unit 4 Fun in the Sun! 阳光下的乐趣",
+      "summary": "谈论四季与天气，描述正在进行的户外活动",
+      "sentences": [
+        {
+          "id": "g7a_u4_s1",
+          "en": "It is sunny today. We are playing football on the playground.",
+          "zh": "今天阳光明媚。我们正在操场上踢足球。",
+          "segments": [
+            {
+              "text": "It is sunny today.",
+              "grammarId": "g7a_u4_g3"
+            },
+            {
+              "text": " We are playing football on the playground.",
+              "grammarId": "g7a_u4_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u4_s2",
+          "en": "Look! The girls are flying kites. I want to join them.",
+          "zh": "看！女孩们正在放风筝。我想加入她们。",
+          "segments": [
+            {
+              "text": "Look! The girls are flying kites.",
+              "grammarId": "g7a_u4_g2"
+            },
+            {
+              "text": " I want to join them.",
+              "grammarId": "g7a_u4_g1"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u4_s3",
+          "en": "In winter, it often snows here. Children are making a snowman now.",
+          "zh": "冬天这里经常下雪。孩子们现在正在堆雪人。",
+          "segments": [
+            {
+              "text": "In winter, it often snows here.",
+              "grammarId": "g7a_u4_g3"
+            },
+            {
+              "text": " Children are making a snowman now.",
+              "grammarId": "g7a_u4_g2"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7a_u4_g1",
+          "title": "人称代词宾格 me / him / her / us / them",
+          "tag": "语法精讲",
+          "explanation": "宾格放在动词或介词后面作宾语：me 我、you 你、him 他、her 她、it 它、us 我们、them 他们。如 Help me. 请帮帮我；I like them. 我喜欢他们。不要和主格混淆。",
+          "exampleEn": "This is my friend. I often play with him.",
+          "exampleZh": "这是我的朋友。我经常和他一起玩。"
+        },
+        {
+          "id": "g7a_u4_g2",
+          "title": "现在进行时：be + 动词-ing",
+          "tag": "语法精讲",
+          "explanation": "现在进行时表示此刻正在发生的动作：主语 + am/is/are + 动词-ing。动词加 -ing：play→playing、make→making（去 e）、swim→swimming（双写 m）。标志词：now、Look!、Listen!",
+          "exampleEn": "Listen! She is singing in the room.",
+          "exampleZh": "听！她正在房间里唱歌。"
+        },
+        {
+          "id": "g7a_u4_g3",
+          "title": "季节与天气：What's the weather like?",
+          "tag": "句型精讲",
+          "explanation": "四季：spring 春、summer 夏、autumn 秋、winter 冬，季节前用 in。问天气：What's the weather like today? 回答 It's sunny/rainy/windy/snowy/cloudy。",
+          "exampleEn": "What's the weather like in autumn? It's cool and windy.",
+          "exampleZh": "秋天天气怎么样？凉爽多风。"
+        },
+        {
+          "id": "g7a_u4_g4",
+          "title": "户外活动：go swimming / fly kites / Let's ...",
+          "tag": "句型精讲",
+          "explanation": "户外活动表达：go swimming 去游泳、fly kites 放风筝、play football 踢足球、make a snowman 堆雪人。提议用 Let's + 动词原形：Let's go to the park!",
+          "exampleEn": "It's warm today. Let's fly kites in the park.",
+          "exampleZh": "今天很暖和。我们去公园放风筝吧。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7a_u4_p1",
+          "en": "fly kites",
+          "zh": "放风筝",
+          "note": "They are flying kites. 他们在放风筝"
+        },
+        {
+          "id": "g7a_u4_p2",
+          "en": "go swimming",
+          "zh": "去游泳",
+          "note": "We often go swimming in summer."
+        },
+        {
+          "id": "g7a_u4_p3",
+          "en": "make a snowman",
+          "zh": "堆雪人",
+          "note": "Children like making a snowman."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7a_u4_q1",
+          "type": "choice",
+          "grammarId": "g7a_u4_g1",
+          "prompt": "This is my brother. I often play football with ___.",
+          "options": [
+            "he",
+            "him",
+            "his"
+          ],
+          "answer": "him",
+          "explanation": "介词 with 后用宾格 him。"
+        },
+        {
+          "id": "g7a_u4_q2",
+          "type": "choice",
+          "grammarId": "g7a_u4_g1",
+          "prompt": "Miss Wang is our teacher. We all like ___.",
+          "options": [
+            "hers",
+            "her",
+            "she"
+          ],
+          "answer": "her",
+          "explanation": "动词 like 后用宾格 her。"
+        },
+        {
+          "id": "g7a_u4_q3",
+          "type": "choice",
+          "grammarId": "g7a_u4_g1",
+          "prompt": "— Can you help ___? — Sure.",
+          "options": [
+            "my",
+            "me",
+            "I"
+          ],
+          "answer": "me",
+          "explanation": "动词 help 后用宾格 me。"
+        },
+        {
+          "id": "g7a_u4_q4",
+          "type": "choice",
+          "grammarId": "g7a_u4_g2",
+          "prompt": "Look! The boys ___ basketball now.",
+          "options": [
+            "are playing",
+            "play",
+            "plays"
+          ],
+          "answer": "are playing",
+          "explanation": "Look! 提示正在发生，用现在进行时。"
+        },
+        {
+          "id": "g7a_u4_q5",
+          "type": "choice",
+          "grammarId": "g7a_u4_g2",
+          "prompt": "She ___ a book in the library now.",
+          "options": [
+            "is reading",
+            "reads",
+            "read"
+          ],
+          "answer": "is reading",
+          "explanation": "now 提示现在进行时：is reading。"
+        },
+        {
+          "id": "g7a_u4_q6",
+          "type": "choice",
+          "grammarId": "g7a_u4_g2",
+          "prompt": "Listen! Someone ___ in the next room.",
+          "options": [
+            "sing",
+            "sings",
+            "is singing"
+          ],
+          "answer": "is singing",
+          "explanation": "Listen! 提示正在发生，用 is singing。"
+        },
+        {
+          "id": "g7a_u4_q7",
+          "type": "choice",
+          "grammarId": "g7a_u4_g3",
+          "prompt": "— What's the weather like today? — ___",
+          "options": [
+            "It's Sunday.",
+            "It's in spring.",
+            "It's sunny."
+          ],
+          "answer": "It's sunny.",
+          "explanation": "问天气，回答 It's + 天气形容词。"
+        },
+        {
+          "id": "g7a_u4_q8",
+          "type": "choice",
+          "grammarId": "g7a_u4_g3",
+          "prompt": "It often snows ___ winter here.",
+          "options": [
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": "in",
+          "explanation": "季节前用 in。"
+        },
+        {
+          "id": "g7a_u4_q9",
+          "type": "choice",
+          "grammarId": "g7a_u4_g3",
+          "prompt": "“多云的”用英语怎么说？",
+          "options": [
+            "windy",
+            "cloudy",
+            "rainy"
+          ],
+          "answer": "cloudy",
+          "explanation": "cloudy 是多云的。"
+        },
+        {
+          "id": "g7a_u4_q10",
+          "type": "choice",
+          "grammarId": "g7a_u4_g4",
+          "prompt": "It's warm and sunny. Let's ___ kites in the park.",
+          "options": [
+            "flies",
+            "flying",
+            "fly"
+          ],
+          "answer": "fly",
+          "explanation": "Let's 后跟动词原形。"
+        },
+        {
+          "id": "g7a_u4_q11",
+          "type": "choice",
+          "grammarId": "g7a_u4_g4",
+          "prompt": "We often go ___ in summer.",
+          "options": [
+            "swimming",
+            "swims",
+            "swim"
+          ],
+          "answer": "swimming",
+          "explanation": "go swimming 是固定搭配。"
+        },
+        {
+          "id": "g7a_u4_q12",
+          "type": "choice",
+          "grammarId": "g7a_u4_g4",
+          "prompt": "Children are making a ___ in the snow.",
+          "options": [
+            "snowing",
+            "snowmen",
+            "snowman"
+          ],
+          "answer": "snowman",
+          "explanation": "a 后跟单数 snowman。"
+        },
+        {
+          "id": "g7a_u4_q13",
+          "type": "fill",
+          "grammarId": "g7a_u4_g1",
+          "prompt": "They are my friends. I want to join ___（他们）.",
+          "options": [],
+          "answer": "them",
+          "explanation": "join 后用宾格 them。"
+        },
+        {
+          "id": "g7a_u4_q14",
+          "type": "fill",
+          "grammarId": "g7a_u4_g3",
+          "prompt": "It's ___（下雨的）today. Take an umbrella.",
+          "options": [],
+          "answer": "rainy",
+          "explanation": "rainy 表示下雨的。"
+        },
+        {
+          "id": "g7a_u4_q15",
+          "type": "fill",
+          "grammarId": "g7a_u4_g4",
+          "prompt": "Let's ___（play）football after school.",
+          "options": [],
+          "answer": "play",
+          "explanation": "Let's 后跟动词原形 play。"
+        },
+        {
+          "id": "g7a_u4_q16",
+          "type": "fill",
+          "grammarId": "g7a_u4_g2",
+          "prompt": "【挑战题】We are ___（swim）in the river now.",
+          "options": [],
+          "answer": "swimming",
+          "explanation": "swim 双写 m 再加 -ing。"
+        },
+        {
+          "id": "g7a_u4_q17",
+          "type": "fill",
+          "grammarId": "g7a_u4_g2",
+          "prompt": "【挑战题】He is ___（make）a kite at home.",
+          "options": [],
+          "answer": "making",
+          "explanation": "make 去掉 e 再加 -ing。"
+        }
+      ]
+    },
+    {
+      "id": "g7a_u5",
+      "badgeTop": "U",
+      "badgeBottom": "5",
+      "accentHex": "#16A34A",
+      "title": "Unit 5 Love Mother Nature! 热爱大自然",
+      "summary": "认识动植物与自然，学会用 can 谈能力，倡导保护自然",
+      "sentences": [
+        {
+          "id": "g7a_u5_s1",
+          "en": "There is a big tree near our school. Birds sing in the tree every morning.",
+          "zh": "我们学校附近有一棵大树。鸟儿每天早晨在树上歌唱。",
+          "segments": [
+            {
+              "text": "There is a big tree near our school.",
+              "grammarId": "g7a_u5_g1"
+            },
+            {
+              "text": " Birds sing in the tree every morning.",
+              "grammarId": "g7a_u5_g1"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u5_s2",
+          "en": "Pandas can climb trees, but they can't fly.",
+          "zh": "熊猫会爬树，但它们不会飞。",
+          "segments": [
+            {
+              "text": "Pandas can climb trees,",
+              "grammarId": "g7a_u5_g2"
+            },
+            {
+              "text": " but they can't fly.",
+              "grammarId": "g7a_u5_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u5_s3",
+          "en": "Don't throw litter in the park. Let's keep nature clean.",
+          "zh": "不要在公园里扔垃圾。让我们保持大自然清洁。",
+          "segments": [
+            {
+              "text": "Don't throw litter in the park.",
+              "grammarId": "g7a_u5_g4"
+            },
+            {
+              "text": " Let's keep nature clean.",
+              "grammarId": "g7a_u5_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7a_u5_g1",
+          "title": "冠词 a / an / the 的用法",
+          "tag": "语法精讲",
+          "explanation": "a/an 表示“一个”，用于第一次提到的单数可数名词前：a tree、an elephant（元音音素前用 an）。the 表示特指或上文提过的：the tree。球类、学科前一般不用冠词：play football。",
+          "exampleEn": "I see an elephant. The elephant is very big.",
+          "exampleZh": "我看到一头大象。这头大象很大。"
+        },
+        {
+          "id": "g7a_u5_g2",
+          "title": "can / can't + 动词原形：表示能力",
+          "tag": "语法精讲",
+          "explanation": "can 表示“能、会”，后面直接跟动词原形，不加 to，也不随主语变化。否定 can't（= cannot）。疑问把 Can 提前：Can you swim? 回答 Yes, I can. / No, I can't.",
+          "exampleEn": "Fish can swim, but they can't walk.",
+          "exampleZh": "鱼会游泳，但不会走路。"
+        },
+        {
+          "id": "g7a_u5_g3",
+          "title": "谈论动植物：... eat ... / There are ...",
+          "tag": "句型精讲",
+          "explanation": "介绍动物习性用一般现在时：Pandas eat bamboo. 熊猫吃竹子；Elephants have long trunks. 大象有长鼻子。介绍自然环境用 There are many flowers in the garden.",
+          "exampleEn": "Monkeys like bananas. They live in trees.",
+          "exampleZh": "猴子喜欢香蕉。它们住在树上。"
+        },
+        {
+          "id": "g7a_u5_g4",
+          "title": "保护自然：Don't ... / Let's ...",
+          "tag": "句型精讲",
+          "explanation": "劝阻用 Don't + 动词原形：Don't pick the flowers. 不要摘花。倡议用 Let's + 动词原形：Let's plant more trees. 让我们种更多的树。keep ... clean 保持……清洁。",
+          "exampleEn": "Don't throw litter here. Let's keep the park clean.",
+          "exampleZh": "不要在这里扔垃圾。让我们保持公园清洁。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7a_u5_p1",
+          "en": "Mother Nature",
+          "zh": "大自然",
+          "note": "Love Mother Nature! 热爱大自然"
+        },
+        {
+          "id": "g7a_u5_p2",
+          "en": "throw litter",
+          "zh": "扔垃圾",
+          "note": "Don't throw litter. 不要扔垃圾"
+        },
+        {
+          "id": "g7a_u5_p3",
+          "en": "plant trees",
+          "zh": "种树",
+          "note": "We plant trees in spring."
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7a_u5_q1",
+          "type": "choice",
+          "grammarId": "g7a_u5_g1",
+          "prompt": "I see ___ elephant in the zoo.",
+          "options": [
+            "an",
+            "a",
+            "the"
+          ],
+          "answer": "an",
+          "explanation": "elephant 以元音音素开头，用 an。"
+        },
+        {
+          "id": "g7a_u5_q2",
+          "type": "choice",
+          "grammarId": "g7a_u5_g1",
+          "prompt": "There is ___ big tree near our school.",
+          "options": [
+            "/",
+            "a",
+            "an"
+          ],
+          "answer": "a",
+          "explanation": "第一次提到单数名词，用 a。"
+        },
+        {
+          "id": "g7a_u5_q3",
+          "type": "choice",
+          "grammarId": "g7a_u5_g1",
+          "prompt": "___ sun rises in the east.",
+          "options": [
+            "An",
+            "A",
+            "The"
+          ],
+          "answer": "The",
+          "explanation": "独一无二的事物前用 the。"
+        },
+        {
+          "id": "g7a_u5_q4",
+          "type": "choice",
+          "grammarId": "g7a_u5_g1",
+          "prompt": "We play ___ football after school.",
+          "options": [
+            "the",
+            "/（不填）",
+            "a"
+          ],
+          "answer": "/（不填）",
+          "explanation": "球类运动前一般不用冠词。"
+        },
+        {
+          "id": "g7a_u5_q5",
+          "type": "choice",
+          "grammarId": "g7a_u5_g2",
+          "prompt": "Pandas ___ climb trees.",
+          "options": [
+            "cans",
+            "are",
+            "can"
+          ],
+          "answer": "can",
+          "explanation": "can 后跟动词原形，不随主语变化。"
+        },
+        {
+          "id": "g7a_u5_q6",
+          "type": "choice",
+          "grammarId": "g7a_u5_g2",
+          "prompt": "— Can you swim? — ___",
+          "options": [
+            "Yes, I am.",
+            "Yes, I can.",
+            "Yes, I do."
+          ],
+          "answer": "Yes, I can.",
+          "explanation": "Can 开头的问句用 can 回答。"
+        },
+        {
+          "id": "g7a_u5_q7",
+          "type": "choice",
+          "grammarId": "g7a_u5_g2",
+          "prompt": "Fish can swim, but they ___ fly.",
+          "options": [
+            "can",
+            "don't",
+            "can't"
+          ],
+          "answer": "can't",
+          "explanation": "鱼不会飞，用 can't。"
+        },
+        {
+          "id": "g7a_u5_q8",
+          "type": "choice",
+          "grammarId": "g7a_u5_g3",
+          "prompt": "Pandas eat ___.",
+          "options": [
+            "grassland",
+            "bamboo",
+            "rivers"
+          ],
+          "answer": "bamboo",
+          "explanation": "熊猫吃竹子 bamboo。"
+        },
+        {
+          "id": "g7a_u5_q9",
+          "type": "choice",
+          "grammarId": "g7a_u5_g3",
+          "prompt": "Elephants have long ___.",
+          "options": [
+            "trunks",
+            "tails",
+            "wings"
+          ],
+          "answer": "trunks",
+          "explanation": "大象有长鼻子 trunks。"
+        },
+        {
+          "id": "g7a_u5_q10",
+          "type": "choice",
+          "grammarId": "g7a_u5_g4",
+          "prompt": "___ pick the flowers in the park.",
+          "options": [
+            "Don't",
+            "Not",
+            "Doesn't"
+          ],
+          "answer": "Don't",
+          "explanation": "劝阻用 Don't + 动词原形。"
+        },
+        {
+          "id": "g7a_u5_q11",
+          "type": "choice",
+          "grammarId": "g7a_u5_g4",
+          "prompt": "Let's ___ more trees this spring.",
+          "options": [
+            "plant",
+            "planting",
+            "plants"
+          ],
+          "answer": "plant",
+          "explanation": "Let's 后跟动词原形。"
+        },
+        {
+          "id": "g7a_u5_q12",
+          "type": "choice",
+          "grammarId": "g7a_u5_g4",
+          "prompt": "“不要扔垃圾”正确的说法是？",
+          "options": [
+            "Not throw litter.",
+            "No throw litter.",
+            "Don't throw litter."
+          ],
+          "answer": "Don't throw litter.",
+          "explanation": "否定祈使句用 Don't 开头。"
+        },
+        {
+          "id": "g7a_u5_q13",
+          "type": "fill",
+          "grammarId": "g7a_u5_g1",
+          "prompt": "___ Great Wall is very famous in China.",
+          "options": [],
+          "answer": "The",
+          "explanation": "专有名词 the Great Wall，句首大写。"
+        },
+        {
+          "id": "g7a_u5_q14",
+          "type": "fill",
+          "grammarId": "g7a_u5_g2",
+          "prompt": "She can ___（sing）very well.",
+          "options": [],
+          "answer": "sing",
+          "explanation": "can 后跟动词原形 sing。"
+        },
+        {
+          "id": "g7a_u5_q15",
+          "type": "fill",
+          "grammarId": "g7a_u5_g3",
+          "prompt": "Monkeys ___（like）bananas very much.",
+          "options": [],
+          "answer": "like",
+          "explanation": "主语 monkeys 是复数，用原形 like。"
+        },
+        {
+          "id": "g7a_u5_q16",
+          "type": "fill",
+          "grammarId": "g7a_u5_g3",
+          "prompt": "【挑战题】There are many ___（flower）in the garden in spring.",
+          "options": [],
+          "answer": "flowers",
+          "explanation": "many 后跟复数 flowers。"
+        },
+        {
+          "id": "g7a_u5_q17",
+          "type": "fill",
+          "grammarId": "g7a_u5_g4",
+          "prompt": "【挑战题】Let's keep nature ___（clean）.",
+          "options": [],
+          "answer": "clean",
+          "explanation": "keep ... clean 保持清洁。"
+        }
+      ]
+    },
+    {
+      "id": "g7a_u6",
+      "badgeTop": "U",
+      "badgeBottom": "6",
+      "accentHex": "#DC2626",
+      "title": "Unit 6 Celebrating the Big Days 庆祝重要的日子",
+      "summary": "谈论中外节日和日期，辨析一般现在时与现在进行时",
+      "sentences": [
+        {
+          "id": "g7a_u6_s1",
+          "en": "The Spring Festival is usually in January or February. Families get together.",
+          "zh": "春节通常在一月或二月。家人团聚在一起。",
+          "segments": [
+            {
+              "text": "The Spring Festival is usually in January or February.",
+              "grammarId": "g7a_u6_g3"
+            },
+            {
+              "text": " Families get together.",
+              "grammarId": "g7a_u6_g3"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u6_s2",
+          "en": "Look! They are making dumplings now. Today is a big day.",
+          "zh": "看！他们现在正在包饺子。今天是个重要的日子。",
+          "segments": [
+            {
+              "text": "Look! They are making dumplings now.",
+              "grammarId": "g7a_u6_g2"
+            },
+            {
+              "text": " Today is a big day.",
+              "grammarId": "g7a_u6_g2"
+            }
+          ]
+        },
+        {
+          "id": "g7a_u6_s3",
+          "en": "My birthday is on June 8th. We often have a party at home.",
+          "zh": "我的生日在六月八日。我们经常在家里开派对。",
+          "segments": [
+            {
+              "text": "My birthday is on June 8th.",
+              "grammarId": "g7a_u6_g1"
+            },
+            {
+              "text": " We often have a party at home.",
+              "grammarId": "g7a_u6_g4"
+            }
+          ]
+        }
+      ],
+      "grammarPoints": [
+        {
+          "id": "g7a_u6_g1",
+          "title": "序数词与日期表达",
+          "tag": "语法精讲",
+          "explanation": "序数词表示顺序：first 第一、second 第二、third 第三、fourth 第四、fifth 第五、eighth 第八、ninth 第九、twelfth 第十二、twentieth 第二十。日期用“月份 + 序数词”：on June 8th，介词用 on。",
+          "exampleEn": "Children's Day is on June 1st.",
+          "exampleZh": "儿童节在六月一日。"
+        },
+        {
+          "id": "g7a_u6_g2",
+          "title": "一般现在时与现在进行时辨析",
+          "tag": "语法精讲",
+          "explanation": "一般现在时表示习惯或事实，常与 usually、often、every day 连用；现在进行时表示此刻正在发生，常与 now、Look!、Listen! 连用。如 He usually gets up early. 但 Look, he is sleeping now.",
+          "exampleEn": "She often reads in the evening. Look, she is reading now.",
+          "exampleZh": "她经常晚上读书。看，她现在正在读书。"
+        },
+        {
+          "id": "g7a_u6_g3",
+          "title": "中外节日与祝福语",
+          "tag": "句型精讲",
+          "explanation": "the Spring Festival 春节、the Mid-Autumn Festival 中秋节、Christmas 圣诞节、New Year's Day 元旦。祝福语：Happy New Year! 新年快乐；Merry Christmas! 圣诞快乐。吃月饼 eat mooncakes，包饺子 make dumplings。",
+          "exampleEn": "We eat mooncakes at the Mid-Autumn Festival.",
+          "exampleZh": "我们在中秋节吃月饼。"
+        },
+        {
+          "id": "g7a_u6_g4",
+          "title": "询问日期与节日活动：When is ...?",
+          "tag": "句型精讲",
+          "explanation": "问日期：When is your birthday? 回答 It's on May 10th. 问节日活动：What do you do at the Spring Festival? 回答 We get together and have a big dinner.",
+          "exampleEn": "When is National Day? It's on October 1st.",
+          "exampleZh": "国庆节是什么时候？在十月一日。"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "g7a_u6_p1",
+          "en": "get together",
+          "zh": "团聚",
+          "note": "Families get together at festivals."
+        },
+        {
+          "id": "g7a_u6_p2",
+          "en": "make dumplings",
+          "zh": "包饺子",
+          "note": "They are making dumplings now."
+        },
+        {
+          "id": "g7a_u6_p3",
+          "en": "Happy New Year",
+          "zh": "新年快乐",
+          "note": "节日祝福语"
+        }
+      ],
+      "quizzes": [
+        {
+          "id": "g7a_u6_q1",
+          "type": "choice",
+          "grammarId": "g7a_u6_g1",
+          "prompt": "January is the ___ month of the year.",
+          "options": [
+            "once",
+            "first",
+            "one"
+          ],
+          "answer": "first",
+          "explanation": "一月是第一个月，用序数词 first。"
+        },
+        {
+          "id": "g7a_u6_q2",
+          "type": "choice",
+          "grammarId": "g7a_u6_g1",
+          "prompt": "The ___ lesson is English.（第三节）",
+          "options": [
+            "threeth",
+            "third",
+            "three"
+          ],
+          "answer": "third",
+          "explanation": "three 的序数词是 third。"
+        },
+        {
+          "id": "g7a_u6_q3",
+          "type": "choice",
+          "grammarId": "g7a_u6_g1",
+          "prompt": "My birthday is ___ June 8th.",
+          "options": [
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": "on",
+          "explanation": "具体日期前用 on。"
+        },
+        {
+          "id": "g7a_u6_q4",
+          "type": "choice",
+          "grammarId": "g7a_u6_g2",
+          "prompt": "He usually ___ up at six in the morning.",
+          "options": [
+            "gets",
+            "get",
+            "is getting"
+          ],
+          "answer": "gets",
+          "explanation": "usually 表示习惯，用一般现在时 gets。"
+        },
+        {
+          "id": "g7a_u6_q5",
+          "type": "choice",
+          "grammarId": "g7a_u6_g2",
+          "prompt": "Look! The girl ___ under the tree.",
+          "options": [
+            "is dancing",
+            "dance",
+            "dances"
+          ],
+          "answer": "is dancing",
+          "explanation": "Look! 提示正在发生，用现在进行时。"
+        },
+        {
+          "id": "g7a_u6_q6",
+          "type": "choice",
+          "grammarId": "g7a_u6_g2",
+          "prompt": "They ___ football every Sunday.",
+          "options": [
+            "plays",
+            "play",
+            "are playing"
+          ],
+          "answer": "play",
+          "explanation": "every Sunday 表示习惯，主语 they 用原形。"
+        },
+        {
+          "id": "g7a_u6_q7",
+          "type": "choice",
+          "grammarId": "g7a_u6_g3",
+          "prompt": "We eat ___ at the Mid-Autumn Festival.",
+          "options": [
+            "mooncakes",
+            "turkeys",
+            "dumplings"
+          ],
+          "answer": "mooncakes",
+          "explanation": "中秋节吃月饼 mooncakes。"
+        },
+        {
+          "id": "g7a_u6_q8",
+          "type": "choice",
+          "grammarId": "g7a_u6_g3",
+          "prompt": "Christmas is on ___.",
+          "options": [
+            "January 1st",
+            "October 1st",
+            "December 25th"
+          ],
+          "answer": "December 25th",
+          "explanation": "圣诞节在十二月二十五日。"
+        },
+        {
+          "id": "g7a_u6_q9",
+          "type": "choice",
+          "grammarId": "g7a_u6_g3",
+          "prompt": "— Happy New Year! — ___",
+          "options": [
+            "Happy New Year!",
+            "Merry Christmas!",
+            "Happy birthday!"
+          ],
+          "answer": "Happy New Year!",
+          "explanation": "新年祝福用 Happy New Year 回应。"
+        },
+        {
+          "id": "g7a_u6_q10",
+          "type": "choice",
+          "grammarId": "g7a_u6_g4",
+          "prompt": "— When is Children's Day? — ___",
+          "options": [
+            "It's June.",
+            "It's in June 1st.",
+            "It's on June 1st."
+          ],
+          "answer": "It's on June 1st.",
+          "explanation": "回答具体日期用 on + 日期。"
+        },
+        {
+          "id": "g7a_u6_q11",
+          "type": "choice",
+          "grammarId": "g7a_u6_g4",
+          "prompt": "— What do you do at the Spring Festival? — ___",
+          "options": [
+            "It is in January.",
+            "Happy New Year!",
+            "We get together and have a big dinner."
+          ],
+          "answer": "We get together and have a big dinner.",
+          "explanation": "问节日活动，回答做的事情。"
+        },
+        {
+          "id": "g7a_u6_q12",
+          "type": "choice",
+          "grammarId": "g7a_u6_g4",
+          "prompt": "National Day in China is on ___.",
+          "options": [
+            "May 1st",
+            "October 1st",
+            "June 1st"
+          ],
+          "answer": "October 1st",
+          "explanation": "国庆节在十月一日。"
+        },
+        {
+          "id": "g7a_u6_q13",
+          "type": "fill",
+          "grammarId": "g7a_u6_g1",
+          "prompt": "February is the ___（second）month of the year.",
+          "options": [],
+          "answer": "second",
+          "explanation": "二月是第二个月，用 second。"
+        },
+        {
+          "id": "g7a_u6_q14",
+          "type": "fill",
+          "grammarId": "g7a_u6_g1",
+          "prompt": "Teachers' Day is on September ___（10）.",
+          "options": [],
+          "answer": "10th",
+          "explanation": "日期用序数词 10th。"
+        },
+        {
+          "id": "g7a_u6_q15",
+          "type": "fill",
+          "grammarId": "g7a_u6_g4",
+          "prompt": "— ___ is your birthday? — It's on May 10th.",
+          "options": [],
+          "answer": "When",
+          "explanation": "问日期用 When。"
+        },
+        {
+          "id": "g7a_u6_q16",
+          "type": "fill",
+          "grammarId": "g7a_u6_g2",
+          "prompt": "【挑战题】Listen! She ___（sing）in the classroom now.",
+          "options": [],
+          "answer": "is singing",
+          "explanation": "now 提示现在进行时 is singing。"
+        },
+        {
+          "id": "g7a_u6_q17",
+          "type": "fill",
+          "grammarId": "g7a_u6_g3",
+          "prompt": "【挑战题】Families get ___（together）at the Spring Festival.",
+          "options": [],
+          "answer": "together",
+          "explanation": "get together 表示团聚。"
+        }
+      ]
+    }
+  ]
+}
